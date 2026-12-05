@@ -28,6 +28,9 @@ export async function POST(req: NextRequest) {
 
 
     
+    
+    
+    
     return NextResponse.json(suggestions);
   } catch (error: any) {
     console.error("AI SEO Suggest Error:", error);
