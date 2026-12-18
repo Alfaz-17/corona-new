@@ -1,75 +1,74 @@
 import React from 'react';
-
-// Global Structured Data - Organization, LocalBusiness, WebSite
-// Removed broken global BreadcrumbList (was listing Home→Products→About→Contact which isn't a hierarchy)
-// Page-specific breadcrumbs are handled by individual pages
+import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 
 export default function StructuredData() {
   const organizationData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Corona Marine Parts",
-    "alternateName": "Corona Marine",
-    "url": "https://coronamarineparts.com",
+    "name": COMPANY_INFO.name,
+    "alternateName": COMPANY_INFO.alternateName,
+    "url": SITE_URL,
     "logo": {
       "@type": "ImageObject",
-      "url": "https://coronamarineparts.com/logo.png",
+      "url": `${SITE_URL}/logo.png`,
       "width": 512,
       "height": 512
     },
-    "description": "Leading global supplier of marine spare parts, automation systems, and ship machinery components from Alang Shipyard, India. Certified quality marine solutions with worldwide shipping.",
-    "foundingDate": "2023",
+    "description": "Supplier of reconditioned and new marine spare parts, automation systems, and ship machinery components from Alang Shipyard, India with worldwide shipping.",
+    "foundingDate": COMPANY_INFO.foundingDate,
+    "telephone": COMPANY_INFO.phoneSchema,
+    "email": COMPANY_INFO.email,
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "telephone": "+91-93765-02550",
+        "telephone": COMPANY_INFO.phoneSchema,
         "contactType": "sales",
         "areaServed": "Worldwide",
         "availableLanguage": ["English", "Hindi", "Gujarati"]
       },
       {
         "@type": "ContactPoint",
-        "email": "sales@coronamarineparts.com",
+        "email": COMPANY_INFO.email,
         "contactType": "customer service",
         "areaServed": "Worldwide"
       }
     ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "PLOT NO. F/14/4, GODOWN NO. A/11 BEST INDUSTRIAL PARK, MADHIYA ROAD, KUMBHARWADA",
-      "addressLocality": "Bhavnagar",
-      "addressRegion": "Gujarat",
-      "postalCode": "364006",
-      "addressCountry": "IN"
+      "streetAddress": COMPANY_INFO.streetAddress,
+      "addressLocality": COMPANY_INFO.city,
+      "addressRegion": COMPANY_INFO.region,
+      "postalCode": COMPANY_INFO.postalCode,
+      "addressCountry": COMPANY_INFO.country
     },
     "sameAs": [
-      "https://www.facebook.com/coronamarineparts",
-      "https://www.linkedin.com/company/corona-marine-parts/"
+      COMPANY_INFO.facebook,
+      COMPANY_INFO.linkedin
     ]
   };
 
   const localBusinessData = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Store"],
-    "name": "Corona Marine Parts",
-    "description": "Premium supplier of marine spare parts, ship automation systems, engine room machinery, and marine electronics. Based near Alang Shipyard - the world's largest ship recycling facility.",
-    "telephone": "+91 93765 02550",
-    "email": "sales@coronamarineparts.com",
+    "name": COMPANY_INFO.name,
+    "description": "Supplier of reconditioned and new marine spare parts, ship automation systems, engine room machinery, and marine electronics near Alang Shipyard, Gujarat, India.",
+    "telephone": COMPANY_INFO.phoneDisplay,
+    "email": COMPANY_INFO.email,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "PLOT NO. F/14/4, GODOWN NO. A/11 BEST INDUSTRIAL PARK, MADHIYA ROAD, KUMBHARWADA",
-      "addressLocality": "Bhavnagar",
-      "addressRegion": "Gujarat",
-      "postalCode": "364006",
-      "addressCountry": "IN"
+      "streetAddress": COMPANY_INFO.streetAddress,
+      "addressLocality": COMPANY_INFO.city,
+      "addressRegion": COMPANY_INFO.region,
+      "postalCode": COMPANY_INFO.postalCode,
+      "addressCountry": COMPANY_INFO.country
     },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 21.7645,
       "longitude": 72.1416
     },
-    "url": "https://coronamarineparts.com",
-    "image": "https://coronamarineparts.com/logo.png",
+    "url": SITE_URL,
+    "image": `${SITE_URL}/logo.png`,
     "priceRange": "$$",
     "paymentAccepted": ["Cash", "Bank Transfer", "Wire Transfer"],
     "currenciesAccepted": "USD, INR, EUR",
@@ -86,47 +85,26 @@ export default function StructuredData() {
         "opens": "09:00",
         "closes": "16:00"
       }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Marine Spare Parts Catalog",
-      "itemListElement": [
-        {
-          "@type": "OfferCatalog",
-          "name": "Marine Automation Systems",
-          "url": "https://coronamarineparts.com/products"
-        },
-        {
-          "@type": "OfferCatalog",
-          "name": "Ship Engine Spare Parts",
-          "url": "https://coronamarineparts.com/products"
-        },
-        {
-          "@type": "OfferCatalog",
-          "name": "Marine Electronics & Sensors",
-          "url": "https://coronamarineparts.com/products"
-        }
-      ]
-    }
+    ]
   };
 
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Corona Marine Parts",
-    "alternateName": "Corona Marine",
-    "url": "https://coronamarineparts.com",
-    "description": "Buy genuine marine spare parts, ship automation systems, and engine room machinery from Alang Shipyard. Worldwide shipping available.",
+    "name": COMPANY_INFO.name,
+    "alternateName": COMPANY_INFO.alternateName,
+    "url": SITE_URL,
+    "description": "Reconditioned and new marine automation, electronics, and ship spare parts from Alang, India.",
     "publisher": {
       "@type": "Organization",
-      "name": "Corona Marine Parts",
-      "url": "https://coronamarineparts.com"
+      "name": COMPANY_INFO.name,
+      "url": SITE_URL
     },
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://coronamarineparts.com/products?q={search_term_string}"
+        "urlTemplate": `${SITE_URL}/products?q={search_term_string}`
       },
       "query-input": "required name=search_term_string"
     }

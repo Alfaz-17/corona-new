@@ -3,18 +3,27 @@ import { sendContactEmail } from '@/lib/email';
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, company, message } = await req.json();
+    const { name, email, phone, company, country, partNumber, message } = await req.json();
 
     if (!name || !email || !message) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
+
+    const extraDetails = [
+      country ? `Country / Delivery Port: ${country}` : null,
+      partNumber ? `Part Number / Equipment: ${partNumber}` : null,
+    ].filter(Boolean);
+
+    const formattedMessage = extraDetails.length > 0
+      ? `${extraDetails.join('\n')}\n\n${message}`
+      : message;
 
     const emailResult = await sendContactEmail({
       name,
       email,
       phone,
       company,
-      message
+      message: formattedMessage
     });
 
     if (!emailResult.success) {

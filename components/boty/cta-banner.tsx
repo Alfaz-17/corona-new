@@ -50,30 +50,30 @@ export function CTABanner() {
           </div>
           
           <div className="relative z-20 p-6 sm:p-8 md:p-12 lg:p-20 text-left max-w-3xl">
-            <span className="text-accent text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.4em] mb-4 sm:mb-5 md:mb-6 block">Supply Chain Excellence</span>
+            <span className="text-accent text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.4em] mb-4 sm:mb-5 md:mb-6 block">Alang Shipyard Sourcing</span>
             <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold text-white mb-4 sm:mb-5 md:mb-6 uppercase tracking-tighter leading-none">
-              Certified <span className="text-accent italic font-medium">Precision</span>
+              Verified <span className="text-accent italic font-medium">Marine</span> Spares
             </h3>
-            <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/50 mb-6 sm:mb-8 md:mb-10 font-sans italic">
-              Unrivaled Quality Sourced from Alang
+            <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/70 mb-6 sm:mb-8 md:mb-10 font-sans italic">
+              Inspected and Packed for Export from Gujarat, India
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 sm:gap-x-10 md:gap-x-12 gap-y-4 sm:gap-y-5 md:gap-y-6">
               <div className="flex items-center gap-3 sm:gap-4 text-white/90">
                 <div className="w-6 sm:w-8 h-px bg-accent" />
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">ISO 9001 Certified Quality</span>
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Inspected Before Dispatch</span>
               </div>
               <div className="flex items-center gap-3 sm:gap-4 text-white/90">
                 <div className="w-6 sm:w-8 h-px bg-accent" />
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">24/7 Global Fleet Support</span>
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Part-Number Verification</span>
               </div>
               <div className="flex items-center gap-3 sm:gap-4 text-white/90">
                 <div className="w-6 sm:w-8 h-px bg-accent" />
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Engineered Reliability</span>
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Commercial Export Documents</span>
               </div>
               <div className="flex items-center gap-3 sm:gap-4 text-white/90">
                 <div className="w-6 sm:w-8 h-px bg-accent" />
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Ethical Sourcing Protocol</span>
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest leading-relaxed">Worldwide Courier &amp; Freight</span>
               </div>
             </div>
           </div>

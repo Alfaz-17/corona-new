@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, AlertCircle, Plus, Trash2, Sparkles, Search, Loader2 } from 'lucide-react';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { slugifyText } from '@/lib/utils';
+import { SITE_URL } from '@/lib/site-config';
 
 export interface ProductFormSeoState {
   title: string;
@@ -206,7 +207,7 @@ export function ProductSeoFields({
               onChange={onChange}
             />
             <p className="text-[10px] text-muted-foreground truncate">
-              coronamarineparts.com/product/{previewSlug}
+              {SITE_URL.replace(/^https?:\/\//, '')}/product/{previewSlug}
             </p>
           </div>
         </div>
@@ -329,7 +330,7 @@ export function ProductSeoFields({
               <Search className="w-3.5 h-3.5 text-accent" /> Google Search Preview
             </div>
             <p className="text-[11px] text-green-700 truncate">
-              https://coronamarineparts.com/product/{previewSlug}
+              {SITE_URL}/product/{previewSlug}
             </p>
             <p className="text-base font-medium text-blue-800 leading-snug line-clamp-1">
               {previewTitle}

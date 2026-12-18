@@ -79,21 +79,27 @@ export default function AboutContent() {
               </h3>
               <div className="space-y-4 sm:space-y-5 md:space-y-6 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed italic">
                 <p>
-                  Corona Marine Parts is a marine spare parts supplier dedicated to supporting the maritime industry with dependable equipment and solutions. We work closely with vessel operators, ship managers, and marine engineers to deliver the right parts at the right time.
+                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies marine automation, electronics, and ship machinery spares to vessel operators, ship managers, and repair yards worldwide.
                 </p>
                 <p>
-                  Our expertise covers marine machinery spares, automation systems, navigation equipment, engine room components, and deck machinery. By focusing on accuracy, transparency, and efficiency, Corona Marine Parts has built long-term relationships with marine professionals worldwide.
+                  Our inventory covers marine automation modules, PLC and I/O cards, navigation equipment, engine room components, and deck machinery in new, reconditioned, and used condition—with the exact condition grade stated on every quote.
                 </p>
                 <p>
-                   We are committed to maintaining high standards in marine supply services while ensuring smooth communication and fast response for urgent requirements.
+                  Each item is physically inspected and verified against manufacturer part numbers and nameplates before export dispatch.
                 </p>
               </div>
-              <div className="mt-10">
+              <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-bold text-sm uppercase tracking-wider hover:bg-primary transition-all shadow-lg"
                 >
-                  Get In Touch
+                  Request a Quote
+                </Link>
+                <Link
+                  href="/warranty-and-testing"
+                  className="inline-flex items-center justify-center px-8 py-4 border border-primary text-primary font-bold text-sm uppercase tracking-wider hover:bg-primary hover:text-white transition-all"
+                >
+                  Testing &amp; Warranty
                 </Link>
               </div>
             </motion.div>
@@ -108,14 +114,14 @@ export default function AboutContent() {
             >
               <Image
                 src="/spare-parts.png"
-                alt="Marine Spare Parts Warehouse"
+                alt="Corona Marine Parts Warehouse in Bhavnagar near Alang Shipyard"
                 width={800}
                 height={600}
                 className="rounded-2xl shadow-2xl border border-border"
               />
               <div className="absolute -bottom-6 -left-6 bg-accent p-8 rounded-xl hidden md:block">
-                <span className="text-4xl font-bold text-white block">15+</span>
-                <span className="text-white/80 text-sm uppercase tracking-wider">Years of Excellence</span>
+                <span className="text-4xl font-bold text-white block">2023</span>
+                <span className="text-white/90 text-sm uppercase tracking-wider">Founded · Bhavnagar, IN</span>
               </div>
             </motion.div>
           </div>
@@ -185,36 +191,36 @@ export default function AboutContent() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Premium Quality */}
+            {/* Inspected Condition */}
             <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
               <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
                 <Shield className="w-8 h-8 text-accent group-hover:text-white" />
               </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Premium Quality</h4>
+              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Inspected Inventory</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                We supply unused and surplus part inventories sourced from trusted channels. Every component undergoes rigorous inspection to ensure it delivers peak performance in high-stakes environments.
+                We supply new, reconditioned, and used marine spare parts sourced from Alang Shipyard and trusted channels. Each unit is physically inspected and verified against nameplate details prior to dispatch.
               </p>
             </div>
 
-            {/* Around the Globe */}
+            {/* Worldwide Export */}
             <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
               <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
                 <Globe className="w-8 h-8 text-accent group-hover:text-white" />
               </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Around the Globe</h4>
+              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Worldwide Export</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                Strategic partnerships help us connect customers with global offices and support. No matter where your fleet is located, we ensure a seamless and efficient supply chain.
+                From our warehouse in Bhavnagar, Gujarat, we pack and export ship spares by international air courier and sea/air freight with commercial export documentation.
               </p>
             </div>
 
-            {/* 24/7 Support */}
+            {/* Responsive Sourcing */}
             <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
               <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
                 <Clock className="w-8 h-8 text-accent group-hover:text-white" />
               </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">24/7 Support</h4>
+              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Direct Technical Support</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                Dedicated after-sales support is available round-the-clock to assist our clients. Our engineering team is always ready to provide technical guidance and minimize vessel downtime.
+                Available Monday to Saturday (08:00–18:00 Mon–Fri, 09:00–16:00 Sat) for part-number matching, availability checks, and urgent vessel enquiries.
               </p>
             </div>
           </div>

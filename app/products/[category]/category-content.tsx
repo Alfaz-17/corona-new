@@ -10,15 +10,23 @@ import { MarineLoader } from "@/components/common/marine-loader"
 import { motion, AnimatePresence } from "framer-motion"
 import { ProductCard } from "@/components/product-card"
 import Breadcrumbs from "@/components/seo/breadcrumbs"
+import { FaqSection } from "@/components/boty/faq-section"
+import { CategorySeoProfile, getCategorySeoProfile } from "@/lib/category-seo"
+import { FaqEntry, getCategoryFaqs } from "@/lib/seo-faqs"
+import { trackConversion } from "@/lib/analytics"
 
 export default function CategoryContent({
   initialProducts,
   initialCategory,
   initialAllCategories,
+  faqs,
+  seoProfile,
 }: {
   initialProducts?: any[]
   initialCategory?: any
   initialAllCategories?: any[]
+  faqs?: FaqEntry[]
+  seoProfile?: CategorySeoProfile
 }) {
   const params = useParams()
   const categorySlug = params.category as string
@@ -85,7 +93,12 @@ export default function CategoryContent({
     return filteredProducts.slice(start, start + itemsPerPage)
   }, [filteredProducts, currentPage])
 
-  const categoryName = categoryInfo?.name || categorySlug.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())
+  const activeSeoProfile = useMemo(
+    () => seoProfile || getCategorySeoProfile(categorySlug, categoryInfo?.name),
+    [seoProfile, categorySlug, categoryInfo?.name]
+  )
+  const categoryName = categoryInfo?.name || activeSeoProfile.name
+  const categoryFaqs = faqs && faqs.length > 0 ? faqs : getCategoryFaqs(categoryName)
 
   if (loading) return <MarineLoader />
 
@@ -117,16 +130,15 @@ export default function CategoryContent({
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-6xl font-bold text-white mb-6 uppercase tracking-wider"
           >
-            {categoryName}
+            {activeSeoProfile.h1 || categoryName}
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg text-white/60 max-w-2xl mx-auto"
+            className="text-lg text-white/75 max-w-2xl mx-auto"
           >
-            Browse our inventory of genuine {categoryName.toLowerCase()} sourced from Alang Shipyard, India. 
-            Certified quality with worldwide shipping.
+            New, reconditioned &amp; used marine spares · Bhavnagar, near Alang Shipyard, India · Worldwide Export
           </motion.p>
         </div>
       </div>
@@ -139,20 +151,14 @@ export default function CategoryContent({
         ]} />
 
         {/* SEO Content Section - unique content per category */}
-        <div className="mt-8 mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-6">
-            {categoryName} — Marine Spare Parts from Alang Shipyard
+        <div className="mt-8 mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-4">
+            {categoryName} — Marine Spare Parts Supplier Near Alang
           </h2>
           <p className="text-muted-foreground leading-relaxed text-lg max-w-4xl">
-            {categoryInfo?.description || (
-              <>
-                Explore our complete range of <strong>{categoryName.toLowerCase()}</strong> sourced directly from 
-                Alang Ship Recycling Yard — the world's largest ship breaking facility. Every component is 
-                thoroughly inspected, tested, and certified by <strong>Corona Marine Parts</strong> technical 
-                experts before dispatch. We ship {categoryName.toLowerCase()} worldwide to ship owners, 
-                marine engineers, and vessel managers.
-              </>
-            )}
+            {categoryInfo?.description && categoryInfo.description.trim().length > 80
+              ? categoryInfo.description
+              : activeSeoProfile.intro}
           </p>
         </div>
 
@@ -162,14 +168,16 @@ export default function CategoryContent({
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <input 
               type="text"
-              placeholder={`Search ${categoryName.toLowerCase()}...`}
+              placeholder={`Search ${categoryName.toLowerCase()} by part number or model...`}
               className="w-full pl-12 pr-6 py-4 bg-muted/20 border border-border focus:border-accent outline-none font-medium transition-all"
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
             />
           </div>
           <p className="text-sm text-muted-foreground font-bold uppercase tracking-widest">
-            {filteredProducts.length} {categoryName.toLowerCase()} found
+            {filteredProducts.length > 0
+              ? `${filteredProducts.length} Units Listed`
+              : "Part-Number Sourcing Available"}
           </p>
         </div>
 
@@ -224,15 +232,79 @@ export default function CategoryContent({
         )}
 
         {filteredProducts.length === 0 && (
-          <div className="text-center py-40 border border-dashed border-border mt-10">
-            <h2 className="text-2xl font-bold text-muted-foreground uppercase opacity-50 tracking-widest italic">
-              No {categoryName.toLowerCase()} found in inventory
+          <div className="text-center py-20 px-6 bg-muted/20 border border-border mt-10">
+            <h2 className="text-2xl font-bold text-primary uppercase tracking-widest mb-3">
+              Request {categoryName} Availability
             </h2>
-            <Link href="/products" className="mt-6 inline-block px-8 py-3 bg-accent text-white text-xs font-bold uppercase tracking-widest">
-              Browse All Products
-            </Link>
+            <p className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+              Many {categoryName.toLowerCase()} units are matched directly from our incoming Alang stock by
+              manufacturer part number and revision. Send us your nameplate photo or model code for live stock
+              status and condition details within 24 hours.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact"
+                className="px-8 py-3 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors"
+              >
+                Request a Quote
+              </Link>
+              <a
+                href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please check stock and quote for ${categoryName} spare parts.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackConversion('whatsapp_click', { location: 'category_empty_state', category: categoryName })}
+                className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+              >
+                WhatsApp Part Number
+              </a>
+              <Link
+                href="/products"
+                className="px-8 py-3 border border-border text-primary text-xs font-bold uppercase tracking-widest hover:bg-muted transition-colors"
+              >
+                Browse All Products
+              </Link>
+            </div>
           </div>
         )}
+
+        {/* Popular Brands & Typical Applications */}
+        <div className="mt-20 pt-16 border-t border-border grid md:grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-lg font-bold text-primary uppercase tracking-widest mb-5">
+              Popular {categoryName} Brands
+            </h2>
+            <div className="flex flex-wrap gap-3 mb-5">
+              {activeSeoProfile.popularBrands.map((brand) => (
+                <Link
+                  key={brand.slug}
+                  href={`/brand/${brand.slug}`}
+                  className="px-4 py-2.5 bg-muted/30 border border-border text-xs font-bold uppercase tracking-wider text-primary hover:border-accent hover:text-accent transition-colors"
+                >
+                  {brand.name}
+                </Link>
+              ))}
+            </div>
+            <Link
+              href="/brands"
+              className="text-xs font-bold uppercase tracking-widest text-accent hover:underline"
+            >
+              View All Marine Manufacturers &rarr;
+            </Link>
+          </div>
+          <div>
+            <h2 className="text-lg font-bold text-primary uppercase tracking-widest mb-5">
+              Typical Shipboard Applications
+            </h2>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              {activeSeoProfile.applications.map((appItem, idx) => (
+                <li key={idx} className="flex gap-3">
+                  <span className="text-accent font-bold">0{idx + 1}.</span>
+                  <span>{appItem}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {/* Related Categories - Internal Linking for SEO */}
         {allCategories.length > 1 && (
@@ -264,24 +336,41 @@ export default function CategoryContent({
           <div className="grid md:grid-cols-2 gap-16">
             <div>
               <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">
-                Why Buy {categoryName} from Corona Marine Parts?
+                Condition Grades, Inspection &amp; Export
               </h3>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">01.</span>
-                  <span>All {categoryName.toLowerCase()} sourced from Alang Ship Recycling Yard — genuine OEM components.</span>
+                  <span>
+                    <strong>Clear Condition Grading:</strong> Every {categoryName.toLowerCase()} listing states New,
+                    Reconditioned, or Used condition transparently before quotation.
+                  </span>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">02.</span>
-                  <span>Every part is inspected, tested, and certified by our marine technical experts.</span>
+                  <span>
+                    <strong>Inspection Process:</strong> {activeSeoProfile.inspectionNote}
+                  </span>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">03.</span>
-                  <span>Competitive pricing — save up to 60% compared to new equipment.</span>
+                  <span>
+                    <strong>Warranty &amp; Verification:</strong> Pre-dispatch unit photographs and written warranty
+                    terms are confirmed on each proforma quote. Read our{" "}
+                    <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent">
+                      Testing &amp; Warranty Policy
+                    </Link>.
+                  </span>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">04.</span>
-                  <span>Worldwide shipping to all major ports via trusted logistics partners.</span>
+                  <span>
+                    <strong>Worldwide Shipping:</strong> Export documentation and courier or freight dispatch from
+                    Gujarat, India. See our{" "}
+                    <Link href="/shipping-and-export" className="text-primary underline hover:text-accent">
+                      Shipping &amp; Export Details
+                    </Link>.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -290,20 +379,44 @@ export default function CategoryContent({
                 Need Help Finding {categoryName}?
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Our marine sourcing specialists can help you find the exact {categoryName.toLowerCase()} you need. 
-                Contact us with your requirements and we'll provide a quick quotation.
+                Send your manufacturer name, model, and part number. Our Bhavnagar technical sourcing team
+                confirms compatibility, unit condition, and export lead time within 24 hours.
               </p>
               <div className="space-y-3">
-                <a href="tel:+919376502550" className="block w-full py-3 text-center bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors">
+                <Link
+                  href="/contact"
+                  className="block w-full py-3 text-center bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-primary transition-colors"
+                >
+                  Request a Quote Online
+                </Link>
+                <a
+                  href="tel:+919376502550"
+                  onClick={() => trackConversion('phone_click', { location: 'category_page', category: categoryName })}
+                  className="block w-full py-3 text-center bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors"
+                >
                   Call: +91 93765 02550
                 </a>
-                <a href={`https://wa.me/919376502550?text=I'm looking for ${categoryName} marine spare parts`} target="_blank" className="block w-full py-3 text-center bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors">
+                <a
+                  href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${categoryName} marine spare parts`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackConversion('whatsapp_click', { location: 'category_page', category: categoryName })}
+                  className="block w-full py-3 text-center bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+                >
                   WhatsApp Inquiry
                 </a>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Visible Category FAQs matching FAQPage JSON-LD */}
+        <FaqSection
+          compact
+          faqs={categoryFaqs}
+          eyebrow={`${categoryName} FAQs`}
+          heading={`Common Questions About ${categoryName}`}
+        />
       </div>
     </main>
   )

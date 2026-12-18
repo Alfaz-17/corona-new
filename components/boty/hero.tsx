@@ -92,9 +92,9 @@ export function Hero() {
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-6 h-6 xl:w-7 xl:h-7 text-[#B88B32] shrink-0" />
                 <div>
-                  <span className="text-xs xl:text-sm font-bold text-primary block leading-tight">ISO 9001</span>
+                  <span className="text-xs xl:text-sm font-bold text-primary block leading-tight">Alang, India</span>
                   <span className="text-[9px] xl:text-[10px] tracking-widest uppercase font-bold text-slate-500 block">
-                    Certified Quality
+                    Inspected Spares
                   </span>
                 </div>
               </div>

@@ -6,79 +6,80 @@ import { Mail } from "lucide-react"
 import { Logo } from "@/components/common/logo"
 import { useEffect, useState } from "react"
 import api from "@/lib/api"
+import { COMPANY_INFO } from "@/lib/site-config"
+import { trackConversion } from "@/lib/analytics"
 
-export function Footer() {
+export function Footer({ initialCategories }: { initialCategories?: any[] }) {
   const pathname = usePathname()
-  const [categories, setCategories] = useState<any[]>([])
-  
-  // Fetch real categories for SEO-rich footer links
+  const [categories, setCategories] = useState<any[]>(initialCategories || [])
+
   useEffect(() => {
+    if (initialCategories && initialCategories.length > 0) return;
     const fetchCategories = async () => {
       try {
         const res = await api.get('/categories')
-        setCategories(res.data.slice(0, 6)) // Top 6 categories
+        setCategories(res.data.slice(0, 6))
       } catch (e) {
-        // Fallback to static links if API fails
+        // Fallback links use real category slugs below
       }
     }
     fetchCategories()
-  }, [])
-  
+  }, [initialCategories])
+
   if (pathname?.startsWith("/admin")) return null
 
-  // Dynamic category links with real slugs — these pass massive SEO value since they're on every page
   const shopLinks = categories.length > 0
     ? [
-        ...categories.map(cat => ({
+        ...categories.slice(0, 6).map(cat => ({
           name: cat.name,
           href: `/products/${cat.slug || cat._id}`,
         })),
         { name: "All Products", href: "/products" },
       ]
     : [
-        { name: "Marine Automation", href: "/products" },
-        { name: "Industrial Electronics", href: "/products" },
-        { name: "Fire & Safety", href: "/products" },
-        { name: "Engine Alarms", href: "/products" },
+        { name: "Marine Automation", href: "/products/marine-automation" },
+        { name: "Industrial Electronics", href: "/products/industrial-electronics" },
+        { name: "Fire & Safety Electronics", href: "/products/fire-and-safety" },
+        { name: "Engine Alarm Systems", href: "/products/engine-alarms" },
         { name: "All Products", href: "/products" },
       ]
 
   const aboutLinks = [
-    { name: "Company Overview", href: "/about" },
+    { name: "About Us", href: "/about" },
     { name: "Our Brands", href: "/brands" },
     { name: "Our Services", href: "/services" },
-    { name: "Quality Assurance", href: "/about" },
+    { name: "Testing & Warranty", href: "/warranty-and-testing" },
+    { name: "Shipping & Export", href: "/shipping-and-export" },
   ]
 
   const supportLinks = [
     { name: "Request a Quote", href: "/contact" },
-    { name: "Contact Engineering", href: "/contact" },
     { name: "Technical Guides", href: "/blog" },
     { name: "Sitemap", href: "/sitemap.xml" },
   ]
 
   return (
     <footer className="bg-card pt-12 sm:pt-16 md:pt-20 pb-6 sm:pb-8 md:pb-10 relative overflow-hidden">
-      {/* Giant Background Text */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0">
         <span className="font-serif text-[60px] sm:text-[100px] md:text-[180px] lg:text-[250px] xl:text-[300px] font-bold text-primary/5 whitespace-nowrap leading-none uppercase tracking-tighter">
           Corona Marine Parts
         </span>
       </div>
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 md:gap-10 mb-10 sm:mb-12 md:mb-16">
-          {/* Brand */}
+          {/* Brand & Real Contact */}
           <div className="col-span-2 md:col-span-1">
             <Logo size="md" variant="dark" className="mb-4 sm:mb-6 h-8 sm:h-10" />
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4 sm:mb-6">
-              Leading supplier of marine spare parts, automation systems, and ship machinery from Alang Shipyard, India. Worldwide shipping available.
+              Supplier of reconditioned and new marine automation, electronics, and ship machinery spares from Alang, Bhavnagar, Gujarat, India.
             </p>
             <div className="flex gap-3 sm:gap-4">
               <a
-                href="https://wa.me/919376502550"
+                href={COMPANY_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackConversion('whatsapp_click', { location: 'footer' })}
                 className="w-10 h-10 rounded-full bg-background flex items-center justify-center text-foreground/60 hover:text-foreground marine-transition marine-shadow"
                 aria-label="WhatsApp - Corona Marine Parts"
               >
@@ -89,7 +90,8 @@ export function Footer() {
                 </div>
               </a>
               <a
-                href="mailto:sales@coronamarineparts.com"
+                href={`mailto:${COMPANY_INFO.email}`}
+                onClick={() => trackConversion('email_click', { location: 'footer' })}
                 className="w-10 h-10 rounded-full bg-background flex items-center justify-center text-foreground/60 hover:text-foreground marine-transition marine-shadow"
                 aria-label="Email Corona Marine Parts"
               >
@@ -100,7 +102,7 @@ export function Footer() {
                 </div>
               </a>
               <a
-                href="https://www.linkedin.com/company/corona-marine-parts/"
+                href={COMPANY_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-background flex items-center justify-center text-foreground/60 hover:text-foreground marine-transition marine-shadow"
@@ -114,22 +116,30 @@ export function Footer() {
               </a>
             </div>
             <div className="mt-6 space-y-2">
-              <a href="tel:+919376502550" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+              <a
+                href={COMPANY_INFO.phoneHref}
+                onClick={() => trackConversion('phone_click', { location: 'footer' })}
+                className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+              >
                 <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center group-hover:border-accent transition-colors">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.81 12.81 0 00.62 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.62A2 2 0 0122 16.92z"/></svg>
                 </div>
-                <span className="font-bold tracking-widest uppercase">+91 93765 02550</span>
+                <span className="font-bold tracking-widest uppercase">{COMPANY_INFO.phoneDisplay}</span>
               </a>
-              <a href="mailto:sales@coronamarineparts.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                onClick={() => trackConversion('email_click', { location: 'footer' })}
+                className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+              >
                 <div className="w-10 h-10 bg-muted flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
                   <Mail className="w-4 h-4" />
                 </div>
-                <span className="font-bold tracking-widest">sales@coronamarineparts.com</span>
+                <span className="font-bold tracking-widest">{COMPANY_INFO.email}</span>
               </a>
             </div>
           </div>
 
-          {/* Shop Links - Now uses real category slugs! */}
+          {/* Categories */}
           <div>
             <h3 className="font-medium text-foreground mb-4">Marine Parts</h3>
             <ul className="space-y-3">
@@ -146,9 +156,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* About Links */}
+          {/* Company & Trust */}
           <div>
-            <h3 className="font-medium text-foreground mb-4">About</h3>
+            <h3 className="font-medium text-foreground mb-4">Company &amp; Policies</h3>
             <ul className="space-y-3">
               {aboutLinks.map((link) => (
                 <li key={link.name}>
@@ -163,7 +173,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support Links */}
+          {/* Support */}
           <div>
             <h3 className="font-medium text-foreground mb-4">Support</h3>
             <ul className="space-y-3">
@@ -181,17 +191,16 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-10 border-t border-border/50">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Corona Marine Parts – Leading Marine Spare Parts & Ship Equipment Supplier from Alang Shipyard, India
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              © {new Date().getFullYear()} {COMPANY_INFO.name} · {COMPANY_INFO.fullAddress}
             </p>
             <div className="flex gap-6">
-              <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground marine-transition">
+              <Link href="/privacy-policy" className="text-sm text-muted-foreground hover:text-foreground marine-transition">
                 Privacy Policy
               </Link>
-              <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground marine-transition">
+              <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground marine-transition">
                 Terms of Service
               </Link>
             </div>

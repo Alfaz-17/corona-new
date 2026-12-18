@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
 import connectDB from '@/lib/db'
 import { Product } from '@/lib/models'
+import { SITE_URL } from '@/lib/site-config'
 
-// Image Sitemap - This is how IndiaMART/eBay get product images indexed in Google Images
-// Accessible at: /image-sitemap.xml/
+// Image Sitemap - Accessible at: /image-sitemap.xml
 
 export async function GET() {
-  const baseUrl = 'https://coronamarineparts.com'
+  const baseUrl = SITE_URL
 
   try {
     await connectDB()

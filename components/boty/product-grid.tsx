@@ -52,7 +52,7 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
   if (loading && products.length === 0) return (
      <div className="py-24 text-center">
         <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Syncing Fleet...</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Loading Marine Inventory...</p>
      </div>
   );
 
@@ -65,21 +65,21 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
               animate={headerVisible ? { opacity: 1, y: 0 } : {}}
               className="text-[10px] tracking-[0.4em] uppercase text-accent font-bold block"
             >
-              Essential Inventory
+              Stock &amp; Inventory
             </motion.span>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               animate={headerVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 }}
               className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-extrabold text-primary leading-tight uppercase tracking-tighter">
-              Strategic *Marine* Components
+              Marine <span className="text-accent italic font-medium">Automation</span> &amp; Spares
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={headerVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.4 }}
               className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto italic font-medium">
-              Professional-grade reconditioned equipment, inspected for maximum operational efficiency in global commercial fleets.
+              Inspected marine automation modules, bridge electronics, and ship spare parts sourced in Alang, India.
             </motion.p>
         </div>
 

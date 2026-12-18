@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
 
 type Product = {
   _id: string;
@@ -24,14 +25,14 @@ export default function ItemListStructuredData({ products, listName, listUrl }: 
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": listName || "Marine Spare Parts Inventory",
-    "url": listUrl || "https://coronamarineparts.com/products",
+    "url": listUrl || `${SITE_URL}/products`,
     "numberOfItems": products.length,
     "itemListElement": products.slice(0, 30).map((product, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "name": product.title,
-      "url": `https://coronamarineparts.com/product/${product.slug || product._id}`,
-      "image": product.image?.startsWith('http') ? product.image : `https://coronamarineparts.com${product.image}`,
+      "url": `${SITE_URL}/product/${product.slug || product._id}`,
+      "image": product.image?.startsWith('http') ? product.image : `${SITE_URL}${product.image}`,
     })),
   };
 

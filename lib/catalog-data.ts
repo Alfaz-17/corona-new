@@ -1,5 +1,7 @@
 import connectToDatabase from '@/lib/db';
 import { Blog, Brand, Category, Product } from '@/lib/models';
+import { getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo';
+import { brandToSlug } from '@/lib/utils';
 
 function serialize<T>(data: T): T {
   return JSON.parse(JSON.stringify(data));
@@ -31,9 +33,22 @@ export async function getCategoryBySlugOrId(slugOrId: string) {
     if (category) return serialize(category);
 
     const allCategories = await Category.find({}).lean();
-    const matched = allCategories.find(
-      (c: any) => c.name?.toLowerCase().replace(/\s+/g, '-') === decoded.toLowerCase()
-    );
+    const targetSlugLower = decoded.toLowerCase().trim();
+    const targetIsKnownProfile = isKnownCategorySeoSlug(targetSlugLower);
+    const targetProfileSlug = targetIsKnownProfile
+      ? getCategorySeoProfile(targetSlugLower).slug
+      : targetSlugLower;
+
+    const matched = allCategories.find((c: any) => {
+      const catSlug = c.slug?.toLowerCase().trim() || '';
+      const catNameSlug = c.name?.toLowerCase().replace(/\s+/g, '-').trim() || '';
+      if (catSlug === targetSlugLower || catNameSlug === targetSlugLower) {
+        return true;
+      }
+      if (!targetIsKnownProfile) return false;
+      const catKey = catSlug || catNameSlug || c.name?.trim() || '';
+      return Boolean(catKey && getCategorySeoProfile(catKey).slug === targetProfileSlug);
+    });
     return matched ? serialize(matched) : null;
   } catch (error) {
     console.error('Error fetching category:', error);
@@ -103,22 +118,37 @@ export async function getBrands() {
 export async function getBrandInfoAndProducts(brandParam: string) {
   try {
     await connectToDatabase();
-    const decoded = decodeURIComponent(brandParam);
-    const normalized = decoded.replace(/-/g, ' ');
+    const decoded = decodeURIComponent(brandParam).trim();
+    const normalizedSlug = brandToSlug(decoded);
+    const normalizedWords = normalizedSlug.replace(/-/g, ' ');
     const brands = await Brand.find({}).lean();
 
-    const targetBrand = brands.find(
-      (b: any) =>
+    const targetBrand = brands.find((b: any) => {
+      const bName = (b.name || '').trim();
+      return (
         b._id.toString() === brandParam ||
-        b.name?.toLowerCase() === decoded.toLowerCase() ||
-        b.name?.toLowerCase().replace(/\s+/g, '-') === brandParam.toLowerCase() ||
-        b.name?.toLowerCase() === normalized.toLowerCase()
-    );
+        bName.toLowerCase() === decoded.toLowerCase() ||
+        brandToSlug(bName) === normalizedSlug ||
+        bName.toLowerCase() === normalizedWords
+      );
+    });
 
-    const searchName = (targetBrand as any)?.name || normalized;
-    const brandNameRegex = new RegExp(`^${escapeRegex(searchName)}$`, 'i');
+    const candidateNames = new Set<string>([
+      normalizedWords,
+      decoded.replace(/-/g, ' '),
+    ]);
+    if (targetBrand && (targetBrand as any).name) {
+      candidateNames.add((targetBrand as any).name.trim());
+    }
+    if (normalizedSlug === 'schneider-electric') candidateNames.add('schinder electric');
+    if (normalizedSlug === 'mitsubishi-electric') candidateNames.add('mitsubishi eletric');
 
-    const orConditions: Record<string, any>[] = [{ brandName: brandNameRegex }];
+    const orConditions: Record<string, any>[] = Array.from(candidateNames)
+      .filter(Boolean)
+      .map((name) => ({
+        brandName: new RegExp(`^\\s*${escapeRegex(name)}\\s*$`, 'i'),
+      }));
+
     if (targetBrand) {
       orConditions.push({ brand: (targetBrand as any)._id });
     }

@@ -9,15 +9,18 @@ import { Footer } from "@/components/boty/footer"
 import { FloatingWhatsappButton } from "@/components/common/floating-whatsapp-button"
 import { AuthProvider } from "@/components/contexts/auth-context"
 import StructuredData from "@/components/seo/structured-data"
+import { AiChatWidget } from "@/components/chat/ai-chat-widget"
+import { getCategories } from "@/lib/catalog-data"
+import { SITE_URL } from "@/lib/site-config"
 
-const dmSans = DM_Sans({ 
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: '--font-dm-sans',
   weight: ['400', '500', '700'],
   display: 'swap'
 });
 
-const playfairDisplay = Playfair_Display({ 
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
   variable: '--font-playfair',
   weight: ['400', '700'],
@@ -25,19 +28,12 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://coronamarineparts.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Corona Marine Parts | Marine Spare Parts & Marine Services Supplier',
+    default: 'Marine Automation Spare Parts Supplier, Alang | Corona Marine',
     template: '%s | Corona Marine Parts'
   },
-  description: 'Leading global supplier of marine spare parts, ship automation systems, engine room machinery, and marine electronics from Alang Shipyard. Buy certified marine equipment with worldwide shipping at best prices.',
-  keywords: [
-    'marine spare parts', 'ship spare parts', 'marine automation', 'ship engine parts',
-    'marine electronics', 'Alang shipyard parts', 'marine equipment supplier',
-    'ship machinery spares', 'marine electricals', 'refurbished marine parts',
-    'buy marine parts online', 'marine parts India', 'ship breaking yard parts',
-    'marine generator parts', 'marine pump supplier', 'Corona Marine Parts',
-  ],
+  description: 'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Tested, warranty-backed, worldwide shipping. Request a quote.',
   authors: [{ name: 'Corona Marine Parts' }],
   creator: 'Corona Marine Parts',
   publisher: 'Corona Marine Parts',
@@ -58,24 +54,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://coronamarineparts.com',
+    url: SITE_URL,
     siteName: 'Corona Marine Parts',
-    title: 'Corona Marine Parts | Global Marine Spare Parts Supplier',
-    description: 'Leading supplier of marine automation, engine spares, and ship machinery from Alang Shipyard.',
+    title: 'Marine Automation Spare Parts Supplier, Alang | Corona Marine',
+    description: 'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Worldwide shipping available.',
     images: [
       {
-        url: '/hero-bg.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Corona Marine Parts - Marine Spare Parts & Ship Equipment Supplier from Alang Shipyard, India',
+        url: '/hero-desktop.png',
+        width: 1920,
+        height: 800,
+        alt: 'Corona Marine Parts - Marine Automation & Ship Spare Parts Supplier from Alang, India',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Corona Marine Parts | Marine Spare Parts',
-    description: 'Trusted supplier of marine automation and ship spare parts worldwide.',
-    images: ['/og-image.png'],
+    description: 'Marine automation, ship electronics, and spare parts sourced from Alang, India with worldwide shipping.',
+    images: ['/hero-desktop.png'],
     creator: '@coronamarine',
   },
   icons: {
@@ -96,44 +92,43 @@ export const viewport: Viewport = {
   themeColor: '#0E2A47',
 }
 
-import { AiChatWidget } from "@/components/chat/ai-chat-widget"
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const categories = await getCategories();
 
   return (
     <html lang="en">
       <body className={`${dmSans.variable} ${playfairDisplay.variable} font-sans antialiased bg-background text-foreground`}>
-          {gaMeasurementId && (
-            <>
-              <Script
-                src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-                strategy="afterInteractive"
-              />
-              <Script id="ga4-init" strategy="afterInteractive">
-                {`
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', ${JSON.stringify(gaMeasurementId)});
-                `}
-              </Script>
-            </>
-          )}
-          <StructuredData />
-          <AuthProvider>
-            <Header />
-            <div className="flex flex-col min-h-screen">
-              {children}
-            </div>
-            <Footer />
-            <FloatingWhatsappButton />
-            <AiChatWidget />
-          </AuthProvider>
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(gaMeasurementId)});
+              `}
+            </Script>
+          </>
+        )}
+        <StructuredData />
+        <AuthProvider>
+          <Header />
+          <div className="flex flex-col min-h-screen">
+            {children}
+          </div>
+          <Footer initialCategories={categories} />
+          <FloatingWhatsappButton />
+          <AiChatWidget />
+        </AuthProvider>
         <Analytics />
       </body>
     </html>

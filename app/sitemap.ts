@@ -1,11 +1,13 @@
 import { MetadataRoute } from 'next'
 import connectToDatabase from '@/lib/db'
 import { Product, Category, Blog, Brand } from '@/lib/models'
+import { CORE_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
+import { SITE_URL } from '@/lib/site-config'
+import { brandToSlug } from '@/lib/utils'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://coronamarineparts.com'
-  
-  // Static routes with SEO-optimized priorities
+  const baseUrl = SITE_URL
+
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/products`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
@@ -14,12 +16,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/brands`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/warranty-and-testing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/shipping-and-export`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   try {
     await connectToDatabase()
 
-    // 1. Dynamic Product routes - highest priority for e-commerce SEO
     const products = await Product.find({}, '_id slug updatedAt').lean()
     const productRoutes: MetadataRoute.Sitemap = products.map((p: any) => ({
       url: `${baseUrl}/product/${p.slug || p._id}`,
@@ -28,16 +33,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }))
 
-    // 2. Dynamic Category routes - key for category keyword searches
-    const categories = await Category.find({}, '_id slug updatedAt').lean()
-    const categoryRoutes: MetadataRoute.Sitemap = categories.map((c: any) => ({
-      url: `${baseUrl}/products/${c.slug || c._id}`,
-      lastModified: new Date(c.updatedAt || new Date()),
-      changeFrequency: 'weekly' as const,
-      priority: 0.88,
-    }))
+    const categories = await Category.find({}, '_id name slug updatedAt').lean()
+    const coveredProfileSlugs = new Set<string>()
+    const seenUrls = new Set<string>()
 
-    // 3. Dynamic Blog routes
+    const categoryRoutes: MetadataRoute.Sitemap = []
+    for (const c of categories as any[]) {
+      const slug = c.slug || c._id
+      const url = `${baseUrl}/products/${slug}`
+      if (!seenUrls.has(url)) {
+        seenUrls.add(url)
+        categoryRoutes.push({
+          url,
+          lastModified: new Date(c.updatedAt || new Date()),
+          changeFrequency: 'weekly' as const,
+          priority: 0.88,
+        })
+      }
+      coveredProfileSlugs.add(getCategorySeoProfile(c.slug || c.name || '').slug)
+    }
+
+    for (const coreSlug of CORE_CATEGORY_SLUGS) {
+      if (!coveredProfileSlugs.has(coreSlug)) {
+        const url = `${baseUrl}/products/${coreSlug}`
+        if (!seenUrls.has(url)) {
+          seenUrls.add(url)
+          categoryRoutes.push({
+            url,
+            lastModified: new Date(),
+            changeFrequency: 'weekly' as const,
+            priority: 0.88,
+          })
+        }
+      }
+    }
+
     const blogs = await Blog.find({}, '_id slug date updatedAt').lean()
     const blogRoutes: MetadataRoute.Sitemap = blogs.map((b: any) => ({
       url: `${baseUrl}/blog/${b.slug || b._id}`,
@@ -46,10 +76,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     }))
 
-    // 4. Dynamic Brand routes
     const brands = await Brand.find({}, 'name updatedAt').lean()
     const brandRoutes: MetadataRoute.Sitemap = brands.map((b: any) => ({
-      url: `${baseUrl}/brand/${encodeURIComponent(b.name)}`,
+      url: `${baseUrl}/brand/${brandToSlug(b.name)}`,
       lastModified: new Date(b.updatedAt || new Date()),
       changeFrequency: 'monthly' as const,
       priority: 0.7,

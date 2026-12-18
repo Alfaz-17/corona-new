@@ -1,11 +1,19 @@
 import { Metadata } from 'next'
 import ContactFormSection from './contact-form-section'
+import { SITE_URL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Corona Marine Parts',
-  description: 'Get in touch with Corona Marine Parts for marine spare parts, technical support, and emergency marine assistance. Contact our engineering team for a quote.',
+  title: 'Request a Marine Spare Parts Quote',
+  description:
+    'Send your part number or equipment details. Call +91 93765 02550 or email sales@coronamarineparts.com.',
   alternates: {
     canonical: '/contact',
+  },
+  openGraph: {
+    title: 'Request a Marine Spare Parts Quote | Corona Marine Parts',
+    description:
+      'Send your part number or equipment details. Call +91 93765 02550 or email sales@coronamarineparts.com.',
+    url: `${SITE_URL}/contact`,
   },
 }
 

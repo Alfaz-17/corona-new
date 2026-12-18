@@ -1,7 +1,10 @@
 import { Metadata } from 'next'
+import { permanentRedirect } from 'next/navigation'
 import BrandDetailContent from './brand-detail-content'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
 import { getBrandInfoAndProducts, getBrands } from '@/lib/catalog-data'
+import { SITE_URL } from '@/lib/site-config'
+import { brandToSlug, formatBrandDisplayName } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -11,36 +14,30 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brandName } = await params
-  const decodedBrand = decodeURIComponent(brandName).replace(/-/g, ' ')
-  const displayName = decodedBrand.replace(/\b\w/g, l => l.toUpperCase())
+  const { brandInfo, products } = await getBrandInfoAndProducts(brandName)
+  const displayName = formatBrandDisplayName(brandInfo?.name || brandName)
+  const cleanSlug = brandToSlug(brandInfo?.name || brandName)
+  const shouldIndex = products.length >= 3 || Boolean(brandInfo?.description?.trim())
 
   return {
-    title: `${displayName} Marine Spare Parts | Buy ${displayName} Ship Parts | Corona Marine Parts`,
-    description: `Buy genuine ${displayName} marine spare parts and ship components from Alang Shipyard. Certified refurbished ${displayName} equipment with worldwide shipping. Best prices from Corona Marine Parts.`,
-    keywords: [
-      `${displayName} marine parts`,
-      `${displayName} spare parts`,
-      `${displayName} ship equipment`,
-      `buy ${displayName} parts`,
-      'marine spare parts',
-      'ship spare parts supplier',
-      'Alang shipyard parts',
-      'Corona Marine Parts',
-    ],
+    title: `${displayName} Marine Spare Parts`,
+    description:
+      brandInfo?.description?.trim() ||
+      `Supply of ${displayName} marine automation, electronics, and ship spare parts from Bhavnagar, near Alang, India. Condition stated and shipped worldwide.`,
     alternates: {
-      canonical: `/brand/${brandName}`,
+      canonical: `/brand/${cleanSlug}`,
     },
     openGraph: {
       title: `${displayName} Marine Spare Parts | Corona Marine Parts`,
-      description: `Browse genuine ${displayName} marine equipment and spare parts. Sourced from Alang Shipyard with worldwide delivery.`,
-      url: `https://coronamarineparts.com/brand/${brandName}`,
+      description: `Browse ${displayName} marine equipment and spare parts sourced from Bhavnagar, near Alang, India with worldwide delivery.`,
+      url: `${SITE_URL}/brand/${cleanSlug}`,
       type: 'website',
     },
     robots: {
-      index: true,
+      index: shouldIndex,
       follow: true,
       googleBot: {
-        index: true,
+        index: shouldIndex,
         follow: true,
         'max-image-preview': 'large',
       },
@@ -51,9 +48,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export async function generateStaticParams() {
   try {
     const brands = await getBrands()
-    return brands.map((b: any) => ({
-      brandName: encodeURIComponent(b.name),
-    }))
+    const seen = new Set<string>()
+    return brands
+      .map((b: any) => brandToSlug(b.name || ''))
+      .filter((slug: string) => {
+        if (!slug || seen.has(slug)) return false
+        seen.add(slug)
+        return true
+      })
+      .map((slug: string) => ({ brandName: slug }))
   } catch {
     return []
   }
@@ -61,19 +64,26 @@ export async function generateStaticParams() {
 
 export default async function BrandPage({ params }: Props) {
   const { brandName } = await params
+  const cleanSlug = brandToSlug(decodeURIComponent(brandName))
+  if (cleanSlug && decodeURIComponent(brandName) !== cleanSlug) {
+    permanentRedirect(`/brand/${cleanSlug}`)
+  }
+
   const { brandInfo, products } = await getBrandInfoAndProducts(brandName)
-  const displayName =
-    brandInfo?.name ||
-    decodeURIComponent(brandName).replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())
+  const displayName = formatBrandDisplayName(brandInfo?.name || brandName)
 
   return (
     <>
       <ItemListStructuredData
         products={products}
         listName={`${displayName} Marine Spare Parts`}
-        listUrl={`https://coronamarineparts.com/brand/${brandName}`}
+        listUrl={`${SITE_URL}/brand/${cleanSlug}`}
       />
-      <BrandDetailContent initialProducts={products} initialBrandInfo={brandInfo} />
+      <BrandDetailContent
+        initialProducts={products}
+        initialBrandInfo={brandInfo}
+        displayNameOverride={displayName}
+      />
     </>
   )
 }

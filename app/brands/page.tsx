@@ -1,30 +1,24 @@
 import { Metadata } from 'next'
 import BrandsContent from './brands-content'
 import { getBrands } from '@/lib/catalog-data'
+import { SITE_URL } from '@/lib/site-config'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Marine Equipment Brands | Trusted Manufacturers | Corona Marine Parts',
-  description: 'Browse marine equipment from trusted manufacturers worldwide. Corona Marine Parts supplies spare parts from leading marine brands including Kongsberg, ABB, Wartsila, MAN B&W, Caterpillar, and more. Sourced from Alang Shipyard.',
-  keywords: [
-    'marine equipment brands',
-    'ship spare parts manufacturers',
-    'Kongsberg marine parts',
-    'ABB marine equipment',
-    'Wartsila spare parts',
-    'MAN B&W engine parts',
-    'marine brand supplier',
-    'ship equipment manufacturers',
-    'Corona Marine Parts',
-  ],
+  title: {
+    absolute: 'Marine Spare Parts by Brand | Kongsberg, Siemens, ABB',
+  },
+  description:
+    'Find marine spares by brand: Kongsberg, Siemens, ABB, Woodward, Alfa Laval and more. Send your part number for availability.',
   alternates: {
     canonical: '/brands',
   },
   openGraph: {
-    title: 'Marine Equipment Brands | Corona Marine Parts',
-    description: 'We partner with industry-leading marine equipment manufacturers. Browse genuine spare parts by brand.',
-    url: 'https://coronamarineparts.com/brands',
+    title: 'Marine Spare Parts by Brand | Corona Marine Parts',
+    description:
+      'Find marine automation and ship spares by manufacturer: Kongsberg, Siemens, ABB, Woodward, Alfa Laval, Furuno and more.',
+    url: `${SITE_URL}/brands`,
     type: 'website',
   },
   robots: {

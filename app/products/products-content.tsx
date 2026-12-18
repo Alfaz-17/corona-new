@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import Image from "next/image"
+import Link from "next/link"
 import { Search, SlidersHorizontal, X } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
@@ -169,12 +170,39 @@ export default function ProductsContent({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-20">
-        <div className="mb-16 prose prose-invert max-w-none">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-6">Premium Ship Spare Parts & Automation Systems</h2>
-          <p className="text-muted-foreground leading-relaxed text-lg">
-            Sourced directly from the Alang ship breaking yard, the world's largest ship recycling facility, 
-            <strong> Corona Marine Parts</strong> provides certified, high-quality maritime machinery components.
+        <div className="mb-12 prose prose-invert max-w-none">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-6">
+            Marine Automation &amp; Ship Spare Parts Inventory
+          </h2>
+          <p className="text-muted-foreground leading-relaxed text-lg max-w-4xl">
+            Sourced near Alang Ship Recycling Yard in Gujarat, India, <strong>Corona Marine Parts</strong> supplies
+            new, reconditioned, and used marine automation modules, engine alarm panels, fire &amp; safety
+            electronics, and navigation spares—inspected before dispatch and exported worldwide.
           </p>
+        </div>
+
+        {/* Crawlable Category Directory Links for SEO */}
+        <div className="mb-10 flex flex-wrap items-center gap-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mr-2">
+            Browse Categories:
+          </span>
+          {(categories.length > 0
+            ? categories
+            : [
+                { _id: "marine-automation", slug: "marine-automation", name: "Marine Automation" },
+                { _id: "industrial-electronics", slug: "industrial-electronics", name: "Industrial Electronics" },
+                { _id: "fire-and-safety", slug: "fire-and-safety", name: "Fire & Safety Electronics" },
+                { _id: "engine-alarms", slug: "engine-alarms", name: "Engine Alarm Systems" },
+              ]
+          ).map((cat) => (
+            <Link
+              key={`link-${cat._id}`}
+              href={`/products/${cat.slug || cat._id}`}
+              className="px-3.5 py-1.5 border border-border bg-muted/20 text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+            >
+              {cat.name}
+            </Link>
+          ))}
         </div>
 
         {/* Search and Filters Bar */}
@@ -184,7 +212,7 @@ export default function ProductsContent({
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <input 
               type="text"
-              placeholder="Search components or parts..."
+              placeholder="Search by part number, brand, or product name..."
               className="w-full pl-12 pr-6 py-4 bg-muted/20 border border-border focus:border-accent outline-none font-medium transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -329,16 +357,33 @@ export default function ProductsContent({
           <div>
             <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">Marine Equipment Guide</h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              When sourcing marine spare parts, reliability is paramount. Refurbished parts from Alang offer a 
-              sustainable and cost-effective alternative to new components without compromising on quality. 
+              When sourcing replacement marine electronics or machinery spares, exact part number and
+              revision matching are critical. Supplying inspected new, reconditioned, and used equipment
+              from Bhavnagar near Alang helps ship owners keep legacy and discontinued shipboard systems in service.
             </p>
+            <div className="flex flex-wrap gap-4 mt-4 text-xs font-bold uppercase tracking-widest">
+              <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent">
+                Testing &amp; Warranty Policy
+              </Link>
+              <Link href="/shipping-and-export" className="text-primary underline hover:text-accent">
+                Shipping &amp; Export Guide
+              </Link>
+            </div>
           </div>
           <div className="bg-muted/30 p-8 border border-border">
-            <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">Why Choose Alang Sourced Parts?</h3>
+            <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">How We Inspect &amp; Dispatch</h3>
             <ul className="space-y-4">
               <li className="flex gap-4 text-sm text-muted-foreground">
                 <span className="text-accent font-bold">01.</span>
-                <span>Original OEM components from decommissioned vessels.</span>
+                <span>Original marine components sourced from decommissioned vessels and approved suppliers.</span>
+              </li>
+              <li className="flex gap-4 text-sm text-muted-foreground">
+                <span className="text-accent font-bold">02.</span>
+                <span>Clear condition grading (New, Reconditioned, or Used) confirmed on every quote.</span>
+              </li>
+              <li className="flex gap-4 text-sm text-muted-foreground">
+                <span className="text-accent font-bold">03.</span>
+                <span>Pre-dispatch nameplate photos and ESD/export packaging shipped worldwide from Gujarat.</span>
               </li>
             </ul>
           </div>

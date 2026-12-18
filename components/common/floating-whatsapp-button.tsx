@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { trackConversion } from '@/lib/analytics';
 
 export const FloatingWhatsappButton = () => {
   return (
@@ -17,6 +18,7 @@ export const FloatingWhatsappButton = () => {
         href="https://wa.me/919376502550?text=Hi%20I%20want%20to%20know%20more%20about%20your%20products"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackConversion('whatsapp_click', { location: 'floating_button' })}
         aria-label="Contact us on WhatsApp"
         className="w-16 h-16 bg-green-500 hover:bg-green-600 text-white shadow-lg flex items-center justify-center rounded-full transition-colors"
       >

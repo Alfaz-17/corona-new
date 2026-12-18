@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 import api from "@/lib/api";
+import { trackConversion } from "@/lib/analytics";
 
 export default function ContactFormSection() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,8 @@ export default function ContactFormSection() {
     email: "",
     phone: "",
     company: "",
+    country: "",
+    partNumber: "",
     message: "",
   });
 
@@ -32,7 +35,8 @@ export default function ContactFormSection() {
       const res = await api.post("/contact", formData);
       if (res.status === 200 || res.status === 201) {
         setStatus("success");
-        setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+        trackConversion("generate_lead", { method: "contact_form" });
+        setFormData({ name: "", email: "", phone: "", company: "", country: "", partNumber: "", message: "" });
       } else {
         setStatus("error");
       }
@@ -101,6 +105,7 @@ export default function ContactFormSection() {
             <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <a
                 href="tel:+919376502550"
+                onClick={() => trackConversion("phone_click", { location: "contact_hero" })}
                 className="px-6 sm:px-8 py-3 sm:py-4 bg-accent text-white font-bold uppercase tracking-widest text-[10px] sm:text-xs hover:bg-white hover:text-primary transition-all"
               >
                 Call Now
@@ -135,7 +140,17 @@ export default function ContactFormSection() {
                       {info.details.map((detail, idx) => (
                         <p key={idx} className="text-muted-foreground">
                           {info.action && idx === 0 ? (
-                            <a href={info.action} className="hover:text-accent font-medium">
+                            <a
+                              href={info.action}
+                              onClick={() => {
+                                if (info.action?.startsWith("tel:")) {
+                                  trackConversion("phone_click", { location: "contact_card" });
+                                } else if (info.action?.startsWith("mailto:")) {
+                                  trackConversion("email_click", { location: "contact_card" });
+                                }
+                              }}
+                              className="hover:text-accent font-medium"
+                            >
                               {detail}
                             </a>
                           ) : detail}
@@ -147,16 +162,19 @@ export default function ContactFormSection() {
               ))}
             </div>
 
-            {/* Emergency Service */}
-            <div className="mt-12 p-8 bg-red-50 border-l-4 border-red-600 shadow-sm">
-                <h3 className="text-xl font-bold text-red-700 mb-4 uppercase tracking-wider">
-                  Emergency Support
+            {/* Working Hours & Priority Inquiry Desk */}
+            <div className="mt-12 p-8 bg-primary/5 border-l-4 border-accent shadow-sm">
+                <h3 className="text-xl font-bold text-primary mb-3 uppercase tracking-wider">
+                  Working Hours &amp; Urgent Requisitions
                 </h3>
-                <p className="text-red-600/80 mb-6 italic">
-                  Available 24/7 for urgent marine assistance and emergency repairs.
+                <p className="text-muted-foreground text-sm mb-2">
+                  Mon–Fri: 08:00–18:00 IST · Sat: 09:00–16:00 IST · Sun: Emergency only
                 </p>
-                <a href="tel:+919376502550" className="inline-flex items-center text-red-700 font-bold hover:gap-4 transition-all">
-                   <Phone className="w-4 h-4 mr-2" /> CALL EMERGENCY HOTLINE
+                <p className="text-muted-foreground text-sm mb-6">
+                  For vessel-down or dry-dock part requests, include your maker, model, and part number for priority dispatch options.
+                </p>
+                <a href="tel:+919376502550" className="inline-flex items-center text-primary font-bold hover:text-accent transition-all">
+                   <Phone className="w-4 h-4 mr-2" /> CALL +91 93765 02550
                 </a>
             </div>
           </div>
@@ -222,6 +240,31 @@ export default function ContactFormSection() {
                         onChange={handleChange}
                         className="w-full px-4 py-3 border border-border focus:border-accent outline-none bg-muted/10"
                         placeholder="Logistics Corp"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-sm font-bold text-primary uppercase">Country / Delivery Port</label>
+                      <input
+                        type="text"
+                        name="country"
+                        value={formData.country}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border border-border focus:border-accent outline-none bg-muted/10"
+                        placeholder="e.g. Singapore, UAE, Greece, India"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-bold text-primary uppercase">Part Number / Equipment Model</label>
+                      <input
+                        type="text"
+                        name="partNumber"
+                        value={formData.partNumber}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border border-border focus:border-accent outline-none bg-muted/10"
+                        placeholder="e.g. Kongsberg RCU502, Woodward 2301D"
                       />
                     </div>
                   </div>

@@ -1,14 +1,10 @@
 import { NextResponse } from 'next/server'
 import connectDB from '@/lib/db'
 import { Product } from '@/lib/models'
-
-// Google Merchant Center Product Feed
-// Submit this URL to Google Merchant Center: https://coronamarineparts.com/api/feed/google-merchant
-// This makes your products appear in Google Shopping tab and image search with product info
-// This is how IndiaMART and eBay products appear in Google Shopping
+import { SITE_URL } from '@/lib/site-config'
 
 export async function GET() {
-  const baseUrl = 'https://coronamarineparts.com'
+  const baseUrl = SITE_URL
 
   try {
     await connectDB()

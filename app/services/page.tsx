@@ -1,21 +1,22 @@
 import { Metadata } from 'next'
 import ServicesContent from './services-content'
+import { SITE_URL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Marine Services & Engineering Support | Corona Marine Parts',
-  description: 'Specialized marine engineering services including automation control, engine room maintenance, and electronic systems support. Reliable technical solutions for the global maritime fleet.',
+  title: 'Marine Services & Engineering Support',
+  description:
+    'Marine automation sourcing, part-number matching, condition inspection, and worldwide export logistics from Alang, Gujarat, India.',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Marine Engineering Services | Technical Support',
-    description: 'Expert marine services from automation to machinery spares. Certified technical support worldwide.',
-    url: 'https://coronamarineparts.com/services',
-  }
+    title: 'Marine Services & Engineering Support | Corona Marine Parts',
+    description:
+      'Marine automation sourcing, part-number matching, inspection, and worldwide logistics from Alang, India.',
+    url: `${SITE_URL}/services`,
+  },
 }
 
 export default function ServicesPage() {
   return <ServicesContent />
 }
-
-

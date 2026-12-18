@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
+import { SITE_URL } from '@/lib/site-config';
 
 type BreadcrumbItem = {
   label: string;
@@ -25,7 +26,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.label,
-      "item": `https://coronamarineparts.com${item.href}`
+      "item": `${SITE_URL}${item.href}`
     }))
   };
 

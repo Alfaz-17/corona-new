@@ -3,6 +3,7 @@ import BlogDetailContent from './blog-detail-content'
 import BlogStructuredData from '@/components/seo/blog-structured-data'
 import Link from 'next/link'
 import { getBlogBySlugOrId, getBlogs } from '@/lib/catalog-data'
+import { SITE_URL } from '@/lib/site-config'
 
 export const revalidate = 3600
 
@@ -19,7 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!blog) return { title: 'Article Not Found' }
 
     const canonicalSlug = (blog as any).slug || slug
-    const title = (blog as any).metaTitle || `${(blog as any).title} | Marine Engineering Blog`
+    const rawTitle = (blog as any).metaTitle || `${(blog as any).title} | Marine Engineering Blog`
+    const title = rawTitle.toLowerCase().includes('corona marine')
+      ? { absolute: rawTitle }
+      : rawTitle
     const description = (blog as any).metaDescription || (blog as any).excerpt
 
     return {
@@ -29,16 +33,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         canonical: `/blog/${canonicalSlug}`,
       },
       openGraph: {
-        title,
+        title: rawTitle,
         description,
         images: (blog as any).image ? [(blog as any).image] : undefined,
         type: 'article',
         publishedTime: (blog as any).date,
-        url: `https://coronamarineparts.com/blog/${canonicalSlug}`,
+        url: `${SITE_URL}/blog/${canonicalSlug}`,
       },
       twitter: {
         card: 'summary_large_image',
-        title,
+        title: rawTitle,
         description,
         images: (blog as any).image ? [(blog as any).image] : undefined,
       }

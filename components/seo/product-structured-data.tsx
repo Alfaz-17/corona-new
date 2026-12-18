@@ -1,4 +1,7 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
+import { getProductFaqs } from '@/lib/seo-faqs';
+import FaqStructuredData from './faq-schema';
 
 type ProductStructuredDataProps = {
   product: {
@@ -27,35 +30,32 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   const brandName = product.brandName || (product.brand && product.brand.name) || '';
   const categoryName = product.category?.name || 'Marine Equipment';
 
-  // Collect all product images for schema
   const allImages: string[] = [];
   if (product.image) {
-    allImages.push(product.image.startsWith('http') ? product.image : `https://coronamarineparts.com${product.image}`);
+    allImages.push(product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`);
   }
   if (product.images && Array.isArray(product.images)) {
     for (const img of product.images) {
-      allImages.push(img.startsWith('http') ? img : `https://coronamarineparts.com${img}`);
+      allImages.push(img.startsWith('http') ? img : `${SITE_URL}${img}`);
     }
   }
 
-  // Build the Product structured data
   const productData: Record<string, any> = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": product.title,
-    "image": allImages.length > 0 ? allImages : [`https://coronamarineparts.com/placeholder.jpg`],
-    "description": product.description || `Genuine ${product.title} - ${categoryName} sourced from Alang Shipyard by Corona Marine Parts.`,
+    "image": allImages.length > 0 ? allImages : [`${SITE_URL}/placeholder.jpg`],
+    "description": product.description || `${product.title} (${categoryName}) supplied by Corona Marine Parts from Alang, India.`,
     "sku": product.sku || `CMP-${slug.toUpperCase().slice(0, 20)}`,
     "mpn": product.mpn || product.modelNumber || product.sku || slug,
     "category": categoryName,
-    "url": `https://coronamarineparts.com/product/${slug}`,
+    "url": `${SITE_URL}/product/${slug}`,
   };
 
   if (product.modelNumber) {
     productData["model"] = product.modelNumber;
   }
 
-  // Only add brand if we have a real brand name
   if (brandName) {
     productData["brand"] = {
       "@type": "Brand",
@@ -70,10 +70,16 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
         ? "https://schema.org/UsedCondition"
         : "https://schema.org/RefurbishedCondition";
 
-  // Build offers - only include price if it's a real price > 0
+  const conditionLabel =
+    product.condition === 'new'
+      ? 'New'
+      : product.condition === 'used'
+        ? 'Used'
+        : 'Reconditioned';
+
   const offerData: Record<string, any> = {
     "@type": "Offer",
-    "url": `https://coronamarineparts.com/product/${slug}`,
+    "url": `${SITE_URL}/product/${slug}`,
     "availability": product.availability === 'in-stock'
       ? "https://schema.org/InStock"
       : product.availability === 'out-of-stock'
@@ -83,15 +89,14 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
     "seller": {
       "@type": "Organization",
       "name": "Corona Marine Parts",
-      "url": "https://coronamarineparts.com"
+      "url": SITE_URL
     }
   };
 
-  // Only add price if product has a real price > 0
+  // Only include price if a real price > 0 exists
   if (product.price && product.price > 0) {
     offerData["priceCurrency"] = "USD";
     offerData["price"] = product.price.toFixed(2);
-    // Set priceValidUntil to 1 year from now
     const validUntil = new Date();
     validUntil.setFullYear(validUntil.getFullYear() + 1);
     offerData["priceValidUntil"] = validUntil.toISOString().split('T')[0];
@@ -99,7 +104,6 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
 
   productData["offers"] = offerData;
 
-  // Only add aggregateRating if there are REAL reviews - never fake it
   if (reviewCount > 0 && product.reviews) {
     const totalRating = product.reviews.reduce((acc, r) => acc + r.rating, 0);
     productData["aggregateRating"] = {
@@ -110,7 +114,6 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
       "worstRating": "1"
     };
 
-    // Add individual reviews for rich snippets
     productData["review"] = product.reviews.slice(0, 5).map(r => ({
       "@type": "Review",
       "reviewRating": {
@@ -127,37 +130,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
     }));
   }
 
-  // FAQ Data - only with relevant, real questions
-  const faqData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": `Where is this ${product.title} sourced from?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `This ${product.title} is sourced from Alang Shipyard, Gujarat, India - the world's largest ship recycling facility. All components are thoroughly inspected, tested, and certified by Corona Marine Parts' technical team before dispatch.`
-        }
-      },
-      {
-        "@type": "Question",
-        "name": `Do you ship ${product.title} internationally?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Corona Marine Parts provides worldwide shipping for all marine components through trusted international freight and logistics partners. We ship to all major ports globally."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": `What is the warranty on this ${categoryName} part?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `All ${categoryName} components from Corona Marine Parts are quality-checked and come with our reliability guarantee. Each part is tested under operational conditions before shipping. Contact our technical team for specific warranty details.`
-        }
-      }
-    ]
-  };
+  const productFaqs = getProductFaqs(product.title, categoryName, conditionLabel);
 
   return (
     <>
@@ -165,10 +138,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productData) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
-      />
+      <FaqStructuredData faqs={productFaqs} />
     </>
   );
 }

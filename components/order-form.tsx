@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, ShoppingCart, Check, Loader2 } from "lucide-react"
 import api from "@/lib/api"
+import { trackConversion } from "@/lib/analytics"
 
 interface OrderFormProps {
   productId: string
@@ -44,6 +45,7 @@ export function OrderForm({ productId, productTitle, onClose }: OrderFormProps) 
       })
 
       setSuccess(true)
+      trackConversion("generate_lead", { method: "order_form", product: productTitle })
       setTimeout(() => {
         setIsOpen(false)
         setSuccess(false)

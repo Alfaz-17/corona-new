@@ -27,6 +27,56 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   // SEO headers — security + caching improves Google ranking signals
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'coronamarineparts.com',
+          },
+        ],
+        destination: 'https://www.coronamarineparts.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/brand/kongsberg%20',
+        destination: '/brand/kongsberg',
+        permanent: true,
+      },
+      {
+        source: '/brand/mitsubishi%20eletric',
+        destination: '/brand/mitsubishi-electric',
+        permanent: true,
+      },
+      {
+        source: '/brand/mitsubishi-eletric',
+        destination: '/brand/mitsubishi-electric',
+        permanent: true,
+      },
+      {
+        source: '/brand/rolls%20royce',
+        destination: '/brand/rolls-royce',
+        permanent: true,
+      },
+      {
+        source: '/brand/schinder%20electric%20',
+        destination: '/brand/schneider-electric',
+        permanent: true,
+      },
+      {
+        source: '/brand/schinder%20electric',
+        destination: '/brand/schneider-electric',
+        permanent: true,
+      },
+      {
+        source: '/brand/schneider%20electric',
+        destination: '/brand/schneider-electric',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

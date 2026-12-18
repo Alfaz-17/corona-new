@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import api from '@/lib/api';
 import { MarineLoader } from '@/components/common/marine-loader';
 import Breadcrumbs from '@/components/seo/breadcrumbs';
+import { brandToSlug, formatBrandDisplayName } from '@/lib/utils';
 
 export default function BrandsContent({ initialBrands }: { initialBrands?: any[] }) {
   const [brands, setBrands] = useState<any[]>(initialBrands || []);
@@ -73,10 +74,13 @@ export default function BrandsContent({ initialBrands }: { initialBrands?: any[]
         </p>
         
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
-          {brands.map((brand, index) => (
-            <Link 
+          {brands.map((brand, index) => {
+            const cleanName = formatBrandDisplayName(brand.name);
+            const cleanSlug = brandToSlug(brand.name);
+            return (
+            <Link
               key={brand._id}
-              href={`/brand/${encodeURIComponent(brand.name)}`}
+              href={`/brand/${cleanSlug}`}
             >
               <motion.div
                 className="relative group aspect-square bg-white border border-border overflow-hidden hover:border-accent transition-all duration-500 shadow-sm hover:shadow-2xl"
@@ -87,18 +91,19 @@ export default function BrandsContent({ initialBrands }: { initialBrands?: any[]
                 <div className="absolute inset-0 p-8 flex items-center justify-center">
                   <img
                     src={brand.logo}
-                    alt={`${brand.name} - Marine Equipment Manufacturer | Ship Spare Parts Brand`}
-                    title={`${brand.name} Marine Parts`}
+                    alt={`${cleanName} - Marine Equipment Manufacturer | Corona Marine Parts`}
+                    title={`${cleanName} Marine Parts`}
                     className="max-h-full max-w-full object-contain transition-all duration-700"
                   />
                   <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4">
-                     <h3 className="text-white font-bold text-center uppercase tracking-widest text-sm">{brand.name}</h3>
+                     <h3 className="text-white font-bold text-center uppercase tracking-widest text-sm">{cleanName}</h3>
                      <span className="text-accent text-[10px] uppercase tracking-widest mt-2 font-bold">View Parts →</span>
                   </div>
                 </div>
               </motion.div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 

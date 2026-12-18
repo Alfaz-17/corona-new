@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import api from "@/lib/api";
+import { brandToSlug, formatBrandDisplayName } from "@/lib/utils";
 
 export function BrandGrid({ initialBrands }: { initialBrands?: any[] }) {
   const [brands, setBrands] = useState<any[]>(initialBrands || []);
@@ -50,12 +51,12 @@ export function BrandGrid({ initialBrands }: { initialBrands?: any[] }) {
           {duplicatedBrands.map((brand, index) => (
             <Link
               key={`${brand._id}-${index}`}
-              href={`/brand/${encodeURIComponent(brand.name)}`}
+              href={`/brand/${brandToSlug(brand.name)}`}
               className="flex-none w-48 h-24 relative group bg-white border border-border/10 hover:border-accent/40 transition-all duration-700 p-6 block"
             >
               <img
                 src={brand.logo}
-                alt={`${brand.name} Marine Spare Parts`}
+                alt={`${formatBrandDisplayName(brand.name)} Marine Spare Parts`}
                 className="w-full h-full object-contain opacity-60 group-hover:opacity-100 transition-all duration-700"
               />
             </Link>

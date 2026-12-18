@@ -20,6 +20,7 @@ import {
 import api from '@/lib/api';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { ProductSeoFields, ProductFormSeoState } from '@/components/admin/product-seo-fields';
+import { SITE_URL } from '@/lib/site-config';
 
 const fetcher = (url: string) => api.get(url).then((res) => res.data);
 
@@ -86,34 +87,49 @@ export default function AdminSeoCenterPage() {
 
   const handleExportCsv = () => {
     const headers = [
-      'Title',
-      'Category',
+      'URL',
+      'Current Title',
       'Brand',
       'Model',
-      'Live URL',
-      'SEO Score %',
+      'Part Number (SKU)',
+      'Condition',
+      'Category',
+      'Image File',
+      'Word Count',
+      'Audit Score (/8)',
+      'Audit Score (%)',
       'Primary Keyword',
       'Secondary Keywords',
-      'SEO Title',
-      'Meta Description',
+      'Current Meta Title',
+      'Current Meta Description',
       'Image ALT',
       'Missing Items',
+      'Status',
     ];
 
-    const rows = evaluatedProducts.map(({ product, report }) => [
-      product.title,
-      product.category?.name || '',
-      product.brandName || product.brand?.name || '',
-      product.modelNumber || '',
-      `https://coronamarineparts.com/product/${product.slug || product._id}`,
-      `${report.percentage}%`,
-      product.primaryKeyword || '',
-      Array.isArray(product.keywords) ? product.keywords.join('; ') : '',
-      product.metaTitle || '',
-      product.metaDescription || '',
-      product.imageAlt || '',
-      report.missingLabels.join('; '),
-    ]);
+    const rows = evaluatedProducts.map(({ product, report }) => {
+      const wordCount = (product.description || '').trim().split(/\s+/).filter(Boolean).length;
+      return [
+        `${SITE_URL}/product/${product.slug || product._id}`,
+        product.title,
+        product.brandName || product.brand?.name || '',
+        product.modelNumber || '',
+        product.sku || '',
+        product.condition || 'refurbished',
+        product.category?.name || '',
+        product.image || '',
+        wordCount,
+        `${report.score}/${report.maxScore}`,
+        `${report.percentage}%`,
+        product.primaryKeyword || '',
+        Array.isArray(product.keywords) ? product.keywords.join('; ') : '',
+        product.metaTitle || '',
+        product.metaDescription || '',
+        product.imageAlt || '',
+        report.missingLabels.join('; '),
+        report.percentage >= 85 ? 'Ready' : 'Needs Optimization',
+      ];
+    });
 
     const csv = [headers, ...rows]
       .map((row) => row.map(escapeCsvCell).join(','))
@@ -374,7 +390,7 @@ export default function AdminSeoCenterPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {filteredProducts.map(({ product, report }) => {
-                const liveUrl = `https://coronamarineparts.com/product/${product.slug || product._id}`;
+                const liveUrl = `${SITE_URL}/product/${product.slug || product._id}`;
                 const richTestUrl = `https://search.google.com/test/rich-results?url=${encodeURIComponent(liveUrl)}`;
 
                 return (

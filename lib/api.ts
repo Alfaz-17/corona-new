@@ -1,9 +1,8 @@
 import axios from "axios";
+import { SITE_URL } from "./site-config";
 
 const isServer = typeof window === "undefined";
-const baseURL = isServer
-  ? (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://coronamarineparts.com") + "/api"
-  : "/api";
+const baseURL = isServer ? `${SITE_URL}/api` : "/api";
 
 const api = axios.create({
   baseURL,

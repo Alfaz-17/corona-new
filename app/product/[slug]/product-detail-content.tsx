@@ -9,6 +9,11 @@ import { MarineLoader } from "@/components/common/marine-loader"
 import { OrderForm } from "@/components/order-form"
 import { motion } from "framer-motion"
 import Breadcrumbs from "@/components/seo/breadcrumbs"
+import { FaqSection } from "@/components/boty/faq-section"
+import { getProductFaqs } from "@/lib/seo-faqs"
+import { SITE_URL } from "@/lib/site-config"
+import { trackConversion } from "@/lib/analytics"
+import { brandToSlug, formatBrandDisplayName } from "@/lib/utils"
 
 export default function ProductDetailContent({
   slug,
@@ -90,13 +95,24 @@ export default function ProductDetailContent({
   const brandLabel = product.brandName || product.brand?.name || '';
   const conditionLabel =
     product.condition === 'new'
-      ? 'Brand New Unit'
+      ? 'Brand New'
       : product.condition === 'used'
-        ? 'Pre-Owned Unit'
-        : 'Certified Refurbished';
+        ? 'Used'
+        : 'Reconditioned';
+  const conditionFaqLabel =
+    product.condition === 'new'
+      ? 'New'
+      : product.condition === 'used'
+        ? 'Used'
+        : 'Reconditioned';
+  const productFaqs = getProductFaqs(
+    product.title,
+    product.category?.name || 'Marine Equipment',
+    conditionFaqLabel
+  );
   const mainImageAlt =
     product.imageAlt?.trim() ||
-    `${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${product.category?.name || 'Marine Equipment'} | Buy Marine Spare Parts from Alang Shipyard | Corona Marine Parts`;
+    `${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${product.category?.name || 'Marine Equipment'} | Corona Marine Parts`;
 
   return (
     <main className="min-h-screen pb-20 pt-32">
@@ -250,8 +266,8 @@ export default function ProductDetailContent({
                   </Link>
                 )}
                 {brandLabel && (
-                  <Link href={`/brand/${encodeURIComponent(brandLabel)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                    {brandLabel}
+                  <Link href={`/brand/${brandToSlug(brandLabel)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
+                    {formatBrandDisplayName(brandLabel)}
                   </Link>
                 )}
                 <span className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest">
@@ -264,15 +280,15 @@ export default function ProductDetailContent({
             <div className="grid grid-cols-3 gap-4 mb-10 pb-10 border-b border-border">
                <div className="text-center">
                   <ShieldCheck className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Certified</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Inspected</span>
                </div>
                <div className="text-center">
                   <Cpu className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Tested</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Verified</span>
                </div>
                <div className="text-center">
                   <Globe className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Global</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Export Ready</span>
                </div>
             </div>
 
@@ -280,10 +296,20 @@ export default function ProductDetailContent({
             <div className="space-y-4 mb-12">
                <OrderForm productId={product._id} productTitle={product.title} />
                <div className="grid grid-cols-2 gap-4">
-                  <a href={`tel:+919376502550`} className="flex items-center justify-center gap-2 py-4 border border-primary text-primary font-bold uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all">
+                  <a
+                    href={`tel:+919376502550`}
+                    onClick={() => trackConversion('phone_click', { location: 'product_detail', product: product.title })}
+                    className="flex items-center justify-center gap-2 py-4 border border-primary text-primary font-bold uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all"
+                  >
                     <Phone className="w-4 h-4" /> Call Specialist
                   </a>
-                  <a href={`https://wa.me/919376502550?text=I'm interested in ${product.title}`} target="_blank" className="flex items-center justify-center gap-2 py-4 border border-[#25D366] text-[#25D366] font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-white transition-all">
+                  <a
+                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm interested in ${product.title}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackConversion('whatsapp_click', { location: 'product_detail', product: product.title })}
+                    className="flex items-center justify-center gap-2 py-4 border border-[#25D366] text-[#25D366] font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-white transition-all"
+                  >
                      <Phone className="w-4 h-4" /> WhatsApp Inquiry
                   </a>
                </div>
@@ -292,7 +318,7 @@ export default function ProductDetailContent({
             {/* Social Sharing */}
             <div className="flex items-center gap-4 mb-12 border-t border-border pt-6">
               <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Share:</span>
-              <a href={`mailto:?subject=Check out this ${product.title}&body=https://coronamarineparts.com/product/${slug}`} className="p-2 hover:text-accent transition-colors"><Mail className="w-4 h-4" /></a>
+              <a href={`mailto:?subject=${encodeURIComponent(`Marine Spare Part: ${product.title}`)}&body=${encodeURIComponent(`${SITE_URL}/product/${slug}`)}`} className="p-2 hover:text-accent transition-colors"><Mail className="w-4 h-4" /></a>
               <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Link copied!'); }} className="p-2 hover:text-accent transition-colors"><Globe className="w-4 h-4" /></button>
             </div>
 
@@ -332,6 +358,25 @@ export default function ProductDetailContent({
                     <span className="text-[10px] uppercase font-bold text-primary">{String(value)}</span>
                   </div>
                 ))}
+              </div>
+
+              {/* Testing, Warranty & Shipping Policy Strip */}
+              <div className="mt-8 p-5 bg-muted/20 border border-border space-y-3 text-xs text-muted-foreground">
+                <p>
+                  <strong className="text-primary uppercase tracking-wider">Inspection &amp; Warranty:</strong>{" "}
+                  Unit nameplate and condition are verified prior to quotation, with clear unit photos shared before
+                  dispatch and written warranty terms per order.{" "}
+                  <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent font-semibold">
+                    Testing &amp; Warranty Policy
+                  </Link>
+                </p>
+                <p>
+                  <strong className="text-primary uppercase tracking-wider">Worldwide Export:</strong>{" "}
+                  International air courier and freight dispatch from Bhavnagar, Gujarat, India with commercial export documentation.{" "}
+                  <Link href="/shipping-and-export" className="text-primary underline hover:text-accent font-semibold">
+                    Shipping &amp; Export Info
+                  </Link>
+                </p>
               </div>
             </div>
           </motion.div>
@@ -422,6 +467,14 @@ export default function ProductDetailContent({
               )}
            </div>
         </div>
+
+        {/* Visible Product FAQs matching FAQPage JSON-LD */}
+        <FaqSection
+          compact
+          faqs={productFaqs}
+          eyebrow="Product FAQs"
+          heading={`Questions About ${product.title}`}
+        />
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (

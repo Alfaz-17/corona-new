@@ -3,8 +3,9 @@ import { permanentRedirect } from 'next/navigation'
 import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
 import { getProductBySlugOrId, getProducts } from '@/lib/catalog-data'
+import { SITE_URL } from '@/lib/site-config'
 
-export const revalidate = 3600 // Revalidate every 1 hour
+export const revalidate = 3600
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -19,69 +20,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!product) {
       const readableTitle = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
       return {
-        title: `${readableTitle} | Marine Spare Parts | Corona Marine`,
-        description: `Buy genuine ${readableTitle} marine spare parts from Alang Shipyard. Certified quality, worldwide shipping. Contact Corona Marine Parts for best prices.`,
+        title: `${readableTitle} | Marine Spare Parts`,
+        description: `${readableTitle} marine spare parts from Alang, India with worldwide shipping. Contact Corona Marine Parts to request availability and a quote.`,
       }
     }
 
     const canonicalSlug = product.slug || slug
     const brandName = product.brandName || (product.brand?.name) || ''
     const categoryName = product.category?.name || 'Marine Equipment'
+    const conditionLabel =
+      product.condition === 'new'
+        ? 'New'
+        : product.condition === 'used'
+          ? 'Used'
+          : 'Reconditioned'
 
-    const titleParts = [product.title]
-    if (brandName) titleParts.push(`by ${brandName}`)
-    titleParts.push(categoryName)
-    titleParts.push('Corona Marine Parts')
+    const baseTitle = product.metaTitle?.trim()
+      ? product.metaTitle.trim()
+      : `${product.title}${brandName && !product.title.toLowerCase().includes(brandName.toLowerCase()) ? ` (${brandName})` : ''} – ${conditionLabel}`
 
-    const title = product.metaTitle || titleParts.join(' | ')
+    const title = baseTitle.toLowerCase().includes('corona marine')
+      ? { absolute: baseTitle }
+      : baseTitle
 
-    const description = product.metaDescription || (product.description
+    const description = product.metaDescription?.trim() || (product.description
       ? (product.description.length > 155
           ? product.description.substring(0, 152) + "..."
           : product.description)
-      : `Buy genuine ${product.title}${brandName ? ` by ${brandName}` : ''} from Alang Shipyard. ${categoryName} - certified, tested & shipped worldwide. Best price marine spare parts from Corona Marine Parts.`)
+      : `${product.title}${brandName ? ` by ${brandName}` : ''}, ${conditionLabel.toLowerCase()}. Inspected before dispatch with worldwide shipping from Alang, India. Request a quote.`)
 
     const ogImage = product.image
-      ? (product.image.startsWith('http') ? product.image : `https://coronamarineparts.com${product.image}`)
-      : 'https://coronamarineparts.com/hero-bg.webp'
-
-    const keywords: string[] = [
-      product.primaryKeyword || '',
-      product.title,
-      ...(product.keywords || []),
-      product.modelNumber || '',
-      categoryName,
-      brandName,
-      'marine spare parts',
-      'ship spare parts',
-      'Alang shipyard parts',
-      `buy ${product.title}`,
-      'Corona Marine Parts',
-    ].filter(Boolean)
+      ? (product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`)
+      : `${SITE_URL}/hero-desktop.png`
 
     return {
       title,
       description,
-      keywords,
       alternates: {
-        canonical: `https://coronamarineparts.com/product/${canonicalSlug}`,
+        canonical: `${SITE_URL}/product/${canonicalSlug}`,
       },
       openGraph: {
-        title,
+        title: baseTitle.toLowerCase().includes('corona marine') ? baseTitle : `${baseTitle} | Corona Marine Parts`,
         description,
         images: [{
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: product.imageAlt?.trim() || `${product.title} - ${categoryName} | Marine Spare Parts from Alang Shipyard`,
+          alt: product.imageAlt?.trim() || `${product.title} - ${categoryName} | Corona Marine Parts`,
         }],
-        url: `https://coronamarineparts.com/product/${canonicalSlug}`,
+        url: `${SITE_URL}/product/${canonicalSlug}`,
         type: 'article',
         siteName: 'Corona Marine Parts',
       },
       twitter: {
         card: 'summary_large_image',
-        title,
+        title: baseTitle.toLowerCase().includes('corona marine') ? baseTitle : `${baseTitle} | Corona Marine Parts`,
         description,
         images: [ogImage],
       },
@@ -99,9 +92,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch (error) {
     const readableTitle = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
     return {
-      title: `${readableTitle} | Marine Spare Parts | Corona Marine`,
-      description: `Buy genuine ${readableTitle} marine spare parts from Alang Shipyard. Certified quality, worldwide shipping. Contact Corona Marine Parts for best prices.`,
-      keywords: [readableTitle, 'marine spare parts', 'ship spare parts', 'Alang shipyard'],
+      title: `${readableTitle} | Marine Spare Parts`,
+      description: `${readableTitle} marine spare parts from Alang, India. Worldwide shipping available.`,
     }
   }
 }

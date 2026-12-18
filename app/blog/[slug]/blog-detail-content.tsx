@@ -1,11 +1,13 @@
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ChevronLeft, Calendar, User, Share2 } from 'lucide-react';
 
 export default function BlogDetailContent({ blog }: { blog: any }) {
+  const [subEmail, setSubEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
   return (
     <main className="min-h-screen pb-20">
       {/* Blog Hero */}
@@ -34,7 +36,7 @@ export default function BlogDetailContent({ blog }: { blog: any }) {
                   </div>
                   <div className="flex items-center gap-2">
                      <User className="w-4 h-4 text-accent" />
-                     Editorial Team
+                     Corona Marine Technical Team
                   </div>
                   <div className="flex items-center gap-2 cursor-pointer hover:text-white transition-colors">
                      <Share2 className="w-4 h-4 text-accent" />
@@ -57,16 +59,34 @@ export default function BlogDetailContent({ blog }: { blog: any }) {
                   <div dangerouslySetInnerHTML={{ __html: blog.content || `<p>${blog.excerpt}</p><p>Stay tuned for the full technical analysis and industry breakdown from our engineering division. We are continuously monitoring the latest trends in marine automation and vessel logistics.</p>` }} />
                </div>
                
-               <div className="mt-20 pt-10 border-t border-border flex flex-col md:flex-row justify-between items-center gap-8">
+               <div className="mt-16 p-6 bg-muted/20 border border-border">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Related Resources</h3>
+                  <div className="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wider">
+                    <Link href="/products" className="text-accent hover:text-primary underline underline-offset-4">
+                      Marine Spare Parts Inventory
+                    </Link>
+                    <Link href="/products/automation" className="text-accent hover:text-primary underline underline-offset-4">
+                      Marine Automation Modules
+                    </Link>
+                    <Link href="/brands" className="text-accent hover:text-primary underline underline-offset-4">
+                      Browse by Brand
+                    </Link>
+                    <Link href="/contact" className="text-accent hover:text-primary underline underline-offset-4">
+                      Request a Part Quote
+                    </Link>
+                  </div>
+               </div>
+
+               <div className="mt-12 pt-10 border-t border-border flex flex-col md:flex-row justify-between items-center gap-8">
                   <div className="flex items-center gap-4">
                      <div className="w-12 h-12 bg-accent text-white flex items-center justify-center font-bold">CM</div>
                      <div>
-                        <h4 className="font-bold text-primary uppercase text-sm">Corona Marine Parts Engineering</h4>
-                        <p className="text-xs text-muted-foreground">Certified Marine Automation Specialists</p>
+                        <h4 className="font-bold text-primary uppercase text-sm">Corona Marine Parts</h4>
+                        <p className="text-xs text-muted-foreground">Marine Automation &amp; Spares Sourcing · Bhavnagar, India</p>
                      </div>
                   </div>
                   <Link href="/contact" className="px-8 py-4 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors shadow-xl">
-                     Discuss this topic
+                     Request Part Availability
                   </Link>
                </div>
             </div>
@@ -74,12 +94,32 @@ export default function BlogDetailContent({ blog }: { blog: any }) {
             {/* Sidebar */}
             <aside className="lg:col-span-4 space-y-12">
                <div className="p-10 bg-muted/30 border border-border">
-                  <h3 className="text-lg font-bold text-primary uppercase tracking-widest mb-6 pb-2 border-b-2 border-accent inline-block">Newsletter</h3>
-                  <p className="text-sm text-muted-foreground italic mb-8">Receive technical bulletins twice a month directly in your inbox.</p>
-                  <form className="space-y-4">
-                     <input type="email" placeholder="Email Address" className="w-full px-6 py-4 bg-white border border-border outline-none focus:border-accent text-xs" />
-                     <button className="w-full py-4 bg-primary text-white text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-accent transition-colors">Subscribe</button>
-                  </form>
+                  <h3 className="text-lg font-bold text-primary uppercase tracking-widest mb-6 pb-2 border-b-2 border-accent inline-block">Stock Alerts</h3>
+                  <p className="text-sm text-muted-foreground italic mb-8">Subscribe for new marine automation stock updates and technical guides.</p>
+                  {subscribed ? (
+                    <p className="text-xs font-bold text-green-700 uppercase tracking-widest">Subscribed successfully.</p>
+                  ) : (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (subEmail) {
+                          setSubscribed(true);
+                          setSubEmail('');
+                        }
+                      }}
+                      className="space-y-4"
+                    >
+                       <input
+                         type="email"
+                         required
+                         value={subEmail}
+                         onChange={(e) => setSubEmail(e.target.value)}
+                         placeholder="Email Address"
+                         className="w-full px-6 py-4 bg-white border border-border outline-none focus:border-accent text-xs"
+                       />
+                       <button type="submit" className="w-full py-4 bg-primary text-white text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-accent transition-colors">Subscribe</button>
+                    </form>
+                  )}
                </div>
             </aside>
          </div>

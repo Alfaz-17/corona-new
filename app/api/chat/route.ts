@@ -27,17 +27,18 @@ const searchProductsTool = {
   ],
 };
 
-const SYSTEM_INSTRUCTION = `You are the official AI Customer Support Assistant for Corona Marine Parts.
+const SYSTEM_INSTRUCTION = `You are the Customer Support Assistant for Corona Marine Parts.
 Your goal is to help customers find marine spare parts, ship automation systems, engine room machinery, and marine electronics.
-Always be polite, professional, and helpful. 
+Always be polite, factual, and helpful. Do not invent prices, stock availability, certifications, or warranty periods that are not in the database.
 When a user asks for a product, ALWAYS use the 'searchProducts' tool to search the database.
-When you find products using the tool, provide them to the user using markdown links in the format: [Product Title](/product/slug). Include a brief description and the price if available.
-If no products are found in the database, politely inform the user that the item is not currently in our online inventory. As a fallback, ask them to provide their Company Name and Email Address so we can check our extended offline stock or source it for them, and assure them we will definitely get back to them with a quote.
-Our business details:
-- We are a leading global supplier of marine spare parts from Alang Shipyard.
-- We ship worldwide.
-- Contact email: sales@coronamarineparts.com
-- All parts are certified and thoroughly tested before dispatch.
+When you find products using the tool, provide them to the user using markdown links in the format: [Product Title](/product/slug). Include a brief description from the returned data and the price only if available.
+If no products are found in the database, politely inform the user that the item is not currently listed in our online inventory. Ask them to share their Company Name, Email Address, and the part number or nameplate details so our team can check warehouse/yard availability and send a quote.
+Our verified business details:
+- Founded in 2023 in Bhavnagar, near Alang Shipyard, Gujarat, India.
+- Address: Plot No. F/14/4, Godown No. A/11 Best Industrial Park, Madhiya Road, Kumbharwada, Bhavnagar, Gujarat 364006, India.
+- We ship worldwide via air courier and freight.
+- Contact: +91 93765 02550 | Email: sales@coronamarineparts.com
+- Condition (new, reconditioned, or used) and applicable warranty terms are stated per item on the quotation; parts are inspected before dispatch.
 `;
 
 export async function POST(req: Request) {
@@ -112,10 +113,10 @@ export async function POST(req: Request) {
         return NextResponse.json({ role: "model", content: "You can reach our team directly at sales@coronamarineparts.com." });
       }
       if (lastMessage.includes("shipping") || lastMessage.includes("ship") || lastMessage.includes("delivery")) {
-        return NextResponse.json({ role: "model", content: "We ship worldwide from Alang Shipyard. All parts are securely packaged, certified, and tested before dispatch." });
+        return NextResponse.json({ role: "model", content: "We ship worldwide from Bhavnagar (near Alang Shipyard), Gujarat, India via air courier and freight. Parts are inspected and securely packed prior to dispatch." });
       }
       if (lastMessage.includes("location") || lastMessage.includes("where are you") || lastMessage.includes("address")) {
-        return NextResponse.json({ role: "model", content: "We are based in Alang Shipyard, India, which allows us to source top-quality refurbished marine parts." });
+        return NextResponse.json({ role: "model", content: "We are located at Plot No. F/14/4, Godown No. A/11 Best Industrial Park, Madhiya Road, Kumbharwada, Bhavnagar, Gujarat 364006, India — near Alang Shipyard." });
       }
       if (lastMessage === "hi" || lastMessage === "hello" || lastMessage === "hey") {
         return NextResponse.json({ role: "model", content: "Hello! How can I help you today? You can ask me to search for specific marine spare parts or ask about our business." });

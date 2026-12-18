@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
- 
+import { SITE_URL } from '@/lib/site-config'
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -14,8 +15,8 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: [
-      'https://coronamarineparts.com/sitemap.xml',
-      'https://coronamarineparts.com/image-sitemap.xml',
+      `${SITE_URL}/sitemap.xml`,
+      `${SITE_URL}/image-sitemap.xml`,
     ],
   }
 }

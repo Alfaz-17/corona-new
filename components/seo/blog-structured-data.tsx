@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
 
 type BlogStructuredDataProps = {
   blog: {
@@ -21,20 +22,20 @@ export default function BlogStructuredData({ blog, slug }: BlogStructuredDataPro
     "author": [{
         "@type": "Organization",
         "name": "Corona Marine Parts",
-        "url": "https://coronamarineparts.com"
+        "url": SITE_URL
       }],
     "publisher": {
       "@type": "Organization",
       "name": "Corona Marine Parts",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://coronamarineparts.com/logo.png"
+        "url": `${SITE_URL}/logo.png`
       }
     },
     "description": blog.excerpt,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://coronamarineparts.com/blog/${slug}`
+      "@id": `${SITE_URL}/blog/${slug}`
     }
   };
 
