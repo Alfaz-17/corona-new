@@ -6,6 +6,7 @@ import { Plus, Edit, Trash2, Search, Star, ExternalLink } from 'lucide-react';
 import api from '@/lib/api';
 import useSWR from 'swr';
 import { evaluateProductSeo } from '@/lib/seo-score';
+import { getProductSlug } from '@/lib/utils';
 
 const fetcher = (url: string) => api.get(url).then(res => res.data);
 
@@ -189,7 +190,7 @@ export default function AdminProductListPage() {
                     <td className="py-6 px-6">
                       <div className="flex items-center gap-3">
                         <Link
-                          href={`/product/${product.slug || product._id}`}
+                          href={`/product/${getProductSlug(product)}`}
                           target="_blank"
                           className="p-2 text-muted-foreground hover:text-primary transition-colors"
                           title="View Live Product Page"

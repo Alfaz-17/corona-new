@@ -8,6 +8,7 @@ import { useEffect, useState } from "react"
 import api from "@/lib/api"
 import { COMPANY_INFO } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
+import { getCategorySlug } from "@/lib/utils"
 
 export function Footer({ initialCategories }: { initialCategories?: any[] }) {
   const pathname = usePathname()
@@ -32,7 +33,7 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
     ? [
         ...categories.slice(0, 6).map(cat => ({
           name: cat.name,
-          href: `/products/${cat.slug || cat._id}`,
+          href: `/products/${getCategorySlug(cat)}`,
         })),
         { name: "All Products", href: "/products" },
       ]

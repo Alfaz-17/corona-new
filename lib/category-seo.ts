@@ -3,6 +3,7 @@ export interface CategorySeoProfile {
   name: string;
   title: string;
   metaDescription: string;
+  keywords: string[];
   h1: string;
   intro: string;
   popularBrands: { name: string; slug: string }[];
@@ -17,6 +18,15 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Marine Automation Spare Parts, Alang India',
     metaDescription:
       'PLC, I/O modules, control units and automation spares for ships and offshore vessels. Reconditioned and tested. Quote within 24 hours.',
+    keywords: [
+      'marine automation spare parts',
+      'ship PLC modules',
+      'marine remote I/O modules',
+      'Kongsberg automation spares',
+      'ABB ship automation spares',
+      'reconditioned marine automation India',
+      'Alang marine automation parts',
+    ],
     h1: 'Marine Automation Spare Parts',
     intro:
       'Corona Marine Parts supplies reconditioned, used, and new marine automation spare parts for commercial ships, offshore vessels, and repair yards worldwide. From our Bhavnagar facility near Alang Shipyard, Gujarat, we source control modules, PLC processors, remote I/O cards, operator panels, and power supply units removed from decommissioned tonnage as well as surplus stock. Every module is checked for nameplate accuracy, PCB and connector integrity, and bench-powered where applicable before export packing. Send us your manufacturer, model, and part number for current stock and condition details.',
@@ -42,6 +52,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Marine Industrial Electronics and Power Supplies',
     metaDescription:
       'Power supplies, indicators, interface modules and control electronics for marine systems. Request availability and a quote from Bhavnagar, India.',
+    keywords: [
+      'marine industrial electronics',
+      'shipboard power supply modules',
+      'marine signal converters',
+      'Schneider Electric marine spares',
+      'Mitsubishi marine PLC drive',
+      'used marine electronics Alang',
+    ],
     h1: 'Industrial Electronics for Ships',
     intro:
       'Marine switchboards and machinery control cabinets rely on robust industrial power supplies, signal converters, relays, and interface modules—many of which are discontinued by original manufacturers. Corona Marine Parts supplies inspected marine electronics sourced near Alang Shipyard in Gujarat, India. We check part numbers, input/output ratings, housing integrity, and terminal blocks before packing and dispatching internationally via courier or air freight.',
@@ -67,6 +85,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Marine Fire Detection and Safety Spares',
     metaDescription:
       'Fire detection panels, detectors, alarms and emergency bridge electronics for vessels. Send your model for compatible spares.',
+    keywords: [
+      'marine fire detection spares',
+      'ship fire alarm panel modules',
+      'Autronica fire detector spares',
+      'Consilium fire detection parts',
+      'oil mist detector marine spares',
+      'ship safety electronics Alang',
+    ],
     h1: 'Fire Detection and Safety Electronics',
     intro:
       'Maintaining vessel fire detection loops and safety alarm systems often requires exact replacement loop cards, addressable smoke/heat/flame detectors, and repeater panels compatible with existing installations. Corona Marine Parts sources and inspects marine fire and safety electronics from our Bhavnagar warehouse near Alang, India, helping ship managers keep older vessel systems operational with fast international courier delivery.',
@@ -91,6 +117,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Engine Room Alarm and Control Spares',
     metaDescription:
       'Engine remote control, alarm monitoring, sensors, and machinery spare parts for ships. Condition stated and shipped worldwide from Gujarat, India.',
+    keywords: [
+      'engine room alarm systems',
+      'marine governor speed control',
+      'Woodward 2301D marine governor',
+      'ship engine monitoring modules',
+      'Wartsila automation spares',
+      'engine control spares Alang',
+    ],
     h1: 'Engine Alarm and Control Systems',
     intro:
       'Engine room reliability depends on accurate alarm monitoring units, speed governors, pressure/temperature switches, and propulsion control levers. Corona Marine Parts supplies engine alarm panels, monitoring modules, and engine room machinery components sourced in Alang, Gujarat. Every item is supplied with clear condition grading (new, reconditioned, or used) and verified part numbers before dispatch to ship repair yards and vessel managers globally.',
@@ -115,6 +149,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Navigation and Radar Spare Parts',
     metaDescription:
       'Marine radar spares, magnetrons, gyro compass parts, GPS, AIS, and bridge navigation equipment exported worldwide from Alang, India.',
+    keywords: [
+      'marine radar spare parts',
+      'Furuno navigation spares',
+      'JRC radar magnetron spares',
+      'gyro compass marine spares',
+      'ship bridge electronics India',
+      'used marine navigation equipment',
+    ],
     h1: 'Navigation and Radar Equipment',
     intro:
       'Corona Marine Parts supplies replacement marine navigation and bridge electronics including radar display boards, transceiver units, gyro compass spares, echo sounder components, and communication parts. Located in Bhavnagar near Alang Shipyard, we help vessel operators locate hard-to-find bridge spares for legacy Furuno, JRC, and other marine navigation models, shipped internationally with commercial export paperwork.',
@@ -139,6 +181,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Marine Pumps and Purifier Control Spares',
     metaDescription:
       'Marine pumps, oil purifier control units, centrifugal pump spares, and separator electronics from Alang, India with worldwide shipping.',
+    keywords: [
+      'marine purifier control units',
+      'Alfa Laval EPC controller spares',
+      'centrifugal marine pump parts',
+      'HFO purifier spares India',
+      'oily water separator monitor spares',
+      'ship pump spares Alang',
+    ],
     h1: 'Pumps and Purifier Controls',
     intro:
       'Fuel oil and lube oil purifiers, ballast pumps, and bilge systems require dependable electrical controllers, EPC units, solenoid blocks, and mechanical pump assemblies. Corona Marine Parts supplies inspected purifier control modules and marine pump spares from Alang, India, helping vessels avoid costly delays when OEM replacement controllers carry long factory lead times.',
@@ -163,6 +213,14 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     title: 'Marine Hydraulic and Pneumatic Spares',
     metaDescription:
       'Marine hydraulic pumps, proportional valves, actuators, and pneumatic control spares inspected in Bhavnagar, India for global shipping.',
+    keywords: [
+      'marine hydraulic components',
+      'ship proportional hydraulic valves',
+      'Danfoss marine hydraulic spares',
+      'deck crane hydraulic controls',
+      'pneumatic marine actuators',
+      'steering gear hydraulic spares',
+    ],
     h1: 'Hydraulic and Pneumatic Components',
     intro:
       'Deck cranes, steering gear, hatch covers, and cargo valve actuators depend on precision hydraulic pumps, proportional valves, and pneumatic positioners. Corona Marine Parts sources and inspects hydraulic and pneumatic marine components from Alang Shipyard, confirming port sizes, pressure ratings, and maker part codes before dispatch to shipyards and marine contractors.',
@@ -241,6 +299,13 @@ export function getCategorySeoProfile(
     name: displayName,
     title: `${displayName} Spare Parts, Alang India`,
     metaDescription: `Supply of new, reconditioned and used ${displayName.toLowerCase()} from Bhavnagar, near Alang, India. Inspected before dispatch with worldwide shipping.`,
+    keywords: [
+      `${displayName.toLowerCase()} marine spare parts`,
+      `ship ${displayName.toLowerCase()}`,
+      `used ${displayName.toLowerCase()} Alang`,
+      'Corona Marine Parts',
+      'marine spares exporter India',
+    ],
     h1: `${displayName} Spare Parts`,
     intro: `Corona Marine Parts supplies ${displayName.toLowerCase()} sourced from commercial vessels in Alang Shipyard and approved suppliers. From our Bhavnagar facility in Gujarat, India, we inspect every unit for nameplate accuracy and physical condition before dispatch, and support ship owners, fleet managers, and repair yards with worldwide air courier and freight logistics.`,
     popularBrands: [

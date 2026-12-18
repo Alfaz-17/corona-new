@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { Suspense } from 'react'
+import { permanentRedirect } from 'next/navigation'
 import CategoryContent from './category-content'
 import { MarineLoader } from '@/components/common/marine-loader'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
@@ -8,6 +9,7 @@ import { getCategories, getCategoryBySlugOrId, getProducts } from '@/lib/catalog
 import { CORE_CATEGORY_SLUGS, getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo'
 import { getCategoryFaqs } from '@/lib/seo-faqs'
 import { SITE_URL } from '@/lib/site-config'
+import { getCategorySlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -21,17 +23,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   try {
     const categoryObj = await getCategoryBySlugOrId(decodedCategory)
+    const dbSlug = categoryObj ? getCategorySlug(categoryObj as any) : ''
     const seoProfile = getCategorySeoProfile(
-      (categoryObj as any)?.slug || decodedCategory,
+      dbSlug || decodedCategory,
       (categoryObj as any)?.name
     )
     const categoryName = (categoryObj as any)?.name || seoProfile.name
     const isKnown = isKnownCategorySeoSlug(decodedCategory)
 
-    const title = seoProfile.title
-    const description = seoProfile.metaDescription
+    const rawTitle = (categoryObj as any)?.metaTitle?.trim() || seoProfile.title
+    const title = rawTitle.toLowerCase().includes('corona marine')
+      ? { absolute: rawTitle }
+      : rawTitle
+    const ogTitle = rawTitle.toLowerCase().includes('corona marine')
+      ? rawTitle
+      : `${rawTitle} | Corona Marine Parts`
+    const description = (categoryObj as any)?.metaDescription?.trim() || seoProfile.metaDescription
+    const keywords = normalizeKeywordsInput([
+      (categoryObj as any)?.primaryKeyword || '',
+      ...(Array.isArray((categoryObj as any)?.keywords) ? (categoryObj as any).keywords : []),
+      ...seoProfile.keywords,
+      `${categoryName} Alang`,
+      'Corona Marine Parts',
+    ])
     const canonicalSlug =
-      (categoryObj as any)?.slug || (isKnown ? seoProfile.slug : decodedCategory)
+      dbSlug || (isKnown ? seoProfile.slug : decodedCategory)
 
     const products = categoryObj
       ? await getProducts({ categoryId: (categoryObj as any)._id })
@@ -41,11 +57,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
+      keywords,
       alternates: {
         canonical: `/products/${canonicalSlug}`,
       },
       openGraph: {
-        title: `${title} | Corona Marine Parts`,
+        title: ogTitle,
         description,
         url: `${SITE_URL}/products/${canonicalSlug}`,
         type: 'website',
@@ -58,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${title} | Corona Marine Parts`,
+        title: ogTitle,
         description,
       },
       robots: {
@@ -77,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: fallbackProfile.title,
       description: fallbackProfile.metaDescription,
+      keywords: fallbackProfile.keywords,
       robots: {
         index: isKnownCategorySeoSlug(decodedCategory),
         follow: true,
@@ -89,7 +107,7 @@ export async function generateStaticParams() {
   try {
     const categories = await getCategories()
     const slugSet = new Set<string>([
-      ...categories.map((c: any) => c.slug || c._id).filter(Boolean),
+      ...categories.map((c: any) => getCategorySlug(c)).filter((s: string) => Boolean(s) && !isObjectIdString(s)),
       ...CORE_CATEGORY_SLUGS,
       'navigation',
       'pumps',
@@ -108,17 +126,22 @@ export default async function CategoryPage({ params }: Props) {
     getCategoryBySlugOrId(decodedCategory),
     getCategories(),
   ])
+  const dbSlug = categoryObj ? getCategorySlug(categoryObj as any) : ''
+  if (categoryObj && dbSlug && isObjectIdString(decodedCategory) && dbSlug !== decodedCategory) {
+    permanentRedirect(`/products/${dbSlug}`)
+  }
+
   const products = categoryObj
     ? await getProducts({ categoryId: (categoryObj as any)._id })
     : []
 
   const seoProfile = getCategorySeoProfile(
-    (categoryObj as any)?.slug || decodedCategory,
+    dbSlug || decodedCategory,
     (categoryObj as any)?.name
   )
   const categoryName = (categoryObj as any)?.name || seoProfile.name
   const canonicalSlug =
-    (categoryObj as any)?.slug ||
+    dbSlug ||
     (isKnownCategorySeoSlug(decodedCategory) ? seoProfile.slug : decodedCategory)
   const faqs = getCategoryFaqs(categoryName)
 

@@ -1,6 +1,6 @@
 
 import mongoose, { Schema, model, models } from 'mongoose';
-import { slugifyText } from './utils';
+import { brandToSlug, isObjectIdString, slugifyText } from './utils';
 
 export { slugifyText };
 
@@ -15,14 +15,18 @@ export const User = models?.User || model('User', UserSchema);
 const CategorySchema = new Schema({
   name: { type: String, required: true },
   slug: { type: String, unique: true, sparse: true },
+  metaTitle: { type: String },
+  metaDescription: { type: String },
+  primaryKeyword: { type: String },
+  keywords: [{ type: String }],
   description: { type: String },
   image: { type: String }
 }, { timestamps: true });
 
 CategorySchema.pre('save', function(this: any) {
-  if (this.slug) {
+  if (this.slug && !isObjectIdString(this.slug)) {
     this.slug = slugifyText(this.slug);
-  } else if (this.isModified('name') && (!this.slug || this.isNew)) {
+  } else if (this.name) {
     this.slug = slugifyText(this.name);
   }
 });
@@ -67,9 +71,9 @@ const ProductSchema = new Schema({
 }, { timestamps: true });
 
 const preSaveProduct = function(this: any) {
-  if (this.slug) {
+  if (this.slug && !isObjectIdString(this.slug)) {
     this.slug = slugifyText(this.slug);
-  } else if (this.isModified('title') && (!this.slug || this.isNew)) {
+  } else if (this.title) {
     this.slug = slugifyText(this.title);
   }
 };
@@ -80,9 +84,22 @@ export const Product = models?.Product || model('Product', ProductSchema);
 
 const BrandSchema = new Schema({
   name: { type: String, required: true },
+  slug: { type: String, unique: true, sparse: true },
+  metaTitle: { type: String },
+  metaDescription: { type: String },
+  primaryKeyword: { type: String },
+  keywords: [{ type: String }],
   logo: { type: String },
   description: { type: String }
 }, { timestamps: true });
+
+BrandSchema.pre('save', function(this: any) {
+  if (this.slug && !isObjectIdString(this.slug)) {
+    this.slug = brandToSlug(this.slug);
+  } else if (this.name) {
+    this.slug = brandToSlug(this.name);
+  }
+});
 
 export const Brand = models?.Brand || model('Brand', BrandSchema);
 
@@ -91,6 +108,8 @@ const BlogSchema = new Schema({
   slug: { type: String, unique: true, sparse: true },
   metaTitle: { type: String },
   metaDescription: { type: String },
+  primaryKeyword: { type: String },
+  keywords: [{ type: String }],
   excerpt: { type: String },
   content: { type: String },
   image: { type: String },
@@ -98,9 +117,9 @@ const BlogSchema = new Schema({
 }, { timestamps: true });
 
 const preSaveBlog = function(this: any) {
-  if (this.slug) {
+  if (this.slug && !isObjectIdString(this.slug)) {
     this.slug = slugifyText(this.slug);
-  } else if (this.isModified('title') && (!this.slug || this.isNew)) {
+  } else if (this.title) {
     this.slug = slugifyText(this.title);
   }
 };

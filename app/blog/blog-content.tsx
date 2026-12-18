@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Search, Calendar, ArrowRight } from 'lucide-react';
 import api from '@/lib/api';
 import { MarineLoader } from '@/components/common/marine-loader';
+import { getBlogSlug } from '@/lib/utils';
 
 export default function BlogContent({ initialBlogs }: { initialBlogs?: any[] }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -99,7 +100,7 @@ export default function BlogContent({ initialBlogs }: { initialBlogs?: any[] }) 
                   <p className="text-lg text-muted-foreground italic mb-8 leading-relaxed">
                     {filteredBlogs[0].excerpt}
                   </p>
-                  <Link href={`/blog/${filteredBlogs[0].slug || filteredBlogs[0]._id}`} className="px-8 py-4 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors inline-block">
+                  <Link href={`/blog/${getBlogSlug(filteredBlogs[0])}`} className="px-8 py-4 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors inline-block">
                      Read Article
                   </Link>
                </div>
@@ -123,12 +124,12 @@ export default function BlogContent({ initialBlogs }: { initialBlogs?: any[] }) 
                         {new Date(blog.date).toLocaleDateString()}
                      </div>
                      <h3 className="text-xl font-bold text-primary mb-4 uppercase tracking-tight group-hover:text-accent transition-colors leading-snug">
-                       <Link href={`/blog/${blog.slug || blog._id}`}>{blog.title}</Link>
+                       <Link href={`/blog/${getBlogSlug(blog)}`}>{blog.title}</Link>
                      </h3>
                      <p className="text-muted-foreground text-sm line-clamp-2 italic mb-6">
                        {blog.excerpt}
                      </p>
-                     <Link href={`/blog/${blog.slug || blog._id}`} className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-primary hover:gap-4 transition-all">
+                     <Link href={`/blog/${getBlogSlug(blog)}`} className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-primary hover:gap-4 transition-all">
                         Explore <ArrowRight className="w-4 h-4 text-accent" />
                      </Link>
                   </motion.article>

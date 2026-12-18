@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import connectDB from '@/lib/db'
 import { Product } from '@/lib/models'
 import { SITE_URL } from '@/lib/site-config'
+import { getProductSlug } from '@/lib/utils'
 
 // Image Sitemap - Accessible at: /image-sitemap.xml
 
@@ -18,7 +19,7 @@ export async function GET() {
 `
 
     for (const product of products) {
-      const slug = (product as any).slug || (product as any)._id.toString()
+      const slug = getProductSlug(product as any)
       const productUrl = `${baseUrl}/product/${slug}`
       const brandName = (product as any).brandName || ((product as any).brand?.name) || ''
       const categoryName = (product as any).category?.name || 'Marine Equipment'

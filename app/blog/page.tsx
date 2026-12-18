@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: 'Industry Insights & Marine Technical Guides',
   description:
     'Practical guides on marine automation modules, testing, obsolete spares sourcing, and equipment maintenance from Corona Marine Parts.',
+  keywords: [
+    'marine automation blog',
+    'marine I/O module testing guide',
+    'obsolete ship spare parts guide',
+    'Alang marine electronics guides',
+    'ship machinery troubleshooting',
+  ],
   alternates: {
     canonical: '/blog',
   },
@@ -17,6 +24,12 @@ export const metadata: Metadata = {
     description:
       'Practical technical guides and updates on marine automation and ship machinery spares.',
     url: `${SITE_URL}/blog`,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Industry Insights & Marine Technical Guides | Corona Marine Parts',
+    description:
+      'Practical technical guides and updates on marine automation and ship machinery spares.',
   },
 }
 

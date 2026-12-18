@@ -6,10 +6,22 @@ import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Testing Process, Condition Grades & Warranty',
   description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades explained (new, reconditioned, used), and warranty & return terms.',
+  keywords: [
+    'marine spare parts testing process',
+    'reconditioned vs used marine parts',
+    'ship automation warranty policy',
+    'Corona Marine Parts inspection',
+  ],
   alternates: { canonical: '/warranty-and-testing' },
   openGraph: {
     title: 'Testing Process, Condition Grades & Warranty | Corona Marine Parts',
+    description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades explained (new, reconditioned, used), and warranty & return terms.',
     url: `${SITE_URL}/warranty-and-testing`,
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Testing Process, Condition Grades & Warranty | Corona Marine Parts',
+    description: 'Condition grades, inspection steps, and written warranty terms for marine spares.',
   },
 };
 

@@ -3,7 +3,7 @@ import connectToDatabase from '@/lib/db'
 import { Product, Category, Blog, Brand } from '@/lib/models'
 import { CORE_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
 import { SITE_URL } from '@/lib/site-config'
-import { brandToSlug } from '@/lib/utils'
+import { brandToSlug, getBlogSlug, getCategorySlug, getProductSlug, isObjectIdString } from '@/lib/utils'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
@@ -25,13 +25,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await connectToDatabase()
 
-    const products = await Product.find({}, '_id slug updatedAt').lean()
-    const productRoutes: MetadataRoute.Sitemap = products.map((p: any) => ({
-      url: `${baseUrl}/product/${p.slug || p._id}`,
-      lastModified: new Date(p.updatedAt || new Date()),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    }))
+    const products = await Product.find({}, '_id slug title brandName modelNumber updatedAt').lean()
+    const seenProductUrls = new Set<string>()
+    const productRoutes: MetadataRoute.Sitemap = products.reduce<MetadataRoute.Sitemap>((acc, p: any) => {
+      const slug = getProductSlug(p)
+      if (!slug || isObjectIdString(slug)) return acc
+      const url = `${baseUrl}/product/${slug}`
+      if (!seenProductUrls.has(url)) {
+        seenProductUrls.add(url)
+        acc.push({
+          url,
+          lastModified: new Date(p.updatedAt || new Date()),
+          changeFrequency: 'weekly' as const,
+          priority: 0.85,
+        })
+      }
+      return acc
+    }, [])
 
     const categories = await Category.find({}, '_id name slug updatedAt').lean()
     const coveredProfileSlugs = new Set<string>()
@@ -39,7 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const categoryRoutes: MetadataRoute.Sitemap = []
     for (const c of categories as any[]) {
-      const slug = c.slug || c._id
+      const slug = getCategorySlug(c)
+      if (!slug || isObjectIdString(slug)) continue
       const url = `${baseUrl}/products/${slug}`
       if (!seenUrls.has(url)) {
         seenUrls.add(url)
@@ -50,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.88,
         })
       }
-      coveredProfileSlugs.add(getCategorySeoProfile(c.slug || c.name || '').slug)
+      coveredProfileSlugs.add(getCategorySeoProfile(slug || c.name || '').slug)
     }
 
     for (const coreSlug of CORE_CATEGORY_SLUGS) {
@@ -68,21 +79,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
 
-    const blogs = await Blog.find({}, '_id slug date updatedAt').lean()
-    const blogRoutes: MetadataRoute.Sitemap = blogs.map((b: any) => ({
-      url: `${baseUrl}/blog/${b.slug || b._id}`,
-      lastModified: new Date(b.date || b.updatedAt || new Date()),
-      changeFrequency: 'monthly' as const,
-      priority: 0.65,
-    }))
+    const blogs = await Blog.find({}, '_id slug title date updatedAt').lean()
+    const seenBlogUrls = new Set<string>()
+    const blogRoutes: MetadataRoute.Sitemap = blogs.reduce<MetadataRoute.Sitemap>((acc, b: any) => {
+      const slug = getBlogSlug(b)
+      if (!slug || isObjectIdString(slug)) return acc
+      const url = `${baseUrl}/blog/${slug}`
+      if (!seenBlogUrls.has(url)) {
+        seenBlogUrls.add(url)
+        acc.push({
+          url,
+          lastModified: new Date(b.date || b.updatedAt || new Date()),
+          changeFrequency: 'monthly' as const,
+          priority: 0.65,
+        })
+      }
+      return acc
+    }, [])
 
-    const brands = await Brand.find({}, 'name updatedAt').lean()
-    const brandRoutes: MetadataRoute.Sitemap = brands.map((b: any) => ({
-      url: `${baseUrl}/brand/${brandToSlug(b.name)}`,
-      lastModified: new Date(b.updatedAt || new Date()),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }))
+    const brands = await Brand.find({}, 'name slug updatedAt').lean()
+    const seenBrandUrls = new Set<string>()
+    const brandRoutes: MetadataRoute.Sitemap = brands.reduce<MetadataRoute.Sitemap>((acc, b: any) => {
+      const slug = b.slug || brandToSlug(b.name || '')
+      if (!slug) return acc
+      const url = `${baseUrl}/brand/${slug}`
+      if (!seenBrandUrls.has(url)) {
+        seenBrandUrls.add(url)
+        acc.push({
+          url,
+          lastModified: new Date(b.updatedAt || new Date()),
+          changeFrequency: 'monthly' as const,
+          priority: 0.7,
+        })
+      }
+      return acc
+    }, [])
 
     return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes, ...brandRoutes]
   } catch (error) {

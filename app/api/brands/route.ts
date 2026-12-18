@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Brand } from '@/lib/models';
+import { brandToSlug, normalizeKeywordsInput } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 
 export async function GET() {
@@ -28,12 +29,18 @@ export async function POST(req: Request) {
 
     await connectToDatabase();
     const body = await req.json();
+    if (body.name) {
+      body.slug = brandToSlug(body.slug || body.name);
+    }
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
+    }
     const brand = await Brand.create(body);
 
     revalidatePath('/');
     revalidatePath('/brands');
     revalidatePath('/sitemap.xml');
-    revalidatePath(`/brand/${encodeURIComponent(brand.name)}`);
+    revalidatePath(`/brand/${brand.slug || brandToSlug(brand.name)}`);
 
     return NextResponse.json(brand);
   } catch (error) {

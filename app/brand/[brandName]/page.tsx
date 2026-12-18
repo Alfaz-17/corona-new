@@ -4,7 +4,7 @@ import BrandDetailContent from './brand-detail-content'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
 import { getBrandInfoAndProducts, getBrands } from '@/lib/catalog-data'
 import { SITE_URL } from '@/lib/site-config'
-import { brandToSlug, formatBrandDisplayName } from '@/lib/utils'
+import { brandToSlug, formatBrandDisplayName, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -19,19 +19,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cleanSlug = brandToSlug(brandInfo?.name || brandName)
   const shouldIndex = products.length >= 3 || Boolean(brandInfo?.description?.trim())
 
+  const rawTitle = (brandInfo as any)?.metaTitle?.trim() || `${displayName} Marine Spare Parts`
+  const title = rawTitle.toLowerCase().includes('corona marine')
+    ? { absolute: rawTitle }
+    : rawTitle
+  const ogTitle = rawTitle.toLowerCase().includes('corona marine')
+    ? rawTitle
+    : `${rawTitle} | Corona Marine Parts`
+  const description =
+    (brandInfo as any)?.metaDescription?.trim() ||
+    brandInfo?.description?.trim() ||
+    `Supply of ${displayName} marine automation, electronics, and ship spare parts from Bhavnagar, near Alang, India. Condition stated and shipped worldwide.`
+  const keywords = normalizeKeywordsInput([
+    (brandInfo as any)?.primaryKeyword || '',
+    ...(Array.isArray((brandInfo as any)?.keywords) ? (brandInfo as any).keywords : []),
+    `${displayName} marine spare parts`,
+    `${displayName} ship automation spares`,
+    `${displayName} reconditioned marine parts`,
+    `${displayName} marine supplier India`,
+    `${displayName} spares Alang`,
+    'Corona Marine Parts',
+  ])
+
   return {
-    title: `${displayName} Marine Spare Parts`,
-    description:
-      brandInfo?.description?.trim() ||
-      `Supply of ${displayName} marine automation, electronics, and ship spare parts from Bhavnagar, near Alang, India. Condition stated and shipped worldwide.`,
+    title,
+    description,
+    keywords,
     alternates: {
       canonical: `/brand/${cleanSlug}`,
     },
     openGraph: {
-      title: `${displayName} Marine Spare Parts | Corona Marine Parts`,
-      description: `Browse ${displayName} marine equipment and spare parts sourced from Bhavnagar, near Alang, India with worldwide delivery.`,
+      title: ogTitle,
+      description,
       url: `${SITE_URL}/brand/${cleanSlug}`,
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description,
     },
     robots: {
       index: shouldIndex,

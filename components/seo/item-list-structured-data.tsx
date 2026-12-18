@@ -1,5 +1,6 @@
 import React from 'react';
 import { SITE_URL } from '@/lib/site-config';
+import { getProductSlug } from '@/lib/utils';
 
 type Product = {
   _id: string;
@@ -31,7 +32,7 @@ export default function ItemListStructuredData({ products, listName, listUrl }: 
       "@type": "ListItem",
       "position": index + 1,
       "name": product.title,
-      "url": `${SITE_URL}/product/${product.slug || product._id}`,
+      "url": `${SITE_URL}/product/${getProductSlug(product)}`,
       "image": product.image?.startsWith('http') ? product.image : `${SITE_URL}${product.image}`,
     })),
   };

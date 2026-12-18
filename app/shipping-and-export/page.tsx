@@ -6,10 +6,22 @@ import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Shipping & Worldwide Export',
   description: 'Worldwide export, air courier, freight logistics, and export documentation for marine spare parts from Alang and Bhavnagar, India.',
+  keywords: [
+    'marine spare parts worldwide shipping',
+    'Alang ship spares export documentation',
+    'air courier marine automation parts India',
+    'international ship spares freight Bhavnagar',
+  ],
   alternates: { canonical: '/shipping-and-export' },
   openGraph: {
     title: 'Shipping & Worldwide Export | Corona Marine Parts',
+    description: 'Worldwide export, air courier, freight logistics, and export documentation for marine spare parts from Alang and Bhavnagar, India.',
     url: `${SITE_URL}/shipping-and-export`,
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Shipping & Worldwide Export | Corona Marine Parts',
+    description: 'International courier, air/sea freight, and export paperwork from Bhavnagar, India.',
   },
 };
 

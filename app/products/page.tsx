@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   title: 'Marine Spare Parts Inventory',
   description:
     'Browse marine automation, engine alarm, PLC, navigation and safety spares. Part-number search, tested condition, export from Alang, India.',
+  keywords: [
+    'marine spare parts inventory',
+    'buy ship automation spare parts',
+    'part number marine spares search',
+    'marine engine alarm modules',
+    'Alang ship spares stock',
+    'reconditioned marine PLC parts',
+    'Corona Marine Parts catalog',
+  ],
   alternates: {
     canonical: '/products',
   },
@@ -27,6 +36,13 @@ export const metadata: Metadata = {
       height: 630,
       alt: 'Marine Spare Parts Inventory - Corona Marine Parts',
     }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Marine Spare Parts Inventory | Corona Marine Parts',
+    description:
+      'Browse marine automation, engine alarm, PLC, navigation and safety spares exported from Alang, India.',
+    images: [`${SITE_URL}/products-hero.png`],
   },
   robots: {
     index: true,

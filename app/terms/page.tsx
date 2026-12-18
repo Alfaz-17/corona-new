@@ -6,9 +6,11 @@ import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms and conditions for enquiries, quotations, part verification, and supply from Corona Marine Parts.',
+  keywords: ['Corona Marine Parts terms of service', 'marine spare parts supply terms'],
   alternates: { canonical: '/terms' },
   openGraph: {
     title: 'Terms of Service | Corona Marine Parts',
+    description: 'Terms and conditions for enquiries, quotations, part verification, and supply from Corona Marine Parts.',
     url: `${SITE_URL}/terms`,
   },
 };

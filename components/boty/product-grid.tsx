@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowRight, Box } from "lucide-react"
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
+import { getProductSlug } from "@/lib/utils"
 
 export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
   const [products, setProducts] = useState<any[]>(initialProducts || [])
@@ -98,7 +99,7 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
                 className="w-[260px] sm:w-[300px] md:w-[400px] flex-none snap-center"
                 layout
               >
-                <Link href={`/product/${product.slug || product._id}`} className="group block relative bg-white border border-border/50 transition-all duration-700 hover:shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] h-full">
+                <Link href={`/product/${getProductSlug(product)}`} className="group block relative bg-white border border-border/50 transition-all duration-700 hover:shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] h-full">
                   <div className="aspect-[3/4] relative overflow-hidden bg-[#f3f3f3]">
                     {product.images?.[0] && (
                       <Image

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Blog, slugifyText } from '@/lib/models';
+import { getBlogSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 import { isValidObjectId } from 'mongoose';
 
@@ -18,6 +19,15 @@ export async function GET(
       blog = await Blog.findById(id);
     } else {
       blog = await Blog.findOne({ slug: id });
+      if (!blog) {
+        const normalizedTarget = slugifyText(decodeURIComponent(id));
+        const allBlogs = await Blog.find({}).lean();
+        blog = allBlogs.find(
+          (b: any) =>
+            getBlogSlug(b) === normalizedTarget ||
+            slugifyText(b.title || '') === normalizedTarget
+        );
+      }
     }
 
     if (!blog) {
@@ -45,14 +55,27 @@ export async function PUT(
     await connectToDatabase();
     const body = await req.json();
 
-    if (typeof body.slug === 'string') {
-      if (body.slug.trim()) {
-        body.slug = slugifyText(body.slug);
-      } else if (body.title) {
-        body.slug = slugifyText(body.title);
+    const existing = isValidObjectId(id)
+      ? await Blog.findById(id).lean()
+      : await Blog.findOne({ slug: id }).lean();
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Blog post not found' }, { status: 404 });
+    }
+
+    if (typeof body.slug === 'string' && body.slug.trim() && !isObjectIdString(body.slug)) {
+      body.slug = slugifyText(body.slug);
+    } else if (!(existing as any).slug || isObjectIdString((existing as any).slug) || body.slug === '') {
+      const candidateTitle = body.title || (existing as any).title || '';
+      if (candidateTitle) {
+        body.slug = slugifyText(candidateTitle);
       } else {
         delete body.slug;
       }
+    }
+
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
     }
 
     let updatedBlog;
@@ -68,7 +91,7 @@ export async function PUT(
 
     revalidatePath('/blog');
     revalidatePath('/sitemap.xml');
-    revalidatePath(`/blog/${updatedBlog.slug || id}`);
+    revalidatePath(`/blog/${getBlogSlug(updatedBlog)}`);
 
     return NextResponse.json(updatedBlog);
   } catch (error) {
@@ -103,7 +126,7 @@ export async function DELETE(
 
     revalidatePath('/blog');
     revalidatePath('/sitemap.xml');
-    revalidatePath(`/blog/${deletedBlog.slug || id}`);
+    revalidatePath(`/blog/${getBlogSlug(deletedBlog)}`);
 
     return NextResponse.json({ message: 'Blog post deleted successfully' });
   } catch (error) {

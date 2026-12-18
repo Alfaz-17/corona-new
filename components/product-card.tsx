@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { getProductSlug } from "@/lib/utils"
 
 interface ProductCardProps {
   product: {
@@ -29,7 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const altText = product.imageAlt?.trim() || `${product.title}${brandName ? ` by ${brandName}` : ''} - ${categoryName} | Marine Spare Parts Supplier | Corona Marine Parts`
 
   return (
-    <Link href={`/product/${product.slug || product._id}`} className="group block h-full bg-white border border-border hover:border-accent transition-all relative">
+    <Link href={`/product/${getProductSlug(product)}`} className="group block h-full bg-white border border-border hover:border-accent transition-all relative">
         <div className="aspect-[4/5] relative overflow-hidden bg-muted">
             <Image 
             src={imgSrc} 

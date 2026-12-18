@@ -9,6 +9,7 @@ import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
 import { motion, AnimatePresence } from "framer-motion"
 import { ProductCard } from "@/components/product-card"
+import { getCategorySlug } from "@/lib/utils"
 
 export default function ProductsContent({
   initialProducts,
@@ -98,12 +99,16 @@ export default function ProductsContent({
       const matchesCategory =
         selectedCategory === "all" ||
         (() => {
-          const categoryObj = categories.find(c => c.slug === selectedCategory || c._id === selectedCategory);
+          const categoryObj = categories.find(
+            c => getCategorySlug(c) === selectedCategory || c.slug === selectedCategory || c._id === selectedCategory
+          );
           const targetId = categoryObj ? categoryObj._id : selectedCategory;
-          
+          const productCatSlug = typeof product.category === 'object' ? getCategorySlug(product.category) : '';
+
           return (
             product.category?._id === targetId ||
             product.category === targetId ||
+            productCatSlug === selectedCategory ||
             product.category?.slug === selectedCategory ||
             product.category?.name?.toLowerCase() === selectedCategory.toLowerCase()
           );
@@ -197,7 +202,7 @@ export default function ProductsContent({
           ).map((cat) => (
             <Link
               key={`link-${cat._id}`}
-              href={`/products/${cat.slug || cat._id}`}
+              href={`/products/${getCategorySlug(cat)}`}
               className="px-3.5 py-1.5 border border-border bg-muted/20 text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
             >
               {cat.name}
@@ -228,17 +233,20 @@ export default function ProductsContent({
             >
               All
             </button>
-            {categories.map((cat) => (
-              <button
-                key={cat._id}
-                onClick={() => handleCategoryChange(cat.slug || cat._id)}
-                className={`px-6 py-2 uppercase text-xs tracking-widest font-bold transition-all border-b-2 ${
-                  (selectedCategory === cat.slug || selectedCategory === cat._id) ? "border-accent text-primary" : "border-transparent text-muted-foreground hover:text-primary"
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const catSlug = getCategorySlug(cat);
+              return (
+                <button
+                  key={cat._id}
+                  onClick={() => handleCategoryChange(catSlug)}
+                  className={`px-6 py-2 uppercase text-xs tracking-widest font-bold transition-all border-b-2 ${
+                    (selectedCategory === catSlug || selectedCategory === cat.slug || selectedCategory === cat._id) ? "border-accent text-primary" : "border-transparent text-muted-foreground hover:text-primary"
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              );
+            })}
           </div>
 
           <button
@@ -336,15 +344,18 @@ export default function ProductsContent({
                  >
                    All Categories
                  </button>
-                 {categories.map((cat) => (
-                    <button 
-                      key={cat._id}
-                      onClick={() => { handleCategoryChange(cat.slug || cat._id); setShowFilters(false); }}
-                      className={`w-full text-left py-3 px-4 uppercase text-xs tracking-widest font-bold ${(selectedCategory === cat.slug || selectedCategory === cat._id) ? "bg-accent text-white" : "hover:bg-muted"}`}
-                    >
-                      {cat.name}
-                    </button>
-                 ))}
+                 {categories.map((cat) => {
+                    const catSlug = getCategorySlug(cat);
+                    return (
+                      <button 
+                        key={cat._id}
+                        onClick={() => { handleCategoryChange(catSlug); setShowFilters(false); }}
+                        className={`w-full text-left py-3 px-4 uppercase text-xs tracking-widest font-bold ${(selectedCategory === catSlug || selectedCategory === cat.slug || selectedCategory === cat._id) ? "bg-accent text-white" : "hover:bg-muted"}`}
+                      >
+                        {cat.name}
+                      </button>
+                    );
+                 })}
               </div>
             </motion.div>
           </>

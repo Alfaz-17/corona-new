@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Plus, Trash2, Edit2, FileText, Search, Calendar, ExternalLink } from 'lucide-react';
 import api from '@/lib/api';
+import { getBlogSlug } from '@/lib/utils';
 
 export default function AdminBlogListPage() {
   const [blogs, setBlogs] = useState<any[]>([]);
@@ -93,7 +94,7 @@ export default function AdminBlogListPage() {
                        {blog.metaTitle && blog.metaDescription && blog.slug ? 'SEO Ready' : 'Missing SEO Meta'}
                      </span>
                      <div className="flex gap-2">
-                        <Link href={`/blog/${blog.slug || blog._id}`} target="_blank" className="p-2 text-muted-foreground hover:text-primary transition-colors" title="View Live Post">
+                        <Link href={`/blog/${getBlogSlug(blog)}`} target="_blank" className="p-2 text-muted-foreground hover:text-primary transition-colors" title="View Live Post">
                            <ExternalLink className="w-4 h-4" />
                         </Link>
                         <Link href={`/admin/blogs/${blog._id}`} className="p-2 text-primary hover:bg-muted transition-colors" title="Edit Post">

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Category, slugifyText } from '@/lib/models';
+import { getCategorySlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 
 export async function PUT(
@@ -17,11 +18,21 @@ export async function PUT(
     const { id } = await params;
     await connectToDatabase();
     const body = await req.json();
+    const existing = await Category.findById(id).lean();
+    if (!existing) {
+      return NextResponse.json({ error: 'Category not found' }, { status: 404 });
+    }
 
-    if (typeof body.slug === 'string' && body.slug.trim()) {
+    if (typeof body.slug === 'string' && body.slug.trim() && !isObjectIdString(body.slug)) {
       body.slug = slugifyText(body.slug);
-    } else if (body.name && !body.slug) {
-      body.slug = slugifyText(body.name);
+    } else if (body.name || !(existing as any).slug) {
+      const candidateName = body.name || (existing as any).name || '';
+      if (candidateName) {
+        body.slug = slugifyText(candidateName);
+      }
+    }
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
     }
 
     const updatedCategory = await Category.findByIdAndUpdate(id, body, { new: true });
@@ -32,7 +43,7 @@ export async function PUT(
     revalidatePath('/');
     revalidatePath('/products');
     revalidatePath('/sitemap.xml');
-    revalidatePath(`/products/${updatedCategory.slug || id}`);
+    revalidatePath(`/products/${getCategorySlug(updatedCategory)}`);
 
     return NextResponse.json(updatedCategory);
   } catch (error) {

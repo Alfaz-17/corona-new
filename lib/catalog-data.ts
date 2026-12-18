@@ -1,7 +1,14 @@
 import connectToDatabase from '@/lib/db';
 import { Blog, Brand, Category, Product } from '@/lib/models';
 import { getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo';
-import { brandToSlug } from '@/lib/utils';
+import {
+  brandToSlug,
+  getBlogSlug,
+  getCategorySlug,
+  getProductSlug,
+  isObjectIdString,
+  slugifyText,
+} from '@/lib/utils';
 
 function serialize<T>(data: T): T {
   return JSON.parse(JSON.stringify(data));
@@ -42,7 +49,12 @@ export async function getCategoryBySlugOrId(slugOrId: string) {
     const matched = allCategories.find((c: any) => {
       const catSlug = c.slug?.toLowerCase().trim() || '';
       const catNameSlug = c.name?.toLowerCase().replace(/\s+/g, '-').trim() || '';
-      if (catSlug === targetSlugLower || catNameSlug === targetSlugLower) {
+      const resolvedCatSlug = getCategorySlug(c);
+      if (
+        catSlug === targetSlugLower ||
+        catNameSlug === targetSlugLower ||
+        resolvedCatSlug === targetSlugLower
+      ) {
         return true;
       }
       if (!targetIsKnownProfile) return false;
@@ -69,7 +81,7 @@ export async function getProducts(options?: {
 
     let cursor = Product.find(query)
       .populate('category', 'name slug')
-      .populate('brand', 'name')
+      .populate('brand', 'name slug')
       .sort({ createdAt: -1 });
 
     if (options?.limit) {
@@ -93,11 +105,24 @@ export async function getFeaturedProductsOrLatest(limit = 8) {
 export async function getProductBySlugOrId(slugOrId: string) {
   try {
     await connectToDatabase();
-    const isObjectId = /^[0-9a-fA-F]{24}$/.test(slugOrId);
-    const product = isObjectId
-      ? await Product.findById(slugOrId).populate('category brand').lean()
-      : await Product.findOne({ slug: slugOrId }).populate('category brand').lean();
-    return product ? serialize(product) : null;
+    const decoded = decodeURIComponent(slugOrId).trim();
+    if (isObjectIdString(decoded)) {
+      const byId = await Product.findById(decoded).populate('category brand').lean();
+      return byId ? serialize(byId) : null;
+    }
+
+    const bySlug = await Product.findOne({ slug: decoded }).populate('category brand').lean();
+    if (bySlug) return serialize(bySlug);
+
+    // Fallback for products not yet migrated with a persisted DB slug
+    const normalizedTarget = slugifyText(decoded);
+    const allProducts = await Product.find({}).populate('category brand').lean();
+    const matched = allProducts.find(
+      (p: any) =>
+        getProductSlug(p) === normalizedTarget ||
+        slugifyText(p.title || '') === normalizedTarget
+    );
+    return matched ? serialize(matched) : null;
   } catch (error) {
     console.error('Error fetching product:', error);
     return null;
@@ -183,11 +208,23 @@ export async function getBlogs() {
 export async function getBlogBySlugOrId(slugOrId: string) {
   try {
     await connectToDatabase();
-    const isObjectId = /^[0-9a-fA-F]{24}$/.test(slugOrId);
-    const blog = isObjectId
-      ? await Blog.findById(slugOrId).lean()
-      : await Blog.findOne({ slug: slugOrId }).lean();
-    return blog ? serialize(blog) : null;
+    const decoded = decodeURIComponent(slugOrId).trim();
+    if (isObjectIdString(decoded)) {
+      const byId = await Blog.findById(decoded).lean();
+      return byId ? serialize(byId) : null;
+    }
+
+    const bySlug = await Blog.findOne({ slug: decoded }).lean();
+    if (bySlug) return serialize(bySlug);
+
+    const normalizedTarget = slugifyText(decoded);
+    const allBlogs = await Blog.find({}).lean();
+    const matched = allBlogs.find(
+      (b: any) =>
+        getBlogSlug(b) === normalizedTarget ||
+        slugifyText(b.title || '') === normalizedTarget
+    );
+    return matched ? serialize(matched) : null;
   } catch (error) {
     console.error('Error fetching blog:', error);
     return null;

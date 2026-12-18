@@ -34,6 +34,15 @@ export const metadata: Metadata = {
     template: '%s | Corona Marine Parts'
   },
   description: 'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Tested, warranty-backed, worldwide shipping. Request a quote.',
+  keywords: [
+    'Corona Marine Parts',
+    'marine automation spare parts',
+    'ship spare parts Alang',
+    'reconditioned marine electronics India',
+    'marine PLC and I/O modules',
+    'obsolete marine automation spares',
+    'ship machinery spares exporter Bhavnagar',
+  ],
   authors: [{ name: 'Corona Marine Parts' }],
   creator: 'Corona Marine Parts',
   publisher: 'Corona Marine Parts',

@@ -6,9 +6,11 @@ import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy Policy for Corona Marine Parts describing how enquiry, order, and contact information is handled.',
+  keywords: ['Corona Marine Parts privacy policy', 'marine spares enquiry privacy'],
   alternates: { canonical: '/privacy-policy' },
   openGraph: {
     title: 'Privacy Policy | Corona Marine Parts',
+    description: 'Privacy Policy for Corona Marine Parts describing how enquiry, order, and contact information is handled.',
     url: `${SITE_URL}/privacy-policy`,
   },
 };

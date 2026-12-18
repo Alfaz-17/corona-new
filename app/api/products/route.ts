@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Brand, Category, Product, slugifyText } from '@/lib/models';
 import { getSession } from '@/lib/auth';
+import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 
 function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -105,10 +106,13 @@ export async function POST(req: Request) {
     await connectToDatabase();
     const body = await req.json();
 
-    if (body.slug) {
+    if (body.slug && !isObjectIdString(body.slug)) {
       body.slug = slugifyText(body.slug);
     } else if (body.title) {
       body.slug = slugifyText(body.title);
+    }
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
     }
 
     const product = await Product.create(body);
@@ -119,7 +123,7 @@ export async function POST(req: Request) {
     revalidatePath('/brands');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${product.slug || product._id}`);
+    revalidatePath(`/product/${getProductSlug(product)}`);
 
     return NextResponse.json(product);
   } catch (error: any) {

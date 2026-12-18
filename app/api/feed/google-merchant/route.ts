@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import connectDB from '@/lib/db'
 import { Product } from '@/lib/models'
 import { SITE_URL } from '@/lib/site-config'
+import { getProductSlug } from '@/lib/utils'
 
 export async function GET() {
   const baseUrl = SITE_URL
@@ -20,7 +21,7 @@ export async function GET() {
 
     for (const product of products) {
       const p = product as any
-      const slug = p.slug || p._id.toString()
+      const slug = getProductSlug(p)
       const brandName = p.brandName || p.brand?.name || 'Corona Marine Parts'
       const categoryName = p.category?.name || 'Marine Equipment'
       const imageUrl = p.image?.startsWith('http') ? p.image : `${baseUrl}${p.image}`

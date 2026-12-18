@@ -5,12 +5,96 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+export function isObjectIdString(value?: string | null): boolean {
+  return Boolean(value && /^[0-9a-fA-F]{24}$/.test(value.trim()));
+}
+
 export function slugifyText(value: string): string {
   return value
     .toLowerCase()
     .trim()
-    .replace(/[^\w ]+/g, '')
-    .replace(/ +/g, '-');
+    .replace(/[^\w\s-]+/g, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function normalizeKeywordsInput(raw?: string | string[] | null): string[] {
+  const items = Array.isArray(raw)
+    ? raw
+    : typeof raw === 'string'
+      ? raw.split(',')
+      : [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const item of items) {
+    const trimmed = typeof item === 'string' ? item.trim() : '';
+    if (!trimmed) continue;
+    const lower = trimmed.toLowerCase();
+    if (!seen.has(lower)) {
+      seen.add(lower);
+      result.push(trimmed);
+    }
+  }
+  return result;
+}
+
+export function getProductSlug(product?: {
+  _id?: any;
+  slug?: string | null;
+  title?: string | null;
+  brandName?: string | null;
+  brand?: { name?: string | null } | null;
+  modelNumber?: string | null;
+} | null): string {
+  if (!product) return '';
+  if (product.slug && product.slug.trim() && !isObjectIdString(product.slug)) {
+    const clean = slugifyText(product.slug);
+    if (clean) return clean;
+  }
+  const title = (product.title || '').trim();
+  const brand = (product.brandName || product.brand?.name || '').trim();
+  const model = (product.modelNumber || '').trim();
+  const parts: string[] = [];
+  if (brand && !title.toLowerCase().includes(brand.toLowerCase())) {
+    parts.push(brand);
+  }
+  if (title) {
+    parts.push(title);
+  }
+  if (model && !title.toLowerCase().includes(model.toLowerCase())) {
+    parts.push(model);
+  }
+  const computed = slugifyText(parts.join(' '));
+  return computed || (product._id ? String(product._id) : '');
+}
+
+export function getCategorySlug(category?: {
+  _id?: any;
+  slug?: string | null;
+  name?: string | null;
+} | null): string {
+  if (!category) return '';
+  if (category.slug && category.slug.trim() && !isObjectIdString(category.slug)) {
+    const clean = slugifyText(category.slug);
+    if (clean) return clean;
+  }
+  const fromName = slugifyText(category.name || '');
+  return fromName || (category._id ? String(category._id) : '');
+}
+
+export function getBlogSlug(blog?: {
+  _id?: any;
+  slug?: string | null;
+  title?: string | null;
+} | null): string {
+  if (!blog) return '';
+  if (blog.slug && blog.slug.trim() && !isObjectIdString(blog.slug)) {
+    const clean = slugifyText(blog.slug);
+    if (clean) return clean;
+  }
+  const fromTitle = slugifyText(blog.title || '');
+  return fromTitle || (blog._id ? String(blog._id) : '');
 }
 
 const BRAND_SLUG_OVERRIDES: Record<string, string> = {

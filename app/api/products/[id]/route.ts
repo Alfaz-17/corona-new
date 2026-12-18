@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
 import { Product, slugifyText } from '@/lib/models';
 import { getSession } from '@/lib/auth';
+import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { revalidatePath } from 'next/cache';
 import { isValidObjectId } from 'mongoose';
 
@@ -18,6 +19,15 @@ export async function GET(
       product = await Product.findById(id).populate('category brand');
     } else {
       product = await Product.findOne({ slug: id }).populate('category brand');
+      if (!product) {
+        const normalizedTarget = slugifyText(decodeURIComponent(id));
+        const allProducts = await Product.find({}).populate('category brand').lean();
+        product = allProducts.find(
+          (p: any) =>
+            getProductSlug(p) === normalizedTarget ||
+            slugifyText(p.title || '') === normalizedTarget
+        );
+      }
     }
 
     if (!product) {
@@ -59,7 +69,7 @@ export async function DELETE(
     revalidatePath('/products');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${deletedProduct.slug || id}`);
+    revalidatePath(`/product/${getProductSlug(deletedProduct)}`);
 
     return NextResponse.json({ message: 'Product deleted successfully' });
   } catch (error) {
@@ -82,14 +92,34 @@ export async function PUT(
     await connectToDatabase();
     const body = await req.json();
 
-    if (typeof body.slug === 'string') {
-      if (body.slug.trim()) {
-        body.slug = slugifyText(body.slug);
-      } else if (body.title) {
-        body.slug = slugifyText(body.title);
+    const existing = isValidObjectId(id)
+      ? await Product.findById(id).lean()
+      : await Product.findOne({ slug: id }).lean();
+
+    if (!existing) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    if (typeof body.slug === 'string' && body.slug.trim() && !isObjectIdString(body.slug)) {
+      body.slug = slugifyText(body.slug);
+    } else if (!(existing as any).slug || isObjectIdString((existing as any).slug)) {
+      const candidateTitle = body.title || (existing as any).title || '';
+      if (candidateTitle) {
+        body.slug = slugifyText(candidateTitle);
       } else {
         delete body.slug;
       }
+    } else if (body.slug === '') {
+      const candidateTitle = body.title || (existing as any).title || '';
+      if (candidateTitle) {
+        body.slug = slugifyText(candidateTitle);
+      } else {
+        delete body.slug;
+      }
+    }
+
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
     }
 
     let updatedProduct;
@@ -108,7 +138,7 @@ export async function PUT(
     revalidatePath('/brands');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${updatedProduct.slug || id}`);
+    revalidatePath(`/product/${getProductSlug(updatedProduct)}`);
 
     return NextResponse.json(updatedProduct);
   } catch (error) {

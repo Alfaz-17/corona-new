@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2, Award, Upload, X } from 'lucide-react';
 import api from '@/lib/api';
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
+import { brandToSlug, normalizeKeywordsInput } from '@/lib/utils';
 import useSWR from 'swr';
 
 const fetcher = (url: string) => api.get(url).then(res => res.data);
@@ -11,7 +12,16 @@ const fetcher = (url: string) => api.get(url).then(res => res.data);
 export default function AdminBrandPage() {
   const { data: brands = [], error, mutate } = useSWR('/brands', fetcher);
   
-  const [newBrand, setNewBrand] = useState({ name: '', logo: '', description: '' });
+  const [newBrand, setNewBrand] = useState({
+    name: '',
+    slug: '',
+    logo: '',
+    description: '',
+    metaTitle: '',
+    metaDescription: '',
+    primaryKeyword: '',
+    keywordsText: '',
+  });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState('');
@@ -32,14 +42,32 @@ export default function AdminBrandPage() {
 
   const handleEdit = (brand: any) => {
     setEditingId(brand._id);
-    setNewBrand({ name: brand.name, logo: brand.logo, description: brand.description || '' });
+    setNewBrand({
+      name: brand.name,
+      slug: brand.slug || brandToSlug(brand.name || ''),
+      logo: brand.logo,
+      description: brand.description || '',
+      metaTitle: brand.metaTitle || '',
+      metaDescription: brand.metaDescription || '',
+      primaryKeyword: brand.primaryKeyword || '',
+      keywordsText: Array.isArray(brand.keywords) ? brand.keywords.join(', ') : '',
+    });
     setLogoPreview(brand.logo);
     setLogoFile(null);
   };
 
   const handleCancelEdit = () => {
     setEditingId(null);
-    setNewBrand({ name: '', logo: '', description: '' });
+    setNewBrand({
+      name: '',
+      slug: '',
+      logo: '',
+      description: '',
+      metaTitle: '',
+      metaDescription: '',
+      primaryKeyword: '',
+      keywordsText: '',
+    });
     setLogoPreview('');
     setLogoFile(null);
   };
@@ -54,27 +82,39 @@ export default function AdminBrandPage() {
       if (logoFile) {
         logoUrl = await uploadToCloudinary(logoFile, "brands");
       }
+
+      const payload = {
+        name: newBrand.name,
+        slug: newBrand.slug.trim() ? brandToSlug(newBrand.slug) : brandToSlug(newBrand.name),
+        logo: logoUrl,
+        description: newBrand.description,
+        metaTitle: newBrand.metaTitle.trim() || undefined,
+        metaDescription: newBrand.metaDescription.trim() || undefined,
+        primaryKeyword: newBrand.primaryKeyword.trim() || undefined,
+        keywords: normalizeKeywordsInput(newBrand.keywordsText),
+      };
       
       if (editingId) {
-        await api.put(`/brands/${editingId}`, { 
-          name: newBrand.name, 
-          logo: logoUrl,
-          description: newBrand.description
-        });
+        await api.put(`/brands/${editingId}`, payload);
         mutate();
         setEditingId(null);
         setMessage({ type: 'success', text: 'Brand updated.' });
       } else {
-        await api.post('/brands', { 
-          name: newBrand.name, 
-          logo: logoUrl,
-          description: newBrand.description
-        });
+        await api.post('/brands', payload);
         mutate();
         setMessage({ type: 'success', text: 'Brand added successfully.' });
       }
       
-      setNewBrand({ name: '', logo: '', description: '' });
+      setNewBrand({
+        name: '',
+        slug: '',
+        logo: '',
+        description: '',
+        metaTitle: '',
+        metaDescription: '',
+        primaryKeyword: '',
+        keywordsText: '',
+      });
       setLogoFile(null);
       setLogoPreview('');
     } catch (error) {
@@ -152,6 +192,59 @@ export default function AdminBrandPage() {
                 className="w-full px-6 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs min-h-[70px]"
                 value={newBrand.description}
                 onChange={(e) => setNewBrand({ ...newBrand, description: e.target.value })}
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
+                <input
+                  type="text"
+                  placeholder="auto-from-brand-name"
+                  className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs font-mono"
+                  value={newBrand.slug}
+                  onChange={(e) => setNewBrand({ ...newBrand, slug: e.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Meta Title</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Kongsberg Marine Spare Parts | Corona Marine Parts"
+                  className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+                  value={newBrand.metaTitle}
+                  onChange={(e) => setNewBrand({ ...newBrand, metaTitle: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Primary Keyword</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Kongsberg marine automation spares"
+                  className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+                  value={newBrand.primaryKeyword}
+                  onChange={(e) => setNewBrand({ ...newBrand, primaryKeyword: e.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Keywords (comma-separated)</label>
+                <input
+                  type="text"
+                  placeholder="Kongsberg I/O module, Kongsberg K-Chief spares, Alang"
+                  className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+                  value={newBrand.keywordsText}
+                  onChange={(e) => setNewBrand({ ...newBrand, keywordsText: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Meta Description</label>
+              <textarea
+                placeholder="140-160 character SEO summary for search results"
+                className="w-full px-6 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs min-h-[60px]"
+                value={newBrand.metaDescription}
+                onChange={(e) => setNewBrand({ ...newBrand, metaDescription: e.target.value })}
               />
             </div>
             <button type="submit" disabled={isUploading} className="w-full py-4 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors shadow-xl">

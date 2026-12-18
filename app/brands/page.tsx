@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   },
   description:
     'Find marine spares by brand: Kongsberg, Siemens, ABB, Woodward, Alfa Laval and more. Send your part number for availability.',
+  keywords: [
+    'marine spare parts by brand',
+    'Kongsberg marine automation spares',
+    'ABB marine automation parts',
+    'Siemens ship PLC spares',
+    'Woodward marine governor spares',
+    'Alfa Laval purifier spares',
+    'Furuno JRC marine radar parts',
+  ],
   alternates: {
     canonical: '/brands',
   },
@@ -20,6 +29,12 @@ export const metadata: Metadata = {
       'Find marine automation and ship spares by manufacturer: Kongsberg, Siemens, ABB, Woodward, Alfa Laval, Furuno and more.',
     url: `${SITE_URL}/brands`,
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Marine Spare Parts by Brand | Corona Marine Parts',
+    description:
+      'Find marine automation and ship spares by manufacturer: Kongsberg, Siemens, ABB, Woodward, Alfa Laval, Furuno and more.',
   },
   robots: {
     index: true,

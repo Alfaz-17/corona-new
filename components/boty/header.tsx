@@ -7,6 +7,7 @@ import { Menu, X, Search, ChevronDown, ArrowRight, Instagram, Linkedin, Phone } 
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
 import { Logo } from "@/components/common/logo"
+import { getCategorySlug } from "@/lib/utils"
 
 export function Header() {
   const pathname = usePathname()
@@ -68,7 +69,7 @@ export function Header() {
       href: "/products",
       dropdown: categories.map(cat => ({ 
         name: cat.name, 
-        href: `/products/${cat.slug || cat._id}`,
+        href: `/products/${getCategorySlug(cat)}`,
         description: cat.description || "Essential marine inventory."
       }))
     },

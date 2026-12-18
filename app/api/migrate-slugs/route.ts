@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
-import { Blog, Category, Product, slugifyText } from '@/lib/models';
+import { Blog, Brand, Category, Product, slugifyText } from '@/lib/models';
+import { brandToSlug } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 
 async function runSlugMigration() {
@@ -49,16 +50,29 @@ async function runSlugMigration() {
     }
   }
 
+  const brands = await Brand.find({});
+  let brandCount = 0;
+  for (const brand of brands) {
+    const cleanBrandSlug = brandToSlug(brand.name || '');
+    if (cleanBrandSlug && brand.slug !== cleanBrandSlug) {
+      brand.slug = cleanBrandSlug;
+      await brand.save();
+      brandCount++;
+    }
+  }
+
   revalidatePath('/');
   revalidatePath('/products');
+  revalidatePath('/brands');
   revalidatePath('/blog');
   revalidatePath('/sitemap.xml');
   revalidatePath('/image-sitemap.xml');
 
   return {
-    message: `Migrated ${productCount} products, ${categoryCount} categories, and ${blogCount} blogs.`,
+    message: `Migrated ${productCount} products, ${categoryCount} categories, ${brandCount} brands, and ${blogCount} blogs.`,
     productCount,
     categoryCount,
+    brandCount,
     blogCount,
   };
 }

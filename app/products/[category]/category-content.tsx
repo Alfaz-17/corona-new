@@ -14,6 +14,7 @@ import { FaqSection } from "@/components/boty/faq-section"
 import { CategorySeoProfile, getCategorySeoProfile } from "@/lib/category-seo"
 import { FaqEntry, getCategoryFaqs } from "@/lib/seo-faqs"
 import { trackConversion } from "@/lib/analytics"
+import { getCategorySlug } from "@/lib/utils"
 
 export default function CategoryContent({
   initialProducts,
@@ -50,7 +51,7 @@ export default function CategoryContent({
         setAllCategories(categoriesRes.data)
         
         const currentCategory = categoriesRes.data.find((c: any) => 
-          c.slug === categorySlug || c._id === categorySlug
+          c.slug === categorySlug || getCategorySlug(c) === categorySlug || c._id === categorySlug
         )
         setCategoryInfo(currentCategory)
         
@@ -314,11 +315,11 @@ export default function CategoryContent({
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {allCategories
-                .filter(c => (c.slug || c._id) !== categorySlug)
+                .filter(c => getCategorySlug(c) !== categorySlug && c._id !== categoryInfo?._id)
                 .map((cat) => (
                   <Link 
                     key={cat._id} 
-                    href={`/products/${cat.slug || cat._id}`}
+                    href={`/products/${getCategorySlug(cat)}`}
                     className="flex items-center justify-between p-4 bg-muted/20 border border-border hover:border-accent hover:bg-accent/5 transition-all group"
                   >
                     <span className="text-xs font-bold uppercase tracking-widest text-primary group-hover:text-accent transition-colors">

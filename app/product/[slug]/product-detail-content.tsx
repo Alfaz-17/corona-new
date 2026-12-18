@@ -13,7 +13,7 @@ import { FaqSection } from "@/components/boty/faq-section"
 import { getProductFaqs } from "@/lib/seo-faqs"
 import { SITE_URL } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
-import { brandToSlug, formatBrandDisplayName } from "@/lib/utils"
+import { brandToSlug, formatBrandDisplayName, getCategorySlug, getProductSlug } from "@/lib/utils"
 
 export default function ProductDetailContent({
   slug,
@@ -123,9 +123,9 @@ export default function ProductDetailContent({
             { label: 'Inventory', href: '/products' },
             ...(product.category ? [{
               label: product.category.name,
-              href: `/products/${product.category.slug || product.category._id}`
+              href: `/products/${getCategorySlug(product.category)}`
             }] : []),
-            { label: product.title, href: `/product/${product.slug || slug}` }
+            { label: product.title, href: `/product/${getProductSlug(product) || slug}` }
           ]} 
         />
 
@@ -261,7 +261,7 @@ export default function ProductDetailContent({
               {/* Tags for Internal Linking */}
               <div className="flex flex-wrap gap-2 mb-8">
                 {product.category && (
-                  <Link href={`/products/${product.category.slug || product.category._id}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
+                  <Link href={`/products/${getCategorySlug(product.category)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
                     {product.category.name || 'Marine Parts'}
                   </Link>
                 )}
@@ -482,7 +482,7 @@ export default function ProductDetailContent({
             <h2 className="text-2xl font-bold text-primary mb-12 uppercase tracking-widest border-b border-border pb-6">Compatible Components</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map((rel) => (
-                <Link key={rel._id} href={`/product/${rel.slug || rel._id}`} className="group relative overflow-hidden bg-white border border-border">
+                <Link key={rel._id} href={`/product/${getProductSlug(rel)}`} className="group relative overflow-hidden bg-white border border-border">
                    <div className="aspect-[4/3] relative">
                       <Image src={rel.image} alt={`${rel.title} - ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts | Corona Marine`} title={rel.title} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                    </div>

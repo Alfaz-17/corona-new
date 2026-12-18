@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Blog, slugifyText } from '@/lib/models';
+import { getBlogSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 
 export async function GET() {
@@ -24,16 +25,19 @@ export async function POST(req: Request) {
 
     await connectToDatabase();
     const body = await req.json();
-    if (body.slug) {
+    if (body.slug && !isObjectIdString(body.slug)) {
       body.slug = slugifyText(body.slug);
     } else if (body.title) {
       body.slug = slugifyText(body.title);
+    }
+    if (body.keywords !== undefined) {
+      body.keywords = normalizeKeywordsInput(body.keywords);
     }
     const blog = await Blog.create(body);
 
     revalidatePath('/blog');
     revalidatePath('/sitemap.xml');
-    revalidatePath(`/blog/${blog.slug || blog._id}`);
+    revalidatePath(`/blog/${getBlogSlug(blog)}`);
 
     return NextResponse.json(blog);
   } catch (error) {

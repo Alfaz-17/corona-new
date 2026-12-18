@@ -21,6 +21,7 @@ import api from '@/lib/api';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { ProductSeoFields, ProductFormSeoState } from '@/components/admin/product-seo-fields';
 import { SITE_URL } from '@/lib/site-config';
+import { getProductSlug } from '@/lib/utils';
 
 const fetcher = (url: string) => api.get(url).then((res) => res.data);
 
@@ -109,8 +110,9 @@ export default function AdminSeoCenterPage() {
 
     const rows = evaluatedProducts.map(({ product, report }) => {
       const wordCount = (product.description || '').trim().split(/\s+/).filter(Boolean).length;
+      const productSlug = getProductSlug(product);
       return [
-        `${SITE_URL}/product/${product.slug || product._id}`,
+        `${SITE_URL}/product/${productSlug}`,
         product.title,
         product.brandName || product.brand?.name || '',
         product.modelNumber || '',
@@ -390,7 +392,8 @@ export default function AdminSeoCenterPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {filteredProducts.map(({ product, report }) => {
-                const liveUrl = `${SITE_URL}/product/${product.slug || product._id}`;
+                const productSlug = getProductSlug(product);
+                const liveUrl = `${SITE_URL}/product/${productSlug}`;
                 const richTestUrl = `https://search.google.com/test/rich-results?url=${encodeURIComponent(liveUrl)}`;
 
                 return (
@@ -405,7 +408,7 @@ export default function AdminSeoCenterPage() {
                         <div>
                           <p className="text-xs font-bold text-primary uppercase line-clamp-1">{product.title}</p>
                           <p className="text-[10px] text-muted-foreground font-mono">
-                            /product/{product.slug || product._id}
+                            /product/{productSlug}
                           </p>
                         </div>
                       </div>
@@ -465,7 +468,7 @@ export default function AdminSeoCenterPage() {
                           <Edit className="w-4 h-4" />
                         </Link>
                         <Link
-                          href={`/product/${product.slug || product._id}`}
+                          href={`/product/${productSlug}`}
                           target="_blank"
                           className="p-1.5 text-muted-foreground hover:text-primary"
                           title="Open Live Product Page"

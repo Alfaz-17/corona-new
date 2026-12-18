@@ -4,6 +4,7 @@ import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
 import { getProductBySlugOrId, getProducts } from '@/lib/catalog-data'
 import { SITE_URL } from '@/lib/site-config'
+import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
 
@@ -22,10 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       return {
         title: `${readableTitle} | Marine Spare Parts`,
         description: `${readableTitle} marine spare parts from Alang, India with worldwide shipping. Contact Corona Marine Parts to request availability and a quote.`,
+        keywords: [readableTitle, 'marine spare parts', 'ship automation spares', 'Alang India', 'Corona Marine Parts'],
       }
     }
 
-    const canonicalSlug = product.slug || slug
+    const canonicalSlug = getProductSlug(product)
     const brandName = product.brandName || (product.brand?.name) || ''
     const categoryName = product.category?.name || 'Marine Equipment'
     const conditionLabel =
@@ -49,6 +51,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           : product.description)
       : `${product.title}${brandName ? ` by ${brandName}` : ''}, ${conditionLabel.toLowerCase()}. Inspected before dispatch with worldwide shipping from Alang, India. Request a quote.`)
 
+    const keywords = normalizeKeywordsInput([
+      product.primaryKeyword || '',
+      ...(Array.isArray(product.keywords) ? product.keywords : []),
+      product.title || '',
+      brandName && product.modelNumber ? `${brandName} ${product.modelNumber}` : '',
+      brandName && product.sku ? `${brandName} ${product.sku}` : '',
+      brandName ? `${brandName} marine spare parts` : '',
+      categoryName ? `${categoryName} spare parts` : '',
+      `${product.title} ${conditionLabel.toLowerCase()}`,
+      'Alang marine spare parts',
+      'Corona Marine Parts',
+    ])
+
     const ogImage = product.image
       ? (product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`)
       : `${SITE_URL}/hero-desktop.png`
@@ -56,6 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
+      keywords,
       alternates: {
         canonical: `${SITE_URL}/product/${canonicalSlug}`,
       },
@@ -101,9 +117,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export async function generateStaticParams() {
   try {
     const products = await getProducts()
-    return products.map((product: any) => ({
-      slug: (product.slug || product._id.toString()) as string,
-    }))
+    return products
+      .map((product: any) => getProductSlug(product))
+      .filter((s: string) => Boolean(s) && !isObjectIdString(s))
+      .map((slug: string) => ({ slug }))
   } catch (error) {
     return []
   }
@@ -111,10 +128,12 @@ export async function generateStaticParams() {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const product = await getProductBySlugOrId(slug);
+  const decodedSlug = decodeURIComponent(slug);
+  const product = await getProductBySlugOrId(decodedSlug);
+  const canonicalSlug = product ? getProductSlug(product) : decodedSlug;
 
-  if (product && product.slug && slug === product._id?.toString() && slug !== product.slug) {
-    permanentRedirect(`/product/${product.slug}`);
+  if (product && canonicalSlug && canonicalSlug !== decodedSlug && (isObjectIdString(decodedSlug) || decodedSlug === product._id?.toString())) {
+    permanentRedirect(`/product/${canonicalSlug}`);
   }
 
   let relatedProducts: any[] = [];
@@ -122,8 +141,6 @@ export default async function ProductDetailPage({ params }: Props) {
     const sameCategory = await getProducts({ categoryId: product.category._id, limit: 8 });
     relatedProducts = sameCategory.filter((p: any) => p._id !== product._id).slice(0, 4);
   }
-
-  const canonicalSlug = product?.slug || slug;
 
   return (
     <>

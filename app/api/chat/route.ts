@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { GoogleGenAI, Type } from "@google/genai";
 import connectDB from "@/lib/db";
 import { Product, Settings, ChatRateLimit } from "@/lib/models";
+import { getProductSlug } from "@/lib/utils";
 
 const apiKey = process.env.GEMINI_API_KEY || "";
 const ai = new GoogleGenAI({ apiKey });
@@ -171,11 +172,11 @@ export async function POST(req: Request) {
               { description: { $regex: regex } },
               { keywords: { $in: [regex] } }
             ]
-          }).select('title slug price availability brandName').limit(5).lean();
+          }).select('title slug price availability brandName modelNumber').limit(5).lean();
           
           dbResults = products.map(p => ({
             title: p.title,
-            slug: p.slug,
+            slug: getProductSlug(p as any),
             price: p.price,
             availability: p.availability,
             brand: p.brandName || "Unknown"

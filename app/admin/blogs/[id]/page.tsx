@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Save, Upload, X, ChevronLeft, FileText } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import api from '@/lib/api';
+import { normalizeKeywordsInput, slugifyText } from '@/lib/utils';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { MarineLoader } from '@/components/common/marine-loader';
@@ -19,6 +20,8 @@ export default function AdminBlogEditPage() {
     slug: '',
     metaTitle: '',
     metaDescription: '',
+    primaryKeyword: '',
+    keywordsText: '',
     excerpt: '',
     content: ''
   });
@@ -40,6 +43,8 @@ export default function AdminBlogEditPage() {
           slug: data.slug || '',
           metaTitle: data.metaTitle || '',
           metaDescription: data.metaDescription || '',
+          primaryKeyword: data.primaryKeyword || '',
+          keywordsText: Array.isArray(data.keywords) ? data.keywords.join(', ') : '',
           excerpt: data.excerpt || '',
           content: data.content || ''
         });
@@ -81,7 +86,14 @@ export default function AdminBlogEditPage() {
       }
 
       await api.put(`/blogs/${id}`, {
-        ...formData,
+        title: formData.title,
+        slug: formData.slug.trim() ? slugifyText(formData.slug) : slugifyText(formData.title),
+        metaTitle: formData.metaTitle,
+        metaDescription: formData.metaDescription,
+        primaryKeyword: formData.primaryKeyword,
+        keywords: normalizeKeywordsInput(formData.keywordsText),
+        excerpt: formData.excerpt,
+        content: formData.content,
         image: imageUrl
       });
 
@@ -142,7 +154,7 @@ export default function AdminBlogEditPage() {
                      />
                   </div>
                   <div className="pt-4 border-t border-border space-y-4">
-                    <h3 className="text-xs font-bold text-primary uppercase tracking-widest">SEO & Meta (Optional)</h3>
+                    <h3 className="text-xs font-bold text-primary uppercase tracking-widest">SEO, Slug &amp; Meta Tags</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
@@ -155,7 +167,9 @@ export default function AdminBlogEditPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-primary uppercase tracking-widest">SEO Title</label>
+                        <label className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                          SEO Title ({formData.metaTitle.length}/60 chars)
+                        </label>
                         <input
                           name="metaTitle"
                           placeholder="Custom title for Google"
@@ -165,8 +179,32 @@ export default function AdminBlogEditPage() {
                         />
                       </div>
                     </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Primary Keyword</label>
+                        <input
+                          name="primaryKeyword"
+                          placeholder="e.g. marine I/O module testing"
+                          className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+                          value={formData.primaryKeyword}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Keywords (comma-separated)</label>
+                        <input
+                          name="keywordsText"
+                          placeholder="Kongsberg I/O module, marine electronics Alang"
+                          className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+                          value={formData.keywordsText}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Meta Description</label>
+                      <label className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                        Meta Description ({formData.metaDescription.length}/160 chars)
+                      </label>
                       <textarea
                         name="metaDescription"
                         placeholder="140-160 character summary for search results"
