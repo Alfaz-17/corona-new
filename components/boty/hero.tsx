@@ -59,13 +59,7 @@ export function Hero() {
               transition={{ delay: 0.2 }}
               className="text-[11px] sm:text-sm md:text-[11px] lg:text-sm xl:text-base text-slate-600 mb-2.5 sm:mb-4 lg:mb-6 max-w-md font-sans leading-snug lg:leading-relaxed"
             >
-              Genuine marine automation, bridge consoles &amp; ship machinery.{" "}
-              <a
-                href="tel:+919376502550"
-                className="text-primary font-bold hover:text-[#B88B32] transition-colors inline-block mt-0.5 sm:mt-1 whitespace-nowrap"
-              >
-                Call: +91 93765 02550
-              </a>
+              Genuine marine automation, bridge consoles &amp; ship machinery.
             </motion.p>
 
             <motion.div
