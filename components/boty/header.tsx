@@ -83,10 +83,10 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav 
-        className={`max-w-full mx-auto px-6 lg:px-12 marine-transition border-b ${
+        className={`max-w-full mx-auto px-6 lg:px-12 marine-transition border-b bg-primary/95 backdrop-blur-2xl border-white/10 py-5 ${
           (isScrolled || !isHome)
-            ? "bg-primary/95 backdrop-blur-2xl border-white/10 py-5 shadow-[0_4px_30px_rgba(0,0,0,0.3)]" 
-            : "bg-transparent border-transparent py-10"
+            ? "shadow-[0_4px_30px_rgba(0,0,0,0.3)]" 
+            : "shadow-[0_4px_20px_rgba(0,0,0,0.18)]"
         }`}
       >
         <div className="flex items-center justify-between h-[50px] relative">
