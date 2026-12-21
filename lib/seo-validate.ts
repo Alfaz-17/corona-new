@@ -18,9 +18,54 @@ export interface ProductSeoSuggestionDraft {
   description?: string;
 }
 
+export function isLegacyBloatedDescription(text?: string | null): boolean {
+  const raw = String(text || '').trim();
+  if (!raw) return false;
+  const wordCount = raw.split(/\s+/).filter(Boolean).length;
+  if (wordCount > 180) return true;
+  return /this listing presents|indispensable component|meticulously refurbished|circular economy|empowers engineers|embodies both sustainability|stringent quality checks|economically sensible|challenging operational settings|continuously monitoring/i.test(
+    raw
+  );
+}
+
+export function buildConciseProductDescription(input: {
+  title: string;
+  brandName?: string;
+  modelNumber?: string;
+  sku?: string;
+  categoryName?: string;
+  compatibleWith?: string;
+  condition?: string;
+}): string {
+  const title = (input.title || '').trim() || 'Marine spare component';
+  const brand = (input.brandName || '').trim();
+  const partCodes = [input.modelNumber, input.sku]
+    .map((v) => String(v || '').trim())
+    .filter(Boolean);
+  const codeText = partCodes.length > 0 ? ` (${Array.from(new Set(partCodes)).join(' / ')})` : '';
+  const conditionText =
+    input.condition === 'new'
+      ? 'new'
+      : input.condition === 'used'
+        ? 'used'
+        : 'reconditioned';
+  const categoryPart = input.categoryName
+    ? ` for ${input.categoryName.toLowerCase()} applications`
+    : ' for marine vessel systems';
+  const compatPart = input.compatibleWith
+    ? ` Compatible systems: ${input.compatibleWith.trim().replace(/\.$/, '')}.`
+    : '';
+  const brandPrefix = brand && !title.toLowerCase().includes(brand.toLowerCase()) ? `${brand} ` : '';
+
+  return `The ${brandPrefix}${title}${codeText} is supplied in ${conditionText} condition${categoryPart}. Corona Marine Parts sources stock from Alang, India, inspects the nameplate and terminals before dispatch, and confirms unit condition and written warranty terms on your quote.${compatPart}`.replace(/\s+/g, ' ').trim();
+}
+
 function stripUnverifiedClaims(text: string, condition?: string): string {
   const isNew = condition === 'new';
-  let out = String(text || '').replace(/\s+/g, ' ').trim();
+  let out = String(text || '')
+    .replace(/\bthis listing presents (a |an )?(high-quality )?/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!isNew) {
     out = out
       .replace(/\b100%\s+genuine\b/gi, 'inspected marine')
@@ -117,10 +162,29 @@ export function repairProductSeoSuggestion(
     imageAlt = imageAlt.slice(0, 125).trim();
   }
 
-  // 7. Description
-  const description = raw.description
+  // 7. Description: keep concise B2B technical copy (~50-110 words max)
+  let description = raw.description
     ? stripUnverifiedClaims(raw.description, input.condition)
     : '';
+  if (description) {
+    const words = description.split(/\s+/).filter(Boolean);
+    if (words.length > 115 || isLegacyBloatedDescription(description)) {
+      const sentences = description.split(/(?<=[.!?])\s+/).filter(Boolean);
+      const compact: string[] = [];
+      let totalWords = 0;
+      for (const sentence of sentences) {
+        const w = sentence.split(/\s+/).filter(Boolean).length;
+        if (compact.length > 0 && totalWords + w > 95) break;
+        compact.push(sentence);
+        totalWords += w;
+        if (compact.length >= 3) break;
+      }
+      description = compact.join(' ').trim();
+      if (!description || isLegacyBloatedDescription(description)) {
+        description = buildConciseProductDescription(input);
+      }
+    }
+  }
 
   return {
     primaryKeyword,

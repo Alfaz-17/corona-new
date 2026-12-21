@@ -1,3 +1,5 @@
+import { isLegacyBloatedDescription } from '@/lib/seo-validate';
+
 export interface SeoCheckItem {
   id: string;
   label: string;
@@ -86,9 +88,12 @@ export function evaluateProductSeo(product: ProductSeoInput): ProductSeoReport {
     },
     {
       id: 'description',
-      label: 'Unique Description (150+ words)',
-      passed: wordCount >= 150 && title.length > 0,
-      hint: `Currently ${wordCount} words; aim for 150-300+ original words.`,
+      label: 'Concise Description (30-180 words)',
+      passed: wordCount >= 30 && wordCount <= 180 && !isLegacyBloatedDescription(description) && title.length > 0,
+      hint:
+        wordCount > 180 || isLegacyBloatedDescription(description)
+          ? `Currently ${wordCount} words with padded AI copy; aim for concise 35-120 factual words.`
+          : `Currently ${wordCount} words; aim for 35-120 concise factual words.`,
     },
     {
       id: 'specs',

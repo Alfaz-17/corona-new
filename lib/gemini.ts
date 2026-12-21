@@ -47,7 +47,7 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
     5. metaTitle: Concise 50-60 character SEO title with brand/model and primary keyword.
     6. metaDescription: Natural 140-160 character summary encouraging buyer enquiries.
     7. imageAlt: Descriptive accessibility & image-SEO alt text (under 125 chars) describing what is shown.
-    8. description: Original, useful technical description (minimum 250-300 words) covering overview, marine applications, inspection/testing, and compatibility notes.
+    8. description: Concise, plain B2B technical description (50-90 words total, 2-3 short sentences) covering what the unit does, marine applications, and nameplate/condition verification before dispatch. NEVER use generic filler like "This listing presents", "meticulously refurbished", "circular economy", or "empowers engineers".
     9. brand: Manufacturer name if identifiable, otherwise "".
     10. modelNumber: Model/type visible on nameplate, otherwise "".
     11. sku: Part number visible on nameplate, otherwise "".
@@ -147,7 +147,7 @@ export async function generateProductSeoSuggestions(input: ProductSeoSuggestionI
     4. metaTitle: 45-60 characters, readable, natural, includes Brand/Model/Part Number + product type (do NOT repeat "Corona Marine Parts" if long, or keep short "| Corona Marine").
     5. metaDescription: 135-160 characters, clear buyer summary from Alang, India + condition confirmed on quote + request quote CTA.
     6. imageAlt: Descriptive image alt text (40-120 chars), no keyword stuffing.
-    7. description: If current description is under 150 words, write a concise, practical 150-250 word B2B technical product description stating what the unit does, compatibility notes, and that condition & warranty terms are confirmed on the quote (never invent unverified specs/prices); if current description is already 150+ words, return "".
+    7. description: If current description is under 30 words or looks like generic padded AI boilerplate ("This listing presents", "meticulously refurbished", etc.), write a concise 50-90 word (2-3 short sentences) B2B technical product description stating what the unit does, compatibility notes, and that condition & warranty terms are confirmed on the quote (never invent unverified specs/prices or hype fluff); if current description is already concise factual copy (30-140 words without fluff), return "".
 
     Return valid JSON:
     {

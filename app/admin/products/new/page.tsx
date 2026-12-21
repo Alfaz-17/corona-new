@@ -653,7 +653,7 @@ export default function AdminProductFormPage() {
             <h2 className="text-sm font-bold uppercase tracking-widest text-primary border-b border-border pb-4 mb-6">Description *</h2>
             <textarea
               name="description"
-              placeholder="Enter comprehensive, original product description (150-300+ words recommended)"
+              placeholder="Concise factual technical description (50-100 words: what it does, vessel system, part/model confirmation, condition note)"
               className="w-full px-4 py-4 bg-muted/20 border border-border focus:border-accent outline-none text-xs flex-grow min-h-[300px]"
               value={formData.description}
               onChange={handleChange}

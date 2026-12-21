@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, AlertCircle, Plus, Trash2, Sparkles, Search, Loader2 } from 'lucide-react';
 import { evaluateProductSeo } from '@/lib/seo-score';
+import { isLegacyBloatedDescription } from '@/lib/seo-validate';
 import { slugifyText } from '@/lib/utils';
 import { SITE_URL } from '@/lib/site-config';
 
@@ -77,7 +78,10 @@ export function ProductSeoFields({
         metaTitle: data.metaTitle || formData.metaTitle,
         metaDescription: data.metaDescription || formData.metaDescription,
         imageAlt: data.imageAlt || formData.imageAlt,
-        ...(currentWordCount < 150 && data.description ? { description: data.description } : {}),
+        ...(data.description &&
+        (currentWordCount < 30 || isLegacyBloatedDescription(formData.description))
+          ? { description: data.description }
+          : {}),
       });
     } catch (err: any) {
       setAiError(err.message || 'Could not generate SEO suggestions.');

@@ -4,6 +4,7 @@ import connectToDatabase from '@/lib/db';
 import { Product } from '@/lib/models';
 import { getSession } from '@/lib/auth';
 import { findCatalogEntryForProduct } from '@/lib/product-seo-catalog-73';
+import { buildConciseProductDescription, isLegacyBloatedDescription } from '@/lib/seo-validate';
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput, slugifyText } from '@/lib/utils';
 
 interface DuplicateBucketDef {
@@ -70,7 +71,9 @@ export async function POST(req: NextRequest) {
     const matches: any[] = [];
     const unmatched: any[] = [];
     let typoSlugCount = 0;
+    let bloatedDescCount = 0;
     let updatedCount = 0;
+    let descriptionsUpdatedCount = 0;
     let slugsFixedCount = 0;
     const revalidatedPaths = new Set<string>();
 
@@ -82,6 +85,7 @@ export async function POST(req: NextRequest) {
         currentSlug.toLowerCase().includes('alaram');
 
       if (hasSlugIssue) typoSlugCount++;
+      if (isLegacyBloatedDescription(product.description)) bloatedDescCount++;
 
       const entry = findCatalogEntryForProduct({
         title: product.title,
@@ -119,8 +123,11 @@ export async function POST(req: NextRequest) {
           product.metaDescription = entry.metaDescription;
 
           const currentWordCount = (product.description || '').trim().split(/\s+/).filter(Boolean).length;
-          if (overwriteDescriptions || currentWordCount < 35) {
-            product.description = entry.pageContent;
+          if (overwriteDescriptions || currentWordCount < 35 || isLegacyBloatedDescription(product.description)) {
+            if (product.description !== entry.pageContent) {
+              product.description = entry.pageContent;
+              descriptionsUpdatedCount++;
+            }
           }
 
           if (!product.imageAlt || product.imageAlt.trim().length < 10) {
@@ -166,16 +173,42 @@ export async function POST(req: NextRequest) {
           slug: getProductSlug(product as any),
         });
 
-        if (mode === 'apply' && fixAlaramSlugs && hasSlugIssue) {
-          const nextSlug = await resolveUniqueSlug(
-            product.title || currentSlug.replace(/alaram/gi, 'alarm'),
-            product._id
-          );
-          if (nextSlug && nextSlug !== product.slug) {
-            product.slug = nextSlug;
+        if (mode === 'apply') {
+          let changed = false;
+          const currentWordCount = (product.description || '').trim().split(/\s+/).filter(Boolean).length;
+          if (currentWordCount < 25 || isLegacyBloatedDescription(product.description)) {
+            const nextDesc = buildConciseProductDescription({
+              title: product.title,
+              brandName: product.brandName || (product.brand as any)?.name,
+              modelNumber: product.modelNumber,
+              sku: product.sku,
+              categoryName: (product.category as any)?.name,
+              compatibleWith: product.compatibleWith,
+              condition: product.condition,
+            });
+            if (nextDesc && nextDesc !== product.description) {
+              product.description = nextDesc;
+              descriptionsUpdatedCount++;
+              changed = true;
+            }
+          }
+
+          if (fixAlaramSlugs && hasSlugIssue) {
+            const nextSlug = await resolveUniqueSlug(
+              product.title || currentSlug.replace(/alaram/gi, 'alarm'),
+              product._id
+            );
+            if (nextSlug && nextSlug !== product.slug) {
+              product.slug = nextSlug;
+              slugsFixedCount++;
+              changed = true;
+            }
+          }
+
+          if (changed) {
             await product.save();
-            slugsFixedCount++;
-            revalidatedPaths.add(`/product/${nextSlug}`);
+            updatedCount++;
+            revalidatedPaths.add(`/product/${getProductSlug(product as any)}`);
           }
         }
       }
@@ -216,7 +249,9 @@ export async function POST(req: NextRequest) {
       matchedCount: matches.length,
       unmatchedCount: unmatched.length,
       typoSlugCount,
+      bloatedDescCount,
       updatedCount,
+      descriptionsUpdatedCount,
       slugsFixedCount,
       duplicateAlerts,
       matches,

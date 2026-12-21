@@ -47,7 +47,7 @@ export default function AdminSeoCenterPage() {
 
   // 73-Product Curated SEO Pack State
   const [isRunningPack, setIsRunningPack] = useState(false);
-  const [overwritePackDesc, setOverwritePackDesc] = useState(false);
+  const [overwritePackDesc, setOverwritePackDesc] = useState(true);
   const [packResult, setPackResult] = useState<any | null>(null);
   const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
 
@@ -83,13 +83,13 @@ export default function AdminSeoCenterPage() {
       if (mode === 'apply') {
         setMessage({
           type: 'success',
-          text: `Applied 73-product SEO pack to ${data.updatedCount} matched products and fixed ${data.slugsFixedCount} slug(s).`,
+          text: `Updated ${data.updatedCount} products (${data.descriptionsUpdatedCount ?? data.updatedCount} descriptions replaced with concise copy) and fixed ${data.slugsFixedCount} slug(s).`,
         });
         await Promise.all([mutateProducts(), mutateStats()]);
       } else {
         setMessage({
           type: 'success',
-          text: `Preview complete: matched ${data.matchedCount} of ${data.totalProducts} products, found ${data.typoSlugCount} slug issue(s) and ${data.duplicateAlerts?.length || 0} duplicate alert group(s).`,
+          text: `Preview complete: matched ${data.matchedCount} of ${data.totalProducts} products, found ${data.bloatedDescCount || 0} long/bloated description(s), ${data.typoSlugCount} slug issue(s), and ${data.duplicateAlerts?.length || 0} duplicate alert group(s).`,
         });
       }
     } catch (error: any) {
