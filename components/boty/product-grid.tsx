@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowRight, Box } from "lucide-react"
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
+import { getProductAngleAlt, getProductSeoImageUrl } from "@/lib/site-config"
 import { getProductSlug } from "@/lib/utils"
 
 export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
@@ -103,16 +104,16 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
                   <div className="aspect-[3/4] relative overflow-hidden bg-[#f3f3f3]">
                     {product.images?.[0] && (
                       <Image
-                        src={product.images[0]}
-                        alt={product.imageAlt?.trim() || `${product.title} - High-Resolution Technical Image | Corona Marine Parts`}
+                        src={getProductSeoImageUrl(product, 1) || product.images[0]}
+                        alt={getProductAngleAlt(product, 1)}
                         fill
                         unoptimized
                         className="object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                       />
                     )}
                     <Image
-                      src={product.image || "/placeholder.svg"}
-                      alt={product.imageAlt?.trim() || `${product.title} - Genuine Marine Spare Part sourced from Alang Shipyard | Corona Marine`}
+                      src={getProductSeoImageUrl(product, 0) || product.image || "/placeholder.svg"}
+                      alt={getProductAngleAlt(product, 0)}
                       fill
                       unoptimized
                       priority={index < 2}

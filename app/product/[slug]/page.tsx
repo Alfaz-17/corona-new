@@ -3,7 +3,7 @@ import { permanentRedirect } from 'next/navigation'
 import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
 import { getProductBySlugOrId, getProducts, getRelatedProducts } from '@/lib/catalog-data'
-import { SITE_URL } from '@/lib/site-config'
+import { getProductAngleAlt, getProductSeoImageUrls, SITE_URL } from '@/lib/site-config'
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -64,9 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'Corona Marine Parts',
     ])
 
-    const ogImage = product.image
-      ? (product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`)
-      : `${SITE_URL}/hero-desktop.png`
+    const seoImageUrls = getProductSeoImageUrls(product, SITE_URL)
+    const ogImage = seoImageUrls[0] || `${SITE_URL}/hero-desktop.png`
 
     return {
       title,
@@ -82,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: product.imageAlt?.trim() || `${product.title} - ${categoryName} | Corona Marine Parts`,
+          alt: getProductAngleAlt(product, 0),
         }],
         url: `${SITE_URL}/product/${canonicalSlug}`,
         type: 'article',

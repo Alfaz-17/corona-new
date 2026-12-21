@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server'
 import connectDB from '@/lib/db'
 import { Product } from '@/lib/models'
-import { SITE_URL } from '@/lib/site-config'
-import { getProductSlug } from '@/lib/utils'
+import {
+  collectProductImageUrls,
+  escapeXmlAttr,
+  SITE_URL,
+} from '@/lib/site-config'
+import { getProductSlug, isObjectIdString } from '@/lib/utils'
 
 export async function GET() {
   const baseUrl = SITE_URL
@@ -16,69 +20,64 @@ export async function GET() {
   <channel>
     <title>Corona Marine Parts - Marine Spare Parts</title>
     <link>${baseUrl}</link>
-    <description>Genuine marine spare parts, automation systems, and ship machinery from Alang Shipyard</description>
+    <description>Marine spare parts, automation systems, and ship machinery from Alang Shipyard, India.</description>
 `
 
     for (const product of products) {
       const p = product as any
+      // Google Merchant Center requires a valid price > 0 on every product feed item
+      if (typeof p.price !== 'number' || p.price <= 0) continue
+
       const slug = getProductSlug(p)
+      if (!slug || isObjectIdString(slug)) continue
+
       const brandName = p.brandName || p.brand?.name || 'Corona Marine Parts'
       const categoryName = p.category?.name || 'Marine Equipment'
-      const imageUrl = p.image?.startsWith('http') ? p.image : `${baseUrl}${p.image}`
-      const description = p.description
-        ? escapeXml(p.description.substring(0, 5000))
-        : escapeXml(`Genuine ${p.title} - ${categoryName} sourced from Alang Shipyard. Certified quality marine spare parts.`)
+      const images = collectProductImageUrls(p, baseUrl)
+      if (images.length === 0) continue
 
-      // Determine availability
+      const description = p.description
+        ? escapeXmlAttr(p.description.substring(0, 5000))
+        : escapeXmlAttr(`${p.title} - ${categoryName} supplied by Corona Marine Parts from Alang, India.`)
+
       let availability = 'in_stock'
       if (p.availability === 'out-of-stock') availability = 'out_of_stock'
       else if (p.availability === 'on-demand') availability = 'preorder'
 
-      // Determine condition
-      const condition = p.condition === 'new' ? 'new' : 'refurbished'
+      const condition =
+        p.condition === 'new'
+          ? 'new'
+          : p.condition === 'used'
+            ? 'used'
+            : 'refurbished'
 
       xml += `    <item>
-      <g:id>${escapeXml(p._id.toString())}</g:id>
-      <g:title>${escapeXml(p.title)}</g:title>
+      <g:id>${escapeXmlAttr(p._id.toString())}</g:id>
+      <g:title>${escapeXmlAttr(p.title)}</g:title>
       <g:description>${description}</g:description>
       <g:link>${baseUrl}/product/${slug}</g:link>
-      <g:image_link>${escapeXml(imageUrl)}</g:image_link>
+      <g:image_link>${escapeXmlAttr(images[0])}</g:image_link>
 `
-      // Add additional images
-      if (p.images && Array.isArray(p.images)) {
-        for (const img of p.images.slice(0, 10)) {
-          const additionalImg = img.startsWith('http') ? img : `${baseUrl}${img}`
-          xml += `      <g:additional_image_link>${escapeXml(additionalImg)}</g:additional_image_link>
+      for (const additionalImg of images.slice(1, 11)) {
+        xml += `      <g:additional_image_link>${escapeXmlAttr(additionalImg)}</g:additional_image_link>
 `
-        }
       }
 
       xml += `      <g:availability>${availability}</g:availability>
       <g:condition>${condition}</g:condition>
-      <g:brand>${escapeXml(brandName)}</g:brand>
-      <g:product_type>${escapeXml(categoryName)} &gt; Marine Spare Parts</g:product_type>
+      <g:brand>${escapeXmlAttr(brandName)}</g:brand>
+      <g:product_type>${escapeXmlAttr(categoryName)} &gt; Marine Spare Parts</g:product_type>
       <g:google_product_category>Vehicle Parts &amp; Accessories &gt; Watercraft Parts &amp; Accessories</g:google_product_category>
+      <g:price>${p.price.toFixed(2)} USD</g:price>
 `
 
-      // Only add price if it's real
-      if (p.price && p.price > 0) {
-        xml += `      <g:price>${p.price.toFixed(2)} USD</g:price>
-`
-      }
-
-      // SKU/MPN
-      const mpnValue = p.mpn || p.modelNumber || p.sku;
+      const mpnValue = p.mpn || p.modelNumber || p.sku
       if (mpnValue) {
-        xml += `      <g:mpn>${escapeXml(mpnValue)}</g:mpn>
+        xml += `      <g:mpn>${escapeXmlAttr(mpnValue)}</g:mpn>
 `
       }
 
       xml += `      <g:identifier_exists>false</g:identifier_exists>
-      <g:shipping>
-        <g:country>IN</g:country>
-        <g:service>Standard Shipping</g:service>
-        <g:price>0 USD</g:price>
-      </g:shipping>
     </item>
 `
     }
@@ -88,7 +87,7 @@ export async function GET() {
 
     return new NextResponse(xml, {
       headers: {
-        'Content-Type': 'application/xml',
+        'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=3600, s-maxage=3600',
       },
     })
@@ -99,13 +98,4 @@ export async function GET() {
       { status: 500, headers: { 'Content-Type': 'application/xml' } }
     )
   }
-}
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;')
 }

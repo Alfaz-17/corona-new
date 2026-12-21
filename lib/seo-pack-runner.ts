@@ -7,6 +7,7 @@ import {
   isLegacyBloatedDescription,
   repairProductSeoSuggestion,
 } from '@/lib/seo-validate';
+import { getPrimaryBrandLabel } from '@/lib/site-config';
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput, slugifyText } from '@/lib/utils';
 
 interface DuplicateBucketDef {
@@ -54,6 +55,34 @@ async function resolveUniqueSlug(baseSlug: string, excludeId: any): Promise<stri
   const existing = await Product.findOne({ slug: safeBase, _id: { $ne: excludeId } }).lean();
   if (!existing) return safeBase;
   return `${safeBase}-${String(excludeId).slice(-4)}`;
+}
+
+function foldAccents(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function cleanProductTitle(rawTitle: string, curatedTitle?: string): string {
+  const trimmed = String(rawTitle || '').trim();
+  if (!trimmed) return curatedTitle || '';
+  if (/alaram/i.test(trimmed) && curatedTitle) {
+    return curatedTitle;
+  }
+  const lettersOnly = trimmed.replace(/[^a-zA-Z]/g, '');
+  if (trimmed.length <= 12 && lettersOnly.length > 0 && lettersOnly === lettersOnly.toUpperCase() && curatedTitle) {
+    return curatedTitle;
+  }
+  const stripped = trimmed
+    .replace(
+      /\s*[|\-–]\s*(Marine Automation|PCB CARDS|Engine\s*&?\s*Machinery(\s*Spare Parts)?|Marine Control Panels|Marine Spare Parts|Fire\s*&?\s*Safety|Industrial Electronics).*$/i,
+      ''
+    )
+    .replace(/\s+/g, ' ')
+    .trim();
+  return stripped || curatedTitle || trimmed;
 }
 
 function ensureProductSpecs(product: any, compatibleWith?: string): boolean {
@@ -149,6 +178,11 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
       });
 
       if (mode === 'apply') {
+        const cleanedTitle = cleanProductTitle(product.title, entry.productTitle);
+        if (cleanedTitle && cleanedTitle !== product.title) {
+          product.title = cleanedTitle;
+        }
+
         product.primaryKeyword = entry.primaryKeyword;
         product.keywords = normalizeKeywordsInput([
           ...(Array.isArray(product.keywords) ? product.keywords : []),
@@ -171,14 +205,29 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
           }
         }
 
-        if (!product.imageAlt || product.imageAlt.trim().length < 10) {
-          product.imageAlt = `${entry.primaryKeyword}${entry.brandName ? ` by ${entry.brandName}` : ''} | Corona Marine Parts`;
+        const primaryBrand = getPrimaryBrandLabel({ brandName: entry.brandName || brandLabel });
+        const cleanExistingAlt = (product.imageAlt || '').trim();
+        const missingBrandInAlt =
+          Boolean(primaryBrand) &&
+          !foldAccents(cleanExistingAlt).includes(foldAccents(primaryBrand));
+        const hasDuplicateByPhrase = /\bby\s+/i.test(cleanExistingAlt);
+        if (
+          cleanExistingAlt.length < 10 ||
+          missingBrandInAlt ||
+          hasDuplicateByPhrase ||
+          /alaram/i.test(cleanExistingAlt)
+        ) {
+          const brandPrefix =
+            primaryBrand && !foldAccents(entry.primaryKeyword).includes(foldAccents(primaryBrand))
+              ? `${primaryBrand} `
+              : '';
+          product.imageAlt = `${brandPrefix}${entry.primaryKeyword} | Corona Marine Parts`;
         }
 
         if (!product.compatibleWith && entry.compatibleWith) {
           product.compatibleWith = entry.compatibleWith;
         }
-        if (!product.brandName && !product.brand && entry.brandName) {
+        if (!product.brandName && entry.brandName) {
           product.brandName = entry.brandName;
         }
         if (!product.modelNumber && entry.modelNumber) {
@@ -215,6 +264,11 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
       });
 
       if (mode === 'apply') {
+        const cleanedTitle = cleanProductTitle(product.title);
+        if (cleanedTitle && cleanedTitle !== product.title) {
+          product.title = cleanedTitle;
+        }
+
         const repaired = repairProductSeoSuggestion(
           {
             primaryKeyword: product.primaryKeyword,

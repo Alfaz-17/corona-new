@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { getProductAngleAlt, getProductSeoImageUrl } from "@/lib/site-config"
 import { getProductSlug } from "@/lib/utils"
 
 interface ProductCardProps {
@@ -9,7 +10,11 @@ interface ProductCardProps {
     slug?: string
     title: string
     image: string
+    images?: string[]
     imageAlt?: string
+    primaryKeyword?: string
+    modelNumber?: string
+    sku?: string
     brandName?: string
     brand?: {
       name: string
@@ -21,13 +26,12 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const [imgSrc, setImgSrc] = useState(product.image || "/placeholder.svg")
-  const [hasError, setHasError] = useState(false)
+  const seoSrc = getProductSeoImageUrl(product, 0) || product.image || "/placeholder.svg"
+  const [imgSrc, setImgSrc] = useState(seoSrc)
+  const [fallbackStep, setFallbackStep] = useState(0)
 
-  // Build keyword-rich alt text for Google Image SEO
-  const brandName = product.brandName || product.brand?.name || ''
   const categoryName = product.category?.name || 'Marine Parts'
-  const altText = product.imageAlt?.trim() || `${product.title}${brandName ? ` by ${brandName}` : ''} - ${categoryName} | Marine Spare Parts Supplier | Corona Marine Parts`
+  const altText = getProductAngleAlt(product, 0)
 
   return (
     <Link href={`/product/${getProductSlug(product)}`} className="group block h-full bg-white border border-border hover:border-accent transition-all relative">
@@ -35,13 +39,16 @@ export function ProductCard({ product }: ProductCardProps) {
             <Image 
             src={imgSrc} 
             alt={altText}
-            title={`${product.title} - ${categoryName} from Alang Shipyard`}
+            title={altText}
             fill
             unoptimized
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
             onError={() => {
-                if (!hasError) {
-                    setHasError(true);
+                if (fallbackStep === 0 && product.image && imgSrc !== product.image) {
+                    setFallbackStep(1);
+                    setImgSrc(product.image);
+                } else if (fallbackStep < 2) {
+                    setFallbackStep(2);
                     setImgSrc("/placeholder.svg");
                 }
             }}

@@ -11,7 +11,13 @@ import { motion } from "framer-motion"
 import Breadcrumbs from "@/components/seo/breadcrumbs"
 import { FaqSection } from "@/components/boty/faq-section"
 import { getProductFaqs } from "@/lib/seo-faqs"
-import { SITE_URL } from "@/lib/site-config"
+import {
+  getProductAngleAlt,
+  getProductAngleLabel,
+  getProductRawImages,
+  getProductSeoImageUrl,
+  SITE_URL,
+} from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
 import { brandToSlug, formatBrandDisplayName, getCategorySlug, getProductSlug } from "@/lib/utils"
 
@@ -82,7 +88,10 @@ export default function ProductDetailContent({
   ];
 
   // Navigation functions
-  const totalImages = 1 + (product.images?.length || 0);
+  const rawImages = getProductRawImages(product);
+  const allSeoImages = rawImages.map((rawUrl, idx) => getProductSeoImageUrl(product, idx) || rawUrl);
+  const displayImages = allSeoImages.length > 0 ? allSeoImages : [product.image || "/placeholder.svg"];
+  const totalImages = displayImages.length;
   
   const handlePrevImage = () => {
     setSelectedImageIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1));
@@ -110,9 +119,6 @@ export default function ProductDetailContent({
     product.category?.name || 'Marine Equipment',
     conditionFaqLabel
   );
-  const mainImageAlt =
-    product.imageAlt?.trim() ||
-    `${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${product.category?.name || 'Marine Equipment'} | Corona Marine Parts`;
 
   return (
     <main className="min-h-screen pb-20 pt-32">
@@ -140,22 +146,13 @@ export default function ProductDetailContent({
             <div 
               className="relative aspect-square bg-muted overflow-hidden border border-border shadow-2xl cursor-pointer group"
               onClick={() => {
-                const allImages = [product.image, ...(product.images || [])];
-                setLightboxImage(allImages[selectedImageIndex]);
+                setLightboxImage(displayImages[selectedImageIndex] || displayImages[0]);
               }}
             >
               <Image
-                src={selectedImageIndex === 0 ? product.image : product.images[selectedImageIndex - 1]}
-                alt={
-                  selectedImageIndex === 0
-                    ? `${mainImageAlt} (Front View)`
-                    : selectedImageIndex === 1
-                      ? `${product.title}${brandLabel ? ` (${brandLabel})` : ''} - Nameplate & Part Number`
-                      : selectedImageIndex === 2
-                        ? `${product.title}${brandLabel ? ` (${brandLabel})` : ''} - Rear Terminals & Connectors`
-                        : `${product.title} - Detail View ${selectedImageIndex + 1}`
-                }
-                title={`${product.title} - ${product.category?.name || 'Marine Equipment'}`}
+                src={displayImages[selectedImageIndex] || displayImages[0]}
+                alt={getProductAngleAlt(product, selectedImageIndex)}
+                title={getProductAngleAlt(product, selectedImageIndex)}
                 fill
                 unoptimized
                 loading="eager"
@@ -210,48 +207,23 @@ export default function ProductDetailContent({
                 }
               `}</style>
               
-              {/* Main Image Thumbnail */}
-              <div 
-                className={`w-28 h-28 flex-shrink-0 relative overflow-hidden border-2 rounded-lg snap-start cursor-pointer transition-all ${ 
-                  selectedImageIndex === 0 
-                    ? 'border-accent ring-2 ring-accent ring-offset-2' 
-                    : 'border-border hover:border-accent'
-                }`}
-                onClick={() => setSelectedImageIndex(0)}
-              >
-                <Image 
-                  src={product.image} 
-                  alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - Front View`}
-                  title={`${product.title} - Front View`}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover hover:scale-110 transition-transform duration-300" 
-                />
-              </div>
-              
-              {/* Additional Images Thumbnails */}
-              {product.images?.map((img: string, i: number) => {
-                const viewLabel =
-                  i === 0
-                    ? 'Nameplate & Part Number'
-                    : i === 1
-                      ? 'Rear Terminals & Connectors'
-                      : `View ${i + 2}`;
+              {/* Thumbnail Gallery Slider */}
+              {displayImages.map((imgUrl: string, i: number) => {
+                const angleAlt = getProductAngleAlt(product, i);
                 return (
                 <div 
                   key={i} 
                   className={`w-28 h-28 flex-shrink-0 relative overflow-hidden border-2 rounded-lg snap-start cursor-pointer transition-all ${ 
-                    selectedImageIndex === i + 1 
+                    selectedImageIndex === i 
                       ? 'border-accent ring-2 ring-accent ring-offset-2' 
                       : 'border-border hover:border-accent'
                   }`}
-                  onClick={() => setSelectedImageIndex(i + 1)}
+                  onClick={() => setSelectedImageIndex(i)}
                 >
                   <Image 
-                    src={img} 
-                    alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${viewLabel}`}
-                    title={`${product.title} - ${viewLabel}`}
+                    src={imgUrl} 
+                    alt={angleAlt}
+                    title={angleAlt}
                     fill
                     unoptimized
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -442,6 +414,53 @@ export default function ProductDetailContent({
           </motion.div>
         </div>
 
+        {/* Full-Size Inspection & Nameplate Gallery for Multi-Angle Google Image Indexing */}
+        {displayImages.length > 1 && (
+          <section className="mt-24 pt-16 border-t border-border">
+            <div className="mb-8">
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent block mb-2">
+                Unit &amp; Nameplate Views
+              </span>
+              <h2 className="text-2xl font-bold text-primary uppercase tracking-widest">
+                Inspection &amp; Detail Photos ({displayImages.length})
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {displayImages.slice(1).map((imgUrl: string, offsetIdx: number) => {
+                const idx = offsetIdx + 1;
+                const angleAlt = getProductAngleAlt(product, idx);
+                const angleLabel = getProductAngleLabel(idx);
+                return (
+                  <figure
+                    key={idx}
+                    onClick={() => {
+                      setSelectedImageIndex(idx);
+                      setLightboxImage(imgUrl);
+                    }}
+                    className="bg-white border border-border hover:border-accent transition-colors cursor-pointer group overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/3] bg-muted overflow-hidden">
+                      <Image
+                        src={imgUrl}
+                        alt={angleAlt}
+                        title={angleAlt}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <figcaption className="p-4 border-t border-border text-xs font-semibold text-primary">
+                      {brandLabel ? `${brandLabel} · ` : ''}
+                      {product.title} &mdash; <span className="text-accent">{angleLabel}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Customer Reviews Section - Unlocks Star Ratings in Google */}
         <div className="mt-40 pt-20 border-t border-border">
            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -544,7 +563,7 @@ export default function ProductDetailContent({
               {relatedProducts.map((rel) => (
                 <Link key={rel._id} href={`/product/${getProductSlug(rel)}`} className="group relative overflow-hidden bg-white border border-border">
                    <div className="aspect-[4/3] relative">
-                      <Image src={rel.image} alt={`${rel.title} - ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts | Corona Marine`} title={rel.title} fill unoptimized sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={getProductSeoImageUrl(rel, 0) || rel.image} alt={getProductAngleAlt(rel, 0)} title={getProductAngleAlt(rel, 0)} fill unoptimized sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                    </div>
                    <div className="p-4 border-t border-border">
                       <h3 className="text-xs font-bold text-primary uppercase truncate group-hover:text-accent transition-colors">{rel.title}</h3>
@@ -574,7 +593,7 @@ export default function ProductDetailContent({
           <div className="relative max-w-5xl max-h-[90vh] w-full h-full" onClick={(e) => e.stopPropagation()}>
             <Image
               src={lightboxImage}
-              alt={`${product.title} - Full Size View | ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts from Alang Shipyard`}
+              alt={getProductAngleAlt(product, selectedImageIndex)}
               fill
               unoptimized
               className="object-contain"

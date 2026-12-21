@@ -11,6 +11,8 @@ export function isObjectIdString(value?: string | null): boolean {
 
 export function slugifyText(value: string): string {
   return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim()
     .replace(/alaram/g, 'alarm')

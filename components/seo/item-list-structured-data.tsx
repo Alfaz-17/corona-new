@@ -1,5 +1,5 @@
 import React from 'react';
-import { isIndexableImageUrl, SITE_URL, toAbsoluteImageUrl } from '@/lib/site-config';
+import { getProductSeoImageUrls, SITE_URL } from '@/lib/site-config';
 import { getProductSlug } from '@/lib/utils';
 
 type Product = {
@@ -28,15 +28,16 @@ export default function ItemListStructuredData({ products, listName, listUrl }: 
     "name": listName || "Marine Spare Parts Inventory",
     "url": listUrl || `${SITE_URL}/products`,
     "numberOfItems": products.length,
-    "itemListElement": products.slice(0, 100).map((product, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": product.title,
-      "url": `${SITE_URL}/product/${getProductSlug(product)}`,
-      ...(isIndexableImageUrl(product.image)
-        ? { "image": toAbsoluteImageUrl(product.image, SITE_URL) }
-        : {}),
-    })),
+    "itemListElement": products.slice(0, 100).map((product, index) => {
+      const firstImage = getProductSeoImageUrls(product, SITE_URL)[0];
+      return {
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": product.title,
+        "url": `${SITE_URL}/product/${getProductSlug(product)}`,
+        ...(firstImage ? { "image": firstImage } : {}),
+      };
+    }),
   };
 
   return (

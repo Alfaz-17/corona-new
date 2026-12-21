@@ -44,7 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await connectToDatabase()
 
-    const products = await Product.find({}, '_id slug title brandName modelNumber image images updatedAt').lean()
+    const products = await Product.find({}, '_id slug title brand brandName modelNumber sku primaryKeyword image images updatedAt')
+      .populate('brand', 'name')
+      .lean()
     const seenProductUrls = new Set<string>()
     const productRoutes: MetadataRoute.Sitemap = products.reduce<MetadataRoute.Sitemap>((acc, p: any) => {
       const slug = getProductSlug(p)
