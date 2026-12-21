@@ -6,6 +6,7 @@ import { Save, Upload, X, ChevronLeft, Loader2, Sparkles, ShieldCheck, Crop, Era
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
+import { slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -30,6 +31,7 @@ export default function AdminProductEditPage() {
     brandName: '',
     modelNumber: '',
     sku: '',
+    compatibleWith: '',
     condition: 'refurbished',
     availability: 'in-stock',
     price: 0,
@@ -90,6 +92,7 @@ export default function AdminProductEditPage() {
           brandName: prod.brandName || prod.brand?.name || '',
           modelNumber: prod.modelNumber || '',
           sku: prod.sku || '',
+          compatibleWith: prod.compatibleWith || '',
           condition: prod.condition || 'refurbished',
           availability: prod.availability || 'in-stock',
           price: Number(prod.price) || 0,
@@ -321,20 +324,25 @@ export default function AdminProductEditPage() {
 
       setIsUploading(true);
       
-      // Upload new main image if selected (with watermark if enabled globally)
+      const seoBase = slugifyText(formData.primaryKeyword || formData.slug || formData.title || 'marine-spare-part');
+
+      // Upload new main image if selected (with watermark & SEO filename)
       if (imageFile) {
         const processedImage = globalSettings.applyWatermark 
           ? await addWatermark(imageFile, globalSettings.watermarkText) 
           : imageFile;
-        mainImageUrl = await uploadToCloudinary(processedImage);
+        mainImageUrl = await uploadToCloudinary(processedImage, 'corona-marine', `${seoBase}-front-view`);
       }
 
-      // Upload new secondary images (with watermark if enabled globally)
-      for (const file of imagesFile) {
+      // Upload new secondary images (with watermark & SEO filenames)
+      const baseGalleryIdx = existingImages.length;
+      for (let i = 0; i < imagesFile.length; i++) {
         const processedImage = globalSettings.applyWatermark 
-          ? await addWatermark(file, globalSettings.watermarkText) 
-          : file;
-        const url = await uploadToCloudinary(processedImage);
+          ? await addWatermark(imagesFile[i], globalSettings.watermarkText) 
+          : imagesFile[i];
+        const totalIdx = baseGalleryIdx + i;
+        const suffix = totalIdx === 0 ? 'nameplate-part-number' : totalIdx === 1 ? 'rear-terminals' : `view-${totalIdx + 2}`;
+        const url = await uploadToCloudinary(processedImage, 'corona-marine', `${seoBase}-${suffix}`);
         secondaryImageUrls.push(url);
       }
       

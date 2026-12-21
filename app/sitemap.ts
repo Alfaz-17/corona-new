@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next'
 import connectToDatabase from '@/lib/db'
 import { Product, Category, Blog, Brand } from '@/lib/models'
-import { CORE_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
+import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
+import { ALL_SEO_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
 import { SITE_URL } from '@/lib/site-config'
 import { brandToSlug, getBlogSlug, getCategorySlug, getProductSlug, isObjectIdString } from '@/lib/utils'
 
@@ -64,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       coveredProfileSlugs.add(getCategorySeoProfile(slug || c.name || '').slug)
     }
 
-    for (const coreSlug of CORE_CATEGORY_SLUGS) {
+    for (const coreSlug of ALL_SEO_CATEGORY_SLUGS) {
       if (!coveredProfileSlugs.has(coreSlug)) {
         const url = `${baseUrl}/products/${coreSlug}`
         if (!seenUrls.has(url)) {
@@ -114,6 +115,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
       return acc
     }, [])
+
+    for (const curatedSlug of ALL_CURATED_BRAND_SLUGS) {
+      const url = `${baseUrl}/brand/${curatedSlug}`
+      if (!seenBrandUrls.has(url)) {
+        seenBrandUrls.add(url)
+        brandRoutes.push({
+          url,
+          lastModified: new Date(),
+          changeFrequency: 'monthly' as const,
+          priority: 0.7,
+        })
+      }
+    }
 
     return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes, ...brandRoutes]
   } catch (error) {

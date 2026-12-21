@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     await connectToDatabase();
     const body = await req.json();
     
-    const { customerName, customerPhone, customerEmail, items, notes } = body;
+    const { customerName, customerPhone, customerEmail, country, attachmentUrl, items, notes } = body;
     
     if (!customerName || !customerPhone || !items || items.length === 0) {
       return NextResponse.json(
@@ -23,6 +23,8 @@ export async function POST(req: Request) {
       customerName,
       customerPhone,
       customerEmail,
+      country,
+      attachmentUrl,
       items,
       notes,
       status: 'pending'
@@ -32,6 +34,11 @@ export async function POST(req: Request) {
     try {
       const productTitle = items[0]?.productTitle || 'Unknown Product';
       const quantity = items[0]?.quantity || 1;
+      const enrichedNotes = [
+        country ? `Country / Delivery Port: ${country}` : null,
+        attachmentUrl ? `Nameplate Photo URL: ${attachmentUrl}` : null,
+        notes || null,
+      ].filter(Boolean).join('\n\n');
       
       await sendInquiryEmail({
         customerName,
@@ -39,7 +46,7 @@ export async function POST(req: Request) {
         customerEmail,
         productTitle,
         quantity,
-        notes
+        notes: enrichedNotes
       });
     } catch (emailError) {
       console.error('Failed to send notification email:', emailError);

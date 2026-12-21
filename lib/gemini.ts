@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import connectDB from "./db";
 import { Settings } from "./models";
+import { repairProductSeoSuggestion } from "./seo-validate";
 
 const apiKey = process.env.GEMINI_API_KEY || "";
 const ai = new GoogleGenAI({ apiKey });
@@ -92,7 +93,18 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
       throw new Error("Empty response from AI");
     }
 
-    return JSON.parse(text);
+    const parsed = JSON.parse(text);
+    const repaired = repairProductSeoSuggestion(parsed, {
+      title: parsed.title || "",
+      brandName: parsed.brand || "",
+      modelNumber: parsed.modelNumber || "",
+      sku: parsed.sku || "",
+      condition: typeof parsed.specifications?.Condition === "string" ? parsed.specifications.Condition : "",
+    });
+    return {
+      ...parsed,
+      ...repaired,
+    };
   } catch (error: any) {
     throw formatGeminiError(error, modelName);
   }
@@ -105,6 +117,7 @@ export interface ProductSeoSuggestionInput {
   sku?: string;
   categoryName?: string;
   primaryKeyword?: string;
+  condition?: string;
   description?: string;
   specifications?: Record<string, any>;
 }
@@ -128,13 +141,13 @@ export async function generateProductSeoSuggestions(input: ProductSeoSuggestionI
     - Current Description: ${input.description || "None"}
 
     Requirements:
-    1. primaryKeyword: 1 clear buyer search phrase (lowercase, 2-5 words). Keep existing if strong.
-    2. keywords: 5-7 relevant secondary keywords (brand + product, model + part, vessel application, category).
-    3. slug: Clean lowercase hyphenated URL slug (max 65 chars).
-    4. metaTitle: 45-60 characters, readable, natural, includes primary keyword + brand/model if available.
-    5. metaDescription: 135-160 characters, clear buyer summary + enquiry call-to-action.
+    1. primaryKeyword: 1 clear buyer search phrase with Brand + Model/Part Number + Type (lowercase, 2-6 words). Keep existing if strong.
+    2. keywords: 5-7 relevant secondary keywords (part number variants, brand + system, vessel application, compatible system names, Alang/India sourcing).
+    3. slug: Clean lowercase hyphenated URL slug putting part number/model first cleanly (never use "alaram", use "alarm"; max 65 chars).
+    4. metaTitle: 45-60 characters, readable, natural, includes Brand/Model/Part Number + product type (do NOT repeat "Corona Marine Parts" if long, or keep short "| Corona Marine").
+    5. metaDescription: 135-160 characters, clear buyer summary from Alang, India + condition confirmed on quote + request quote CTA.
     6. imageAlt: Descriptive image alt text (40-120 chars), no keyword stuffing.
-    7. description: If current description is under 150 words, write a well-structured 200-300 word original technical product description based ONLY on the facts above; if current description is already 150+ words, return "".
+    7. description: If current description is under 150 words, write a concise, practical 150-250 word B2B technical product description stating what the unit does, compatibility notes, and that condition & warranty terms are confirmed on the quote (never invent unverified specs/prices); if current description is already 150+ words, return "".
 
     Return valid JSON:
     {
@@ -162,7 +175,14 @@ export async function generateProductSeoSuggestions(input: ProductSeoSuggestionI
       throw new Error("Empty response from AI");
     }
 
-    return JSON.parse(text);
+    const parsed = JSON.parse(text);
+    return repairProductSeoSuggestion(parsed, {
+      title: input.title,
+      brandName: input.brandName,
+      modelNumber: input.modelNumber,
+      sku: input.sku,
+      condition: input.condition,
+    });
   } catch (error: any) {
     throw formatGeminiError(error, modelName);
   }

@@ -16,6 +16,8 @@ interface Order {
   customerName: string
   customerPhone: string
   customerEmail?: string
+  country?: string
+  attachmentUrl?: string
   items: OrderItem[]
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
   notes?: string
@@ -147,9 +149,15 @@ export default function AdminOrdersPage() {
                         )}
                       </div>
 
+                      {order.country && (
+                        <p className="text-xs font-semibold text-primary mb-2">
+                          Country / Port: {order.country}
+                        </p>
+                      )}
+
                       {/* Items */}
                       <div className="border-t border-border pt-4">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-2">Items Ordered</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block mb-2">Requested Items</span>
                         {order.items.map((item, idx) => (
                           <div key={idx} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                             <span className="text-sm font-medium text-primary">{item.productTitle}</span>
@@ -157,6 +165,19 @@ export default function AdminOrdersPage() {
                           </div>
                         ))}
                       </div>
+
+                      {order.attachmentUrl && (
+                        <div className="mt-4">
+                          <a
+                            href={order.attachmentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/10 border border-accent/30 text-xs font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+                          >
+                            View Nameplate Photo Attachment &rarr;
+                          </a>
+                        </div>
+                      )}
 
                       {order.notes && (
                         <div className="mt-4 p-3 bg-muted/50 text-sm text-muted-foreground italic">

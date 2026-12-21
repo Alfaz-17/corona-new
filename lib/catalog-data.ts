@@ -1,6 +1,7 @@
 import connectToDatabase from '@/lib/db';
 import { Blog, Brand, Category, Product } from '@/lib/models';
-import { getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo';
+import { CategorySeoProfile, getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo';
+import { getBrandSeoProfile } from '@/lib/brand-seo';
 import {
   brandToSlug,
   getBlogSlug,
@@ -102,6 +103,95 @@ export async function getFeaturedProductsOrLatest(limit = 8) {
   return getProducts({ limit });
 }
 
+export async function getProductsForCategory(categoryObj: any, seoProfile: CategorySeoProfile) {
+  try {
+    if (categoryObj?._id) {
+      const explicitProducts = await getProducts({ categoryId: categoryObj._id });
+      if (explicitProducts.length > 0) return explicitProducts;
+    }
+
+    if (seoProfile.matchPatterns && seoProfile.matchPatterns.length > 0) {
+      await connectToDatabase();
+      const pattern = new RegExp(
+        seoProfile.matchPatterns.map((p) => escapeRegex(p)).join('|'),
+        'i'
+      );
+      const matched = await Product.find({
+        $or: [
+          { title: { $regex: pattern } },
+          { primaryKeyword: { $regex: pattern } },
+          { keywords: { $in: [pattern] } },
+          { description: { $regex: pattern } },
+        ],
+      })
+        .populate('category', 'name slug')
+        .populate('brand', 'name slug')
+        .sort({ createdAt: -1 })
+        .lean();
+      return serialize(matched);
+    }
+
+    return [];
+  } catch (error) {
+    console.error('Error fetching products for category view:', error);
+    return [];
+  }
+}
+
+export async function getRelatedProducts(product: any, limit = 4) {
+  try {
+    if (!product) return [];
+    const results: any[] = [];
+    const seenIds = new Set<string>([String(product._id)]);
+
+    if (product.category?._id) {
+      const sameCategory = await getProducts({ categoryId: product.category._id, limit: limit + 4 });
+      for (const p of sameCategory) {
+        if (!seenIds.has(String(p._id))) {
+          seenIds.add(String(p._id));
+          results.push(p);
+          if (results.length >= limit) return results;
+        }
+      }
+    }
+
+    const brandName = (product.brandName || product.brand?.name || '').trim();
+    if (brandName && results.length < limit) {
+      await connectToDatabase();
+      const sameBrand = await Product.find({
+        brandName: new RegExp(escapeRegex(brandName), 'i'),
+      })
+        .populate('category', 'name slug')
+        .populate('brand', 'name slug')
+        .limit(limit + 2)
+        .lean();
+      for (const p of serialize(sameBrand) as any[]) {
+        if (!seenIds.has(String(p._id))) {
+          seenIds.add(String(p._id));
+          results.push(p);
+          if (results.length >= limit) return results;
+        }
+      }
+    }
+
+    if (results.length < limit) {
+      const fallback = await getFeaturedProductsOrLatest(limit + 4);
+      for (const p of fallback) {
+        if (!seenIds.has(String(p._id))) {
+          seenIds.add(String(p._id));
+          results.push(p);
+          if (results.length >= limit) return results;
+        }
+      }
+    }
+
+    return results;
+  } catch (error) {
+    console.error('Error fetching related products:', error);
+    return [];
+  }
+}
+
 export async function getProductBySlugOrId(slugOrId: string) {
   try {
     await connectToDatabase();
@@ -111,7 +201,13 @@ export async function getProductBySlugOrId(slugOrId: string) {
       return byId ? serialize(byId) : null;
     }
 
-    const bySlug = await Product.findOne({ slug: decoded }).populate('category brand').lean();
+    const candidateSlugs = Array.from(new Set([
+      decoded,
+      decoded.replace(/alaram/gi, 'alarm'),
+      decoded.replace(/alarm/gi, 'alaram'),
+    ]));
+
+    const bySlug = await Product.findOne({ slug: { $in: candidateSlugs } }).populate('category brand').lean();
     if (bySlug) return serialize(bySlug);
 
     // Fallback for products not yet migrated with a persisted DB slug
@@ -158,9 +254,12 @@ export async function getBrandInfoAndProducts(brandParam: string) {
       );
     });
 
+    const brandProfile = getBrandSeoProfile(normalizedSlug, (targetBrand as any)?.name);
+
     const candidateNames = new Set<string>([
       normalizedWords,
       decoded.replace(/-/g, ' '),
+      brandProfile.name,
     ]);
     if (targetBrand && (targetBrand as any).name) {
       candidateNames.add((targetBrand as any).name.trim());
@@ -178,9 +277,27 @@ export async function getBrandInfoAndProducts(brandParam: string) {
       orConditions.push({ brand: (targetBrand as any)._id });
     }
 
+    // Match products mentioning the manufacturer or signature model families in title, SKU, model, or keywords
+    const regexSources = brandProfile.matchPatterns
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => (p.length <= 4 ? `\\b${escapeRegex(p)}\\b` : escapeRegex(p)));
+
+    if (regexSources.length > 0) {
+      const patternRegex = new RegExp(regexSources.join('|'), 'i');
+      orConditions.push(
+        { title: { $regex: patternRegex } },
+        { primaryKeyword: { $regex: patternRegex } },
+        { keywords: { $in: [patternRegex] } },
+        { modelNumber: { $regex: patternRegex } },
+        { sku: { $regex: patternRegex } },
+        { brandName: { $regex: patternRegex } }
+      );
+    }
+
     const products = await Product.find({ $or: orConditions })
       .populate('category', 'name slug')
-      .populate('brand', 'name')
+      .populate('brand', 'name slug')
       .sort({ createdAt: -1 })
       .lean();
 

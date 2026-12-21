@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Upload } from "lucide-react";
 import api from "@/lib/api";
 import { trackConversion } from "@/lib/analytics";
+import { uploadToCloudinary } from "@/lib/utils/cloudinary";
 
 export default function ContactFormSection() {
   const [formData, setFormData] = useState({
@@ -18,6 +19,8 @@ export default function ContactFormSection() {
     message: "",
   });
 
+  const [nameplateFile, setNameplateFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState("");
   const [status, setStatus] = useState("idle"); 
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -27,15 +30,39 @@ export default function ContactFormSection() {
     });
   };
 
+  const handleNameplateFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setFileError("Nameplate image must be 5 MB or less.");
+      return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setFileError("Allowed formats: JPG, PNG, WEBP.");
+      return;
+    }
+    setFileError("");
+    setNameplateFile(file);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
 
     try {
-      const res = await api.post("/contact", formData);
+      let attachmentUrl = "";
+      if (nameplateFile) {
+        attachmentUrl = await uploadToCloudinary(nameplateFile, "rfq-attachments", `contact-nameplate-${Date.now()}`);
+      }
+
+      const res = await api.post("/contact", {
+        ...formData,
+        attachmentUrl: attachmentUrl || undefined,
+      });
       if (res.status === 200 || res.status === 201) {
         setStatus("success");
         trackConversion("generate_lead", { method: "contact_form" });
+        setNameplateFile(null);
         setFormData({ name: "", email: "", phone: "", company: "", country: "", partNumber: "", message: "" });
       } else {
         setStatus("error");
@@ -267,6 +294,23 @@ export default function ContactFormSection() {
                         placeholder="e.g. Kongsberg RCU502, Woodward 2301D"
                       />
                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-bold text-primary uppercase">Attach Nameplate Photo (Optional · JPG/PNG/WEBP &le; 5MB)</label>
+                    <label className="flex items-center justify-between px-4 py-3 border border-dashed border-border hover:border-accent cursor-pointer bg-muted/10 text-xs text-muted-foreground">
+                      <span className="truncate">
+                        {nameplateFile ? nameplateFile.name : "Upload a clear photo of the equipment nameplate or label..."}
+                      </span>
+                      <Upload className="w-4 h-4 text-primary shrink-0 ml-2" />
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handleNameplateFile}
+                        className="hidden"
+                      />
+                    </label>
+                    {fileError && <p className="text-xs text-red-600 font-medium">{fileError}</p>}
                   </div>
 
                   <div className="space-y-2">

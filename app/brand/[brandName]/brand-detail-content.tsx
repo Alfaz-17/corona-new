@@ -8,6 +8,8 @@ import api from '@/lib/api';
 import { MarineLoader } from '@/components/common/marine-loader';
 import { ProductCard } from '@/components/product-card';
 import Breadcrumbs from '@/components/seo/breadcrumbs';
+import { FaqSection } from '@/components/boty/faq-section';
+import { BrandSeoProfile, getBrandSeoProfile } from '@/lib/brand-seo';
 import { brandToSlug, formatBrandDisplayName } from '@/lib/utils';
 import { trackConversion } from '@/lib/analytics';
 
@@ -15,10 +17,12 @@ export default function BrandDetailContent({
   initialProducts,
   initialBrandInfo,
   displayNameOverride,
+  brandProfile,
 }: {
   initialProducts?: any[];
   initialBrandInfo?: any;
   displayNameOverride?: string;
+  brandProfile?: BrandSeoProfile;
 }) {
   const params = useParams();
   const brandName = params.brandName as string;
@@ -26,9 +30,10 @@ export default function BrandDetailContent({
   const [brandInfo, setBrandInfo] = useState<any>(initialBrandInfo || null);
   const [loading, setLoading] = useState(initialProducts === undefined);
 
-  const displayName =
-    displayNameOverride || formatBrandDisplayName(brandInfo?.name || brandName);
   const cleanSlug = brandToSlug(brandInfo?.name || brandName);
+  const activeProfile = brandProfile || getBrandSeoProfile(cleanSlug, brandInfo?.name);
+  const displayName =
+    displayNameOverride || activeProfile.name || formatBrandDisplayName(brandInfo?.name || brandName);
 
   useEffect(() => {
     if (initialProducts !== undefined) return;
@@ -73,22 +78,16 @@ export default function BrandDetailContent({
           />
 
           <h1 className="text-4xl md:text-6xl font-bold text-primary uppercase tracking-wider mt-6">
-            {displayName} Marine Spare Parts
+            {activeProfile.h1 || `${displayName} Marine Spare Parts`}
           </h1>
-          <p className="text-muted-foreground text-sm mt-4 max-w-2xl leading-relaxed">
-            {brandInfo?.description?.trim() ? (
-              brandInfo.description
-            ) : (
-              <>
-                Corona Marine Parts supplies <strong>{displayName}</strong> marine automation modules,
-                controllers, electronics, and ship spare parts from Bhavnagar, near Alang, Gujarat.
-                Every unit is inspected prior to dispatch with exact condition stated.
-              </>
-            )}
+          <p className="text-muted-foreground text-sm md:text-base mt-4 max-w-4xl leading-relaxed">
+            {brandInfo?.description && brandInfo.description.trim().length > 80
+              ? brandInfo.description
+              : activeProfile.intro}
           </p>
           {products.length > 0 && (
             <p className="text-muted-foreground uppercase tracking-widest text-xs font-bold mt-4">
-              {products.length} {displayName} {products.length === 1 ? 'item' : 'items'} listed
+              {products.length} {displayName} {products.length === 1 ? 'item' : 'items'} matched
             </p>
           )}
         </div>
@@ -140,35 +139,96 @@ export default function BrandDetailContent({
           </div>
         )}
 
-        {/* Brand Information & Enquiry */}
-        <div className="mt-24 pt-16 border-t border-border">
-          <h2 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">
-            Sourcing {displayName} Marine Spares
-          </h2>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mb-8">
-            Share the full {displayName} model number, part number, and nameplate photo when requesting
-            a quotation. We confirm unit condition (new, reconditioned, or used), applicable warranty
-            terms, and worldwide shipping options before you place an order.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="tel:+919376502550"
-              onClick={() => trackConversion('phone_click', { location: 'brand_page', brand: displayName })}
-              className="px-8 py-3 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors"
-            >
-              Call for {displayName} Parts
-            </a>
-            <a
-              href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackConversion('whatsapp_click', { location: 'brand_page', brand: displayName })}
-              className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
-            >
-              WhatsApp Inquiry
-            </a>
+        {/* Brand Product Families, Identification Tips & Categories Hub */}
+        <div className="mt-24 pt-16 border-t border-border grid md:grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-xl font-bold text-primary uppercase tracking-widest mb-5">
+              {displayName} Equipment &amp; Product Families
+            </h2>
+            <ul className="space-y-3 text-sm text-muted-foreground mb-8">
+              {activeProfile.productFamilies.map((fam, idx) => (
+                <li key={idx} className="flex gap-3">
+                  <span className="text-accent font-bold">0{idx + 1}.</span>
+                  <span>{fam}</span>
+                </li>
+              ))}
+            </ul>
+            {activeProfile.relatedCategories.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
+                  Related Spare Part Categories
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {activeProfile.relatedCategories.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      href={`/products/${cat.slug}`}
+                      className="px-3.5 py-2 bg-muted/30 border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {cat.name} &rarr;
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="bg-muted/20 p-8 border border-border">
+            <h2 className="text-xl font-bold text-primary uppercase tracking-widest mb-5">
+              How to Identify Your {displayName} Part
+            </h2>
+            <ul className="space-y-3 text-sm text-muted-foreground mb-6">
+              {activeProfile.identificationTips.map((tip, idx) => (
+                <li key={idx} className="flex gap-3">
+                  <span className="text-accent font-bold">&bull;</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted-foreground mb-6">
+              Condition grade (New, Reconditioned, or Used), pre-dispatch inspection findings, and written warranty terms are confirmed on your quote.{" "}
+              <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent font-semibold">
+                Testing &amp; Warranty Policy
+              </Link>{" "}
+              &middot;{" "}
+              <Link href="/shipping-and-export" className="text-primary underline hover:text-accent font-semibold">
+                Worldwide Export
+              </Link>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="px-6 py-3 bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-primary transition-colors"
+              >
+                Request Quote
+              </Link>
+              <a
+                href="tel:+919376502550"
+                onClick={() => trackConversion('phone_click', { location: 'brand_page', brand: displayName })}
+                className="px-6 py-3 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors"
+              >
+                Call +91 93765 02550
+              </a>
+              <a
+                href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackConversion('whatsapp_click', { location: 'brand_page', brand: displayName })}
+                className="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+              >
+                WhatsApp Inquiry
+              </a>
+            </div>
           </div>
         </div>
+
+        {/* Visible Brand FAQs matching FAQPage Schema */}
+        <FaqSection
+          compact
+          faqs={activeProfile.faqs}
+          eyebrow={`${displayName} FAQs`}
+          heading={`Common Questions About ${displayName} Marine Spares`}
+        />
       </div>
     </main>
   );

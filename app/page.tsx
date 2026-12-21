@@ -13,6 +13,7 @@ export const revalidate = 3600
 
 const BrandGrid = dynamic(() => import("@/components/boty/brands-grid").then(m => m.BrandGrid), { ssr: true })
 const FeatureSection = dynamic(() => import("@/components/boty/feature-section").then(m => m.FeatureSection), { ssr: true })
+const HowToOrder = dynamic(() => import("@/components/boty/how-to-order").then(m => m.HowToOrder), { ssr: true })
 const CTABanner = dynamic(() => import("@/components/boty/cta-banner").then(m => m.CTABanner), { ssr: true })
 const Newsletter = dynamic(() => import("@/components/boty/newsletter").then(m => m.Newsletter), { ssr: true })
 
@@ -70,6 +71,7 @@ export default async function HomePage() {
       <ProductGrid initialProducts={initialProducts} />
       <BrandGrid initialBrands={initialBrands} />
       <FeatureSection />
+      <HowToOrder />
       <CTABanner />
       <FaqSection
         faqs={HOMEPAGE_FAQS}

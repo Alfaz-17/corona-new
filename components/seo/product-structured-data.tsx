@@ -19,6 +19,8 @@ type ProductStructuredDataProps = {
     modelNumber?: string;
     sku?: string;
     mpn?: string;
+    compatibleWith?: string;
+    specifications?: Record<string, any>;
     keywords?: string[];
     reviews?: Array<{ rating: number; userName?: string; comment?: string; date?: string }>;
   };
@@ -46,11 +48,14 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
     "name": product.title,
     "image": allImages.length > 0 ? allImages : [`${SITE_URL}/placeholder.jpg`],
     "description": product.description || `${product.title} (${categoryName}) supplied by Corona Marine Parts from Alang, India.`,
-    "sku": product.sku || `CMP-${slug.toUpperCase().slice(0, 20)}`,
-    "mpn": product.mpn || product.modelNumber || product.sku || slug,
+    "sku": product.sku || product.modelNumber || product.mpn || undefined,
+    "mpn": product.mpn || product.modelNumber || product.sku || undefined,
     "category": categoryName,
     "url": `${SITE_URL}/product/${slug}`,
   };
+
+  if (!productData["sku"]) delete productData["sku"];
+  if (!productData["mpn"]) delete productData["mpn"];
 
   if (product.modelNumber) {
     productData["model"] = product.modelNumber;
@@ -61,6 +66,34 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
       "@type": "Brand",
       "name": brandName
     };
+  }
+
+  if (product.specifications && typeof product.specifications === 'object') {
+    const props = Object.entries(product.specifications)
+      .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
+      .map(([name, value]) => ({
+        "@type": "PropertyValue",
+        "name": name,
+        "value": String(value),
+      }));
+    if (product.compatibleWith) {
+      props.unshift({
+        "@type": "PropertyValue",
+        "name": "Compatible Systems",
+        "value": product.compatibleWith,
+      });
+    }
+    if (props.length > 0) {
+      productData["additionalProperty"] = props;
+    }
+  } else if (product.compatibleWith) {
+    productData["additionalProperty"] = [
+      {
+        "@type": "PropertyValue",
+        "name": "Compatible Systems",
+        "value": product.compatibleWith,
+      },
+    ];
   }
 
   const itemCondition =

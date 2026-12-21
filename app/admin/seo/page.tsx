@@ -21,6 +21,7 @@ import api from '@/lib/api';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { ProductSeoFields, ProductFormSeoState } from '@/components/admin/product-seo-fields';
 import { SITE_URL } from '@/lib/site-config';
+import { findCatalogEntryForProduct, getRecommendedProductImages } from '@/lib/product-seo-catalog-73';
 import { getProductSlug } from '@/lib/utils';
 
 const fetcher = (url: string) => api.get(url).then((res) => res.data);
@@ -43,6 +44,63 @@ export default function AdminSeoCenterPage() {
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
   const [quickForm, setQuickForm] = useState<ProductFormSeoState | null>(null);
   const [isSavingQuick, setIsSavingQuick] = useState(false);
+
+  // 73-Product Curated SEO Pack State
+  const [isRunningPack, setIsRunningPack] = useState(false);
+  const [overwritePackDesc, setOverwritePackDesc] = useState(false);
+  const [packResult, setPackResult] = useState<any | null>(null);
+  const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
+
+  const handlePingIndexNow = async () => {
+    setIsPingingIndexNow(true);
+    setMessage({ type: '', text: '' });
+    try {
+      const { data } = await api.post('/indexnow');
+      setMessage({
+        type: 'success',
+        text: `IndexNow ping completed (HTTP ${data.status}): submitted ${data.submittedUrlsCount} live URLs.`,
+      });
+    } catch (error: any) {
+      setMessage({
+        type: 'error',
+        text: error?.response?.data?.error || 'Could not submit URLs to IndexNow.',
+      });
+    } finally {
+      setIsPingingIndexNow(false);
+    }
+  };
+
+  const handleCatalogPack = async (mode: 'preview' | 'apply') => {
+    setIsRunningPack(true);
+    setMessage({ type: '', text: '' });
+    try {
+      const { data } = await api.post('/seo/apply-catalog-pack', {
+        mode,
+        overwriteDescriptions: overwritePackDesc,
+        fixAlaramSlugs: true,
+      });
+      setPackResult(data);
+      if (mode === 'apply') {
+        setMessage({
+          type: 'success',
+          text: `Applied 73-product SEO pack to ${data.updatedCount} matched products and fixed ${data.slugsFixedCount} slug(s).`,
+        });
+        await Promise.all([mutateProducts(), mutateStats()]);
+      } else {
+        setMessage({
+          type: 'success',
+          text: `Preview complete: matched ${data.matchedCount} of ${data.totalProducts} products, found ${data.typoSlugCount} slug issue(s) and ${data.duplicateAlerts?.length || 0} duplicate alert group(s).`,
+        });
+      }
+    } catch (error: any) {
+      setMessage({
+        type: 'error',
+        text: error?.response?.data?.error || 'Could not process the 73-product SEO pack.',
+      });
+    } finally {
+      setIsRunningPack(false);
+    }
+  };
 
   const evaluatedProducts = useMemo(() => {
     return (products as any[])
@@ -148,6 +206,71 @@ export default function AdminSeoCenterPage() {
     URL.revokeObjectURL(url);
   };
 
+  const handleExportImageManifestCsv = () => {
+    const headers = [
+      'Product URL',
+      'Current Title',
+      'Matched Catalog Item #',
+      'Current Primary Image URL',
+      'Current Additional Images',
+      'Recommended File 1 (Front)',
+      'Recommended ALT 1',
+      'Recommended File 2 (Nameplate)',
+      'Recommended ALT 2',
+      'Recommended File 3 (Rear Terminals)',
+      'Recommended ALT 3',
+      'Image Status',
+    ];
+
+    const rows = evaluatedProducts.map(({ product }) => {
+      const productSlug = getProductSlug(product);
+      const entry = findCatalogEntryForProduct(product);
+      const rec = getRecommendedProductImages(
+        entry || {
+          primaryKeyword: product.primaryKeyword,
+          fixedSlug: productSlug,
+          title: product.title,
+        }
+      );
+      const extraCount = Array.isArray(product.images) ? product.images.length : 0;
+      const hasRealMain = Boolean(product.image && !String(product.image).includes('placeholder'));
+      const statusLabel = !hasRealMain
+        ? 'Missing / Placeholder Image'
+        : extraCount >= 2
+          ? '3+ Real Photos'
+          : 'Needs Nameplate / Rear Photos';
+
+      return [
+        `${SITE_URL}/product/${productSlug}`,
+        product.title,
+        entry ? `#${entry.itemNumber}` : '',
+        product.image || '',
+        Array.isArray(product.images) ? product.images.join(' | ') : '',
+        rec[0].filename,
+        rec[0].alt,
+        rec[1].filename,
+        rec[1].alt,
+        rec[2].filename,
+        rec[2].alt,
+        statusLabel,
+      ];
+    });
+
+    const csv = [headers, ...rows]
+      .map((row) => row.map(escapeCsvCell).join(','))
+      .join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `corona-marine-image-seo-manifest-${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   const openQuickEditor = (product: any) => {
     setEditingProduct(product);
     setQuickForm({
@@ -161,6 +284,7 @@ export default function AdminSeoCenterPage() {
       brandName: product.brandName || product.brand?.name || '',
       modelNumber: product.modelNumber || '',
       sku: product.sku || '',
+      compatibleWith: product.compatibleWith || '',
       description: product.description || '',
       specifications: product.specifications || {},
     });
@@ -183,6 +307,7 @@ export default function AdminSeoCenterPage() {
         primaryKeyword: quickForm.primaryKeyword,
         keywords: quickForm.keywords,
         imageAlt: quickForm.imageAlt,
+        compatibleWith: quickForm.compatibleWith,
         description: quickForm.description,
         specifications: quickForm.specifications,
       });
@@ -221,10 +346,26 @@ export default function AdminSeoCenterPage() {
           </button>
           <button
             type="button"
+            onClick={handlePingIndexNow}
+            disabled={isPingingIndexNow}
+            className="px-5 py-3 bg-white border border-border text-primary text-[10px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-colors flex items-center gap-2 disabled:opacity-50"
+          >
+            {isPingingIndexNow ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <TrendingUp className="w-3.5 h-3.5" />}
+            Ping IndexNow
+          </button>
+          <button
+            type="button"
             onClick={handleExportCsv}
             className="px-5 py-3 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors flex items-center gap-2"
           >
             <Download className="w-3.5 h-3.5" /> Export Audit CSV
+          </button>
+          <button
+            type="button"
+            onClick={handleExportImageManifestCsv}
+            className="px-5 py-3 bg-white border border-border text-primary text-[10px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-colors flex items-center gap-2"
+          >
+            <Download className="w-3.5 h-3.5" /> Export Image Filenames CSV
           </button>
         </div>
       </div>
@@ -331,6 +472,125 @@ export default function AdminSeoCenterPage() {
             GA4 Analytics <ExternalLink className="w-3 h-3" />
           </a>
         </div>
+      </div>
+
+      {/* 73-Product SEO Pack & Duplicate Audit Tool */}
+      <div className="bg-white p-6 border border-border space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-bold text-primary uppercase tracking-widest">
+              73-Product SEO Pack &amp; Duplicate Audit
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              Preview matches, detect SAU-8810 / MEW113 / ODME / SPK2 / NSAC1 duplicates, fix <code className="text-primary">alaram</code> typo slugs, and apply keyword-mapped titles, metas &amp; copy.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2 text-[11px] text-primary font-medium cursor-pointer mr-2">
+              <input
+                type="checkbox"
+                checked={overwritePackDesc}
+                onChange={(e) => setOverwritePackDesc(e.target.checked)}
+                className="accent-accent"
+              />
+              Replace existing descriptions
+            </label>
+            <button
+              type="button"
+              disabled={isRunningPack}
+              onClick={() => handleCatalogPack('preview')}
+              className="px-4 py-2.5 border border-border text-primary text-[10px] font-bold uppercase tracking-widest hover:border-accent disabled:opacity-50"
+            >
+              {isRunningPack ? 'Checking...' : 'Preview Matches & Duplicates'}
+            </button>
+            <button
+              type="button"
+              disabled={isRunningPack}
+              onClick={() => handleCatalogPack('apply')}
+              className="px-5 py-2.5 bg-accent text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary transition-colors disabled:opacity-50"
+            >
+              Apply Curated SEO Pack
+            </button>
+          </div>
+        </div>
+
+        {packResult && (
+          <div className="pt-4 border-t border-border space-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+              <div className="p-3 bg-muted/20 border border-border">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Matched Products</span>
+                <span className="text-lg font-extrabold text-primary">{packResult.matchedCount} / {packResult.totalProducts}</span>
+              </div>
+              <div className="p-3 bg-muted/20 border border-border">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Slug / Typo Fixes</span>
+                <span className="text-lg font-extrabold text-amber-600">{packResult.mode === 'apply' ? packResult.slugsFixedCount : packResult.typoSlugCount}</span>
+              </div>
+              <div className="p-3 bg-muted/20 border border-border">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Duplicate Alerts</span>
+                <span className="text-lg font-extrabold text-red-600">{packResult.duplicateAlerts?.length || 0}</span>
+              </div>
+              <div className="p-3 bg-muted/20 border border-border">
+                <span className="text-[10px] uppercase font-bold text-muted-foreground block">Unmatched</span>
+                <span className="text-lg font-extrabold text-primary">{packResult.unmatchedCount}</span>
+              </div>
+            </div>
+
+            {packResult.duplicateAlerts?.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-red-700">
+                  Duplicate / Competing Pages Found
+                </h3>
+                <div className="grid md:grid-cols-2 gap-3">
+                  {packResult.duplicateAlerts.map((alert: any) => (
+                    <div key={alert.group} className="p-4 bg-red-50/70 border border-red-200 text-xs space-y-2">
+                      <div className="font-bold text-red-800">{alert.group}</div>
+                      <p className="text-red-700/90 text-[11px]">{alert.recommendation}</p>
+                      <ul className="space-y-1 pt-1">
+                        {alert.items.map((item: any) => (
+                          <li key={item._id} className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="truncate font-medium text-primary">{item.title}</span>
+                            <Link
+                              href={`/admin/products/${item._id}`}
+                              className="text-accent font-bold shrink-0 hover:underline"
+                            >
+                              Edit →
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {packResult.matches?.some((m: any) => m.verificationNote) && (
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-amber-700">
+                  Physical Nameplate Verification Reminders
+                </h3>
+                <div className="grid md:grid-cols-2 gap-2.5">
+                  {packResult.matches
+                    .filter((m: any) => m.verificationNote)
+                    .map((m: any) => (
+                      <div key={m.productId} className="p-3 bg-amber-50/70 border border-amber-200 text-[11px] flex items-start justify-between gap-2">
+                        <div>
+                          <span className="font-bold text-primary block">{m.currentTitle}</span>
+                          <span className="text-amber-800">{m.verificationNote}</span>
+                        </div>
+                        <Link
+                          href={`/admin/products/${m.productId}`}
+                          className="text-accent font-bold shrink-0 hover:underline"
+                        >
+                          Verify →
+                        </Link>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Filter & Queue Controls */}

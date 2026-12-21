@@ -13,6 +13,7 @@ export function slugifyText(value: string): string {
   return value
     .toLowerCase()
     .trim()
+    .replace(/alaram/g, 'alarm')
     .replace(/[^\w\s-]+/g, '')
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
@@ -100,19 +101,39 @@ export function getBlogSlug(blog?: {
 const BRAND_SLUG_OVERRIDES: Record<string, string> = {
   'schinder electric': 'schneider-electric',
   'schinder-electric': 'schneider-electric',
+  'schneider': 'schneider-electric',
   'mitsubishi eletric': 'mitsubishi-electric',
   'mitsubishi-eletric': 'mitsubishi-electric',
+  'mitsubishi': 'mitsubishi-electric',
+  'rolls marine': 'rolls-royce',
+  'rolls royce': 'rolls-royce',
+  'consilium salwico': 'consilium',
+  'littelfuse selco': 'selco',
+  'nor control': 'norcontrol',
+  'emerson rosemount': 'rosemount',
 };
 
 const BRAND_DISPLAY_OVERRIDES: Record<string, string> = {
   'abb': 'ABB',
+  'avk': 'AVK',
   'jrc': 'JRC',
+  'smc': 'SMC',
+  'kinax': 'KINAX',
+  'sfcontrol': 'SFControl',
+  'stx engine': 'STX Engine',
   'schinder electric': 'Schneider Electric',
   'schneider electric': 'Schneider Electric',
   'mitsubishi eletric': 'Mitsubishi Electric',
   'mitsubishi electric': 'Mitsubishi Electric',
   'rolls royce': 'Rolls-Royce',
   'rolls-royce': 'Rolls-Royce',
+  'alfa laval': 'Alfa Laval',
+  'leroy somer': 'Leroy-Somer',
+  'leroy-somer': 'Leroy-Somer',
+  'vaf instruments': 'VAF Instruments',
+  'takuyo riken': 'Takuyo Riken',
+  'h scientific': 'H Scientific',
+  'nor control': 'Norcontrol',
 };
 
 export function brandToSlug(name: string): string {

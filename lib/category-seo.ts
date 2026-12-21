@@ -9,6 +9,7 @@ export interface CategorySeoProfile {
   popularBrands: { name: string; slug: string }[];
   applications: string[];
   inspectionNote: string;
+  matchPatterns?: string[];
 }
 
 const PROFILES: Record<string, CategorySeoProfile> = {
@@ -239,6 +240,204 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     inspectionNote:
       'Hydraulic and pneumatic units are checked for port threads, seals, housing integrity, and model plate codes prior to export crating.',
   },
+  'automatic-voltage-regulators': {
+    slug: 'automatic-voltage-regulators',
+    name: 'Automatic Voltage Regulators (AVR)',
+    title: 'Marine Generator AVR Modules | Corona Marine Parts',
+    metaDescription:
+      'Marine generator automatic voltage regulator (AVR) modules including AVK Cosimat N and Leroy-Somer R448. Inspected in Alang, India.',
+    keywords: [
+      'marine AVR module',
+      'automatic voltage regulator marine',
+      'AVK Cosimat N AVR',
+      'Leroy Somer R448 LSB AVR',
+      'ship generator voltage regulator',
+      'alternator AVR spares Alang',
+    ],
+    h1: 'Marine Automatic Voltage Regulators (AVR)',
+    intro:
+      'An automatic voltage regulator (AVR) stabilizes shipboard alternator output voltage as auxiliary loads cycle on and off. Corona Marine Parts supplies inspected marine generator AVR boards and regulator modules—including AVK Cosimat N, Leroy-Somer R448 LSB, and switchboard voltage regulators—sourced from Alang Shipyard and approved suppliers with written condition confirmation on every quote.',
+    popularBrands: [
+      { name: 'ABB', slug: 'abb' },
+      { name: 'Leroy-Somer', slug: 'leroy-somer' },
+      { name: 'AVK', slug: 'avk' },
+      { name: 'Selco', slug: 'selco' },
+    ],
+    applications: [
+      'Main and emergency diesel generator alternators',
+      'Shaft generator voltage excitation and regulation cabinets',
+      'Parallel generator reactive load sharing switchboards',
+      'Offshore auxiliary power generation units',
+    ],
+    inspectionNote:
+      'Generator AVR boards are checked for potentiometer integrity, sensing terminal blocks, PCB solder joints, and maker part numbers before dispatch.',
+    matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 'alternator regulator'],
+  },
+  'oil-purifier-controls': {
+    slug: 'oil-purifier-controls',
+    name: 'Oil Purifier Controls',
+    title: 'Marine Oil Purifier & Separator Controls | Corona Marine',
+    metaDescription:
+      'Alfa Laval oil purifier control units, EPC panels, salinometers, and separator spares sourced from Alang, India with worldwide shipping.',
+    keywords: [
+      'Alfa Laval purifier control unit',
+      'marine oil purifier controls',
+      'separator EPC control spares',
+      'Alfa Laval salinometer DS21',
+      'HFO purifier spares Alang',
+      'ship separator electronics',
+    ],
+    h1: 'Marine Oil Purifier & Separator Controls',
+    intro:
+      'Fuel oil and lube oil purifiers depend on reliable control panels, EPC sequence controllers, and water salinity monitors to keep engine filtration continuous at sea. Corona Marine Parts supplies Alfa Laval automation control units, DS21 salinometer panels, and separator spares inspected in Bhavnagar near Alang Shipyard, with pre-dispatch photos and worldwide export shipping.',
+    popularBrands: [
+      { name: 'Alfa Laval', slug: 'alfa-laval' },
+      { name: 'Mitsubishi Electric', slug: 'mitsubishi-electric' },
+      { name: 'ABB', slug: 'abb' },
+      { name: 'Danfoss', slug: 'danfoss' },
+    ],
+    applications: [
+      'Heavy fuel oil (HFO) and diesel oil centrifugal purifiers',
+      'Main engine lubricating oil separator racks',
+      'Freshwater generator salinometer monitoring panels',
+      'Solenoid valve blocks and discharge timer modules',
+    ],
+    inspectionNote:
+      'Purifier control units and salinometers undergo part-number verification, faceplate switch checks, PCB visual inspection, and anti-static export packing.',
+    matchPatterns: ['alfa laval', 'purifier', 'separator', 'salinometer', 'epc controller'],
+  },
+  'steering-gear-panels': {
+    slug: 'steering-gear-panels',
+    name: 'Steering Gear & Rudder Panels',
+    title: 'Steering Gear Alarm & Rudder Indicator Panels | Corona Marine',
+    metaDescription:
+      'Rolls-Royce steering gear alarm panels, dual pump control modules, rudder angle indicators, and autopilot pump panels from Alang, India.',
+    keywords: [
+      'steering gear alarm panel',
+      'Rolls-Royce steering gear spares',
+      'rudder angle indicator display',
+      'dual pump control panel marine',
+      'autopilot pump control panel',
+      'rudder indicator amplifier module',
+    ],
+    h1: 'Steering Gear Alarm & Rudder Control Panels',
+    intro:
+      'Bridge and steering flat safety depend on responsive pump monitoring panels, duty/standby dual pump controls, and accurate rudder angle indicators. Corona Marine Parts supplies Rolls-Royce and OEM marine steering gear panels, autopilot pump controllers, and rudder amplifier modules verified by maker part code in Alang, India.',
+    popularBrands: [
+      { name: 'Rolls-Royce', slug: 'rolls-royce' },
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Furuno', slug: 'furuno' },
+      { name: 'Danfoss', slug: 'danfoss' },
+    ],
+    applications: [
+      'Steering flat hydraulic pump monitoring and alarm cabinets',
+      'Duty/standby dual steering gear pump automation panels',
+      'Bridge wing and wheelhouse rudder angle indicator displays',
+      'Autopilot pump control loops and feedback amplifier racks',
+    ],
+    inspectionNote:
+      'Steering gear and rudder displays are inspected for indicator readability, PCB connector pins, nameplate codes, and protective shock-safe packaging.',
+    matchPatterns: ['steering gear', 'rudder', 'dual pump', 'autopilot pump', 'l00121549'],
+  },
+  'tank-gauging': {
+    slug: 'tank-gauging',
+    name: 'Tank Gauging & Level Monitoring',
+    title: 'Marine Tank Gauging & Water Ingress Panels | Corona Marine',
+    metaDescription:
+      'Marine tank level monitoring, tank gauging PCBs, vapour pressure panels, and bulk carrier water ingress alarm systems from Alang, India.',
+    keywords: [
+      'marine tank gauging system',
+      'tank level monitoring panel',
+      'Panasia PA1300 tank level',
+      'SFControl Leveldatic 100S',
+      'Panasia AU2032 water ingress alarm',
+      'Musasino MEW-113 tank gauging PCB',
+    ],
+    h1: 'Marine Tank Gauging & Level Monitoring Spares',
+    intro:
+      'Cargo, ballast, service tank gauging, and cargo hold water ingress monitoring require reliable display panels, multipoint evaluators, and interface PCB cards. Corona Marine Parts supplies Panasia PA1300 and AU2032 panels, SFControl Leveldatic 100S MDU units, Selco M3000 vapour pressure monitors, and tank gauging PCBs inspected in Alang, India.',
+    popularBrands: [
+      { name: 'Honeywell', slug: 'honeywell' },
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Selco', slug: 'selco' },
+      { name: 'Omron', slug: 'omron' },
+    ],
+    applications: [
+      'Cargo and ballast tank level & temperature gauging',
+      'Bulk carrier hold water ingress flooding alarm systems',
+      'Tank vapour pressure and inert gas monitoring consoles',
+      'Engine room service & bunker tank level displays',
+    ],
+    inspectionNote:
+      'Tank monitoring panels and gauging cards are checked for exact model/PCB revisions, terminal strips, and display integrity prior to export.',
+    matchPatterns: ['tank level', 'tank gauging', 'water ingress', 'vapour pressure', 'leveldatic', 'mdu-100s', 'mew113', 'mew120', 'pa1300', 'au2032'],
+  },
+  'odme-oil-discharge-monitoring': {
+    slug: 'odme-oil-discharge-monitoring',
+    name: 'ODME & Bilge Alarm Systems',
+    title: 'ODME Oil Discharge Monitoring & 15ppm Bilge Alarms | Corona Marine',
+    metaDescription:
+      'Marine ODME equipment, ODME MK III, Brannstrom CleanTrack 1000, VAF OILCON, and Fellow Kogyo FOCAS1800 15ppm bilge alarms from Alang, India.',
+    keywords: [
+      'ODME oil discharge monitoring equipment',
+      'ODME MK III spare parts',
+      '15ppm bilge alarm monitor',
+      'Fellow Kogyo FOCAS1800 bilge alarm',
+      'Brannstrom CleanTrack 1000 ODM',
+      'VAF Instruments OILCON ODME',
+    ],
+    h1: 'ODME & 15ppm Bilge Alarm Equipment',
+    intro:
+      'MARPOL Annex I compliance depends on functional Oil Discharge Monitoring Equipment (ODME) on tankers and accurate 15 ppm bilge alarms on oily water separators. Corona Marine Parts sources ODME MK III computers, Brannstrom CleanTrack 1000 units, VAF OILCON monitors, and Fellow Kogyo FOCAS1800 bilge alarms from Alang Shipyard with clear condition confirmation.',
+    popularBrands: [
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'ABB', slug: 'abb' },
+      { name: 'Honeywell', slug: 'honeywell' },
+      { name: 'Siemens', slug: 'siemens' },
+    ],
+    applications: [
+      'Tanker slop tank and ballast overboard discharge monitoring',
+      'Engine room oily water separator (OWS) 15 ppm bilge alarms',
+      'MARPOL flow rate, oil content, and valve control computers',
+      'Computing units, optical sensors, and flow meter spares',
+    ],
+    inspectionNote:
+      'ODME computers and 15 ppm monitors undergo nameplate/serial verification, housing & terminal checks, and secure crating before international dispatch.',
+    matchPatterns: ['odme', 'oil discharge', 'cleantrack', 'oilcon', 'focas1800', '15ppm', 'bilge alarm'],
+  },
+  'fire-detection-spares': {
+    slug: 'fire-detection-spares',
+    name: 'Fire Detection & Alarm Spares',
+    title: 'Marine Fire Detection & Alarm Control Panels | Corona Marine',
+    metaDescription:
+      'Consilium Salwico CS3000 & NSAC1, Eltek AFC04/05, Ravel RE-104, Safetec SDS48, and CO2/sprinkler release marine panels from Alang, India.',
+    keywords: [
+      'marine fire alarm system spares',
+      'Consilium Salwico CS3000 spares',
+      'Consilium NSAC1 fire alarm panel',
+      'Consilium SPK2 UTK2 LPK2 modules',
+      'Eltek AFC04 AFC05 fire repeater',
+      'Safetec SDS48 smoke detection panel',
+    ],
+    h1: 'Marine Fire Detection & Alarm Spares',
+    intro:
+      'Keeping vessel fire detection, smoke detection, and CO2 release systems compliant requires exact replacement panels, loop cards, power supplies, and repeaters. Corona Marine Parts supplies Consilium Salwico CS3000/NSAC1 panels, UTK2/LPK2/SPK2 modules, Eltek repeaters, Safetec SDS48 panels, Ravel RE-104 panels, and Nittan addressable units inspected in Alang, India.',
+    popularBrands: [
+      { name: 'Consilium', slug: 'consilium' },
+      { name: 'Autronica', slug: 'autronica' },
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Honeywell', slug: 'honeywell' },
+    ],
+    applications: [
+      'Bridge and ECR addressable marine fire alarm control panels',
+      'Engine room and cargo hold smoke detection cabinets',
+      'Fixed CO2 and sprinkler release alarm monitoring systems',
+      'Fire alarm loop processor, power supply, and repeater cards',
+    ],
+    inspectionNote:
+      'Fire alarm panels and loop modules are inspected for nameplate code, PCB condition, terminal screws, and display glass before anti-static dispatch.',
+    matchPatterns: ['fire', 'smoke detection', 'co2 release', 'sprinkler', 'consilium', 'salwico', 'safetec', 'eltek', 'nittan', 'ravel'],
+  },
 };
 
 const ALIAS_MAP: Record<string, string> = {
@@ -249,6 +448,10 @@ const ALIAS_MAP: Record<string, string> = {
   'industrial-electronics': 'industrial-electronics',
   'safety': 'fire-and-safety',
   'fire-and-safety': 'fire-and-safety',
+  'fire-alarm': 'fire-detection-spares',
+  'fire-alaram': 'fire-detection-spares',
+  'fire-detection': 'fire-detection-spares',
+  'fire-detection-spares': 'fire-detection-spares',
   'engine-spare-parts': 'engine-alarms',
   'engine-alarms': 'engine-alarms',
   'generators': 'engine-alarms',
@@ -259,6 +462,19 @@ const ALIAS_MAP: Record<string, string> = {
   'hydraulic': 'hydraulic',
   'hydraulic-components': 'hydraulic',
   'deck-machinery': 'hydraulic',
+  'avr': 'automatic-voltage-regulators',
+  'voltage-regulators': 'automatic-voltage-regulators',
+  'automatic-voltage-regulators': 'automatic-voltage-regulators',
+  'oil-purifier-controls': 'oil-purifier-controls',
+  'purifier-controls': 'oil-purifier-controls',
+  'steering-gear': 'steering-gear-panels',
+  'steering-gear-panels': 'steering-gear-panels',
+  'steering-gear-alarm-panels': 'steering-gear-panels',
+  'tank-gauging': 'tank-gauging',
+  'tank-level-monitoring': 'tank-gauging',
+  'odme': 'odme-oil-discharge-monitoring',
+  'oil-discharge-monitoring': 'odme-oil-discharge-monitoring',
+  'odme-oil-discharge-monitoring': 'odme-oil-discharge-monitoring',
 };
 
 export const CORE_CATEGORY_SLUGS = [
@@ -266,6 +482,23 @@ export const CORE_CATEGORY_SLUGS = [
   'industrial-electronics',
   'fire-and-safety',
   'engine-alarms',
+] as const;
+
+export const FUNCTIONAL_CATEGORY_SLUGS = [
+  'automatic-voltage-regulators',
+  'oil-purifier-controls',
+  'steering-gear-panels',
+  'tank-gauging',
+  'odme-oil-discharge-monitoring',
+  'fire-detection-spares',
+] as const;
+
+export const ALL_SEO_CATEGORY_SLUGS = [
+  ...CORE_CATEGORY_SLUGS,
+  ...FUNCTIONAL_CATEGORY_SLUGS,
+  'navigation',
+  'pumps',
+  'hydraulic',
 ] as const;
 
 export function isKnownCategorySeoSlug(slug: string): boolean {

@@ -5,8 +5,8 @@ import CategoryContent from './category-content'
 import { MarineLoader } from '@/components/common/marine-loader'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
 import FaqStructuredData from '@/components/seo/faq-schema'
-import { getCategories, getCategoryBySlugOrId, getProducts } from '@/lib/catalog-data'
-import { CORE_CATEGORY_SLUGS, getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo'
+import { getCategories, getCategoryBySlugOrId, getProductsForCategory } from '@/lib/catalog-data'
+import { ALL_SEO_CATEGORY_SLUGS, getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo'
 import { getCategoryFaqs } from '@/lib/seo-faqs'
 import { SITE_URL } from '@/lib/site-config'
 import { getCategorySlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
@@ -49,9 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonicalSlug =
       dbSlug || (isKnown ? seoProfile.slug : decodedCategory)
 
-    const products = categoryObj
-      ? await getProducts({ categoryId: (categoryObj as any)._id })
-      : []
+    const products = await getProductsForCategory(categoryObj, seoProfile)
     const shouldIndex = products.length > 0 || Boolean(categoryObj) || isKnown
 
     return {
@@ -108,14 +106,11 @@ export async function generateStaticParams() {
     const categories = await getCategories()
     const slugSet = new Set<string>([
       ...categories.map((c: any) => getCategorySlug(c)).filter((s: string) => Boolean(s) && !isObjectIdString(s)),
-      ...CORE_CATEGORY_SLUGS,
-      'navigation',
-      'pumps',
-      'hydraulic',
+      ...ALL_SEO_CATEGORY_SLUGS,
     ])
     return Array.from(slugSet).map((slug) => ({ category: slug }))
   } catch {
-    return CORE_CATEGORY_SLUGS.map((slug) => ({ category: slug }))
+    return ALL_SEO_CATEGORY_SLUGS.map((slug) => ({ category: slug }))
   }
 }
 
@@ -127,22 +122,24 @@ export default async function CategoryPage({ params }: Props) {
     getCategories(),
   ])
   const dbSlug = categoryObj ? getCategorySlug(categoryObj as any) : ''
-  if (categoryObj && dbSlug && isObjectIdString(decodedCategory) && dbSlug !== decodedCategory) {
-    permanentRedirect(`/products/${dbSlug}`)
-  }
-
-  const products = categoryObj
-    ? await getProducts({ categoryId: (categoryObj as any)._id })
-    : []
-
   const seoProfile = getCategorySeoProfile(
     dbSlug || decodedCategory,
     (categoryObj as any)?.name
   )
-  const categoryName = (categoryObj as any)?.name || seoProfile.name
   const canonicalSlug =
     dbSlug ||
     (isKnownCategorySeoSlug(decodedCategory) ? seoProfile.slug : decodedCategory)
+
+  if (
+    canonicalSlug &&
+    canonicalSlug !== decodedCategory &&
+    (isObjectIdString(decodedCategory) || decodedCategory.toLowerCase().includes('alaram'))
+  ) {
+    permanentRedirect(`/products/${canonicalSlug}`)
+  }
+
+  const products = await getProductsForCategory(categoryObj, seoProfile)
+  const categoryName = (categoryObj as any)?.name || seoProfile.name
   const faqs = getCategoryFaqs(categoryName)
 
   return (

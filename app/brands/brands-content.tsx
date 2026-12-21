@@ -7,6 +7,7 @@ import api from '@/lib/api';
 import { MarineLoader } from '@/components/common/marine-loader';
 import Breadcrumbs from '@/components/seo/breadcrumbs';
 import { brandToSlug, formatBrandDisplayName } from '@/lib/utils';
+import { ALL_CURATED_BRAND_SUMMARIES } from '@/lib/brand-seo';
 
 export default function BrandsContent({ initialBrands }: { initialBrands?: any[] }) {
   const [brands, setBrands] = useState<any[]>(initialBrands || []);
@@ -105,6 +106,33 @@ export default function BrandsContent({ initialBrands }: { initialBrands?: any[]
             );
           })}
         </div>
+
+        {/* Complete Manufacturer Hub Directory (Internal Links for SEO) */}
+        <div className="mt-20 pt-14 border-t border-border">
+          <h2 className="text-xl font-bold text-primary uppercase tracking-widest mb-3">
+            All Stocked &amp; Sourceable Marine Manufacturers
+          </h2>
+          <p className="text-sm text-muted-foreground mb-8 max-w-3xl">
+            Browse dedicated spare parts pages by manufacturer. Each page includes product families,
+            nameplate identification guidance, and current matched stock from Alang, Gujarat.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {ALL_CURATED_BRAND_SUMMARIES.map((b) => (
+              <Link
+                key={b.slug}
+                href={`/brand/${b.slug}`}
+                className="p-3.5 bg-white border border-border hover:border-accent hover:bg-accent/5 transition-colors flex flex-col justify-between"
+              >
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                  {b.name}
+                </span>
+                <span className="text-[10px] text-muted-foreground mt-1 line-clamp-1">
+                  {b.titleFocus}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* SEO Content */}
@@ -114,11 +142,10 @@ export default function BrandsContent({ initialBrands }: { initialBrands?: any[]
             Genuine Marine Parts from Top Manufacturers
           </h3>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-4xl">
-            Corona Marine Parts is your trusted source for genuine spare parts from the world's leading marine equipment 
-            manufacturers. Whether you need automation systems, engine components, navigation equipment, or safety gear, 
-            we supply parts from brands like Kongsberg Maritime, ABB Marine, Wärtsilä, MAN Energy Solutions, 
-            Caterpillar Marine, Rolls-Royce Marine, and many more. All components are sourced from Alang Ship 
-            Recycling Yard, thoroughly tested, and certified before worldwide dispatch.
+            Corona Marine Parts supplies marine automation, electronics, fire detection, tank gauging, and engine room spares
+            from leading marine manufacturers including Kongsberg, ABB, Siemens, Consilium Salwico, Rolls-Royce, Hyundai,
+            Selco, Alfa Laval, Wärtsilä, Honeywell, Rosemount, Furuno, and JRC. All units are sourced in Alang, Gujarat,
+            inspected for nameplate accuracy and condition before dispatch, and shipped worldwide with export paperwork.
           </p>
         </div>
       </section>

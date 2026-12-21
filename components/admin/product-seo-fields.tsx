@@ -17,6 +17,7 @@ export interface ProductFormSeoState {
   brandName: string;
   modelNumber: string;
   sku: string;
+  compatibleWith?: string;
   description: string;
   specifications: Record<string, any>;
 }
@@ -210,6 +211,21 @@ export function ProductSeoFields({
               {SITE_URL.replace(/^https?:\/\//, '')}/product/{previewSlug}
             </p>
           </div>
+        </div>
+
+        {/* Secondary Keywords & System Compatibility */}
+        <div className="space-y-2">
+          <label className="text-[10px] font-bold text-primary uppercase tracking-widest">
+            Compatible Systems / Application (Displayed on Product Page)
+          </label>
+          <input
+            type="text"
+            name="compatibleWith"
+            placeholder="e.g. Compatible with Salwico CS3000, Hyundai Cosmopia, MARPOL Annex I"
+            className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
+            value={formData.compatibleWith || ''}
+            onChange={onChange}
+          />
         </div>
 
         {/* Secondary Keywords */}

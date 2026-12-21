@@ -16,6 +16,7 @@ import {
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
+import { slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
 import CropModal from '@/components/common/CropModal';
@@ -34,6 +35,7 @@ export default function AdminProductFormPage() {
     brandName: '',
     modelNumber: '',
     sku: '',
+    compatibleWith: '',
     condition: 'refurbished',
     availability: 'in-stock',
     price: 0,
@@ -261,22 +263,25 @@ export default function AdminProductFormPage() {
 
       setIsUploading(true);
       
-      // Upload main image with watermark
+      const seoBase = slugifyText(formData.primaryKeyword || formData.slug || formData.title || 'marine-spare-part');
+
+      // Upload main image with watermark and SEO filename
       if (imageFile) {
         let fileToUpload = imageFile;
         if (isWatermarkEnabled) {
              fileToUpload = await addWatermark(imageFile, globalSettings.watermarkText);
         }
-        mainImageUrl = await uploadToCloudinary(fileToUpload);
+        mainImageUrl = await uploadToCloudinary(fileToUpload, 'corona-marine', `${seoBase}-front-view`);
       }
 
-      // Upload secondary images with watermark
-      for (const file of imagesFile) {
-        let fileToUpload = file;
+      // Upload secondary images with watermark and SEO filenames
+      for (let i = 0; i < imagesFile.length; i++) {
+        let fileToUpload = imagesFile[i];
         if (isWatermarkEnabled) {
-            fileToUpload = await addWatermark(file, globalSettings.watermarkText);
+            fileToUpload = await addWatermark(fileToUpload, globalSettings.watermarkText);
         }
-        const url = await uploadToCloudinary(fileToUpload);
+        const suffix = i === 0 ? 'nameplate-part-number' : i === 1 ? 'rear-terminals' : `view-${i + 2}`;
+        const url = await uploadToCloudinary(fileToUpload, 'corona-marine', `${seoBase}-${suffix}`);
         secondaryImageUrls.push(url);
       }
       
@@ -308,6 +313,7 @@ export default function AdminProductFormPage() {
         brandName: '',
         modelNumber: '',
         sku: '',
+        compatibleWith: '',
         condition: 'refurbished',
         availability: 'in-stock',
         price: 0,
@@ -460,7 +466,12 @@ export default function AdminProductFormPage() {
            </div>
 
            <div className="bg-white p-10 border border-border">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-primary border-b border-border pb-4 mb-6">Gallery Images</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 mb-6">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-primary">Gallery Images</h2>
+                <span className="text-[10px] text-muted-foreground font-medium">
+                  Recommended: Photo 1 = Nameplate &amp; Part No. · Photo 2 = Rear / Terminals
+                </span>
+              </div>
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
                  {imagePreviews.map((src, idx) => (
                     <div key={idx} className="relative aspect-square border border-border bg-muted/5 flex items-center justify-center overflow-hidden group">

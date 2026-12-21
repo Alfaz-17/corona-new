@@ -210,6 +210,29 @@ export default function ProductsContent({
           ))}
         </div>
 
+        {/* Specialized Functional Equipment Categories */}
+        <div className="mb-10 flex flex-wrap items-center gap-2">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2">
+            By System / Function:
+          </span>
+          {[
+            { slug: "odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
+            { slug: "fire-detection-spares", label: "Fire Detection Panels" },
+            { slug: "automatic-voltage-regulators", label: "AVR Modules" },
+            { slug: "oil-purifier-controls", label: "Oil Purifier Controls" },
+            { slug: "steering-gear-panels", label: "Steering Gear & Rudder Panels" },
+            { slug: "tank-gauging", label: "Tank Gauging & Water Ingress" },
+          ].map((hub) => (
+            <Link
+              key={hub.slug}
+              href={`/products/${hub.slug}`}
+              className="px-3 py-1 border border-border/80 bg-white text-[11px] font-medium text-primary hover:border-accent hover:text-accent transition-colors"
+            >
+              {hub.label}
+            </Link>
+          ))}
+        </div>
+
         {/* Search and Filters Bar */}
         <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-12 pb-8 border-b border-border">
           {/* Search */}

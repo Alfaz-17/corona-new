@@ -2,7 +2,9 @@ import { Metadata } from 'next'
 import { permanentRedirect } from 'next/navigation'
 import BrandDetailContent from './brand-detail-content'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
+import FaqStructuredData from '@/components/seo/faq-schema'
 import { getBrandInfoAndProducts, getBrands } from '@/lib/catalog-data'
+import { ALL_CURATED_BRAND_SLUGS, getBrandSeoProfile, isKnownCuratedBrandSlug } from '@/lib/brand-seo'
 import { SITE_URL } from '@/lib/site-config'
 import { brandToSlug, formatBrandDisplayName, normalizeKeywordsInput } from '@/lib/utils'
 
@@ -15,11 +17,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brandName } = await params
   const { brandInfo, products } = await getBrandInfoAndProducts(brandName)
-  const displayName = formatBrandDisplayName(brandInfo?.name || brandName)
   const cleanSlug = brandToSlug(brandInfo?.name || brandName)
-  const shouldIndex = products.length >= 3 || Boolean(brandInfo?.description?.trim())
+  const brandProfile = getBrandSeoProfile(cleanSlug, brandInfo?.name)
+  const displayName = brandProfile.name || formatBrandDisplayName(brandInfo?.name || brandName)
+  const shouldIndex =
+    products.length >= 3 ||
+    Boolean(brandInfo?.description?.trim()) ||
+    isKnownCuratedBrandSlug(cleanSlug)
 
-  const rawTitle = (brandInfo as any)?.metaTitle?.trim() || `${displayName} Marine Spare Parts`
+  const rawTitle = (brandInfo as any)?.metaTitle?.trim() || brandProfile.metaTitle
   const title = rawTitle.toLowerCase().includes('corona marine')
     ? { absolute: rawTitle }
     : rawTitle
@@ -29,13 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     (brandInfo as any)?.metaDescription?.trim() ||
     brandInfo?.description?.trim() ||
-    `Supply of ${displayName} marine automation, electronics, and ship spare parts from Bhavnagar, near Alang, India. Condition stated and shipped worldwide.`
+    brandProfile.metaDescription
   const keywords = normalizeKeywordsInput([
     (brandInfo as any)?.primaryKeyword || '',
     ...(Array.isArray((brandInfo as any)?.keywords) ? (brandInfo as any).keywords : []),
-    `${displayName} marine spare parts`,
-    `${displayName} ship automation spares`,
-    `${displayName} reconditioned marine parts`,
+    ...brandProfile.keywords,
     `${displayName} marine supplier India`,
     `${displayName} spares Alang`,
     'Corona Marine Parts',
@@ -74,17 +78,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export async function generateStaticParams() {
   try {
     const brands = await getBrands()
-    const seen = new Set<string>()
-    return brands
-      .map((b: any) => brandToSlug(b.name || ''))
-      .filter((slug: string) => {
-        if (!slug || seen.has(slug)) return false
-        seen.add(slug)
-        return true
-      })
-      .map((slug: string) => ({ brandName: slug }))
+    const seen = new Set<string>(ALL_CURATED_BRAND_SLUGS)
+    for (const b of brands as any[]) {
+      const slug = brandToSlug(b.name || '')
+      if (slug) seen.add(slug)
+    }
+    return Array.from(seen).map((slug) => ({ brandName: slug }))
   } catch {
-    return []
+    return ALL_CURATED_BRAND_SLUGS.map((slug) => ({ brandName: slug }))
   }
 }
 
@@ -96,7 +97,8 @@ export default async function BrandPage({ params }: Props) {
   }
 
   const { brandInfo, products } = await getBrandInfoAndProducts(brandName)
-  const displayName = formatBrandDisplayName(brandInfo?.name || brandName)
+  const brandProfile = getBrandSeoProfile(cleanSlug, brandInfo?.name)
+  const displayName = brandProfile.name || formatBrandDisplayName(brandInfo?.name || brandName)
 
   return (
     <>
@@ -105,10 +107,12 @@ export default async function BrandPage({ params }: Props) {
         listName={`${displayName} Marine Spare Parts`}
         listUrl={`${SITE_URL}/brand/${cleanSlug}`}
       />
+      <FaqStructuredData faqs={brandProfile.faqs} />
       <BrandDetailContent
         initialProducts={products}
         initialBrandInfo={brandInfo}
         displayNameOverride={displayName}
+        brandProfile={brandProfile}
       />
     </>
   )

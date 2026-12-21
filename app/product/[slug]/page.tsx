@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { permanentRedirect } from 'next/navigation'
 import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
-import { getProductBySlugOrId, getProducts } from '@/lib/catalog-data'
+import { getProductBySlugOrId, getProducts, getRelatedProducts } from '@/lib/catalog-data'
 import { SITE_URL } from '@/lib/site-config'
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
@@ -132,15 +132,16 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = await getProductBySlugOrId(decodedSlug);
   const canonicalSlug = product ? getProductSlug(product) : decodedSlug;
 
-  if (product && canonicalSlug && canonicalSlug !== decodedSlug && (isObjectIdString(decodedSlug) || decodedSlug === product._id?.toString())) {
+  if (
+    product &&
+    canonicalSlug &&
+    canonicalSlug !== decodedSlug &&
+    (isObjectIdString(decodedSlug) || decodedSlug === product._id?.toString() || decodedSlug.toLowerCase().includes('alaram'))
+  ) {
     permanentRedirect(`/product/${canonicalSlug}`);
   }
 
-  let relatedProducts: any[] = [];
-  if (product?.category?._id) {
-    const sameCategory = await getProducts({ categoryId: product.category._id, limit: 8 });
-    relatedProducts = sameCategory.filter((p: any) => p._id !== product._id).slice(0, 4);
-  }
+  const relatedProducts = product ? await getRelatedProducts(product, 4) : [];
 
   return (
     <>

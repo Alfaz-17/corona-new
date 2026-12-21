@@ -75,6 +75,21 @@ const nextConfig = {
         destination: '/brand/schneider-electric',
         permanent: true,
       },
+      {
+        source: '/products/fire-alaram',
+        destination: '/products/fire-detection-spares',
+        permanent: true,
+      },
+      {
+        source: '/products/fire-alaram-system',
+        destination: '/products/fire-detection-spares',
+        permanent: true,
+      },
+      {
+        source: '/products/fire-alarm-system',
+        destination: '/products/fire-detection-spares',
+        permanent: true,
+      },
     ];
   },
   async headers() {

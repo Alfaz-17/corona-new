@@ -46,6 +46,7 @@ const ProductSchema = new Schema({
   brandName: { type: String }, // Fallback for AI generated / manual brand string
   modelNumber: { type: String },
   mpn: { type: String },
+  compatibleWith: { type: String },
   specifications: { type: Schema.Types.Mixed },
   keywords: [{ type: String }],
   sku: { type: String },
@@ -138,6 +139,8 @@ const OrderSchema = new Schema({
   customerName: { type: String, required: true },
   customerPhone: { type: String, required: true },
   customerEmail: { type: String },
+  country: { type: String },
+  attachmentUrl: { type: String },
   items: [OrderItemSchema],
   status: { 
     type: String, 

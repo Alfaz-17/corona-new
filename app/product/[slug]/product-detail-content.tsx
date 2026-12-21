@@ -146,8 +146,16 @@ export default function ProductDetailContent({
             >
               <Image
                 src={selectedImageIndex === 0 ? product.image : product.images[selectedImageIndex - 1]}
-                alt={mainImageAlt}
-                title={`${product.title} - ${product.category?.name || 'Marine Equipment'} - Genuine Marine Spare Part`}
+                alt={
+                  selectedImageIndex === 0
+                    ? `${mainImageAlt} (Front View)`
+                    : selectedImageIndex === 1
+                      ? `${product.title}${brandLabel ? ` (${brandLabel})` : ''} - Nameplate & Part Number`
+                      : selectedImageIndex === 2
+                        ? `${product.title}${brandLabel ? ` (${brandLabel})` : ''} - Rear Terminals & Connectors`
+                        : `${product.title} - Detail View ${selectedImageIndex + 1}`
+                }
+                title={`${product.title} - ${product.category?.name || 'Marine Equipment'}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -211,8 +219,8 @@ export default function ProductDetailContent({
               >
                 <Image 
                   src={product.image} 
-                  alt={`${product.title} - Main View | ${product.category?.name || 'Marine Equipment'} | Corona Marine Parts`}
-                  title={`${product.title} - Primary Image`}
+                  alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - Front View`}
+                  title={`${product.title} - Front View`}
                   fill
                   sizes="112px"
                   className="object-cover hover:scale-110 transition-transform duration-300" 
@@ -220,7 +228,14 @@ export default function ProductDetailContent({
               </div>
               
               {/* Additional Images Thumbnails */}
-              {product.images?.map((img: string, i: number) => (
+              {product.images?.map((img: string, i: number) => {
+                const viewLabel =
+                  i === 0
+                    ? 'Nameplate & Part Number'
+                    : i === 1
+                      ? 'Rear Terminals & Connectors'
+                      : `View ${i + 2}`;
+                return (
                 <div 
                   key={i} 
                   className={`w-28 h-28 flex-shrink-0 relative overflow-hidden border-2 rounded-lg snap-start cursor-pointer transition-all ${ 
@@ -232,14 +247,15 @@ export default function ProductDetailContent({
                 >
                   <Image 
                     src={img} 
-                    alt={`${product.title} - View ${i + 2} | ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts`}
-                    title={`${product.title} - Additional View ${i + 2}`}
+                    alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${viewLabel}`}
+                    title={`${product.title} - ${viewLabel}`}
                     fill
                     sizes="112px"
                     className="object-cover hover:scale-110 transition-transform duration-300" 
                   />
                 </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 
@@ -251,28 +267,62 @@ export default function ProductDetailContent({
           >
             <div className="mb-10 lg:pt-8">
               <span className="text-accent tracking-[0.3em] uppercase text-xs font-bold mb-4 block">{conditionLabel}</span>
-              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight uppercase tracking-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-5 leading-tight uppercase tracking-tight">
                 {product.title}
               </h1>
+
+              {/* Key Unit Facts Strip (Brand, Model, Part Number, Condition, Availability) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 p-4 bg-muted/20 border border-border text-xs">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Condition</span>
+                  <span className="font-bold text-primary">{conditionLabel}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Brand</span>
+                  {brandLabel ? (
+                    <Link href={`/brand/${brandToSlug(brandLabel)}`} className="font-bold text-primary hover:text-accent underline-offset-2 hover:underline">
+                      {formatBrandDisplayName(brandLabel)}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-primary">Supplied on Quote</span>
+                  )}
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Model / Part No.</span>
+                  <span className="font-bold text-primary">
+                    {[product.modelNumber, product.sku].filter(Boolean).join(' / ') || 'Confirm via Nameplate'}
+                  </span>
+                </div>
+              </div>
+
+              {(product.compatibleWith || product.specifications?.['Compatible Systems'] || product.specifications?.['Compatibility']) && (
+                <div className="mb-6 p-3.5 bg-primary/5 border-l-4 border-accent text-xs text-primary">
+                  <strong className="uppercase tracking-wider mr-1.5">Compatible With:</strong>
+                  <span>
+                    {product.compatibleWith || product.specifications?.['Compatible Systems'] || product.specifications?.['Compatibility']}
+                  </span>
+                </div>
+              )}
+
               <p className="text-lg text-muted-foreground leading-relaxed italic mb-8 border-l-4 border-accent pl-6 whitespace-pre-line">
                 {product.description}
               </p>
 
-              {/* Tags for Internal Linking */}
+              {/* Tags & Direct Internal Hub Links */}
               <div className="flex flex-wrap gap-2 mb-8">
                 {product.category && (
                   <Link href={`/products/${getCategorySlug(product.category)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                    {product.category.name || 'Marine Parts'}
+                    {product.category.name || 'Marine Parts'} &rarr;
                   </Link>
                 )}
                 {brandLabel && (
                   <Link href={`/brand/${brandToSlug(brandLabel)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                    {formatBrandDisplayName(brandLabel)}
+                    More {formatBrandDisplayName(brandLabel)} Spares &rarr;
                   </Link>
                 )}
-                <span className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest">
-                  Alang Sourced
-                </span>
+                <Link href="/warranty-and-testing" className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
+                  Inspection &amp; Warranty
+                </Link>
               </div>
             </div>
 
@@ -304,7 +354,7 @@ export default function ProductDetailContent({
                     <Phone className="w-4 h-4" /> Call Specialist
                   </a>
                   <a
-                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm interested in ${product.title}`)}`}
+                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.sku || product.modelNumber ? ` (${[product.modelNumber, product.sku].filter(Boolean).join(' / ')})` : ''}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackConversion('whatsapp_click', { location: 'product_detail', product: product.title })}
@@ -350,6 +400,12 @@ export default function ProductDetailContent({
                   <div className="grid grid-cols-2 py-3 px-4 border-b border-border">
                     <span className="text-[10px] uppercase font-bold text-muted-foreground">Part Number (SKU)</span>
                     <span className="text-[10px] uppercase font-bold text-primary">{product.sku}</span>
+                  </div>
+                )}
+                {product.compatibleWith && (
+                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border bg-muted/30">
+                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Compatible With</span>
+                    <span className="text-[10px] uppercase font-bold text-primary">{product.compatibleWith}</span>
                   </div>
                 )}
                 {product.specifications && Object.entries(product.specifications).map(([key, value]: [string, any], idx) => (
