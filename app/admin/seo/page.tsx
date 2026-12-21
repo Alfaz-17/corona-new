@@ -83,13 +83,13 @@ export default function AdminSeoCenterPage() {
       if (mode === 'apply') {
         setMessage({
           type: 'success',
-          text: `Updated ${data.updatedCount} products (${data.descriptionsUpdatedCount ?? data.updatedCount} descriptions replaced with concise copy) and fixed ${data.slugsFixedCount} slug(s).`,
+          text: `Updated ${data.updatedCount} products (${data.perfectScoreCount}/${data.totalProducts} at 8/8 SEO score, ${data.descriptionsUpdatedCount ?? data.updatedCount} descriptions updated, ${data.slugsFixedCount} slug(s) fixed).`,
         });
         await Promise.all([mutateProducts(), mutateStats()]);
       } else {
         setMessage({
           type: 'success',
-          text: `Preview complete: matched ${data.matchedCount} of ${data.totalProducts} products, found ${data.bloatedDescCount || 0} long/bloated description(s), ${data.typoSlugCount} slug issue(s), and ${data.duplicateAlerts?.length || 0} duplicate alert group(s).`,
+          text: `Preview complete: ${data.perfectScoreCount}/${data.totalProducts} currently at 8/8, matched ${data.matchedCount}, ${data.bloatedDescCount || 0} long/bloated description(s), ${data.typoSlugCount} slug issue(s).`,
         });
       }
     } catch (error: any) {

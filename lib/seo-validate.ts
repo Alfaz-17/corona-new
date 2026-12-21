@@ -104,7 +104,7 @@ export function repairProductSeoSuggestion(
     input.condition
   ).toLowerCase();
 
-  // 3. Meta Title (40-62 chars)
+  // 3. Meta Title (30-62 chars)
   let metaTitle = stripUnverifiedClaims(raw.metaTitle || cleanTitle, input.condition);
   if (partToken && !metaTitle.toLowerCase().includes(partToken.toLowerCase())) {
     metaTitle = `${brand ? `${brand} ` : ''}${partToken} ${metaTitle}`.trim();
@@ -121,36 +121,44 @@ export function repairProductSeoSuggestion(
       metaTitle = (lastSpace >= 36 ? slice.slice(0, lastSpace) : slice).replace(/[|,\-\s]+$/, '');
     }
   }
-  if (metaTitle.length < 36) {
+  if (metaTitle.length < 30 && !metaTitle.toLowerCase().includes('marine')) {
+    metaTitle = `${metaTitle} Marine Spare Parts`;
+  }
+  if (metaTitle.length < 36 && !metaTitle.toLowerCase().includes('corona marine')) {
     const withBrand = `${metaTitle} | Corona Marine`;
     if (withBrand.length <= 62) metaTitle = withBrand;
   }
+  if (metaTitle.length < 30) {
+    metaTitle = `${metaTitle} Alang India`.slice(0, 62).trim();
+  }
 
-  // 4. Meta Description (130-160 chars)
+  // 4. Meta Description (115-160 chars)
   let metaDescription = stripUnverifiedClaims(raw.metaDescription || '', input.condition);
-  if (!metaDescription) {
-    metaDescription = `${brand ? `${brand} ` : ''}${partToken ? `${partToken} ` : ''}${cleanTitle} from Alang, India. Condition stated on quote. Worldwide shipping. Request a quote.`;
+  if (!metaDescription || metaDescription.length < 50) {
+    metaDescription = `${brand ? `${brand} ` : ''}${partToken ? `${partToken} ` : ''}${cleanTitle} from Alang, India. Inspected before dispatch, condition stated on quote, worldwide shipping. Request a quote.`;
   }
   if (metaDescription.length > 160) {
     const slice = metaDescription.slice(0, 157);
     const lastPeriod = slice.lastIndexOf('.');
-    if (lastPeriod >= 120) {
+    if (lastPeriod >= 115) {
       metaDescription = slice.slice(0, lastPeriod + 1);
     } else {
       const lastSpace = slice.lastIndexOf(' ');
-      metaDescription = `${(lastSpace >= 120 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-\s]+$/, '')}.`;
+      metaDescription = `${(lastSpace >= 115 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-\s]+$/, '')}.`;
     }
-  } else if (metaDescription.length < 120) {
-    const appended = `${metaDescription.replace(/\.+$/, '')}. Worldwide shipping from Alang, India. Request a quote.`;
+  } else if (metaDescription.length < 115) {
+    const appended = `${metaDescription.replace(/\.+$/, '')}. Inspected in Alang, India with worldwide shipping. Request a quote.`;
     metaDescription = appended.length <= 160 ? appended : appended.slice(0, 157).trimEnd() + '.';
   }
 
-  // 5. Keywords (deduplicated 5-8 clean terms)
+  // 5. Keywords (deduplicated 2-8 clean terms)
   const keywords = normalizeKeywordsInput([
     ...(Array.isArray(raw.keywords) ? raw.keywords : []),
     brand && partToken ? `${brand} ${partToken}` : '',
     partToken ? `${partToken} marine spare parts` : '',
     brand ? `${brand} marine spares` : '',
+    cleanTitle ? `${cleanTitle} marine spares` : '',
+    'ship automation spare parts Alang',
   ]).slice(0, 8);
 
   // 6. Image Alt
