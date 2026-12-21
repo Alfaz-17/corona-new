@@ -132,7 +132,7 @@ export default function ProductDetailContent({
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Main Image Container with Slider */}
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
@@ -157,6 +157,8 @@ export default function ProductDetailContent({
                 }
                 title={`${product.title} - ${product.category?.name || 'Marine Equipment'}`}
                 fill
+                unoptimized
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
                 priority
@@ -222,7 +224,8 @@ export default function ProductDetailContent({
                   alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - Front View`}
                   title={`${product.title} - Front View`}
                   fill
-                  sizes="112px"
+                  unoptimized
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover hover:scale-110 transition-transform duration-300" 
                 />
               </div>
@@ -250,7 +253,8 @@ export default function ProductDetailContent({
                     alt={`${product.title}${brandLabel ? ` by ${brandLabel}` : ''} - ${viewLabel}`}
                     title={`${product.title} - ${viewLabel}`}
                     fill
-                    sizes="112px"
+                    unoptimized
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover hover:scale-110 transition-transform duration-300" 
                   />
                 </div>
@@ -261,7 +265,7 @@ export default function ProductDetailContent({
 
           {/* Product Specs & CTA */}
           <motion.div 
-            initial={{ opacity: 0, x: 30 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             className="flex flex-col"
           >
@@ -540,7 +544,7 @@ export default function ProductDetailContent({
               {relatedProducts.map((rel) => (
                 <Link key={rel._id} href={`/product/${getProductSlug(rel)}`} className="group relative overflow-hidden bg-white border border-border">
                    <div className="aspect-[4/3] relative">
-                      <Image src={rel.image} alt={`${rel.title} - ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts | Corona Marine`} title={rel.title} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={rel.image} alt={`${rel.title} - ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts | Corona Marine`} title={rel.title} fill unoptimized sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                    </div>
                    <div className="p-4 border-t border-border">
                       <h3 className="text-xs font-bold text-primary uppercase truncate group-hover:text-accent transition-colors">{rel.title}</h3>
@@ -572,6 +576,7 @@ export default function ProductDetailContent({
               src={lightboxImage}
               alt={`${product.title} - Full Size View | ${product.category?.name || 'Marine Equipment'} | Marine Spare Parts from Alang Shipyard`}
               fill
+              unoptimized
               className="object-contain"
             />
           </div>

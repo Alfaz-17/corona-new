@@ -3,15 +3,33 @@ import connectToDatabase from '@/lib/db'
 import { Product, Category, Blog, Brand } from '@/lib/models'
 import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
 import { ALL_SEO_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
-import { SITE_URL } from '@/lib/site-config'
+import {
+  collectProductImageUrls,
+  escapeXmlAttr,
+  isIndexableImageUrl,
+  SITE_URL,
+  toAbsoluteImageUrl,
+} from '@/lib/site-config'
 import { brandToSlug, getBlogSlug, getCategorySlug, getProductSlug, isObjectIdString } from '@/lib/utils'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/products`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1.0,
+      images: [`${baseUrl}/hero-desktop.png`, `${baseUrl}/hero-mobile.png`].map(escapeXmlAttr),
+    },
+    {
+      url: `${baseUrl}/products`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+      images: [escapeXmlAttr(`${baseUrl}/products-hero.png`)],
+    },
     { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
@@ -26,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await connectToDatabase()
 
-    const products = await Product.find({}, '_id slug title brandName modelNumber updatedAt').lean()
+    const products = await Product.find({}, '_id slug title brandName modelNumber image images updatedAt').lean()
     const seenProductUrls = new Set<string>()
     const productRoutes: MetadataRoute.Sitemap = products.reduce<MetadataRoute.Sitemap>((acc, p: any) => {
       const slug = getProductSlug(p)
@@ -34,17 +52,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const url = `${baseUrl}/product/${slug}`
       if (!seenProductUrls.has(url)) {
         seenProductUrls.add(url)
+        const images = collectProductImageUrls(p, baseUrl).map(escapeXmlAttr)
         acc.push({
           url,
           lastModified: new Date(p.updatedAt || new Date()),
           changeFrequency: 'weekly' as const,
           priority: 0.85,
+          ...(images.length > 0 ? { images } : {}),
         })
       }
       return acc
     }, [])
 
-    const categories = await Category.find({}, '_id name slug updatedAt').lean()
+    const categories = await Category.find({}, '_id name slug image updatedAt').lean()
     const coveredProfileSlugs = new Set<string>()
     const seenUrls = new Set<string>()
 
@@ -55,11 +75,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const url = `${baseUrl}/products/${slug}`
       if (!seenUrls.has(url)) {
         seenUrls.add(url)
+        const catImages = isIndexableImageUrl(c.image)
+          ? [escapeXmlAttr(toAbsoluteImageUrl(c.image, baseUrl))]
+          : []
         categoryRoutes.push({
           url,
           lastModified: new Date(c.updatedAt || new Date()),
           changeFrequency: 'weekly' as const,
           priority: 0.88,
+          ...(catImages.length > 0 ? { images: catImages } : {}),
         })
       }
       coveredProfileSlugs.add(getCategorySeoProfile(slug || c.name || '').slug)
@@ -80,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
 
-    const blogs = await Blog.find({}, '_id slug title date updatedAt').lean()
+    const blogs = await Blog.find({}, '_id slug title image date updatedAt').lean()
     const seenBlogUrls = new Set<string>()
     const blogRoutes: MetadataRoute.Sitemap = blogs.reduce<MetadataRoute.Sitemap>((acc, b: any) => {
       const slug = getBlogSlug(b)
@@ -88,11 +112,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const url = `${baseUrl}/blog/${slug}`
       if (!seenBlogUrls.has(url)) {
         seenBlogUrls.add(url)
+        const blogImages = isIndexableImageUrl(b.image)
+          ? [escapeXmlAttr(toAbsoluteImageUrl(b.image, baseUrl))]
+          : []
         acc.push({
           url,
           lastModified: new Date(b.date || b.updatedAt || new Date()),
           changeFrequency: 'monthly' as const,
           priority: 0.65,
+          ...(blogImages.length > 0 ? { images: blogImages } : {}),
         })
       }
       return acc

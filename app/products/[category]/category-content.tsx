@@ -38,7 +38,7 @@ export default function CategoryContent({
   const [searchTerm, setSearchTerm] = useState("")
   const [loading, setLoading] = useState(initialProducts === undefined)
   const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 12
+  const itemsPerPage = 24
 
   useEffect(() => {
     if (initialProducts !== undefined && initialCategory !== undefined) return;
@@ -112,6 +112,7 @@ export default function CategoryContent({
             src={categoryInfo?.image || "/products-hero.png"} 
             alt={`${categoryName} - Marine Spare Parts from Alang Shipyard`}
             fill
+            unoptimized
             priority
             className="object-cover opacity-20"
           />
@@ -188,7 +189,7 @@ export default function CategoryContent({
             {currentItems.map((product, index) => (
               <motion.div
                 key={product._id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}

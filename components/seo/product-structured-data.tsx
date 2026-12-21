@@ -1,5 +1,5 @@
 import React from 'react';
-import { SITE_URL } from '@/lib/site-config';
+import { collectProductImageUrls, SITE_URL } from '@/lib/site-config';
 import { getProductFaqs } from '@/lib/seo-faqs';
 import FaqStructuredData from './faq-schema';
 
@@ -32,21 +32,13 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   const brandName = product.brandName || (product.brand && product.brand.name) || '';
   const categoryName = product.category?.name || 'Marine Equipment';
 
-  const allImages: string[] = [];
-  if (product.image) {
-    allImages.push(product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`);
-  }
-  if (product.images && Array.isArray(product.images)) {
-    for (const img of product.images) {
-      allImages.push(img.startsWith('http') ? img : `${SITE_URL}${img}`);
-    }
-  }
+  const allImages = collectProductImageUrls(product, SITE_URL);
 
   const productData: Record<string, any> = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": product.title,
-    "image": allImages.length > 0 ? allImages : [`${SITE_URL}/placeholder.jpg`],
+    ...(allImages.length > 0 ? { "image": allImages } : {}),
     "description": product.description || `${product.title} (${categoryName}) supplied by Corona Marine Parts from Alang, India.`,
     "sku": product.sku || product.modelNumber || product.mpn || undefined,
     "mpn": product.mpn || product.modelNumber || product.sku || undefined,

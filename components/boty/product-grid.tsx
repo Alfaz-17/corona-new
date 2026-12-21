@@ -92,7 +92,7 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product._id}
-                initial={{ opacity: 0, x: 50 }}
+                initial={false}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ delay: index * 0.05, duration: 0.6 }}
@@ -106,6 +106,7 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
                         src={product.images[0]}
                         alt={product.imageAlt?.trim() || `${product.title} - High-Resolution Technical Image | Corona Marine Parts`}
                         fill
+                        unoptimized
                         className="object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                       />
                     )}
@@ -113,6 +114,7 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
                       src={product.image || "/placeholder.svg"}
                       alt={product.imageAlt?.trim() || `${product.title} - Genuine Marine Spare Part sourced from Alang Shipyard | Corona Marine`}
                       fill
+                      unoptimized
                       priority={index < 2}
                       className={`object-cover transition-all duration-700 scale-100 group-hover:scale-110 ${product.images?.[0] ? 'group-hover:opacity-0' : ''}`}
                     />

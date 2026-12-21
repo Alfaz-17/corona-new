@@ -1,6 +1,54 @@
-export const SITE_URL = (
+const rawSiteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coronamarineparts.com'
 ).replace(/\/$/, '');
+
+export const SITE_URL = rawSiteUrl.replace(
+  /^https?:\/\/coronamarineparts\.com$/i,
+  'https://www.coronamarineparts.com'
+);
+
+export function isIndexableImageUrl(src?: string | null): boolean {
+  if (!src || typeof src !== 'string') return false;
+  const trimmed = src.trim();
+  if (!trimmed) return false;
+  if (trimmed.toLowerCase().includes('placeholder')) return false;
+  return true;
+}
+
+export function toAbsoluteImageUrl(src: string, baseUrl: string = SITE_URL): string {
+  const trimmed = src.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  return `${baseUrl}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+}
+
+export function collectProductImageUrls(
+  product: { image?: string | null; images?: Array<string | null> | null },
+  baseUrl: string = SITE_URL
+): string[] {
+  const seen = new Set<string>();
+  if (isIndexableImageUrl(product.image)) {
+    seen.add(toAbsoluteImageUrl(product.image as string, baseUrl));
+  }
+  if (Array.isArray(product.images)) {
+    for (const img of product.images) {
+      if (isIndexableImageUrl(img)) {
+        seen.add(toAbsoluteImageUrl(img as string, baseUrl));
+      }
+    }
+  }
+  return Array.from(seen);
+}
+
+export function escapeXmlAttr(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
 
 export const COMPANY_INFO = {
   name: 'Corona Marine Parts',

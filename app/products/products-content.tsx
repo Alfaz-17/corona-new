@@ -29,14 +29,29 @@ export default function ProductsContent({
   const [selectedBrand, setSelectedBrand] = useState(searchParams.get('brand') || "")
   const [loading, setLoading] = useState(!initialProducts)
   const [showFilters, setShowFilters] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 12
+  const [currentPage, setCurrentPage] = useState(() => {
+    const p = Number(searchParams.get('page'))
+    return Number.isFinite(p) && p > 0 ? p : 1
+  })
+  const itemsPerPage = 24
+
+  const buildPageHref = (pageNum: number) => {
+    const params = new URLSearchParams(searchParams.toString())
+    if (pageNum <= 1) {
+      params.delete('page')
+    } else {
+      params.set('page', String(pageNum))
+    }
+    const qs = params.toString()
+    return qs ? `${pathname}?${qs}` : pathname
+  }
 
   // Sync state with URL search params
   useEffect(() => {
     const categoryFromUrl = searchParams.get('category') || "all"
     const queryFromUrl = searchParams.get('q') || ""
     const brandFromUrl = searchParams.get('brand') || ""
+    const pageFromUrl = Math.max(1, Number(searchParams.get('page')) || 1)
     if (categoryFromUrl !== selectedCategory) {
       setSelectedCategory(categoryFromUrl)
       setCurrentPage(1)
@@ -49,6 +64,9 @@ export default function ProductsContent({
       setSelectedBrand(brandFromUrl)
       setCurrentPage(1)
     }
+    if (pageFromUrl !== currentPage) {
+      setCurrentPage(pageFromUrl)
+    }
   }, [searchParams])
 
   useEffect(() => {
@@ -57,12 +75,14 @@ export default function ProductsContent({
 
   const handleCategoryChange = (slugOrId: string) => {
     const params = new URLSearchParams(searchParams.toString())
+    params.delete('page')
     if (slugOrId === "all") {
       params.delete('category')
     } else {
       params.set('category', slugOrId)
     }
-    router.push(`${pathname}?${params.toString()}`, { scroll: false })
+    const qs = params.toString()
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }
 
   useEffect(() => {
@@ -143,6 +163,7 @@ export default function ProductsContent({
             src="/products-hero.png" 
             alt="Marine Products" 
             fill
+            unoptimized
             priority
             className="object-cover opacity-20"
           />
@@ -286,7 +307,7 @@ export default function ProductsContent({
             {currentItems.map((product, index) => (
               <motion.div
                 key={product._id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
@@ -297,38 +318,51 @@ export default function ProductsContent({
           </AnimatePresence>
         </div>
 
-        {/* Pagination UI */}
+        {/* Crawlable Pagination UI */}
         {totalPages > 1 && (
           <div className="mt-20 flex items-center justify-center gap-2">
-            <button
-              onClick={() => { setCurrentPage(prev => Math.max(1, prev - 1)); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
-              disabled={currentPage === 1}
-              className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-current transition-all"
-            >
-              Prev
-            </button>
+            {currentPage > 1 ? (
+              <Link
+                href={buildPageHref(currentPage - 1)}
+                onClick={() => setCurrentPage(currentPage - 1)}
+                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
+              >
+                Prev
+              </Link>
+            ) : (
+              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
+                Prev
+              </span>
+            )}
             
             <div className="flex items-center gap-1">
               {[...Array(totalPages)].map((_, i) => (
-                <button
+                <Link
                   key={i}
-                  onClick={() => { setCurrentPage(i + 1); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
+                  href={buildPageHref(i + 1)}
+                  onClick={() => setCurrentPage(i + 1)}
                   className={`w-10 h-10 flex items-center justify-center text-[10px] font-bold transition-all ${
                     currentPage === i + 1 ? "bg-accent text-white" : "border border-border hover:bg-muted"
                   }`}
                 >
                   {i + 1}
-                </button>
+                </Link>
               ))}
             </div>
 
-            <button
-              onClick={() => { setCurrentPage(prev => Math.min(totalPages, prev + 1)); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
-              disabled={currentPage === totalPages}
-              className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-current transition-all"
-            >
-              Next
-            </button>
+            {currentPage < totalPages ? (
+              <Link
+                href={buildPageHref(currentPage + 1)}
+                onClick={() => setCurrentPage(currentPage + 1)}
+                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
+              >
+                Next
+              </Link>
+            ) : (
+              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
+                Next
+              </span>
+            )}
           </div>
         )}
 
