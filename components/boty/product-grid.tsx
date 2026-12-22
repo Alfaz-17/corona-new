@@ -102,22 +102,13 @@ export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
               >
                 <Link href={`/product/${getProductSlug(product)}`} className="group block relative bg-white border border-border/50 transition-all duration-700 hover:shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] h-full">
                   <div className="aspect-[3/4] relative overflow-hidden bg-[#f3f3f3]">
-                    {product.images?.[0] && (
-                      <Image
-                        src={getProductSeoImageUrl(product, 1) || product.images[0]}
-                        alt={getProductAngleAlt(product, 1)}
-                        fill
-                        unoptimized
-                        className="object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                      />
-                    )}
                     <Image
                       src={getProductSeoImageUrl(product, 0) || product.image || "/placeholder.svg"}
                       alt={getProductAngleAlt(product, 0)}
                       fill
                       unoptimized
                       priority={index < 2}
-                      className={`object-cover transition-all duration-700 scale-100 group-hover:scale-110 ${product.images?.[0] ? 'group-hover:opacity-0' : ''}`}
+                      className="object-cover transition-all duration-700 scale-100 group-hover:scale-110"
                     />
                     <div className="absolute top-6 left-6">
                       <span className="bg-primary text-white px-4 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em]">{product.category?.name || "Inventory"}</span>

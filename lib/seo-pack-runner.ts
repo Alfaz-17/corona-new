@@ -227,7 +227,7 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
         if (!product.compatibleWith && entry.compatibleWith) {
           product.compatibleWith = entry.compatibleWith;
         }
-        if (!product.brandName && entry.brandName) {
+        if (entry.brandName && (!product.brandName || foldAccents(product.brandName) !== foldAccents(entry.brandName))) {
           product.brandName = entry.brandName;
         }
         if (!product.modelNumber && entry.modelNumber) {
