@@ -15,12 +15,14 @@ import {
   X,
   Save,
   Loader2,
-  FileCheck2
+  FileCheck2,
+  Copy,
+  Send
 } from 'lucide-react';
 import api from '@/lib/api';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { ProductSeoFields, ProductFormSeoState } from '@/components/admin/product-seo-fields';
-import { SITE_URL } from '@/lib/site-config';
+import { getGscInspectUrl, SITE_URL } from '@/lib/site-config';
 import { findCatalogEntryForProduct, getRecommendedProductImages } from '@/lib/product-seo-catalog-73';
 import { getProductSlug } from '@/lib/utils';
 
@@ -50,15 +52,23 @@ export default function AdminSeoCenterPage() {
   const [overwritePackDesc, setOverwritePackDesc] = useState(true);
   const [packResult, setPackResult] = useState<any | null>(null);
   const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
+  const [pingingProductId, setPingingProductId] = useState<string | null>(null);
+  const [copiedProductId, setCopiedProductId] = useState<string | null>(null);
 
-  const handlePingIndexNow = async () => {
-    setIsPingingIndexNow(true);
+  const handlePingIndexNow = async (singleUrl?: string, productId?: string) => {
+    if (productId) {
+      setPingingProductId(productId);
+    } else {
+      setIsPingingIndexNow(true);
+    }
     setMessage({ type: '', text: '' });
     try {
-      const { data } = await api.post('/indexnow');
+      const { data } = await api.post('/indexnow', singleUrl ? { urls: [singleUrl] } : undefined);
       setMessage({
         type: 'success',
-        text: `IndexNow ping completed (HTTP ${data.status}): submitted ${data.submittedUrlsCount} live URLs.`,
+        text: singleUrl
+          ? `IndexNow pinged ${singleUrl} (HTTP ${data.status}).`
+          : `IndexNow ping completed (HTTP ${data.status}): submitted ${data.submittedUrlsCount} live URLs.`,
       });
     } catch (error: any) {
       setMessage({
@@ -67,6 +77,17 @@ export default function AdminSeoCenterPage() {
       });
     } finally {
       setIsPingingIndexNow(false);
+      setPingingProductId(null);
+    }
+  };
+
+  const handleCopyProductUrl = async (url: string, productId: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedProductId(productId);
+      setTimeout(() => setCopiedProductId((curr) => (curr === productId ? null : curr)), 2000);
+    } catch {
+      setMessage({ type: 'error', text: `Could not copy automatically. URL: ${url}` });
     }
   };
 
@@ -346,7 +367,7 @@ export default function AdminSeoCenterPage() {
           </button>
           <button
             type="button"
-            onClick={handlePingIndexNow}
+            onClick={() => handlePingIndexNow()}
             disabled={isPingingIndexNow}
             className="px-5 py-3 bg-white border border-border text-primary text-[10px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-colors flex items-center gap-2 disabled:opacity-50"
           >
@@ -655,6 +676,7 @@ export default function AdminSeoCenterPage() {
                 const productSlug = getProductSlug(product);
                 const liveUrl = `${SITE_URL}/product/${productSlug}`;
                 const richTestUrl = `https://search.google.com/test/rich-results?url=${encodeURIComponent(liveUrl)}`;
+                const gscInspectUrl = getGscInspectUrl(liveUrl);
 
                 return (
                   <tr key={product._id} className="hover:bg-muted/20 transition-colors">
@@ -703,13 +725,48 @@ export default function AdminSeoCenterPage() {
                       )}
                     </td>
                     <td className="py-4 px-5 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex flex-wrap items-center justify-end gap-1.5">
                         <button
                           type="button"
                           onClick={() => openQuickEditor(product)}
                           className="px-3 py-1.5 bg-accent text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary transition-colors"
                         >
                           Quick SEO
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePingIndexNow(liveUrl, String(product._id))}
+                          disabled={pingingProductId === String(product._id)}
+                          className="px-2.5 py-1.5 border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent flex items-center gap-1 disabled:opacity-50"
+                          title="Submit this product URL directly to IndexNow"
+                        >
+                          {pingingProductId === String(product._id) ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <Send className="w-3 h-3" />
+                          )}
+                          Ping
+                        </button>
+                        <a
+                          href={gscInspectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 border border-primary/30 bg-primary/5 text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent"
+                          title="Open this URL in Google Search Console URL Inspection to Request Indexing"
+                        >
+                          GSC
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyProductUrl(liveUrl, String(product._id))}
+                          className="p-1.5 border border-border text-muted-foreground hover:text-primary hover:border-accent"
+                          title="Copy Live Product URL"
+                        >
+                          {copiedProductId === String(product._id) ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
                         </button>
                         <a
                           href={richTestUrl}

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
 import { Product, slugifyText } from '@/lib/models';
 import { getSession } from '@/lib/auth';
+import { submitUrlsToIndexNow } from '@/lib/indexnow';
+import { SITE_URL } from '@/lib/site-config';
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { revalidatePath } from 'next/cache';
 import { isValidObjectId } from 'mongoose';
@@ -133,12 +135,20 @@ export async function PUT(
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
+    const updatedSlug = getProductSlug(updatedProduct);
     revalidatePath('/');
     revalidatePath('/products');
     revalidatePath('/brands');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${getProductSlug(updatedProduct)}`);
+    revalidatePath(`/product/${updatedSlug}`);
+
+    if (updatedSlug && !isObjectIdString(updatedSlug)) {
+      void submitUrlsToIndexNow([
+        `${SITE_URL}/product/${updatedSlug}`,
+        `${SITE_URL}/products`,
+      ]);
+    }
 
     return NextResponse.json(updatedProduct);
   } catch (error) {

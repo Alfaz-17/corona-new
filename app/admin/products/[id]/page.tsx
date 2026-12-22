@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Save, Upload, X, ChevronLeft, Loader2, Sparkles, ShieldCheck, Crop, Eraser } from 'lucide-react';
+import { Save, Upload, X, ChevronLeft, Loader2, Sparkles, ShieldCheck, Crop, Eraser, Copy, ExternalLink, Send } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
+import { getGscInspectUrl, SITE_URL } from '@/lib/site-config';
 import { slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
@@ -50,6 +51,8 @@ export default function AdminProductEditPage() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isPingingSingle, setIsPingingSingle] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
   const [categories, setCategories] = useState<any[]>([]);
@@ -358,7 +361,7 @@ export default function AdminProductEditPage() {
 
       await api.put(`/products/${id}`, payload);
 
-      setMessage({ type: "success", text: "Product updated successfully." });
+      setMessage({ type: "success", text: "Product updated and submitted to IndexNow." });
       setTimeout(() => router.push('/admin/products'), 2000);
       
     } catch (error: any) {
@@ -372,6 +375,33 @@ export default function AdminProductEditPage() {
 
   if (isLoading) return <MarineLoader />;
 
+  const activeSlug = formData.slug?.trim() || slugifyText(formData.title || '');
+  const liveProductUrl = activeSlug ? `${SITE_URL}/product/${activeSlug}` : '';
+
+  const handleCopyLiveUrl = async () => {
+    if (!liveProductUrl) return;
+    try {
+      await navigator.clipboard.writeText(liveProductUrl);
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2000);
+    } catch {
+      setMessage({ type: 'error', text: `Copy failed. URL: ${liveProductUrl}` });
+    }
+  };
+
+  const handlePingSingleProduct = async () => {
+    if (!liveProductUrl) return;
+    setIsPingingSingle(true);
+    try {
+      const { data } = await api.post('/indexnow', { urls: [liveProductUrl] });
+      setMessage({ type: 'success', text: `IndexNow pinged ${liveProductUrl} (HTTP ${data.status}).` });
+    } catch (err: any) {
+      setMessage({ type: 'error', text: err?.response?.data?.error || 'Could not ping IndexNow.' });
+    } finally {
+      setIsPingingSingle(false);
+    }
+  };
+
   return (
     <div className="max-w-4xl mx-auto space-y-12 pb-20">
       <div className="flex items-center justify-between border-b border-border pb-8">
@@ -380,6 +410,45 @@ export default function AdminProductEditPage() {
          </Link>
          <h1 className="text-3xl font-bold text-primary uppercase tracking-tighter">Edit Product</h1>
       </div>
+
+      {liveProductUrl && (
+        <div className="bg-white border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-accent block">
+              Fast Indexing Shortcuts
+            </span>
+            <p className="text-xs font-mono text-primary truncate">{liveProductUrl}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyLiveUrl}
+              className="px-3 py-2 border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent flex items-center gap-1.5"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              {copiedUrl ? 'Copied' : 'Copy URL'}
+            </button>
+            <a
+              href={getGscInspectUrl(liveProductUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors flex items-center gap-1.5"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Inspect in GSC
+            </a>
+            <button
+              type="button"
+              onClick={handlePingSingleProduct}
+              disabled={isPingingSingle}
+              className="px-3 py-2 bg-accent text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            >
+              {isPingingSingle ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+              Ping IndexNow
+            </button>
+          </div>
+        </div>
+      )}
 
       {message.text && (
         <div className={`p-4 text-xs font-bold uppercase tracking-widest border-l-4 ${message.type === 'success' ? 'bg-green-50 text-green-700 border-green-500' : 'bg-red-50 text-red-700 border-red-500'}`}>

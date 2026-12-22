@@ -3,6 +3,8 @@ import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Brand, Category, Product, slugifyText } from '@/lib/models';
 import { getSession } from '@/lib/auth';
+import { submitUrlsToIndexNow } from '@/lib/indexnow';
+import { SITE_URL } from '@/lib/site-config';
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 
 function escapeRegex(str: string): string {
@@ -118,12 +120,20 @@ export async function POST(req: Request) {
     const product = await Product.create(body);
     console.log('Product created successfully:', product._id);
 
+    const createdSlug = getProductSlug(product);
     revalidatePath('/');
     revalidatePath('/products');
     revalidatePath('/brands');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${getProductSlug(product)}`);
+    revalidatePath(`/product/${createdSlug}`);
+
+    if (createdSlug && !isObjectIdString(createdSlug)) {
+      void submitUrlsToIndexNow([
+        `${SITE_URL}/product/${createdSlug}`,
+        `${SITE_URL}/products`,
+      ]);
+    }
 
     return NextResponse.json(product);
   } catch (error: any) {

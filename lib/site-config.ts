@@ -248,6 +248,11 @@ export function collectProductImageUrls(
   return getProductSeoImageUrls(product, baseUrl);
 }
 
+export function getGscInspectUrl(targetUrl: string): string {
+  const propertyId = `${SITE_URL}/`;
+  return `https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(propertyId)}&id=${encodeURIComponent(targetUrl)}`;
+}
+
 export function escapeXmlAttr(str: string): string {
   return String(str || '')
     .replace(/&/g, '&amp;')

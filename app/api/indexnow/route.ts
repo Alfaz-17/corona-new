@@ -4,6 +4,7 @@ import { Blog, Brand, Category, Product } from '@/lib/models'
 import { getSession } from '@/lib/auth'
 import { ALL_SEO_CATEGORY_SLUGS } from '@/lib/category-seo'
 import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
+import { submitUrlsToIndexNow } from '@/lib/indexnow'
 import { SITE_URL } from '@/lib/site-config'
 import {
   brandToSlug,
@@ -12,10 +13,6 @@ import {
   getProductSlug,
   isObjectIdString,
 } from '@/lib/utils'
-
-const INDEXNOW_KEY = 'a4f8c2d91e7b4a339d108c5f2e6b1a94'
-const HOST = new URL(SITE_URL).hostname
-const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`
 
 export async function POST(req: Request) {
   return handleIndexNow(req)
@@ -102,27 +99,8 @@ async function handleIndexNow(req: Request) {
       }
     }
 
-    const urlList = Array.from(urlSet).slice(0, 10000)
-
-    const payload = {
-      host: HOST,
-      key: INDEXNOW_KEY,
-      keyLocation: KEY_LOCATION,
-      urlList,
-    }
-
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(payload),
-    })
-
-    return NextResponse.json({
-      success: res.ok || res.status === 200 || res.status === 202,
-      status: res.status,
-      submittedUrlsCount: urlList.length,
-      sampleUrls: urlList.slice(0, 5),
-    })
+    const result = await submitUrlsToIndexNow(Array.from(urlSet))
+    return NextResponse.json(result)
   } catch (error: any) {
     console.error('IndexNow submission error:', error)
     return NextResponse.json(
