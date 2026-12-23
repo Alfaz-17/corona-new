@@ -61,17 +61,19 @@ export function getPrimaryBrandLabel(product?: {
 }
 
 export function getProductAngleSlug(index: number): string {
-  if (index === 0) return 'front-view';
-  if (index === 1) return 'nameplate-part-number';
-  if (index === 2) return 'rear-terminals';
-  return `detail-view-${index + 1}`;
+  if (index === 0) return 'front';
+  if (index === 1) return 'label';
+  if (index === 2) return 'terminals';
+  if (index === 3) return 'side';
+  return `view-${index + 1}`;
 }
 
 export function getProductAngleLabel(index: number): string {
-  if (index === 0) return 'Front View';
-  if (index === 1) return 'Nameplate & Part Number';
-  if (index === 2) return 'Rear Terminals & Connectors';
-  return `Inspection View ${index + 1}`;
+  if (index === 0) return 'front view';
+  if (index === 1) return 'label';
+  if (index === 2) return 'terminals';
+  if (index === 3) return 'side view';
+  return `view ${index + 1}`;
 }
 
 function cleanProductTitleForSeo(rawTitle: string): string {
@@ -88,29 +90,44 @@ export function getProductSeoImageBase(product: {
   brandName?: string | null;
   brand?: { name?: string | null } | null;
   modelNumber?: string | null;
+  mpn?: string | null;
   sku?: string | null;
 }): string {
   const primaryBrand = getPrimaryBrandLabel(product);
-  const rawCore =
-    (product.primaryKeyword || '').trim() ||
-    cleanProductTitleForSeo(product.title || '') ||
-    (product.slug || '').replace(/-/g, ' ');
-  const modelToken = (product.modelNumber || product.sku || '').trim();
+  const modelToken = (product.modelNumber || '').trim();
+  const partToken = (product.mpn || product.sku || '').trim();
 
-  const parts: string[] = [];
-  if (primaryBrand && !rawCore.toLowerCase().includes(primaryBrand.toLowerCase())) {
-    parts.push(primaryBrand);
+  // Formula: brand-model-partnumber when Brand + (Model or Part #) exist
+  const codeParts: string[] = [];
+  if (primaryBrand) codeParts.push(primaryBrand);
+  if (modelToken && !codeParts.join(' ').toLowerCase().includes(modelToken.toLowerCase())) {
+    codeParts.push(modelToken);
   }
-  if (rawCore) {
-    parts.push(rawCore);
-  }
-  if (modelToken && !parts.join(' ').toLowerCase().includes(modelToken.toLowerCase())) {
-    parts.push(modelToken);
+  if (partToken && !codeParts.join(' ').toLowerCase().includes(partToken.toLowerCase())) {
+    codeParts.push(partToken);
   }
 
-  let base = slugifyText(parts.join(' ')) || 'marine-spare-part';
-  if (base.length > 78) {
-    base = base.slice(0, 78).replace(/-[^-]*$/, '');
+  let base = '';
+  if ((modelToken || partToken) && codeParts.length >= 2) {
+    base = slugifyText(codeParts.join(' '));
+  } else {
+    const rawCore =
+      cleanProductTitleForSeo(product.title || '') ||
+      (product.primaryKeyword || '').trim() ||
+      (product.slug || '').replace(/-/g, ' ');
+    const fallbackParts: string[] = [];
+    if (primaryBrand && !rawCore.toLowerCase().includes(primaryBrand.toLowerCase())) {
+      fallbackParts.push(primaryBrand);
+    }
+    if (rawCore) fallbackParts.push(rawCore);
+    if (partToken && !fallbackParts.join(' ').toLowerCase().includes(partToken.toLowerCase())) {
+      fallbackParts.push(partToken);
+    }
+    base = slugifyText(fallbackParts.join(' '));
+  }
+
+  if (base.length > 72) {
+    base = base.slice(0, 72).replace(/-[^-]*$/, '');
   }
   return base || 'marine-spare-part';
 }
@@ -123,6 +140,7 @@ export function getProductImageFilename(
     brandName?: string | null;
     brand?: { name?: string | null } | null;
     modelNumber?: string | null;
+    mpn?: string | null;
     sku?: string | null;
   },
   index: number
@@ -139,6 +157,7 @@ export function getProductSeoImageUrl(
     brandName?: string | null;
     brand?: { name?: string | null } | null;
     modelNumber?: string | null;
+    mpn?: string | null;
     sku?: string | null;
     image?: string | null;
     images?: Array<string | null> | null;
@@ -172,6 +191,7 @@ export function getProductSeoImageUrls(
     brandName?: string | null;
     brand?: { name?: string | null } | null;
     modelNumber?: string | null;
+    mpn?: string | null;
     sku?: string | null;
     image?: string | null;
     images?: Array<string | null> | null;
@@ -199,6 +219,7 @@ export function getProductAngleAlt(
     brandName?: string | null;
     brand?: { name?: string | null } | null;
     modelNumber?: string | null;
+    mpn?: string | null;
     sku?: string | null;
     category?: { name?: string | null } | null;
   },
@@ -206,28 +227,41 @@ export function getProductAngleAlt(
 ): string {
   const primaryBrand = getPrimaryBrandLabel(product);
   const angleLabel = getProductAngleLabel(index);
-  const cleanTitle = cleanProductTitleForSeo(product.title || '') || (product.primaryKeyword || 'Marine Spare Part');
-  const prefixedTitle =
-    primaryBrand && !cleanTitle.toLowerCase().includes(primaryBrand.toLowerCase())
-      ? `${primaryBrand} ${cleanTitle}`
-      : cleanTitle;
-  const code = (product.modelNumber || product.sku || '').trim();
-  const withCode =
-    code && !prefixedTitle.toLowerCase().includes(code.toLowerCase())
-      ? `${prefixedTitle} (${code})`
-      : prefixedTitle;
 
   if (
-    index === 0 &&
     product.imageAlt &&
-    product.imageAlt.trim().length >= 12 &&
+    product.imageAlt.trim().length >= 8 &&
     (!primaryBrand || product.imageAlt.toLowerCase().includes(primaryBrand.toLowerCase()))
   ) {
-    const baseAlt = product.imageAlt.trim().replace(/\s*\|\s*Corona Marine.*$/i, '');
-    return `${baseAlt} - ${angleLabel} | Corona Marine Parts`;
+    const cleanedCustomAlt = product.imageAlt
+      .trim()
+      .replace(/\s*\|\s*Corona Marine.*$/i, '')
+      .replace(/\s*[-,]\s*(front view|front|label|nameplate\s*&?\s*part number|terminals view|terminals|rear terminals\s*&?\s*connectors|side view|inspection view \d+|view \d+)$/i, '')
+      .trim();
+    if (cleanedCustomAlt.length >= 6) {
+      return `${cleanedCustomAlt}, ${angleLabel}`;
+    }
   }
 
-  return `${withCode} - ${angleLabel} | Corona Marine Parts`;
+  // Formula: Brand Model Type, view shown
+  let rawTitle = cleanProductTitleForSeo(product.title || '') || (product.primaryKeyword || 'Marine Spare Part');
+  const partToken = (product.mpn || product.sku || '').trim();
+  if (partToken && partToken.toLowerCase() !== (product.modelNumber || '').trim().toLowerCase()) {
+    const escapedPart = partToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    rawTitle = rawTitle.replace(new RegExp(`\\s+${escapedPart}(?=\\s|$)`, 'i'), ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  const prefixedTitle =
+    primaryBrand && !rawTitle.toLowerCase().includes(primaryBrand.toLowerCase())
+      ? `${primaryBrand} ${rawTitle}`
+      : rawTitle;
+  const modelToken = (product.modelNumber || '').trim();
+  const baseText =
+    modelToken && !prefixedTitle.toLowerCase().includes(modelToken.toLowerCase())
+      ? `${prefixedTitle} ${modelToken}`
+      : prefixedTitle;
+
+  return `${baseText}, ${angleLabel}`;
 }
 
 export function collectProductImageUrls(
@@ -239,6 +273,7 @@ export function collectProductImageUrls(
     brandName?: string | null;
     brand?: { name?: string | null } | null;
     modelNumber?: string | null;
+    mpn?: string | null;
     sku?: string | null;
     image?: string | null;
     images?: Array<string | null> | null;

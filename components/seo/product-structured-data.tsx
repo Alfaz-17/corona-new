@@ -22,6 +22,8 @@ type ProductStructuredDataProps = {
     compatibleWith?: string;
     specifications?: Record<string, any>;
     keywords?: string[];
+    alternatePartNumbers?: string[];
+    faq?: Array<{ question?: string; answer?: string }>;
     reviews?: Array<{ rating: number; userName?: string; comment?: string; date?: string }>;
   };
   slug: string;
@@ -44,11 +46,21 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   const conditionLabel =
     product.condition === 'new'
       ? 'New'
-      : product.condition === 'used'
-        ? 'Used'
-        : 'Reconditioned';
+      : product.condition === 'unused'
+        ? 'Unused'
+        : product.condition === 'used'
+          ? 'Used'
+          : 'Reconditioned';
 
-  const productFaqs = getProductFaqs(product.title, categoryName, conditionLabel);
+  const customFaqs = Array.isArray(product.faq)
+    ? product.faq
+        .filter((f) => f && f.question?.trim() && f.answer?.trim())
+        .map((f) => ({ question: f.question!.trim(), answer: f.answer!.trim() }))
+    : [];
+  const productFaqs =
+    customFaqs.length > 0
+      ? customFaqs
+      : getProductFaqs(product.title, categoryName, conditionLabel);
 
   // Google Product Snippets & Merchant Listings require a real numeric price > 0 or real reviews.
   // For B2B Request-Quote items with no public price and no reviews yet, emit valid ItemPage schema
@@ -154,7 +166,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   }
 
   const itemCondition =
-    product.condition === 'new'
+    product.condition === 'new' || product.condition === 'unused'
       ? "https://schema.org/NewCondition"
       : product.condition === 'used'
         ? "https://schema.org/UsedCondition"

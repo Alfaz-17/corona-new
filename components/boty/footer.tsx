@@ -54,6 +54,8 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
   ]
 
   const supportLinks = [
+    { name: "Live Stock List", href: "/stock-list" },
+    { name: "Sell Surplus Spares", href: "/sell-surplus-spares" },
     { name: "Request a Quote", href: "/contact" },
     { name: "Technical Guides", href: "/blog" },
     { name: "Sitemap", href: "/sitemap.xml" },

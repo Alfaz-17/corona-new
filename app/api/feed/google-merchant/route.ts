@@ -45,7 +45,7 @@ export async function GET() {
       else if (p.availability === 'on-demand') availability = 'preorder'
 
       const condition =
-        p.condition === 'new'
+        p.condition === 'new' || p.condition === 'unused'
           ? 'new'
           : p.condition === 'used'
             ? 'used'

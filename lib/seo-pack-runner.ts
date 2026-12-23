@@ -221,7 +221,7 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
             primaryBrand && !foldAccents(entry.primaryKeyword).includes(foldAccents(primaryBrand))
               ? `${primaryBrand} `
               : '';
-          product.imageAlt = `${brandPrefix}${entry.primaryKeyword} | Corona Marine Parts`;
+          product.imageAlt = entry.imageAlt || `${brandPrefix}${entry.primaryKeyword} | Corona Marine Parts`;
         }
 
         if (!product.compatibleWith && entry.compatibleWith) {
@@ -236,8 +236,24 @@ export async function runCatalogSeoPack(options: RunCatalogPackOptions) {
         if (!product.sku && entry.sku) {
           product.sku = entry.sku;
         }
-        if (!product.mpn && (entry.sku || entry.modelNumber)) {
-          product.mpn = entry.sku || entry.modelNumber;
+        if (!product.mpn && (entry.mpn || entry.sku || entry.modelNumber)) {
+          product.mpn = entry.mpn || entry.sku || entry.modelNumber;
+        }
+        if (entry.summary && !product.summary) {
+          product.summary = entry.summary;
+        }
+        if (entry.alternatePartNumbers && entry.alternatePartNumbers.length > 0) {
+          product.alternatePartNumbers = normalizeKeywordsInput([
+            ...(Array.isArray(product.alternatePartNumbers) ? product.alternatePartNumbers : []),
+            ...entry.alternatePartNumbers,
+          ]);
+        }
+        if (
+          entry.faqs &&
+          entry.faqs.length > 0 &&
+          (!Array.isArray(product.faq) || product.faq.length === 0)
+        ) {
+          product.faq = entry.faqs;
         }
 
         if (hasSlugIssue && fixAlaramSlugs) {

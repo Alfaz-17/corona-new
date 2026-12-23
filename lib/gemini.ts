@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import connectDB from "./db";
 import { Settings } from "./models";
-import { repairProductSeoSuggestion } from "./seo-validate";
+import { formatProductConditionLabel, repairProductSeoSuggestion } from "./seo-validate";
 
 const apiKey = process.env.GEMINI_API_KEY || "";
 const ai = new GoogleGenAI({ apiKey });
@@ -35,39 +35,51 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
 
   const categoriesPrompt = categories.length > 0
     ? `Pick the most appropriate category from this list: ${categories.join(", ")}. If none fit perfectly, pick the closest one.`
-    : `Suggest the most appropriate category name for this product (e.g., Marine Engines, Boat Parts, Safety Equipment, etc.)`;
+    : `Suggest the most appropriate category name for this product (e.g., Marine Automation, Engine & Machinery, Fire & Safety, Industrial Electronics).`;
 
   const prompt = `
-    Analyze this marine product image and suggest SEO-ready product details for an e-commerce listing.
-    Follow these guidelines carefully — NEVER invent model numbers, SKUs, or part numbers that are not clearly visible on the product label/image (leave them empty string "" if uncertain):
-    1. title: Clear, natural product heading (H1), e.g., "[Brand] [Product Name] [Model if visible]".
-    2. primaryKeyword: The single clearest search phrase a marine buyer would search (e.g., "marine fuel injection pump").
-    3. keywords: 5-8 relevant secondary & application keywords (e.g., brand + part, vessel application).
-    4. slug: Short, clean lowercase hyphenated URL slug based on the primary keyword/product name (e.g., "siemens-plc-s7-1200").
-    5. metaTitle: Concise 50-60 character SEO title with brand/model and primary keyword.
-    6. metaDescription: Natural 140-160 character summary encouraging buyer enquiries.
-    7. imageAlt: Descriptive accessibility & image-SEO alt text (under 125 chars) describing what is shown.
-    8. description: Concise, plain B2B technical description (50-90 words total, 2-3 short sentences) covering what the unit does, marine applications, and nameplate/condition verification before dispatch. NEVER use generic filler like "This listing presents", "meticulously refurbished", "circular economy", or "empowers engineers".
-    9. brand: Manufacturer name if identifiable, otherwise "".
-    10. modelNumber: Model/type visible on nameplate, otherwise "".
-    11. sku: Part number visible on nameplate, otherwise "".
-    12. specifications: Key-value object of visible or standard technical specifications (e.g., Application, Voltage, Condition).
+    Analyze this marine product image and generate product + SEO fields strictly following Corona Marine Parts' exact formulas.
+    NEVER invent model numbers, revisions, or part numbers that are not clearly printed on the unit label (leave "" if uncertain).
 
-    Return valid JSON in this exact format:
+    Exact Field Formulas:
+    1. title (Product name / H1): Brand + Model + Part number + Type (e.g. "Kongsberg RMP420 306712 Multipurpose I/O Module").
+    2. brand: Manufacturer name visible on nameplate, otherwise "".
+    3. modelNumber: Model code printed on label (e.g. "RMP420"), otherwise "".
+    4. mpn: Exact manufacturer part number printed on label (e.g. "306712"), otherwise "".
+    5. sku: Same verified part number or empty string if absent.
+    6. metaTitle (50-60 chars): "Brand Model Part no. Type | Corona Marine". If > 60 chars, drop "| Corona Marine" first — NEVER drop the part number.
+    7. metaDescription (130-160 chars): "Condition + Brand Model (Part no.) + Type + from Alang, India. Request unit photos, revision, test status and price today." (Default condition to "Reconditioned" unless visibly new packaging).
+    8. slug: lowercase "brand-model-partnumber-type" (e.g. "kongsberg-rmp420-306712-io-module").
+    9. imageAlt: "Brand Model Type, front view" (NO "| Corona Marine" suffix).
+    10. primaryKeyword: lowercase "brand model partnumber type" search phrase.
+    11. keywords: 5-7 factual marine search terms (brand + part no., model variants, ship systems).
+    12. description: Follow this exact line structure cleanly (90-130 words total, factual B2B tone):
+        What it is: [Brand] [Model] is a [type] used in [system].
+        What it does: [Two to three factual sentences on its function.]
+        This unit: [Condition], revision/quantity/test verification stated on quotation and pre-dispatch nameplate photos.
+        Compatibility: [Confirmed systems only, and instruct buyer to match nameplate part number & revision.]
+        Supply: [Written warranty on quote, worldwide dispatch from Alang, India.]
+        Action: Send your label photo for a quote.
+    13. faqs: 2 or 3 real buyer questions & concise factual answers (compatibility, revision check, shipping).
+    14. specifications: Key-value object of visible nameplate specs (e.g., Brand, Model, Part Number, Supply Voltage, Application).
+
+    Return valid JSON in this exact shape:
     {
-      "title": "Product Heading",
-      "primaryKeyword": "primary search term",
-      "metaTitle": "50-60 char SEO title",
-      "metaDescription": "140-160 char meta description",
-      "imageAlt": "Descriptive product image alt text",
-      "slug": "url-friendly-slug",
-      "description": "Detailed technical product description",
+      "title": "...",
+      "brand": "...",
+      "modelNumber": "...",
+      "mpn": "...",
+      "sku": "...",
+      "primaryKeyword": "...",
+      "metaTitle": "...",
+      "metaDescription": "...",
+      "imageAlt": "...",
+      "slug": "...",
+      "description": "...",
       "categoryName": "${categoriesPrompt}",
-      "brand": "Brand Name or empty string",
-      "modelNumber": "Visible model or empty string",
-      "sku": "Visible part number or empty string",
       "specifications": { "Key": "Value" },
-      "keywords": ["kw1", "kw2"]
+      "keywords": ["kw1", "kw2"],
+      "faqs": [{ "question": "...", "answer": "..." }]
     }
   `;
 
@@ -98,12 +110,14 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
       title: parsed.title || "",
       brandName: parsed.brand || "",
       modelNumber: parsed.modelNumber || "",
-      sku: parsed.sku || "",
-      condition: typeof parsed.specifications?.Condition === "string" ? parsed.specifications.Condition : "",
+      mpn: parsed.mpn || parsed.sku || "",
+      sku: parsed.sku || parsed.mpn || "",
+      condition: typeof parsed.specifications?.Condition === "string" ? parsed.specifications.Condition : "refurbished",
     });
     return {
       ...parsed,
       ...repaired,
+      mpn: parsed.mpn || parsed.sku || "",
     };
   } catch (error: any) {
     throw formatGeminiError(error, modelName);
@@ -114,50 +128,64 @@ export interface ProductSeoSuggestionInput {
   title: string;
   brandName?: string;
   modelNumber?: string;
+  mpn?: string;
   sku?: string;
-  categoryName?: string;
-  primaryKeyword?: string;
   condition?: string;
+  categoryName?: string;
+  compatibleWith?: string;
+  primaryKeyword?: string;
   description?: string;
   specifications?: Record<string, any>;
 }
 
 export async function generateProductSeoSuggestions(input: ProductSeoSuggestionInput) {
   const modelName = await getGeminiContext();
+  const conditionLabel = formatProductConditionLabel(input.condition);
+  const partNumber = (input.mpn || input.sku || "").trim();
 
   const prompt = `
-    You are an SEO specialist for Corona Marine Parts (marine spare parts & ship automation supplier from Alang Shipyard, India).
-    Based strictly on the verified product facts below, generate clean, natural, non-spammy SEO metadata.
-    Do NOT invent unverified part numbers, ratings, or certifications not present in the facts.
+    You are an SEO specialist for Corona Marine Parts (marine spare parts supplier in Alang, Gujarat, India).
+    Generate SEO & product copy strictly following our exact product framework using ONLY the verified facts below.
 
     Verified Product Facts:
-    - Product Title: ${input.title}
+    - Product Name / Title: ${input.title}
     - Brand: ${input.brandName || "Not specified"}
-    - Model Number: ${input.modelNumber || "Not specified"}
-    - SKU: ${input.sku || "Not specified"}
+    - Model: ${input.modelNumber || "Not specified"}
+    - Part Number (MPN / SKU): ${partNumber || "Not specified"}
+    - Condition: ${conditionLabel}
     - Category: ${input.categoryName || "Marine Spare Parts"}
-    - Existing Primary Keyword: ${input.primaryKeyword || "Not set"}
+    - Compatible Systems: ${input.compatibleWith || "Not specified"}
     - Specifications: ${JSON.stringify(input.specifications || {})}
     - Current Description: ${input.description || "None"}
 
-    Requirements:
-    1. primaryKeyword: 1 clear buyer search phrase with Brand + Model/Part Number + Type (lowercase, 2-6 words). Keep existing if strong.
-    2. keywords: 5-7 relevant secondary keywords (part number variants, brand + system, vessel application, compatible system names, Alang/India sourcing).
-    3. slug: Clean lowercase hyphenated URL slug putting part number/model first cleanly (never use "alaram", use "alarm"; max 65 chars).
-    4. metaTitle: 45-60 characters, readable, natural, includes Brand/Model/Part Number + product type (do NOT repeat "Corona Marine Parts" if long, or keep short "| Corona Marine").
-    5. metaDescription: 135-160 characters, clear buyer summary from Alang, India + condition confirmed on quote + request quote CTA.
-    6. imageAlt: Descriptive image alt text (40-120 chars), no keyword stuffing.
-    7. description: If current description is under 30 words or looks like generic padded AI boilerplate ("This listing presents", "meticulously refurbished", etc.), write a concise 50-90 word (2-3 short sentences) B2B technical product description stating what the unit does, compatibility notes, and that condition & warranty terms are confirmed on the quote (never invent unverified specs/prices or hype fluff); if current description is already concise factual copy (30-140 words without fluff), return "".
+    Exact Formulas Required:
+    1. title (Product name / H1): Brand + Model + Part number + Type (e.g. "Kongsberg RMP420 306712 Multipurpose I/O Module").
+    2. metaTitle (50-60 chars): "Brand Model Part no. Type | Corona Marine". If > 60 chars, drop "| Corona Marine" first — NEVER drop the part number.
+    3. metaDescription (130-160 chars): "${conditionLabel} + Brand Model (Part no.) + Type + from Alang, India. Request unit photos, revision, test status and price today."
+    4. slug: "brand-model-partnumber-type" (lowercase, hyphenated, never "alaram").
+    5. imageAlt: "Brand Model Type, front view".
+    6. primaryKeyword: lowercase "brand model partnumber type" search phrase.
+    7. keywords: 5-7 relevant search phrases.
+    8. description: Must follow this 6-line B2B structure (90-130 words, plain technical English, no fluff):
+       What it is: [Brand] [Model] is a [type] used in [system].
+       What it does: [2-3 sentences on function.]
+       This unit: ${conditionLabel} condition (${partNumber || input.modelNumber || "verified label"}), revision & test details confirmed on quote with unit photos.
+       Compatibility: [Confirmed systems only, instruct buyer to check label part # & revision.]
+       Supply: Written warranty on quotation, worldwide shipping from Alang, India.
+       Action: Send your label photo for a quote.
+    9. faqs: 2 or 3 real buyer Q&As.
 
     Return valid JSON:
     {
+      "title": "...",
       "primaryKeyword": "...",
       "keywords": ["..."],
       "slug": "...",
       "metaTitle": "...",
       "metaDescription": "...",
       "imageAlt": "...",
-      "description": "..."
+      "description": "...",
+      "faqs": [{ "question": "...", "answer": "..." }]
     }
   `;
 
@@ -180,8 +208,11 @@ export async function generateProductSeoSuggestions(input: ProductSeoSuggestionI
       title: input.title,
       brandName: input.brandName,
       modelNumber: input.modelNumber,
+      mpn: input.mpn,
       sku: input.sku,
       condition: input.condition,
+      categoryName: input.categoryName,
+      compatibleWith: input.compatibleWith,
     });
   } catch (error: any) {
     throw formatGeminiError(error, modelName);

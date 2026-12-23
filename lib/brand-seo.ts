@@ -915,6 +915,25 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
     matchPatterns: ['kinax', 'wt707', 'camille bauer', 'gossen metrawatt'],
     extraKeywords: ['KINAX WT707 angular position converter', 'marine rudder angle transmitter'],
   },
+  {
+    slug: 'mtl',
+    name: 'MTL',
+    titleFocus: 'Intrinsic Safety & Process Interface Modules',
+    summaryFocus: 'intrinsically safe barriers, galvanic isolators, and hazardous-area interface modules',
+    systemDomain: 'tanker cargo instrumentation, hazardous-area loops, and marine automation cabinets',
+    productFamilies: [
+      'MTL galvanic isolators and intrinsic safety barriers (MTL4500 / MTL5500 / MTL7700)',
+      'Hazardous-area analog, HART, and switch/proximity interface modules',
+      'Marine & industrial DIN-rail signal conditioners and surge protectors',
+    ],
+    relatedCategories: [
+      { name: 'Marine Automation', slug: 'marine-automation' },
+      { name: 'Industrial Electronics', slug: 'industrial-electronics' },
+      { name: 'Tank Gauging & Level Monitoring', slug: 'tank-gauging' },
+    ],
+    matchPatterns: ['mtl', 'mtl45', 'mtl55', 'mtl77', 'eaton mtl'],
+    extraKeywords: ['MTL modules supplier India', 'MTL intrinsic safety barrier marine', 'MTL spares stockist'],
+  },
 ];
 
 const BRAND_PROFILE_MAP: Record<string, BrandSeoProfile> = {};

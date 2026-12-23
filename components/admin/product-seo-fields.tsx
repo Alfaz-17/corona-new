@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, AlertCircle, Plus, Trash2, Sparkles, Search, Loader2 } from 'lucide-react';
 import { evaluateProductSeo } from '@/lib/seo-score';
-import { isLegacyBloatedDescription } from '@/lib/seo-validate';
+import { buildProductFramework, isLegacyBloatedDescription } from '@/lib/seo-validate';
 import { slugifyText } from '@/lib/utils';
 import { SITE_URL } from '@/lib/site-config';
 
@@ -17,10 +17,13 @@ export interface ProductFormSeoState {
   imageAlt: string;
   brandName: string;
   modelNumber: string;
+  mpn?: string;
   sku: string;
+  condition?: string;
   compatibleWith?: string;
   description: string;
   specifications: Record<string, any>;
+  faq?: Array<{ question: string; answer: string }>;
 }
 
 interface ProductSeoFieldsProps {
@@ -48,6 +51,35 @@ export function ProductSeoFields({
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [aiError, setAiError] = useState('');
 
+  const handleApplyStandardFormula = () => {
+    if (!onApplyAiSeo) return;
+    if (!formData.title?.trim() && !formData.modelNumber?.trim()) return;
+    const generated = buildProductFramework({
+      title: formData.title,
+      brandName: formData.brandName,
+      modelNumber: formData.modelNumber,
+      mpn: formData.mpn,
+      sku: formData.sku,
+      condition: formData.condition,
+      categoryName,
+      compatibleWith: formData.compatibleWith,
+    });
+    const currentWordCount = (formData.description || '').trim().split(/\s+/).filter(Boolean).length;
+    onApplyAiSeo({
+      title: generated.title,
+      primaryKeyword: generated.primaryKeyword,
+      keywords: generated.keywords,
+      slug: generated.slug,
+      metaTitle: generated.metaTitle,
+      metaDescription: generated.metaDescription,
+      imageAlt: generated.imageAlt,
+      ...(currentWordCount < 30 || isLegacyBloatedDescription(formData.description)
+        ? { description: generated.description }
+        : {}),
+      ...(!formData.faq || formData.faq.length === 0 ? { faq: generated.faqs } : {}),
+    });
+  };
+
   const handleAiSuggestSeo = async () => {
     if (!formData.title?.trim() || !onApplyAiSeo) return;
     setIsSuggesting(true);
@@ -60,8 +92,11 @@ export function ProductSeoFields({
           title: formData.title,
           brandName: formData.brandName,
           modelNumber: formData.modelNumber,
+          mpn: formData.mpn,
           sku: formData.sku,
+          condition: formData.condition,
           categoryName,
+          compatibleWith: formData.compatibleWith,
           primaryKeyword: formData.primaryKeyword,
           description: formData.description,
           specifications: formData.specifications,
@@ -72,6 +107,7 @@ export function ProductSeoFields({
 
       const currentWordCount = (formData.description || '').trim().split(/\s+/).filter(Boolean).length;
       onApplyAiSeo({
+        title: data.title || formData.title,
         primaryKeyword: data.primaryKeyword || formData.primaryKeyword,
         keywords: Array.isArray(data.keywords) && data.keywords.length > 0 ? data.keywords : formData.keywords,
         slug: formData.slug?.trim() ? formData.slug : (data.slug || formData.slug),
@@ -81,6 +117,9 @@ export function ProductSeoFields({
         ...(data.description &&
         (currentWordCount < 30 || isLegacyBloatedDescription(formData.description))
           ? { description: data.description }
+          : {}),
+        ...(Array.isArray(data.faqs) && data.faqs.length > 0 && (!formData.faq || formData.faq.length === 0)
+          ? { faq: data.faqs }
           : {}),
       });
     } catch (err: any) {
@@ -147,15 +186,25 @@ export function ProductSeoFields({
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {onApplyAiSeo && (
-              <button
-                type="button"
-                onClick={handleAiSuggestSeo}
-                disabled={isSuggesting || !formData.title?.trim()}
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors disabled:opacity-50"
-              >
-                {isSuggesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-                {isSuggesting ? 'Generating...' : 'AI Suggest SEO'}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={handleApplyStandardFormula}
+                  disabled={!formData.title?.trim() && !formData.modelNumber?.trim()}
+                  className="flex items-center gap-2 px-4 py-2 bg-muted/40 border border-border text-primary text-[10px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
+                >
+                  Apply Standard Formula
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAiSuggestSeo}
+                  disabled={isSuggesting || !formData.title?.trim()}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors disabled:opacity-50"
+                >
+                  {isSuggesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                  {isSuggesting ? 'Generating...' : 'AI Suggest SEO'}
+                </button>
+              </>
             )}
             <div
               className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border ${
@@ -198,7 +247,18 @@ export function ProductSeoFields({
               </label>
               <button
                 type="button"
-                onClick={() => onSlugGenerate(slugifyText(formData.primaryKeyword || formData.title || ''))}
+                onClick={() =>
+                  onSlugGenerate(
+                    buildProductFramework({
+                      title: formData.title,
+                      brandName: formData.brandName,
+                      modelNumber: formData.modelNumber,
+                      mpn: formData.mpn,
+                      sku: formData.sku,
+                      condition: formData.condition,
+                    }).slug
+                  )
+                }
                 className="text-[10px] font-bold uppercase tracking-widest text-accent hover:underline flex items-center gap-1"
               >
                 <Sparkles className="w-3 h-3" /> Auto-Generate
@@ -296,7 +356,7 @@ export function ProductSeoFields({
           </div>
           <input
             name="metaTitle"
-            placeholder="e.g. Marine Fuel Injection Pump | Bosch XYZ-100"
+            placeholder="e.g. Kongsberg RMP420 306712 I/O Module | Corona Marine"
             className="w-full px-4 py-3.5 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
             value={formData.metaTitle}
             onChange={onChange}
@@ -318,7 +378,7 @@ export function ProductSeoFields({
           </div>
           <textarea
             name="metaDescription"
-            placeholder="Concise summary for Google search results (140-160 chars)"
+            placeholder="e.g. Used Kongsberg RMP420 (306712) multipurpose I/O module from Alang, India. Request unit photos, revision, test status and price today."
             className="w-full px-4 py-3.5 bg-muted/20 border border-border focus:border-accent outline-none text-xs min-h-[90px]"
             value={formData.metaDescription}
             onChange={onChange}
@@ -336,7 +396,7 @@ export function ProductSeoFields({
           </div>
           <input
             name="imageAlt"
-            placeholder="e.g. Bosch XYZ-100 marine fuel injection pump"
+            placeholder="e.g. Kongsberg RMP420 Multipurpose I/O Module, front view"
             className="w-full px-4 py-3.5 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
             value={formData.imageAlt}
             onChange={onChange}

@@ -67,10 +67,13 @@ export async function GET(req: Request) {
       const searchRegex = new RegExp(escapeRegex(q.trim()), 'i');
       const searchOr = [
         { title: searchRegex },
+        { summary: searchRegex },
         { description: searchRegex },
         { brandName: searchRegex },
         { modelNumber: searchRegex },
+        { mpn: searchRegex },
         { sku: searchRegex },
+        { alternatePartNumbers: searchRegex },
         { primaryKeyword: searchRegex },
       ];
       if (query.$or) {
@@ -115,6 +118,9 @@ export async function POST(req: Request) {
     }
     if (body.keywords !== undefined) {
       body.keywords = normalizeKeywordsInput(body.keywords);
+    }
+    if (body.alternatePartNumbers !== undefined) {
+      body.alternatePartNumbers = normalizeKeywordsInput(body.alternatePartNumbers);
     }
 
     const product = await Product.create(body);

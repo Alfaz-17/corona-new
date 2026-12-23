@@ -123,6 +123,9 @@ export async function PUT(
     if (body.keywords !== undefined) {
       body.keywords = normalizeKeywordsInput(body.keywords);
     }
+    if (body.alternatePartNumbers !== undefined) {
+      body.alternatePartNumbers = normalizeKeywordsInput(body.alternatePartNumbers);
+    }
 
     let updatedProduct;
     if (isValidObjectId(id)) {

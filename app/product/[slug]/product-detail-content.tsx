@@ -105,20 +105,32 @@ export default function ProductDetailContent({
   const conditionLabel =
     product.condition === 'new'
       ? 'Brand New'
-      : product.condition === 'used'
-        ? 'Used'
-        : 'Reconditioned';
+      : product.condition === 'unused'
+        ? 'Unused Surplus'
+        : product.condition === 'used'
+          ? 'Used'
+          : 'Reconditioned';
   const conditionFaqLabel =
     product.condition === 'new'
       ? 'New'
-      : product.condition === 'used'
-        ? 'Used'
-        : 'Reconditioned';
-  const productFaqs = getProductFaqs(
-    product.title,
-    product.category?.name || 'Marine Equipment',
-    conditionFaqLabel
-  );
+      : product.condition === 'unused'
+        ? 'Unused'
+        : product.condition === 'used'
+          ? 'Used'
+          : 'Reconditioned';
+  const customFaqs = Array.isArray(product.faq)
+    ? product.faq
+        .filter((f: any) => f && f.question?.trim() && f.answer?.trim())
+        .map((f: any) => ({ question: f.question.trim(), answer: f.answer.trim() }))
+    : [];
+  const productFaqs =
+    customFaqs.length > 0
+      ? customFaqs
+      : getProductFaqs(
+          product.title,
+          product.category?.name || 'Marine Equipment',
+          conditionFaqLabel
+        );
 
   return (
     <main className="min-h-screen pb-20 pt-32">
@@ -266,10 +278,23 @@ export default function ProductDetailContent({
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Model / Part No.</span>
                   <span className="font-bold text-primary">
-                    {[product.modelNumber, product.sku].filter(Boolean).join(' / ') || 'Confirm via Nameplate'}
+                    {[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ') || 'Confirm via Nameplate'}
                   </span>
                 </div>
               </div>
+
+              {product.summary && (
+                <p className="text-sm font-semibold text-primary mb-4">
+                  {product.summary}
+                </p>
+              )}
+
+              {Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 && (
+                <div className="mb-4 p-3 bg-muted/20 border border-border text-xs text-primary">
+                  <strong className="uppercase tracking-wider mr-1.5">Alternate Part Numbers:</strong>
+                  <span className="font-mono">{product.alternatePartNumbers.join(' · ')}</span>
+                </div>
+              )}
 
               {(product.compatibleWith || product.specifications?.['Compatible Systems'] || product.specifications?.['Compatibility']) && (
                 <div className="mb-6 p-3.5 bg-primary/5 border-l-4 border-accent text-xs text-primary">
@@ -280,7 +305,13 @@ export default function ProductDetailContent({
                 </div>
               )}
 
-              <p className="text-lg text-muted-foreground leading-relaxed italic mb-8 border-l-4 border-accent pl-6 whitespace-pre-line">
+              <p
+                className={`leading-relaxed mb-8 border-l-4 border-accent pl-6 whitespace-pre-line ${
+                  /what it is:/i.test(product.description || '')
+                    ? 'text-sm md:text-base text-primary/90 font-normal space-y-2'
+                    : 'text-lg text-muted-foreground italic'
+                }`}
+              >
                 {product.description}
               </p>
 
@@ -372,10 +403,16 @@ export default function ProductDetailContent({
                     <span className="text-[10px] uppercase font-bold text-primary">{product.modelNumber}</span>
                   </div>
                 )}
-                {product.sku && (
+                {(product.mpn || product.sku) && (
                   <div className="grid grid-cols-2 py-3 px-4 border-b border-border">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Part Number (SKU)</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{product.sku}</span>
+                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Part Number (MPN / SKU)</span>
+                    <span className="text-[10px] uppercase font-bold text-primary">{product.mpn || product.sku}</span>
+                  </div>
+                )}
+                {Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 && (
+                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border bg-muted/30">
+                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Alternate Part Numbers</span>
+                    <span className="text-[10px] font-mono font-bold text-primary">{product.alternatePartNumbers.join(', ')}</span>
                   </div>
                 )}
                 {product.compatibleWith && (

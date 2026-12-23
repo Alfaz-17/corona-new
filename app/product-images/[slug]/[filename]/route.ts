@@ -16,10 +16,11 @@ function resolveImageIndex(product: any, rawImages: string[], filename: string):
       return i;
     }
   }
-  if (/-front-view\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[0]) return 0;
-  if (/-nameplate-part-number\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[1]) return 1;
-  if (/-rear-terminals\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[2]) return 2;
-  const detailMatch = target.match(/-detail-view-(\d+)\.(jpg|jpeg|webp|png)$/i);
+  if (/-front(-view)?\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[0]) return 0;
+  if (/-(label|nameplate-part-number)\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[1]) return 1;
+  if (/-(terminals|rear-terminals)\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[2]) return 2;
+  if (/-side\.(jpg|jpeg|webp|png)$/i.test(target) && rawImages[3]) return 3;
+  const detailMatch = target.match(/-(?:detail-view|view)-(\d+)\.(jpg|jpeg|webp|png)$/i);
   if (detailMatch) {
     const idx = Number(detailMatch[1]) - 1;
     if (idx >= 0 && idx < rawImages.length) return idx;

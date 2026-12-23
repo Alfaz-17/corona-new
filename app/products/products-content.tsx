@@ -110,11 +110,15 @@ export default function ProductsContent({
       const matchesSearch =
         !term ||
         product.title?.toLowerCase().includes(term) ||
+        product.summary?.toLowerCase().includes(term) ||
         product.description?.toLowerCase().includes(term) ||
         product.brandName?.toLowerCase().includes(term) ||
         product.modelNumber?.toLowerCase().includes(term) ||
+        product.mpn?.toLowerCase().includes(term) ||
         product.sku?.toLowerCase().includes(term) ||
-        product.primaryKeyword?.toLowerCase().includes(term);
+        product.primaryKeyword?.toLowerCase().includes(term) ||
+        (Array.isArray(product.alternatePartNumbers) &&
+          product.alternatePartNumbers.some((alt: string) => alt.toLowerCase().includes(term)));
 
       const matchesCategory =
         selectedCategory === "all" ||

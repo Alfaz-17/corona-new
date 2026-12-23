@@ -4,6 +4,7 @@ import { Blog, Brand, Category, Product } from '@/lib/models'
 import { getSession } from '@/lib/auth'
 import { ALL_SEO_CATEGORY_SLUGS } from '@/lib/category-seo'
 import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
+import { ALL_KONGSBERG_FAMILY_SLUGS } from '@/lib/kongsberg-presets'
 import { submitUrlsToIndexNow } from '@/lib/indexnow'
 import { SITE_URL } from '@/lib/site-config'
 import {
@@ -56,6 +57,9 @@ async function handleIndexNow(req: Request) {
       const staticUrls = [
         SITE_URL,
         `${SITE_URL}/products`,
+        `${SITE_URL}/stock-list`,
+        `${SITE_URL}/sell-surplus-spares`,
+        ...ALL_KONGSBERG_FAMILY_SLUGS.map((slug) => `${SITE_URL}/${slug}`),
         `${SITE_URL}/brands`,
         `${SITE_URL}/about`,
         `${SITE_URL}/services`,

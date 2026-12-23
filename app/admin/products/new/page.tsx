@@ -16,11 +16,19 @@ import {
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
+import { getProductAngleSlug, getProductSeoImageBase } from '@/lib/site-config';
+import {
+  buildStructuredProductDescription,
+  formatFormulaMetaDescription,
+  formatProductConditionLabel,
+} from '@/lib/seo-validate';
 import { slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
 import CropModal from '@/components/common/CropModal';
 import { ProductSeoFields } from '@/components/admin/product-seo-fields';
+import { KongsbergPresetBar, ProductExtraFields, ProductFaqItem } from '@/components/admin/product-extra-fields';
+import { KongsbergModulePreset } from '@/lib/kongsberg-presets';
 
 export default function AdminProductFormPage() {
   const [formData, setFormData] = useState({
@@ -30,17 +38,21 @@ export default function AdminProductFormPage() {
     metaDescription: '',
     primaryKeyword: '',
     imageAlt: '',
+    summary: '',
     description: '',
     category: '',
     brandName: '',
     modelNumber: '',
+    mpn: '',
     sku: '',
+    alternatePartNumbers: [] as string[],
     compatibleWith: '',
     condition: 'refurbished',
     availability: 'in-stock',
     price: 0,
     keywords: [] as string[],
     specifications: {} as Record<string, any>,
+    faq: [] as ProductFaqItem[],
     featured: false
   });
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -143,9 +155,11 @@ export default function AdminProductFormPage() {
         imageAlt: data.imageAlt || prev.imageAlt,
         brandName: data.brand || prev.brandName,
         modelNumber: data.modelNumber || prev.modelNumber,
+        mpn: data.mpn || data.sku || prev.mpn,
         sku: data.sku || prev.sku,
         keywords: Array.isArray(data.keywords) ? data.keywords : prev.keywords,
         specifications: data.specifications || prev.specifications,
+        faq: Array.isArray(data.faqs) && data.faqs.length > 0 && prev.faq.length === 0 ? data.faqs : prev.faq,
       }));
 
       if (data.categoryName && categories.length > 0) {
@@ -263,24 +277,24 @@ export default function AdminProductFormPage() {
 
       setIsUploading(true);
       
-      const seoBase = slugifyText(formData.primaryKeyword || formData.slug || formData.title || 'marine-spare-part');
+      const seoBase = getProductSeoImageBase(formData);
 
-      // Upload main image with watermark and SEO filename
+      // Upload main image with watermark and formula filename (brand-model-partnumber-front.jpg)
       if (imageFile) {
         let fileToUpload = imageFile;
         if (isWatermarkEnabled) {
              fileToUpload = await addWatermark(imageFile, globalSettings.watermarkText);
         }
-        mainImageUrl = await uploadToCloudinary(fileToUpload, 'corona-marine', `${seoBase}-front-view`);
+        mainImageUrl = await uploadToCloudinary(fileToUpload, 'corona-marine', `${seoBase}-${getProductAngleSlug(0)}`);
       }
 
-      // Upload secondary images with watermark and SEO filenames
+      // Upload secondary images with watermark and formula filenames (-label, -terminals, -side)
       for (let i = 0; i < imagesFile.length; i++) {
         let fileToUpload = imagesFile[i];
         if (isWatermarkEnabled) {
             fileToUpload = await addWatermark(fileToUpload, globalSettings.watermarkText);
         }
-        const suffix = i === 0 ? 'nameplate-part-number' : i === 1 ? 'rear-terminals' : `view-${i + 2}`;
+        const suffix = getProductAngleSlug(i + 1);
         const url = await uploadToCloudinary(fileToUpload, 'corona-marine', `${seoBase}-${suffix}`);
         secondaryImageUrls.push(url);
       }
@@ -289,6 +303,8 @@ export default function AdminProductFormPage() {
       
       const payload = {
         ...formData,
+        alternatePartNumbers: formData.alternatePartNumbers.filter(Boolean),
+        faq: formData.faq.filter((f) => f.question.trim() && f.answer.trim()),
         price: Number(formData.price) || 0,
         category: formData.category || undefined,
         image: mainImageUrl,
@@ -308,17 +324,21 @@ export default function AdminProductFormPage() {
         metaDescription: '',
         primaryKeyword: '',
         imageAlt: '',
+        summary: '',
         description: '',
         category: '',
         brandName: '',
         modelNumber: '',
+        mpn: '',
         sku: '',
+        alternatePartNumbers: [],
         compatibleWith: '',
         condition: 'refurbished',
         availability: 'in-stock',
         price: 0,
         keywords: [],
         specifications: {},
+        faq: [],
         featured: false
       });
       setImageFile(null);
@@ -362,6 +382,55 @@ export default function AdminProductFormPage() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-12">
+        <KongsbergPresetBar
+          onApplyPreset={(preset: KongsbergModulePreset) => {
+            setFormData((prev) => {
+              const activeCondition = prev.condition || 'refurbished';
+              const condWord = formatProductConditionLabel(activeCondition);
+              const metaDescription = formatFormulaMetaDescription({
+                title: preset.productTitle,
+                brandName: preset.brandName,
+                modelNumber: preset.modelNumber,
+                mpn: preset.partNumber,
+                sku: preset.suggestedSku,
+                condition: activeCondition,
+              });
+              const updatedDesc = preset.description.replace(
+                /^(This unit:\s*)(?:Used\s*\/\s*reconditioned stock|Reconditioned|Used|New|Unused)(?:\s+condition)?/im,
+                `$1${condWord} condition`
+              );
+              return {
+                ...prev,
+                title: preset.productTitle,
+                slug: preset.slug,
+                metaTitle: preset.metaTitle,
+                metaDescription,
+                primaryKeyword: preset.primaryKeyword,
+                keywords: preset.keywords,
+                imageAlt: preset.imageAlt,
+                summary: preset.summary,
+                description: updatedDesc,
+                brandName: preset.brandName,
+                modelNumber: preset.modelNumber,
+                mpn: preset.partNumber,
+                sku: preset.suggestedSku,
+                alternatePartNumbers: preset.alternatePartNumbers,
+                compatibleWith: preset.compatibleWith,
+                faq: preset.faqs,
+                specifications: {
+                  ...prev.specifications,
+                  Brand: preset.brandName,
+                  Model: preset.modelNumber,
+                  'Part Number': preset.partNumber,
+                },
+              };
+            });
+            setMessage({
+              type: 'success',
+              text: `Loaded ${preset.modelNumber} (${preset.partNumber}) SEO preset using your unit condition. Verify the physical label and add real photos before saving.`,
+            });
+          }}
+        />
         {/* Top Section: AI Toggle and Image Upload - Full Width */}
         <div className="space-y-12">
            <div className="bg-white p-10 border border-border space-y-6">
@@ -469,7 +538,7 @@ export default function AdminProductFormPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 mb-6">
                 <h2 className="text-sm font-bold uppercase tracking-widest text-primary">Gallery Images</h2>
                 <span className="text-[10px] text-muted-foreground font-medium">
-                  Recommended: Photo 1 = Nameplate &amp; Part No. · Photo 2 = Rear / Terminals
+                  Main Photo = Front (-front) · Gallery 1 = Label (-label) · Gallery 2 = Terminals (-terminals)
                 </span>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
@@ -589,6 +658,7 @@ export default function AdminProductFormPage() {
                     >
                       <option value="refurbished">Refurbished</option>
                       <option value="new">New</option>
+                      <option value="unused">Unused Surplus</option>
                       <option value="used">Used</option>
                     </select>
                  </div>
@@ -650,10 +720,34 @@ export default function AdminProductFormPage() {
           </div>
 
           <div className="bg-white p-10 border border-border flex flex-col">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-primary border-b border-border pb-4 mb-6">Description *</h2>
+            <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-primary">Description *</h2>
+              <button
+                type="button"
+                onClick={() =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    description: buildStructuredProductDescription({
+                      title: prev.title,
+                      brandName: prev.brandName,
+                      modelNumber: prev.modelNumber,
+                      mpn: prev.mpn,
+                      sku: prev.sku,
+                      categoryName: categories.find((c) => c._id === prev.category)?.name,
+                      compatibleWith: prev.compatibleWith,
+                      condition: prev.condition,
+                    }),
+                  }))
+                }
+                disabled={!formData.title?.trim()}
+                className="px-3 py-1.5 bg-muted/40 border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
+              >
+                Use 7-Part Template
+              </button>
+            </div>
             <textarea
               name="description"
-              placeholder="Concise factual technical description (50-100 words: what it does, vessel system, part/model confirmation, condition note)"
+              placeholder={'What it is: [Brand] [Model] is a [type] used in [system].\nWhat it does: ...\nThis unit: condition, revision, quantity...\nCompatibility: ...\nSupply: ...\nAction: Send your label photo for a quote.'}
               className="w-full px-4 py-4 bg-muted/20 border border-border focus:border-accent outline-none text-xs flex-grow min-h-[300px]"
               value={formData.description}
               onChange={handleChange}
@@ -661,6 +755,16 @@ export default function AdminProductFormPage() {
             />
           </div>
         </div>
+
+        <ProductExtraFields
+          mpn={formData.mpn}
+          summary={formData.summary}
+          alternatePartNumbers={formData.alternatePartNumbers}
+          faq={formData.faq}
+          onChangeField={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+          onAlternatePartNumbersChange={(alternatePartNumbers) => setFormData(prev => ({ ...prev, alternatePartNumbers }))}
+          onFaqChange={(faq) => setFormData(prev => ({ ...prev, faq }))}
+        />
 
         {/* Full-Width SEO, Keywords, Google Preview & Specifications */}
         <ProductSeoFields

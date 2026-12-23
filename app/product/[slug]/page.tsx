@@ -30,30 +30,54 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonicalSlug = getProductSlug(product)
     const brandName = product.brandName || (product.brand?.name) || ''
     const categoryName = product.category?.name || 'Marine Equipment'
+    const partCode = (product.mpn || product.sku || '').trim()
     const conditionLabel =
       product.condition === 'new'
         ? 'New'
-        : product.condition === 'used'
-          ? 'Used'
-          : 'Reconditioned'
+        : product.condition === 'unused'
+          ? 'Unused'
+          : product.condition === 'used'
+            ? 'Used'
+            : 'Reconditioned'
+
+    const rawTitleParts = [
+      brandName && !product.title.toLowerCase().includes(brandName.toLowerCase()) ? brandName : '',
+      product.title,
+      partCode && !product.title.toLowerCase().includes(partCode.toLowerCase()) ? partCode : '',
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .trim()
+
+    const defaultTitle =
+      rawTitleParts.length <= 44
+        ? `${rawTitleParts} | Corona Marine`
+        : rawTitleParts
 
     const baseTitle = product.metaTitle?.trim()
       ? product.metaTitle.trim()
-      : `${product.title}${brandName && !product.title.toLowerCase().includes(brandName.toLowerCase()) ? ` (${brandName})` : ''} – ${conditionLabel}`
+      : defaultTitle
 
-    const title = baseTitle.toLowerCase().includes('corona marine')
-      ? { absolute: baseTitle }
-      : baseTitle
+    // Keep meta titles around 50-60 chars: do not re-append site template when long or already customized
+    const title =
+      product.metaTitle?.trim() ||
+      baseTitle.toLowerCase().includes('corona marine') ||
+      baseTitle.length > 44
+        ? { absolute: baseTitle }
+        : baseTitle
 
-    const description = product.metaDescription?.trim() || (product.description
-      ? (product.description.length > 155
-          ? product.description.substring(0, 152) + "..."
-          : product.description)
-      : `${product.title}${brandName ? ` by ${brandName}` : ''}, ${conditionLabel.toLowerCase()}. Inspected before dispatch with worldwide shipping from Alang, India. Request a quote.`)
+    const unitCodeSuffix =
+      partCode && partCode.toLowerCase() !== (product.modelNumber || '').trim().toLowerCase()
+        ? ` (${partCode})`
+        : ''
+    const fallbackDescription = `${conditionLabel} ${brandName && !product.title.toLowerCase().includes(brandName.toLowerCase()) ? `${brandName} ` : ''}${product.title}${unitCodeSuffix} from Alang, India. Request unit photos, revision, test status and price today.`
+
+    const description = product.metaDescription?.trim() || fallbackDescription
 
     const keywords = normalizeKeywordsInput([
       product.primaryKeyword || '',
       ...(Array.isArray(product.keywords) ? product.keywords : []),
+      ...(Array.isArray(product.alternatePartNumbers) ? product.alternatePartNumbers : []),
       product.title || '',
       brandName && product.modelNumber ? `${brandName} ${product.modelNumber}` : '',
       brandName && product.sku ? `${brandName} ${product.sku}` : '',

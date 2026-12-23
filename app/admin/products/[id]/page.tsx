@@ -6,7 +6,8 @@ import { Save, Upload, X, ChevronLeft, Loader2, Sparkles, ShieldCheck, Crop, Era
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
-import { getGscInspectUrl, SITE_URL } from '@/lib/site-config';
+import { getGscInspectUrl, getProductAngleSlug, getProductSeoImageBase, SITE_URL } from '@/lib/site-config';
+import { buildStructuredProductDescription } from '@/lib/seo-validate';
 import { slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
@@ -14,6 +15,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { MarineLoader } from '@/components/common/marine-loader';
 import CropModal from '@/components/common/CropModal';
 import { ProductSeoFields } from '@/components/admin/product-seo-fields';
+import { ProductExtraFields, ProductFaqItem } from '@/components/admin/product-extra-fields';
 
 export default function AdminProductEditPage() {
   const params = useParams();
@@ -27,17 +29,21 @@ export default function AdminProductEditPage() {
     metaDescription: '',
     primaryKeyword: '',
     imageAlt: '',
+    summary: '',
     description: '',
     category: '',
     brandName: '',
     modelNumber: '',
+    mpn: '',
     sku: '',
+    alternatePartNumbers: [] as string[],
     compatibleWith: '',
     condition: 'refurbished',
     availability: 'in-stock',
     price: 0,
     keywords: [] as string[],
     specifications: {} as Record<string, any>,
+    faq: [] as ProductFaqItem[],
     featured: false
   });
   
@@ -90,17 +96,21 @@ export default function AdminProductEditPage() {
           metaDescription: prod.metaDescription || '',
           primaryKeyword: prod.primaryKeyword || '',
           imageAlt: prod.imageAlt || '',
+          summary: prod.summary || '',
           description: prod.description || '',
           category: prod.category?._id || prod.category || '',
           brandName: prod.brandName || prod.brand?.name || '',
           modelNumber: prod.modelNumber || '',
+          mpn: prod.mpn || '',
           sku: prod.sku || '',
+          alternatePartNumbers: Array.isArray(prod.alternatePartNumbers) ? prod.alternatePartNumbers : [],
           compatibleWith: prod.compatibleWith || '',
           condition: prod.condition || 'refurbished',
           availability: prod.availability || 'in-stock',
           price: Number(prod.price) || 0,
           keywords: Array.isArray(prod.keywords) ? prod.keywords : [],
           specifications: prod.specifications || {},
+          faq: Array.isArray(prod.faq) ? prod.faq : [],
           featured: prod.featured || false
         });
         setExistingImage(prod.image || '');
@@ -171,9 +181,11 @@ export default function AdminProductEditPage() {
         imageAlt: data.imageAlt || prev.imageAlt,
         brandName: data.brand || prev.brandName,
         modelNumber: data.modelNumber || prev.modelNumber,
+        mpn: data.mpn || data.sku || prev.mpn,
         sku: data.sku || prev.sku,
         keywords: Array.isArray(data.keywords) ? data.keywords : prev.keywords,
         specifications: data.specifications || prev.specifications,
+        faq: Array.isArray(data.faqs) && data.faqs.length > 0 && prev.faq.length === 0 ? data.faqs : prev.faq,
       }));
 
       if (data.categoryName && categories.length > 0) {
@@ -327,24 +339,24 @@ export default function AdminProductEditPage() {
 
       setIsUploading(true);
       
-      const seoBase = slugifyText(formData.primaryKeyword || formData.slug || formData.title || 'marine-spare-part');
+      const seoBase = getProductSeoImageBase(formData);
 
-      // Upload new main image if selected (with watermark & SEO filename)
+      // Upload new main image if selected (with watermark & formula filename brand-model-partnumber-front.jpg)
       if (imageFile) {
         const processedImage = globalSettings.applyWatermark 
           ? await addWatermark(imageFile, globalSettings.watermarkText) 
           : imageFile;
-        mainImageUrl = await uploadToCloudinary(processedImage, 'corona-marine', `${seoBase}-front-view`);
+        mainImageUrl = await uploadToCloudinary(processedImage, 'corona-marine', `${seoBase}-${getProductAngleSlug(0)}`);
       }
 
-      // Upload new secondary images (with watermark & SEO filenames)
+      // Upload new secondary images (with watermark & formula filenames -label, -terminals, -side)
       const baseGalleryIdx = existingImages.length;
       for (let i = 0; i < imagesFile.length; i++) {
         const processedImage = globalSettings.applyWatermark 
           ? await addWatermark(imagesFile[i], globalSettings.watermarkText) 
           : imagesFile[i];
         const totalIdx = baseGalleryIdx + i;
-        const suffix = totalIdx === 0 ? 'nameplate-part-number' : totalIdx === 1 ? 'rear-terminals' : `view-${totalIdx + 2}`;
+        const suffix = getProductAngleSlug(totalIdx + 1);
         const url = await uploadToCloudinary(processedImage, 'corona-marine', `${seoBase}-${suffix}`);
         secondaryImageUrls.push(url);
       }
@@ -353,6 +365,8 @@ export default function AdminProductEditPage() {
 
       const payload = {
         ...formData,
+        alternatePartNumbers: formData.alternatePartNumbers.filter(Boolean),
+        faq: formData.faq.filter((f) => f.question.trim() && f.answer.trim()),
         price: Number(formData.price) || 0,
         category: formData.category || undefined,
         image: mainImageUrl,
@@ -534,6 +548,7 @@ export default function AdminProductEditPage() {
                     >
                       <option value="refurbished">Refurbished</option>
                       <option value="new">New</option>
+                      <option value="unused">Unused Surplus</option>
                       <option value="used">Used</option>
                     </select>
                  </div>
@@ -565,7 +580,31 @@ export default function AdminProductEditPage() {
                </div>
 
                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Description *</label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-[10px] font-bold text-primary uppercase tracking-widest">Description *</label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          description: buildStructuredProductDescription({
+                            title: prev.title,
+                            brandName: prev.brandName,
+                            modelNumber: prev.modelNumber,
+                            mpn: prev.mpn,
+                            sku: prev.sku,
+                            categoryName: categories.find((c) => c._id === prev.category)?.name,
+                            compatibleWith: prev.compatibleWith,
+                            condition: prev.condition,
+                          }),
+                        }))
+                      }
+                      disabled={!formData.title?.trim()}
+                      className="px-2.5 py-1 bg-muted/40 border border-border text-[9px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
+                    >
+                      Use 7-Part Template
+                    </button>
+                  </div>
                   <textarea
                     name="description"
                     className="w-full px-4 py-4 bg-muted/20 border border-border focus:border-accent outline-none text-xs h-44"
@@ -782,6 +821,16 @@ export default function AdminProductEditPage() {
           </div>
         </div>
         </div>
+
+        <ProductExtraFields
+          mpn={formData.mpn}
+          summary={formData.summary}
+          alternatePartNumbers={formData.alternatePartNumbers}
+          faq={formData.faq}
+          onChangeField={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+          onAlternatePartNumbersChange={(alternatePartNumbers) => setFormData(prev => ({ ...prev, alternatePartNumbers }))}
+          onFaqChange={(faq) => setFormData(prev => ({ ...prev, faq }))}
+        />
 
         <ProductSeoFields
           formData={formData}

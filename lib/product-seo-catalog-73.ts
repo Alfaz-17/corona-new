@@ -1,3 +1,5 @@
+import { KONGSBERG_MODULE_PRESETS } from './kongsberg-presets';
+
 export interface CuratedProductSeoEntry {
   itemNumber: number;
   productTitle: string;
@@ -10,7 +12,12 @@ export interface CuratedProductSeoEntry {
   fixedSlug: string;
   brandName?: string;
   modelNumber?: string;
+  mpn?: string;
   sku?: string;
+  alternatePartNumbers?: string[];
+  summary?: string;
+  imageAlt?: string;
+  faqs?: Array<{ question: string; answer: string }>;
   compatibleWith?: string;
   duplicateGroup?: string;
   verificationNote?: string;
@@ -1513,6 +1520,28 @@ export const PRODUCT_SEO_CATALOG_73: CuratedProductSeoEntry[] = [
     compatibleWith: 'Differential pressure flow, tank level & filter monitoring loops',
     verificationNote: 'Verify exact range/output suffix code on the unit nameplate before listing 4-20 mA / HART specs.',
   },
+  ...KONGSBERG_MODULE_PRESETS.map((preset): CuratedProductSeoEntry => ({
+    itemNumber: preset.itemNumber,
+    productTitle: preset.productTitle,
+    aliases: [preset.modelNumber, preset.partNumber, ...preset.alternatePartNumbers],
+    primaryKeyword: preset.primaryKeyword,
+    keywords: preset.keywords,
+    metaTitle: preset.metaTitle,
+    metaDescription: preset.metaDescription,
+    pageContent: preset.description,
+    fixedSlug: preset.slug,
+    brandName: preset.brandName,
+    modelNumber: preset.modelNumber,
+    mpn: preset.partNumber,
+    sku: preset.suggestedSku,
+    alternatePartNumbers: preset.alternatePartNumbers,
+    summary: preset.summary,
+    imageAlt: preset.imageAlt,
+    faqs: preset.faqs,
+    compatibleWith: preset.compatibleWith,
+    verificationNote:
+      'Match the exact printed Kongsberg part number and hardware revision against your module label before approving.',
+  })),
 ];
 
 const LIVE_SLUG_TO_ITEM_NUMBER: Record<string, number> = {

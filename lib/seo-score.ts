@@ -28,6 +28,7 @@ export interface ProductSeoInput {
   brandName?: string;
   brand?: any;
   modelNumber?: string;
+  mpn?: string;
   sku?: string;
 }
 
@@ -46,7 +47,7 @@ export function evaluateProductSeo(product: ProductSeoInput): ProductSeoReport {
   const specCount = product.specifications ? Object.keys(product.specifications).length : 0;
   const hasBrandOrModel = Boolean(
     (product.brandName || product.brand?.name || '').trim() ||
-    (product.modelNumber || product.sku || '').trim()
+    (product.modelNumber || product.mpn || product.sku || '').trim()
   );
 
   const checks: SeoCheckItem[] = [
