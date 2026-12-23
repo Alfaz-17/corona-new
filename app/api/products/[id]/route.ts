@@ -36,6 +36,13 @@ export async function GET(
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
+    if ((product as any).published === false) {
+      const session = await getSession();
+      if (!session) {
+        return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+      }
+    }
+
     return NextResponse.json(product);
   } catch (error) {
     console.error('Product GET error:', error);
@@ -69,6 +76,7 @@ export async function DELETE(
 
     revalidatePath('/');
     revalidatePath('/products');
+    revalidatePath('/stock-list');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
     revalidatePath(`/product/${getProductSlug(deletedProduct)}`);
@@ -141,15 +149,21 @@ export async function PUT(
     const updatedSlug = getProductSlug(updatedProduct);
     revalidatePath('/');
     revalidatePath('/products');
+    revalidatePath('/stock-list');
     revalidatePath('/brands');
+    revalidatePath('/brand/kongsberg');
+    revalidatePath('/kongsberg-rio-420-modules');
+    revalidatePath('/kongsberg-rio200-modules');
+    revalidatePath('/kongsberg-rcu-controllers');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
     revalidatePath(`/product/${updatedSlug}`);
 
-    if (updatedSlug && !isObjectIdString(updatedSlug)) {
+    if ((updatedProduct as any).published !== false && updatedSlug && !isObjectIdString(updatedSlug)) {
       void submitUrlsToIndexNow([
         `${SITE_URL}/product/${updatedSlug}`,
         `${SITE_URL}/products`,
+        `${SITE_URL}/stock-list`,
       ]);
     }
 

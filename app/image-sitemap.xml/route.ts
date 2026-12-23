@@ -19,7 +19,7 @@ export async function GET() {
   try {
     await connectDB()
     const [products, categories, blogs] = await Promise.all([
-      Product.find({}).populate('category', 'name slug').populate('brand', 'name').lean(),
+      Product.find({ published: { $ne: false } }).populate('category', 'name slug').populate('brand', 'name').lean(),
       Category.find({}, '_id name slug image').lean(),
       Blog.find({}, '_id title slug image').lean(),
     ])

@@ -13,7 +13,7 @@ export async function GET() {
 
   try {
     await connectDB()
-    const products = await Product.find({}).populate('category').populate('brand').lean()
+    const products = await Product.find({ published: { $ne: false } }).populate('category').populate('brand').lean()
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">

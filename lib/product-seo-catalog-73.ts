@@ -1,4 +1,5 @@
 import { KONGSBERG_MODULE_PRESETS } from './kongsberg-presets';
+import { getProductAngleAlt, getProductImageFilename } from './site-config';
 
 export interface CuratedProductSeoEntry {
   itemNumber: number;
@@ -1635,21 +1636,26 @@ export function getRecommendedProductImages(entryOrKeyword: {
   primaryKeyword?: string;
   fixedSlug?: string;
   brandName?: string;
+  modelNumber?: string;
+  mpn?: string;
+  sku?: string;
   title?: string;
+  imageAlt?: string;
 }) {
-  const kwSlug = (entryOrKeyword.primaryKeyword || entryOrKeyword.fixedSlug || entryOrKeyword.title || 'marine-spare-part')
-    .toLowerCase()
-    .replace(/alaram/g, 'alarm')
-    .replace(/[^\w\s-]+/g, '')
-    .replace(/[\s_]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
-  const label = entryOrKeyword.primaryKeyword || entryOrKeyword.title || 'Marine spare part';
-  return [
-    { filename: `${kwSlug}-front-view.jpg`, alt: `${label} - Front View | Corona Marine Parts` },
-    { filename: `${kwSlug}-nameplate-part-number.jpg`, alt: `${label} - Nameplate & Part Number | Corona Marine Parts` },
-    { filename: `${kwSlug}-rear-terminals.jpg`, alt: `${label} - Rear Terminals & Connectors | Corona Marine Parts` },
-  ];
+  const target = {
+    title: entryOrKeyword.title || entryOrKeyword.primaryKeyword || 'Marine spare part',
+    slug: entryOrKeyword.fixedSlug,
+    primaryKeyword: entryOrKeyword.primaryKeyword,
+    brandName: entryOrKeyword.brandName,
+    modelNumber: entryOrKeyword.modelNumber,
+    mpn: entryOrKeyword.mpn,
+    sku: entryOrKeyword.sku,
+    imageAlt: entryOrKeyword.imageAlt,
+  };
+  return [0, 1, 2].map((index) => ({
+    filename: getProductImageFilename(target, index),
+    alt: getProductAngleAlt(target, index),
+  }));
 }
 
 export function findCatalogEntryForProduct(product: {

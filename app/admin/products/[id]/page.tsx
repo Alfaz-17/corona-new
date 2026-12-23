@@ -44,6 +44,7 @@ export default function AdminProductEditPage() {
     keywords: [] as string[],
     specifications: {} as Record<string, any>,
     faq: [] as ProductFaqItem[],
+    published: true,
     featured: false
   });
   
@@ -111,6 +112,7 @@ export default function AdminProductEditPage() {
           keywords: Array.isArray(prod.keywords) ? prod.keywords : [],
           specifications: prod.specifications || {},
           faq: Array.isArray(prod.faq) ? prod.faq : [],
+          published: prod.published !== false,
           featured: prod.featured || false
         });
         setExistingImage(prod.image || '');
@@ -330,6 +332,14 @@ export default function AdminProductEditPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (
+      formData.published &&
+      !imageFile &&
+      !existingImage &&
+      !window.confirm('No main product photo is attached yet. Publish live to website & Google anyway?')
+    ) {
+      return;
+    }
     setIsSaving(true);
     setMessage({ type: "", text: "" });
 
@@ -425,43 +435,54 @@ export default function AdminProductEditPage() {
          <h1 className="text-3xl font-bold text-primary uppercase tracking-tighter">Edit Product</h1>
       </div>
 
-      {liveProductUrl && (
-        <div className="bg-white border border-border p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-accent block">
-              Fast Indexing Shortcuts
-            </span>
-            <p className="text-xs font-mono text-primary truncate">{liveProductUrl}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleCopyLiveUrl}
-              className="px-3 py-2 border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent flex items-center gap-1.5"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              {copiedUrl ? 'Copied' : 'Copy URL'}
-            </button>
-            <a
-              href={getGscInspectUrl(liveProductUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors flex items-center gap-1.5"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Inspect in GSC
-            </a>
-            <button
-              type="button"
-              onClick={handlePingSingleProduct}
-              disabled={isPingingSingle}
-              className="px-3 py-2 bg-accent text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary transition-colors flex items-center gap-1.5 disabled:opacity-50"
-            >
-              {isPingingSingle ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-              Ping IndexNow
-            </button>
-          </div>
+      {formData.published === false ? (
+        <div className="p-5 bg-amber-50 border border-amber-300 text-amber-900 space-y-1">
+          <p className="text-xs font-bold uppercase tracking-widest">
+            Draft Product (Hidden from Website, Stock List &amp; Google)
+          </p>
+          <p className="text-xs">
+            Verify the printed Brand, Model, Part # (MPN), Condition, and upload real photos (Front, Label, Terminals). When ready to go live, check <strong>Published</strong> below and click Save.
+          </p>
         </div>
+      ) : (
+        liveProductUrl && (
+          <div className="bg-white border border-border p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-accent block">
+                Fast Indexing Shortcuts
+              </span>
+              <p className="text-xs font-mono text-primary truncate">{liveProductUrl}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyLiveUrl}
+                className="px-3 py-2 border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent flex items-center gap-1.5"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                {copiedUrl ? 'Copied' : 'Copy URL'}
+              </button>
+              <a
+                href={getGscInspectUrl(liveProductUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors flex items-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Inspect in GSC
+              </a>
+              <button
+                type="button"
+                onClick={handlePingSingleProduct}
+                disabled={isPingingSingle}
+                className="px-3 py-2 bg-accent text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary transition-colors flex items-center gap-1.5 disabled:opacity-50"
+              >
+                {isPingingSingle ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                Ping IndexNow
+              </button>
+            </div>
+          </div>
+        )
       )}
 
       {message.text && (
@@ -630,16 +651,29 @@ export default function AdminProductEditPage() {
                  </select>
                </div>
 
-               <div className="flex items-center gap-4 pt-4">
-                  <input
-                    type="checkbox"
-                    name="featured"
-                    id="featured"
-                    className="w-4 h-4 border-primary accent-accent"
-                    checked={formData.featured}
-                    onChange={handleChange}
-                  />
-                  <label htmlFor="featured" className="text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">Show on Home Page</label>
+               <div className="flex flex-wrap items-center gap-6 pt-4">
+                  <label htmlFor="published" className="inline-flex items-center gap-3 text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="published"
+                      id="published"
+                      className="w-4 h-4 border-primary accent-accent"
+                      checked={formData.published}
+                      onChange={handleChange}
+                    />
+                    Published (Visible on Site &amp; Google)
+                  </label>
+                  <label htmlFor="featured" className="inline-flex items-center gap-3 text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="featured"
+                      id="featured"
+                      className="w-4 h-4 border-primary accent-accent"
+                      checked={formData.featured}
+                      onChange={handleChange}
+                    />
+                    Show on Home Page
+                  </label>
                </div>
             </div>
           </div>

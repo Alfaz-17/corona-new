@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Plus, Edit, Trash2, Search, Star, ExternalLink } from 'lucide-react';
+import { Plus, Edit, Trash2, Search, Star, ExternalLink, Eye, EyeOff } from 'lucide-react';
 import api from '@/lib/api';
 import useSWR from 'swr';
 import { evaluateProductSeo } from '@/lib/seo-score';
@@ -11,28 +11,65 @@ import { getProductSlug } from '@/lib/utils';
 const fetcher = (url: string) => api.get(url).then(res => res.data);
 
 export default function AdminProductListPage() {
-  const { data: products = [], error: prodError, mutate: mutateProducts } = useSWR("/products", fetcher);
+  const { data: products = [], error: prodError, mutate: mutateProducts } = useSWR("/products?includeDrafts=true", fetcher);
   const { data: categories = [] } = useSWR("/categories", fetcher);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
   const [onlyNeedsSeo, setOnlyNeedsSeo] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
   const isLoading = !prodError && !products.length && products.length === 0;
 
   const filteredProducts = products.filter((product: any) => {
+    const q = searchTerm.toLowerCase();
     const matchesSearch =
-      product.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.brandName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.primaryKeyword?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (product.brand?.name && product.brand.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      product.title?.toLowerCase().includes(q) ||
+      product.description?.toLowerCase().includes(q) ||
+      product.brandName?.toLowerCase().includes(q) ||
+      product.modelNumber?.toLowerCase().includes(q) ||
+      product.mpn?.toLowerCase().includes(q) ||
+      product.sku?.toLowerCase().includes(q) ||
+      product.primaryKeyword?.toLowerCase().includes(q) ||
+      (product.brand?.name && product.brand.name.toLowerCase().includes(q));
     const matchesCategory = !selectedCategory || product.category?._id === selectedCategory;
+    const isPublished = product.published !== false;
+    const matchesStatus =
+      statusFilter === 'all' ||
+      (statusFilter === 'published' && isPublished) ||
+      (statusFilter === 'draft' && !isPublished);
     const seoReport = evaluateProductSeo(product);
     const matchesSeoFilter = !onlyNeedsSeo || seoReport.percentage < 85;
-    return matchesSearch && matchesCategory && matchesSeoFilter;
+    return matchesSearch && matchesCategory && matchesStatus && matchesSeoFilter;
   });
+
+  const draftCount = products.filter((p: any) => p.published === false).length;
+
+  const handleTogglePublished = async (product: any) => {
+    const nextPublished = product.published === false;
+    const hasPhoto = Boolean(product.image && !String(product.image).includes('placeholder'));
+    if (
+      nextPublished &&
+      !hasPhoto &&
+      !window.confirm('This draft does not have a real product photo yet. Publish live to website & Google anyway?')
+    ) {
+      return;
+    }
+    try {
+      await api.put(`/products/${product._id}`, { published: nextPublished });
+      mutateProducts();
+      setMessage({
+        type: 'success',
+        text: nextPublished
+          ? `"${product.title}" is now PUBLISHED (visible on site & sitemaps).`
+          : `"${product.title}" moved to DRAFT (hidden from public site & sitemaps).`,
+      });
+    } catch (error) {
+      console.error('Error toggling publish status', error);
+      setMessage({ type: 'error', text: 'Could not update publish status.' });
+    }
+  };
 
   const handleToggleFeatured = async (product: any) => {
     try {
@@ -81,13 +118,13 @@ export default function AdminProductListPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white p-8 border border-border items-end">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 bg-white p-8 border border-border items-end">
           <div className="space-y-2">
             <label className="text-[10px] font-bold text-primary uppercase tracking-widest block">Search</label>
             <div className="relative">
               <input
                 type="text"
-                placeholder="Search by name, brand, or keyword..."
+                placeholder="Search by name, brand, part #..."
                 className="w-full pl-10 pr-4 py-4 bg-muted/20 border border-border focus:border-accent outline-none text-xs"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -110,6 +147,21 @@ export default function AdminProductListPage() {
             </select>
           </div>
 
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold text-primary uppercase tracking-widest block">
+              Visibility Status ({draftCount} Draft{draftCount === 1 ? '' : 's'})
+            </label>
+            <select
+              className="w-full px-4 py-4 bg-muted/20 border border-border focus:border-accent outline-none text-xs uppercase font-bold tracking-widest"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as 'all' | 'published' | 'draft')}
+            >
+              <option value="all">All ({products.length})</option>
+              <option value="published">Published Live ({products.length - draftCount})</option>
+              <option value="draft">Drafts Pending Verify ({draftCount})</option>
+            </select>
+          </div>
+
           <button
             type="button"
             onClick={() => setOnlyNeedsSeo(!onlyNeedsSeo)}
@@ -119,7 +171,7 @@ export default function AdminProductListPage() {
                 : 'bg-muted/20 text-primary border-border hover:border-accent'
             }`}
           >
-            {onlyNeedsSeo ? 'Showing Needs SEO (<85%)' : 'Filter: Needs SEO Optimization'}
+            {onlyNeedsSeo ? 'Showing Needs SEO (<85%)' : 'Filter: Needs SEO (<85%)'}
           </button>
       </div>
 
@@ -129,7 +181,7 @@ export default function AdminProductListPage() {
             <thead>
               <tr className="bg-primary text-white text-[10px] font-bold uppercase tracking-widest">
                 <th className="py-5 px-6">Product</th>
-                <th className="py-5 px-6">Category</th>
+                <th className="py-5 px-6">Status &amp; Category</th>
                 <th className="py-5 px-6">SEO Health</th>
                 <th className="py-5 px-6 text-center">Featured</th>
                 <th className="py-5 px-6">Actions</th>
@@ -138,15 +190,29 @@ export default function AdminProductListPage() {
             <tbody className="divide-y divide-border">
               {filteredProducts.map((product: any) => {
                 const seoReport = evaluateProductSeo(product);
+                const isPublished = product.published !== false;
                 return (
-                  <tr key={product._id} className="hover:bg-muted/30 transition-colors">
+                  <tr key={product._id} className={`hover:bg-muted/30 transition-colors ${!isPublished ? 'bg-amber-50/40' : ''}`}>
                     <td className="py-6 px-6">
                       <div className="flex items-center gap-6">
-                         <div className="w-16 h-16 bg-muted relative border border-border shrink-0">
-                            <img src={product.image} alt={product.imageAlt || product.title} className="w-full h-full object-cover" />
+                         <div className="w-16 h-16 bg-muted relative border border-border shrink-0 flex items-center justify-center overflow-hidden">
+                            {product.image ? (
+                              <img src={product.image} alt={product.imageAlt || product.title} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 text-center px-1">
+                                No Photo
+                              </span>
+                            )}
                          </div>
                          <div>
-                            <h4 className="font-bold text-primary uppercase tracking-tight text-sm mb-1">{product.title}</h4>
+                            <div className="flex flex-wrap items-center gap-2 mb-1">
+                              <h4 className="font-bold text-primary uppercase tracking-tight text-sm">{product.title}</h4>
+                              {!isPublished && (
+                                <span className="px-2 py-0.5 bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-extrabold uppercase tracking-widest">
+                                  Draft · Verify &amp; Add Photos
+                                </span>
+                              )}
+                            </div>
                             <p className="text-[10px] text-muted-foreground line-clamp-1 italic">
                               {product.primaryKeyword ? `KW: ${product.primaryKeyword}` : product.description}
                             </p>
@@ -154,9 +220,20 @@ export default function AdminProductListPage() {
                       </div>
                     </td>
                     <td className="py-6 px-6">
-                      <span className="px-3 py-1 bg-accent/10 border border-accent/20 text-accent text-[9px] font-extrabold uppercase tracking-widest">
-                        {product.category?.name || 'Uncategorized'}
-                      </span>
+                      <div className="flex flex-col items-start gap-1.5">
+                        <span
+                          className={`px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest border ${
+                            isPublished
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-amber-100 text-amber-800 border-amber-300'
+                          }`}
+                        >
+                          {isPublished ? 'Published Live' : 'Draft (Hidden)'}
+                        </span>
+                        <span className="px-3 py-1 bg-accent/10 border border-accent/20 text-accent text-[9px] font-extrabold uppercase tracking-widest">
+                          {product.category?.name || 'Uncategorized'}
+                        </span>
+                      </div>
                     </td>
                     <td className="py-6 px-6">
                       <div className="space-y-1">
@@ -188,15 +265,29 @@ export default function AdminProductListPage() {
                       </button>
                     </td>
                     <td className="py-6 px-6">
-                      <div className="flex items-center gap-3">
-                        <Link
-                          href={`/product/${getProductSlug(product)}`}
-                          target="_blank"
-                          className="p-2 text-muted-foreground hover:text-primary transition-colors"
-                          title="View Live Product Page"
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePublished(product)}
+                          className={`p-2 border transition-colors ${
+                            product.published !== false
+                              ? 'border-border text-emerald-700 hover:bg-amber-50 hover:text-amber-800'
+                              : 'border-amber-300 bg-amber-100 text-amber-800 hover:bg-emerald-600 hover:text-white'
+                          }`}
+                          title={product.published !== false ? 'Unpublish to Draft' : 'Verify & Publish Live'}
                         >
-                          <ExternalLink className="w-4 h-4" />
-                        </Link>
+                          {product.published !== false ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                        </button>
+                        {product.published !== false && (
+                          <Link
+                            href={`/product/${getProductSlug(product)}`}
+                            target="_blank"
+                            className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                            title="View Live Product Page"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </Link>
+                        )}
                         <Link href={`/admin/products/${product._id}`} className="p-2 text-primary hover:text-accent transition-colors" title="Edit Product & SEO">
                           <Edit className="w-4 h-4" />
                         </Link>

@@ -48,7 +48,7 @@ async function handleIndexNow(req: Request) {
     if (urlSet.size === 0) {
       await connectToDatabase()
       const [products, categories, brands, blogs] = await Promise.all([
-        Product.find({}, '_id slug title brandName modelNumber').lean(),
+        Product.find({ published: { $ne: false } }, '_id slug title brandName modelNumber mpn sku').lean(),
         Category.find({}, '_id name slug').lean(),
         Brand.find({}, 'name slug').lean(),
         Blog.find({}, '_id title slug').lean(),

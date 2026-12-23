@@ -53,6 +53,7 @@ export default function AdminProductFormPage() {
     keywords: [] as string[],
     specifications: {} as Record<string, any>,
     faq: [] as ProductFaqItem[],
+    published: true,
     featured: false
   });
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -339,6 +340,7 @@ export default function AdminProductFormPage() {
         keywords: [],
         specifications: {},
         faq: [],
+        published: true,
         featured: false
       });
       setImageFile(null);
@@ -705,16 +707,29 @@ export default function AdminProductFormPage() {
                   </select>
                 </div>
 
-                <div className="flex items-center gap-4 pt-4">
-                  <input
-                    type="checkbox"
-                    name="featured"
-                    id="featured"
-                    className="w-4 h-4 border-primary accent-accent"
-                    checked={formData.featured}
-                    onChange={handleChange}
-                  />
-                  <label htmlFor="featured" className="text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">Show on Home Page</label>
+                <div className="flex flex-wrap items-center gap-6 pt-4">
+                  <label htmlFor="published" className="inline-flex items-center gap-3 text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="published"
+                      id="published"
+                      className="w-4 h-4 border-primary accent-accent"
+                      checked={formData.published}
+                      onChange={handleChange}
+                    />
+                    Published (Visible on Site &amp; Google)
+                  </label>
+                  <label htmlFor="featured" className="inline-flex items-center gap-3 text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="featured"
+                      id="featured"
+                      className="w-4 h-4 border-primary accent-accent"
+                      checked={formData.featured}
+                      onChange={handleChange}
+                    />
+                    Show on Home Page
+                  </label>
                </div>
             </div>
           </div>

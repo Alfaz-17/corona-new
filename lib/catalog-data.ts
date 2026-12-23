@@ -19,6 +19,8 @@ function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const PUBLIC_PRODUCT_FILTER = { published: { $ne: false } };
+
 export async function getCategories() {
   try {
     await connectToDatabase();
@@ -73,10 +75,11 @@ export async function getProducts(options?: {
   categoryId?: string;
   featured?: boolean;
   limit?: number;
+  includeDrafts?: boolean;
 }) {
   try {
     await connectToDatabase();
-    const query: Record<string, any> = {};
+    const query: Record<string, any> = options?.includeDrafts ? {} : { ...PUBLIC_PRODUCT_FILTER };
     if (options?.categoryId) query.category = options.categoryId;
     if (options?.featured) query.featured = true;
 
@@ -117,6 +120,7 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
         'i'
       );
       const matched = await Product.find({
+        ...PUBLIC_PRODUCT_FILTER,
         $or: [
           { title: { $regex: pattern } },
           { primaryKeyword: { $regex: pattern } },
@@ -159,6 +163,7 @@ export async function getRelatedProducts(product: any, limit = 4) {
     if (brandName && results.length < limit) {
       await connectToDatabase();
       const sameBrand = await Product.find({
+        ...PUBLIC_PRODUCT_FILTER,
         brandName: new RegExp(escapeRegex(brandName), 'i'),
       })
         .populate('category', 'name slug')
@@ -197,7 +202,7 @@ export async function getProductBySlugOrId(slugOrId: string) {
     await connectToDatabase();
     const decoded = decodeURIComponent(slugOrId).trim();
     if (isObjectIdString(decoded)) {
-      const byId = await Product.findById(decoded).populate('category brand').lean();
+      const byId = await Product.findOne({ _id: decoded, ...PUBLIC_PRODUCT_FILTER }).populate('category brand').lean();
       return byId ? serialize(byId) : null;
     }
 
@@ -207,12 +212,12 @@ export async function getProductBySlugOrId(slugOrId: string) {
       decoded.replace(/alarm/gi, 'alaram'),
     ]));
 
-    const bySlug = await Product.findOne({ slug: { $in: candidateSlugs } }).populate('category brand').lean();
+    const bySlug = await Product.findOne({ slug: { $in: candidateSlugs }, ...PUBLIC_PRODUCT_FILTER }).populate('category brand').lean();
     if (bySlug) return serialize(bySlug);
 
     // Fallback for products not yet migrated with a persisted DB slug
     const normalizedTarget = slugifyText(decoded);
-    const allProducts = await Product.find({}).populate('category brand').lean();
+    const allProducts = await Product.find(PUBLIC_PRODUCT_FILTER).populate('category brand').lean();
     const matched = allProducts.find(
       (p: any) =>
         getProductSlug(p) === normalizedTarget ||
@@ -295,7 +300,7 @@ export async function getBrandInfoAndProducts(brandParam: string) {
       );
     }
 
-    const products = await Product.find({ $or: orConditions })
+    const products = await Product.find({ ...PUBLIC_PRODUCT_FILTER, $or: orConditions })
       .populate('category', 'name slug')
       .populate('brand', 'name slug')
       .sort({ createdAt: -1 })

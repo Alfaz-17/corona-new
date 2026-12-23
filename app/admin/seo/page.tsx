@@ -35,7 +35,7 @@ function escapeCsvCell(value: unknown): string {
 
 export default function AdminSeoCenterPage() {
   const { data: stats, mutate: mutateStats } = useSWR('/products/dashboard/stats', fetcher);
-  const { data: products = [], mutate: mutateProducts } = useSWR('/products', fetcher);
+  const { data: products = [], mutate: mutateProducts } = useSWR('/products?includeDrafts=true', fetcher);
 
   const [filterTab, setFilterTab] = useState<'needs' | 'all' | 'optimized'>('needs');
   const [searchTerm, setSearchTerm] = useState('');
@@ -250,6 +250,11 @@ export default function AdminSeoCenterPage() {
         entry || {
           primaryKeyword: product.primaryKeyword,
           fixedSlug: productSlug,
+          brandName: product.brandName || product.brand?.name,
+          modelNumber: product.modelNumber,
+          mpn: product.mpn,
+          sku: product.sku,
+          imageAlt: product.imageAlt,
           title: product.title,
         }
       );
@@ -304,10 +309,13 @@ export default function AdminSeoCenterPage() {
       imageAlt: product.imageAlt || '',
       brandName: product.brandName || product.brand?.name || '',
       modelNumber: product.modelNumber || '',
+      mpn: product.mpn || '',
       sku: product.sku || '',
+      condition: product.condition || 'refurbished',
       compatibleWith: product.compatibleWith || '',
       description: product.description || '',
       specifications: product.specifications || {},
+      faq: Array.isArray(product.faq) ? product.faq : [],
     });
   };
 
@@ -322,6 +330,7 @@ export default function AdminSeoCenterPage() {
     setIsSavingQuick(true);
     try {
       await api.put(`/products/${editingProduct._id}`, {
+        title: quickForm.title,
         slug: quickForm.slug,
         metaTitle: quickForm.metaTitle,
         metaDescription: quickForm.metaDescription,
@@ -331,6 +340,7 @@ export default function AdminSeoCenterPage() {
         compatibleWith: quickForm.compatibleWith,
         description: quickForm.description,
         specifications: quickForm.specifications,
+        ...(Array.isArray(quickForm.faq) ? { faq: quickForm.faq } : {}),
       });
       await Promise.all([mutateProducts(), mutateStats()]);
       setMessage({ type: 'success', text: `SEO updated for "${editingProduct.title}".` });
@@ -688,7 +698,14 @@ export default function AdminSeoCenterPage() {
                           className="w-12 h-12 object-cover border border-border bg-muted shrink-0"
                         />
                         <div>
-                          <p className="text-xs font-bold text-primary uppercase line-clamp-1">{product.title}</p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-xs font-bold text-primary uppercase line-clamp-1">{product.title}</p>
+                            {product.published === false && (
+                              <span className="px-2 py-0.5 bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-bold uppercase tracking-widest">
+                                Draft
+                              </span>
+                            )}
+                          </div>
                           <p className="text-[10px] text-muted-foreground font-mono">
                             /product/{productSlug}
                           </p>

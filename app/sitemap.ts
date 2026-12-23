@@ -53,7 +53,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await connectToDatabase()
 
-    const products = await Product.find({}, '_id slug title brand brandName modelNumber sku primaryKeyword image images updatedAt')
+    const products = await Product.find(
+      { published: { $ne: false } },
+      '_id slug title brand brandName modelNumber mpn sku primaryKeyword image images updatedAt'
+    )
       .populate('brand', 'name')
       .lean()
     const seenProductUrls = new Set<string>()

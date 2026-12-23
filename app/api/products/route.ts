@@ -19,10 +19,16 @@ export async function GET(req: Request) {
     const brand = searchParams.get('brand');
     const featured = searchParams.get('featured');
     const q = searchParams.get('q');
+    const includeDraftsRequested = searchParams.get('includeDrafts') === 'true';
+    const adminSession = includeDraftsRequested ? await getSession() : null;
+    const includeDrafts = Boolean(includeDraftsRequested && adminSession);
 
     const { isValidObjectId } = await import('mongoose');
 
     const query: any = {};
+    if (!includeDrafts) {
+      query.published = { $ne: false };
+    }
     if (category) {
       if (isValidObjectId(category)) {
         query.category = category;
@@ -92,7 +98,9 @@ export async function GET(req: Request) {
 
     return NextResponse.json(products, {
       headers: {
-        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        'Cache-Control': includeDrafts
+          ? 'no-store'
+          : 'public, s-maxage=60, stale-while-revalidate=300',
       },
     });
   } catch (error) {
@@ -122,6 +130,7 @@ export async function POST(req: Request) {
     if (body.alternatePartNumbers !== undefined) {
       body.alternatePartNumbers = normalizeKeywordsInput(body.alternatePartNumbers);
     }
+    body.published = body.published !== false;
 
     const product = await Product.create(body);
     console.log('Product created successfully:', product._id);
@@ -129,16 +138,23 @@ export async function POST(req: Request) {
     const createdSlug = getProductSlug(product);
     revalidatePath('/');
     revalidatePath('/products');
+    revalidatePath('/stock-list');
     revalidatePath('/brands');
+    revalidatePath('/brand/kongsberg');
+    revalidatePath('/kongsberg-rio-420-modules');
+    revalidatePath('/kongsberg-rio200-modules');
+    revalidatePath('/kongsberg-rcu-controllers');
     revalidatePath('/sitemap.xml');
     revalidatePath('/image-sitemap.xml');
-    revalidatePath(`/product/${createdSlug}`);
-
-    if (createdSlug && !isObjectIdString(createdSlug)) {
-      void submitUrlsToIndexNow([
-        `${SITE_URL}/product/${createdSlug}`,
-        `${SITE_URL}/products`,
-      ]);
+    if (product.published !== false) {
+      revalidatePath(`/product/${createdSlug}`);
+      if (createdSlug && !isObjectIdString(createdSlug)) {
+        void submitUrlsToIndexNow([
+          `${SITE_URL}/product/${createdSlug}`,
+          `${SITE_URL}/products`,
+          `${SITE_URL}/stock-list`,
+        ]);
+      }
     }
 
     return NextResponse.json(product);

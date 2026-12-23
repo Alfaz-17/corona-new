@@ -164,15 +164,20 @@ export async function POST(req: Request) {
         // Execute the database search
         let dbResults = [];
         if (query) {
-          // Search in title, description, or keywords
-          const regex = new RegExp(query, 'i');
+          // Search only published products across title, part numbers, model, and keywords
+          const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
           const products = await Product.find({
+            published: { $ne: false },
             $or: [
               { title: { $regex: regex } },
               { description: { $regex: regex } },
+              { modelNumber: { $regex: regex } },
+              { mpn: { $regex: regex } },
+              { sku: { $regex: regex } },
+              { alternatePartNumbers: { $in: [regex] } },
               { keywords: { $in: [regex] } }
             ]
-          }).select('title slug price availability brandName modelNumber').limit(5).lean();
+          }).select('title slug price availability brandName modelNumber mpn').limit(5).lean();
           
           dbResults = products.map(p => ({
             title: p.title,
