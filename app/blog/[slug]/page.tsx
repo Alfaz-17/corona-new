@@ -3,7 +3,8 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import BlogDetailContent from './blog-detail-content'
 import BlogStructuredData from '@/components/seo/blog-structured-data'
 import Link from 'next/link'
-import { getBlogBySlugOrId, getBlogs } from '@/lib/catalog-data'
+import { getBlogBySlugOrId, getBlogs, getProducts } from '@/lib/catalog-data'
+import { EDITORIAL_GUIDES, getProductsForGuide } from '@/lib/editorial-guides'
 import { formatAbsoluteSeoTitle, SITE_URL } from '@/lib/site-config'
 import { getBlogSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
@@ -112,10 +113,20 @@ export default async function BlogDetailPage({ params }: Props) {
     permanentRedirect(`/blog/${canonicalSlug}`);
   }
 
+  const allProducts = await getProducts().catch(() => []);
+  const matchedProducts = getProductsForGuide(canonicalSlug, allProducts);
+  const otherGuides = EDITORIAL_GUIDES.filter((g) => g.slug !== canonicalSlug)
+    .slice(0, 4)
+    .map((g) => ({ slug: g.slug, title: g.title, shortLabel: g.shortLabel }));
+
   return (
     <>
       <BlogStructuredData blog={blog as any} slug={canonicalSlug} />
-      <BlogDetailContent blog={blog} />
+      <BlogDetailContent
+        blog={blog}
+        matchedProducts={matchedProducts}
+        otherGuides={otherGuides}
+      />
     </>
   );
 }

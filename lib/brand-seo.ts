@@ -751,7 +751,7 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
       { name: 'Tank Gauging & Level Monitoring', slug: 'tank-gauging' },
       { name: 'Marine Automation', slug: 'marine-automation' },
     ],
-    matchPatterns: ['sfcontrol', 'leveldatic', 'mdu-100s'],
+    matchPatterns: ['sfcontrol', 'sf-control', 'leveldatic', 'mdu-100s', 'mdu 100s'],
     extraKeywords: ['SFControl Leveldatic 100S MDU-100S', 'marine tank level display spares'],
   },
   {
@@ -768,7 +768,7 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
       { name: 'Engine Alarm Systems', slug: 'engine-alarms' },
       { name: 'Marine Automation', slug: 'marine-automation' },
     ],
-    matchPatterns: ['komeco', 'esp2000a'],
+    matchPatterns: ['komeco', 'esp2000a', 'esp-2000-a'],
     extraKeywords: ['Komeco ESP2000A engine speed measuring unit', 'marine RPM monitor spares'],
   },
   {
@@ -785,7 +785,7 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
       { name: 'Marine Automation', slug: 'marine-automation' },
       { name: 'Hydraulic Components', slug: 'hydraulic' },
     ],
-    matchPatterns: ['nakakita', 'te236'],
+    matchPatterns: ['nakakita', 'te236', 'te2-36'],
     extraKeywords: ['Nakakita TE236 temperature controller', 'tank cleaning heater controller spares'],
   },
   {
@@ -802,7 +802,7 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
       { name: 'Hydraulic Components', slug: 'hydraulic' },
       { name: 'Industrial Electronics', slug: 'industrial-electronics' },
     ],
-    matchPatterns: ['smc', 'isg 220031', 'isg220031'],
+    matchPatterns: ['smc', 'isg 220031', 'isg220031', 'isg 220-031'],
     extraKeywords: ['SMC ISG 220031 pressure control switch', 'SMC pneumatic marine spares'],
   },
   {
@@ -904,7 +904,7 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
       { name: 'Navigation & Radar Equipment', slug: 'navigation' },
       { name: 'Industrial Electronics', slug: 'industrial-electronics' },
     ],
-    matchPatterns: ['secorp', 'wgpzrpc01s'],
+    matchPatterns: ['secorp', 'se-corp', 'wgpzrpc01s', 'wgp-zrp/c01-s'],
     extraKeywords: ['Secorp wiper control box WGPZRPC01S', 'marine bridge wiper controller'],
   },
   {

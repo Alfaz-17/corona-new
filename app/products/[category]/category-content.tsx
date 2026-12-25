@@ -12,6 +12,7 @@ import { ProductCard } from "@/components/product-card"
 import Breadcrumbs from "@/components/seo/breadcrumbs"
 import { FaqSection } from "@/components/boty/faq-section"
 import { CategorySeoProfile, getCategorySeoProfile } from "@/lib/category-seo"
+import { getGuidesForCategory } from "@/lib/editorial-guides"
 import { FaqEntry, getCategoryFaqs } from "@/lib/seo-faqs"
 import { trackConversion } from "@/lib/analytics"
 import { getCategorySlug } from "@/lib/utils"
@@ -132,6 +133,10 @@ export default function CategoryContent({
   )
   const categoryName = activeSeoProfile.name || categoryInfo?.name || categorySlug
   const categoryFaqs = faqs && faqs.length > 0 ? faqs : getCategoryFaqs(categoryName)
+  const categoryGuides = useMemo(
+    () => getGuidesForCategory(activeSeoProfile.slug || categorySlug),
+    [activeSeoProfile.slug, categorySlug]
+  )
 
   if (loading) return <MarineLoader />
 
@@ -331,10 +336,28 @@ export default function CategoryContent({
             </div>
             <Link
               href="/brands"
-              className="text-xs font-bold uppercase tracking-widest text-accent hover:underline"
+              className="text-xs font-bold uppercase tracking-widest text-accent hover:underline block mb-8"
             >
               View All Marine Manufacturers &rarr;
             </Link>
+            {categoryGuides.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
+                  Related Technical Guides
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {categoryGuides.map((g) => (
+                    <Link
+                      key={g.slug}
+                      href={`/blog/${g.slug}`}
+                      className="px-3.5 py-2 bg-white border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {g.shortLabel} &rarr;
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <div>
             <h2 className="text-lg font-bold text-primary uppercase tracking-widest mb-5">

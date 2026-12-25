@@ -10,6 +10,7 @@ import { ProductCard } from '@/components/product-card';
 import Breadcrumbs from '@/components/seo/breadcrumbs';
 import { FaqSection } from '@/components/boty/faq-section';
 import { BrandSeoProfile, getBrandSeoProfile } from '@/lib/brand-seo';
+import { getGuidesForBrand } from '@/lib/editorial-guides';
 import { brandToSlug, formatBrandDisplayName } from '@/lib/utils';
 import { trackConversion } from '@/lib/analytics';
 
@@ -174,20 +175,38 @@ export default function BrandDetailContent({
               ))}
             </ul>
             {activeProfile.relatedCategories.length > 0 && (
-              <div>
-                <h3 className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
-                  Related Spare Part Categories
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {activeProfile.relatedCategories.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/products/${cat.slug}`}
-                      className="px-3.5 py-2 bg-muted/30 border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
-                    >
-                      {cat.name} &rarr;
-                    </Link>
-                  ))}
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
+                    Related Spare Part Categories
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {activeProfile.relatedCategories.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        href={`/products/${cat.slug}`}
+                        className="px-3.5 py-2 bg-muted/30 border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+                      >
+                        {cat.name} &rarr;
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
+                    Related Technical &amp; Matching Guides
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {getGuidesForBrand(cleanSlug, products).map((g) => (
+                      <Link
+                        key={g.slug}
+                        href={`/blog/${g.slug}`}
+                        className="px-3.5 py-2 bg-white border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+                      >
+                        {g.shortLabel} &rarr;
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}

@@ -112,6 +112,17 @@ const BRAND_SLUG_OVERRIDES: Record<string, string> = {
   'consilium salwico': 'consilium',
   'littelfuse selco': 'selco',
   'nor control': 'norcontrol',
+  'hyundai nor control': 'norcontrol',
+  'hyundai-nor-control': 'norcontrol',
+  'se-corp': 'secorp',
+  'se corp': 'secorp',
+  'sf-control': 'sfcontrol',
+  'sf control': 'sfcontrol',
+  'schaller': 'schaller-automation',
+  'schaller / dr. kuhn': 'schaller-automation',
+  'schaller dr. kuhn': 'schaller-automation',
+  'schaller dr kuhn': 'schaller-automation',
+  'schaller-dr-kuhn': 'schaller-automation',
   'emerson rosemount': 'rosemount',
 };
 
@@ -121,7 +132,11 @@ const BRAND_DISPLAY_OVERRIDES: Record<string, string> = {
   'jrc': 'JRC',
   'smc': 'SMC',
   'kinax': 'KINAX',
-  'sfcontrol': 'SFControl',
+  'selco': 'SELCO',
+  'sfcontrol': 'SF-Control',
+  'sf control': 'SF-Control',
+  'secorp': 'SE-CORP',
+  'se corp': 'SE-CORP',
   'stx engine': 'STX Engine',
   'schinder electric': 'Schneider Electric',
   'schneider electric': 'Schneider Electric',
@@ -136,6 +151,7 @@ const BRAND_DISPLAY_OVERRIDES: Record<string, string> = {
   'takuyo riken': 'Takuyo Riken',
   'h scientific': 'H Scientific',
   'nor control': 'Norcontrol',
+  'hyundai nor control': 'Hyundai Nor Control',
 };
 
 export function brandToSlug(name: string): string {

@@ -55,7 +55,7 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
         seen.add(item.href)
         return true
       })
-    return [...core, ...extras.slice(0, 2), { name: "All Products", href: "/products" }]
+    return [...core, ...extras, { name: "All Products", href: "/products" }]
   })()
 
   const aboutLinks = [

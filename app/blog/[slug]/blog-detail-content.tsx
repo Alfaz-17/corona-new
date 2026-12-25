@@ -4,8 +4,17 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ChevronLeft, Calendar, User, Share2 } from 'lucide-react';
+import { ProductCard } from '@/components/product-card';
 
-export default function BlogDetailContent({ blog }: { blog: any }) {
+export default function BlogDetailContent({
+  blog,
+  matchedProducts = [],
+  otherGuides = [],
+}: {
+  blog: any;
+  matchedProducts?: any[];
+  otherGuides?: Array<{ slug: string; title: string; shortLabel: string }>;
+}) {
   const [subEmail, setSubEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   return (
@@ -81,6 +90,43 @@ export default function BlogDetailContent({ blog }: { blog: any }) {
                     ))}
                   </div>
                </div>
+
+               {matchedProducts.length > 0 && (
+                 <section className="mt-16 pt-12 border-t border-border">
+                    <div className="mb-8">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent block mb-2">
+                        Verified In-Stock Spares
+                      </span>
+                      <h2 className="text-2xl font-bold text-primary uppercase tracking-wider">
+                        Marine Spare Parts Covered in This Guide ({matchedProducts.length})
+                      </h2>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                      {matchedProducts.map((product) => (
+                        <ProductCard key={product._id} product={product} />
+                      ))}
+                    </div>
+                 </section>
+               )}
+
+               {otherGuides.length > 0 && (
+                 <div className="mt-12 p-6 bg-muted/10 border border-border">
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-4">
+                      More Marine Engineering Guides
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {otherGuides.map((g) => (
+                        <Link
+                          key={g.slug}
+                          href={`/blog/${g.slug}`}
+                          className="p-3 bg-white border border-border hover:border-accent text-xs font-semibold text-primary hover:text-accent transition-colors"
+                        >
+                          {g.title} &rarr;
+                        </Link>
+                      ))}
+                    </div>
+                 </div>
+               )}
 
                <div className="mt-12 pt-10 border-t border-border flex flex-col md:flex-row justify-between items-center gap-8">
                   <div className="flex items-center gap-4">

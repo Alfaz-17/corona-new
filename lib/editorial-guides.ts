@@ -1,6 +1,9 @@
+import { brandToSlug, getCategorySlug, getProductSlug } from '@/lib/utils';
+
 export interface EditorialGuide {
   _id: string;
   slug: string;
+  shortLabel: string;
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -10,6 +13,8 @@ export interface EditorialGuide {
   image: string;
   date: string;
   author: string;
+  relatedCategorySlugs: string[];
+  relatedBrandSlugs: string[];
   content: string;
   relatedLinks: Array<{ label: string; href: string }>;
 }
@@ -18,40 +23,45 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     _id: 'guide-identify-marine-automation-nameplate',
     slug: 'how-to-identify-marine-automation-part-nameplate',
+    shortLabel: 'Automation Nameplate Guide',
     title: 'How to Identify a Marine Automation Part from Its Nameplate',
     metaTitle: 'Identify Marine Automation Part by Nameplate | Corona Marine',
     metaDescription:
-      'Record the maker, model, part number, revision and serial number, then photograph the nameplate and both sides of the unit for fast ship spares quotes.',
+      'Record the maker, model, part number, revision and serial number, then photograph the nameplate and connectors for fast ship automation, PLC and PCB quotes.',
     primaryKeyword: 'identify marine automation part nameplate',
     keywords: [
       'marine automation nameplate guide',
       'how to read marine part number',
       'marine spare part revision check',
       'Kongsberg part number identification',
-      'request marine spare parts quote',
+      'marine PCB and control console matching',
     ],
     excerpt:
-      'Record the maker, model, part number, revision and serial number, then photograph the nameplate and both sides of the unit before requesting a quote.',
+      'Record the maker, model, part number, revision and serial number, then photograph the nameplate and connector sides of PLC, PCB and control units before quoting.',
     image: '/products-hero.png',
     date: '2026-12-25T09:00:00.000Z',
     author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-automation', 'pcb-cards', 'marine-control-panels', 'plc-and-io-modules'],
+    relatedBrandSlugs: ['kongsberg', 'hyundai', 'norcontrol', 'wartsila', 'musasino', 'omron', 'panasia', 'sfcontrol', 'honeywell', 'rolls-royce'],
     relatedLinks: [
       { label: 'Marine Automation Spare Parts', href: '/products/marine-automation' },
-      { label: 'PLC & I/O Modules', href: '/products/plc-and-io-modules' },
+      { label: 'Marine Control Panels', href: '/products/marine-control-panels' },
+      { label: 'PCB Cards', href: '/products/pcb-cards' },
+      { label: 'Kongsberg Automation Spares', href: '/brand/kongsberg' },
       { label: 'Obsolete Spares Sourcing', href: '/obsolete-marine-automation-parts' },
       { label: 'Request a Quote (Attach Photo)', href: '/contact' },
     ],
     content: `
-      <p><strong>Direct Answer:</strong> Record the maker, model, exact part number, hardware revision, and serial number, then photograph the nameplate and both connector sides of the unit. Sharing those details lets suppliers confirm physical, pinout, and firmware compatibility before shipping.</p>
+      <p><strong>Direct Answer:</strong> Record the maker, model, exact part number, hardware revision, and serial number, then photograph the nameplate and both connector sides of the unit. Sharing those details lets suppliers confirm physical, pinout, and firmware compatibility before dispatch.</p>
 
-      <h2>Six Steps Before Ordering Any Marine Automation Spare</h2>
+      <h2>Six Steps Before Ordering Any Automation Module or PCB Card</h2>
       <ol>
         <li><strong>Switch off and isolate power</strong> before a qualified technician removes or opens any unit.</li>
-        <li><strong>Photograph the nameplate in clear light</strong> so small digits, dashes, and revision letters remain legible.</li>
-        <li><strong>Copy the part number exactly</strong>, including all prefixes, dashes, and suffix letters (for example, Kongsberg RCU502 <code>330924</code> vs RCU502i <code>421768</code>).</li>
-        <li><strong>Note the hardware and firmware revision</strong>, because two boards with the same model name can differ by revision in older vessel racks.</li>
-        <li><strong>Photograph rear connectors and DIP/rotary switch settings</strong> to verify terminal layout and address configuration before installing the spare.</li>
-        <li><strong>Include the vessel system name and observed fault</strong> so our technical desk can double-check alternate or superseded references.</li>
+        <li><strong>Photograph the nameplate in clear light</strong> so small digits, dashes, and revision letters remain legible — whether matching a <a href="/product/hyundai-nor-control-sau-8810-signal-acquisition-unit">Hyundai Nor Control SAU 8810</a>, <a href="/product/pru4-pnu-marine-automation-control-module-hyundai-cosmopia">Hyundai PRU-4 PNU</a>, or <a href="/product/wartsila-dem401-pcb-module-2711304320-pcb-cards-marine-spare-parts">Wartsila DEM401 2711304320 PCB Module</a>.</li>
+        <li><strong>Copy the part number exactly</strong>, including all prefixes, dashes, and suffix letters (for example, Kongsberg RCU502 <code>330924</code> vs RCU502i <code>421768</code>, or <a href="/product/omron-xcsa6422-mew120-electronic-control-pcb-board">Omron XCSA-6422 MEW-120</a> vs <a href="/product/mew113-marine-automation-system-control-pcb">Musasino MEW-113</a>).</li>
+        <li><strong>Note the hardware and firmware revision</strong>, because two boards with the same model name (such as <a href="/product/wartsila-rm401-control-module-marine-automation-marine-spare-parts">Wartsila RM401</a>, <a href="/product/honeywell-ta3840c-marine-communication-and-control-unit">Honeywell TA3840C</a>, or <a href="/product/rollsroyce-marine-display-unit-un-912">Rolls-Royce UN 912</a>) can differ by revision in older ship racks.</li>
+        <li><strong>Photograph rear connectors and tank/bridge bus labels</strong> on units like <a href="/product/panasia-au2032-marine-water-ingress-alarm-monitor-control-panel">Panasia AU-2032</a>, <a href="/product/panasia-pa1300-marine-tank-level-monitoring-system">Panasia PA-1300</a>, <a href="/product/sfcontrol-leveldatic-100s-multipoint-display-unit-mdu-100s">SF-Control MDU 100S</a>, and <a href="/product/rolls-marine-autopilot-pump-control-panel-system-with-pcb-l00121549">Rolls-Royce L00121549</a> to confirm terminal layout before shipping.</li>
+        <li><strong>Include the vessel system name and observed fault</strong> so our Alang technical desk can double-check alternate or superseded references within 24 hours.</li>
       </ol>
 
       <h2>Quick Nameplate Checklist</h2>
@@ -67,17 +77,17 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
           <tr>
             <td>Maker / OEM</td>
             <td>Identifies the automation platform and bus protocol</td>
-            <td>Kongsberg, ABB, Siemens, Woodward</td>
+            <td>Kongsberg, Wartsila, Hyundai, Honeywell, Rolls-Royce</td>
           </tr>
           <tr>
             <td>Model Name</td>
             <td>Shows the module family</td>
-            <td>RMP420, RCU502, RTB420</td>
+            <td>RMP420, RCU502, SAU 8810, DEM401, MDU 100S</td>
           </tr>
           <tr>
             <td>Exact Part Number</td>
             <td>Primary hardware identifier used to match stock</td>
-            <td>306712, 330924, 326843</td>
+            <td>306712, 330924, 2711304320, L00121549</td>
           </tr>
           <tr>
             <td>Revision / Suffix</td>
@@ -88,17 +98,335 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       </table>
 
       <h2>Frequently Asked Questions</h2>
-      <h3>What do you need to quote a marine spare part?</h3>
-      <p>Send the maker name, model, exact part number, and a clear nameplate photograph via our <a href="/contact">quote form</a> or WhatsApp.</p>
+      <h3>What do you need to quote a marine automation spare?</h3>
+      <p>Send the maker name, model, exact part number, destination port, and a clear nameplate photograph via our <a href="/contact">quote form</a> or WhatsApp.</p>
 
-      <h3>Are your parts supplied new or used?</h3>
-      <p>We supply new, reconditioned, and used units depending on availability in Alang, Gujarat. Exact unit condition and applicable warranty terms are stated on your quotation.</p>
+      <h3>What return policy and dispatch time apply?</h3>
+      <p>In-stock units dispatch within 24 hours from Bhavnagar/Alang, India to every major port worldwide and include a 30-day return policy (terms confirmed on your written quotation).</p>
+    `,
+  },
+  {
+    _id: 'guide-marine-fire-alarm-panels-smoke-detection',
+    slug: 'marine-fire-alarm-panels-smoke-detection-spares-guide',
+    shortLabel: 'Fire & Smoke Detection Guide',
+    title: 'Marine Fire Alarm & Smoke Detection Panels: Compatibility & Matching Guide',
+    metaTitle: 'Marine Fire Alarm & Smoke Detection Guide | Corona Marine',
+    metaDescription:
+      'Match Consilium CS3000, SPK-2, NSAC-1, Eltek AFC.04/05, Ravel RE-104 and Safetec SDS-48 marine fire & smoke detection panels using nameplate and rack checks.',
+    primaryKeyword: 'marine fire alarm panel compatibility guide',
+    keywords: [
+      'Consilium CS3000 SPK-2 matching',
+      'Nittan NSAC-1 marine fire panel guide',
+      'Safetec SDS-48 BG02.600 smoke detection',
+      'Eltek AFC.04 AFC.05 repeater panel',
+      'marine fire alarm spare parts guide',
+    ],
+    excerpt:
+      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing Consilium, Eltek, Nittan, Ravel, and Safetec fire detection hardware.',
+    image: '/products-hero.png',
+    date: '2026-12-24T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-fire-alarm-system', 'fire-detection-spares', 'fire-and-safety'],
+    relatedBrandSlugs: ['consilium', 'eltek', 'nittan', 'ravel', 'safetec'],
+    relatedLinks: [
+      { label: 'Marine Fire Alarm Systems', href: '/products/marine-fire-alarm-system' },
+      { label: 'Consilium Salwico Spares', href: '/brand/consilium' },
+      { label: 'Safetec Smoke Detection', href: '/brand/safetec' },
+      { label: 'Nittan Fire Panels', href: '/brand/nittan' },
+      { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Alarm' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Before ordering a replacement marine fire alarm control panel, card-rack unit, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet.</p>
 
-      <h3>Do you ship worldwide?</h3>
-      <p>Yes — by international air courier or freight from Gujarat, India to vessel agents, ship managers, and repair yards globally.</p>
+      <h2>What to Check Across Major Marine Fire &amp; Smoke Brands</h2>
+      <ul>
+        <li><strong>Consilium / Salwico Systems:</strong> Confirm whether your panel is a complete controller such as the <a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a> or <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">Consilium NSAC-1</a>, an individual plug-in card like <a href="/product/consilium-salwico-spk2-marine-fire-alarm-indicator-module">Consilium Salwico SPK-2</a>, or an integrated rack assembly like the <a href="/product/consilium-salwico-marine-fire-alarm-system-rack-unit-with-utk2-lpk2-spk2-modules">UTK-2 LPK-2 SPK-2 Fire Alarm Rack Unit</a>.</li>
+        <li><strong>Bridge &amp; ECR Repeaters:</strong> For remote repeater replacements such as the <a href="/product/eltek-afc04-afc05-fire-and-smoke-detection-unit-repeater">Eltek AFC.04 AFC.05 Fire Detection Repeater</a>, check both the PCB label and bezel mounting dimensions.</li>
+        <li><strong>Addressable &amp; Conventional Zone Panels:</strong> Match zone capacity and detector loop polarity carefully on panels including the <a href="/product/nittan-nsac1-addressable-fire-alarm-control-panel">Nittan NSAC-1</a> and <a href="/product/ravel-re-104-marine-fire-alarm-control-panel">Ravel RE-104</a>.</li>
+        <li><strong>Cargo-Hold Smoke Extraction Cabinets:</strong> Verify fan-sampling blower voltage and power module suffix on <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a> panels and <a href="/product/safetec-marine-power-supply-control-module-bg02600">Safetec BG02.600</a> supply boards.</li>
+      </ul>
+
+      <h2>Dispatch, Inspection &amp; Return Policy</h2>
+      <p>Urgent SOLAS fire-safety spares undergo pre-dispatch visual, terminal, and nameplate photography checks in Bhavnagar/Alang, India. In-stock units dispatch within 24 hours by air courier to every port worldwide under our 30-day return policy.</p>
+    `,
+  },
+  {
+    _id: 'guide-odme-15ppm-bilge-water-monitors',
+    slug: 'marine-odme-15ppm-bilge-alarm-chlorine-monitor-guide',
+    shortLabel: 'ODME & Bilge Alarm Guide',
+    title: 'Marine ODME, 15ppm Bilge Alarms & Tanker Water Monitors: Buyer Guide',
+    metaTitle: 'Marine ODME, 15ppm Bilge & Salinity Guide | Corona Marine',
+    metaDescription:
+      'Checklist for quoting Brannstrom CleanTrack 1000 ODME, VAF OILCON, Fellow Kogyo FOCAS-1800 15ppm bilge alarms, Alfa Laval DS21 salinometers & BWMS units.',
+    primaryKeyword: 'marine ODME and 15ppm bilge alarm spares guide',
+    keywords: [
+      'Brannstrom CleanTrack 1000 ODM',
+      'VAF Instruments OILCON spares',
+      'Fellow Kogyo FOCAS-1800 bilge alarm',
+      'Alfa Laval DS21 salinometer control panel',
+      'Techcross TCL-4 ECS-Ex2 H Scientific CDX',
+    ],
+    excerpt:
+      'Key label, software version, and sensor-loop details required before quoting MARPOL ODME computers, 15ppm bilge oil monitors, salinometers, and ballast treatment enclosures.',
+    image: '/products-hero.png',
+    date: '2026-12-23T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-automation', 'marine-control-panels', 'tank-gauging', 'oil-purifier-controls'],
+    relatedBrandSlugs: ['brannstrom', 'vaf-instruments', 'fellow-kogyo', 'alfa-laval', 'h-scientific', 'techcross', 'selco'],
+    relatedLinks: [
+      { label: 'Marine Automation Spares', href: '/products/marine-automation' },
+      { label: 'Brannstrom CleanTrack Stock', href: '/brand/brannstrom' },
+      { label: 'VAF Instruments OILCON', href: '/brand/vaf-instruments' },
+      { label: 'Fellow Kogyo Spares', href: '/brand/fellow-kogyo' },
+      { label: 'Request Environmental Monitor Quote', href: '/contact?part=ODME+Bilge+Alarm' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> When replacing MARPOL discharge monitors, 15ppm bilge alarms, freshwater salinometers, or ballast chlorine controllers, share the front-panel type plate, EPROM/firmware version, and power/sensor terminal ratings so the replacement integrates without recalibration delays.</p>
+
+      <h2>Critical Verification Points by Equipment Type</h2>
+      <ul>
+        <li><strong>Oil Discharge Monitoring Equipment (ODME):</strong> Confirm Mk generation and board revision on computer units like the <a href="/product/brannstrom-cleantrack-1000-oil-discharge-monitor-odm-computer-unit">Brannstrom CleanTrack 1000 ODM Computer Unit</a> and <a href="/product/vaf-instruments-oilcon-oil-discharge-monitor-unit">VAF Instruments OILCON Oil Discharge Monitor</a>.</li>
+        <li><strong>15ppm Oily Water Separator Alarms:</strong> Verify measuring cell pairing and relay outputs for <a href="/product/fellow-kogyo-focas1800-15ppm-bilge-alarm">Fellow Kogyo FOCAS-1800</a> 15ppm bilge alarm units.</li>
+        <li><strong>Freshwater Salinity &amp; Vapour Pressure Panels:</strong> Check supply voltage and electrode/sensor probe compatibility for <a href="/product/alfa-laval-salinometer-ds21-control-panel">Alfa Laval DS21</a> and tanker vapour pressure units like <a href="/product/selco-m3000-marine-tank-vapour-pressure-monitoring-panel">SELCO M3000</a>.</li>
+        <li><strong>Hazardous-Zone Ballast &amp; Chlorine Monitors:</strong> Confirm Ex classification and sample-cell type for the <a href="/product/techcross-tcl-4-ecsex2-marine-pressurized-control-enclosure">Techcross TCL-4 ECS-Ex2</a> and <a href="/product/h-scientific-cdx-hazardous-environment-online-chlorine-monitor">H Scientific CDX Chlorine Monitor</a>.</li>
+      </ul>
+
+      <h2>Worldwide Dispatch from Alang, India</h2>
+      <p>All ODME, bilge, and water-monitoring electronics ship in anti-static export packaging within 24 hours of confirmation to Singapore, Dubai, Rotterdam, Piraeus, Houston, and Indian ports, backed by our 30-day return policy.</p>
+    `,
+  },
+  {
+    _id: 'guide-avr-generator-protection-power-supplies',
+    slug: 'marine-avr-generator-protection-power-supply-guide',
+    shortLabel: 'AVR, Power & Bridge Controls Guide',
+    title: 'Marine AVRs, Generator Protection & 24V Switchboard Modules Guide',
+    metaTitle: 'Marine AVR & Generator Protection Guide | Corona Marine',
+    metaDescription:
+      'Match AVK Cosimat N, Leroy-Somer R448 LSB AVRs, SELCO C6200 & T2900 relays, Phoenix Contact QUINT 24V power supplies & bridge controls cleanly.',
+    primaryKeyword: 'marine AVR and generator control spares guide',
+    keywords: [
+      'AVK Cosimat N Leroy-Somer R448 LSB AVR',
+      'SELCO C6200 FlexGen UI T2900',
+      'Phoenix Contact QUINT POWER 24V 10A',
+      'SE-CORP wiper controller Kahlenberg M-611',
+      'marine switchboard protection spares',
+    ],
+    excerpt:
+      'How to match alternator automatic voltage regulators, generator load-sharing relays, 24V DC power supplies, and wheelhouse signal controls before vessel arrival.',
+    image: '/products-hero.png',
+    date: '2026-12-22T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['ship-electrical-components', 'marine-control-panels', 'automatic-voltage-regulators', 'industrial-electronics'],
+    relatedBrandSlugs: ['avk', 'leroy-somer', 'selco', 'phoenix-contact', 'secorp', 'kahlenberg', 'takuyo-riken'],
+    relatedLinks: [
+      { label: 'Ship Electrical Components', href: '/products/ship-electrical-components' },
+      { label: 'Marine Control Panels', href: '/products/marine-control-panels' },
+      { label: 'SELCO Generator Spares', href: '/brand/selco' },
+      { label: 'Leroy-Somer & AVK Spares', href: '/brand/leroy-somer' },
+      { label: 'Request Switchboard Quote', href: '/contact?part=Marine+AVR+Generator' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Before replacing a marine generator AVR, protection relay, switchboard power supply, or bridge auxiliary controller, confirm the sensing voltage range, CT/frequency input, DIN/panel cutout dimensions, and exact terminal block configuration.</p>
+
+      <h2>Pre-Order Checks for Switchboard &amp; Bridge Hardware</h2>
+      <ul>
+        <li><strong>Automatic Voltage Regulators (AVRs):</strong> Verify stator/PMG excitation wiring and sensing voltage strapping on <a href="/product/avk-cosimatn-generator-voltage-regulator-module">AVK Cosimat N</a> and <a href="/product/leroysomer-r448lsb-automatic-voltage-regulator-avr">Leroy-Somer R448 LSB</a> units.</li>
+        <li><strong>Generator Control &amp; Differential Protection:</strong> Compare version labels on <a href="/product/selco-flexgen-advanced-c6200-generator-control-unit">SELCO C6200</a>, <a href="/product/selco-flexgen-ui-generator-control-panel">SELCO FlexGen UI</a>, and <a href="/product/littelfuse-selco-t2900-3phase-differential-current-protection-unit">SELCO T2900 Differential Current Protection</a> modules.</li>
+        <li><strong>24V DC Control Power Supplies:</strong> Confirm output current rating, input AC/DC range, and DC OK signal contacts for <a href="/product/phoenix-contact-quint-power-dc-24v-10a-power-supply-unit">Phoenix Contact QUINT POWER 24V 10A</a>.</li>
+        <li><strong>Wheelhouse Wiper, Whistle &amp; Depth Controls:</strong> Check heater/motor stage ratings on bridge panels such as <a href="/product/secorp-wiper-control-box-wgpzrpc01s-marine-control-panels-marine-spare-parts">SE-CORP WGP-ZRP/C01-S</a>, <a href="/product/kahlenberg-m611-soundlight-signal-controller-marine-control-panels-marine-spare-parts">Kahlenberg M-611</a>, and <a href="/product/takuyo-riken-tr205wb-marine-depth-control-panel">Takuyo Riken TR-205W-B</a>.</li>
+      </ul>
+
+      <h2>24-Hour Dispatch &amp; 30-Day Return Guarantee</h2>
+      <p>Every electrical spare is photographed upfront and dispatches within 24 hours from Bhavnagar/Alang, India to global ports with a 30-day return policy.</p>
+    `,
+  },
+  {
+    _id: 'guide-pressure-temperature-rpm-engine-sensors',
+    slug: 'marine-pressure-temperature-angle-engine-sensors-guide',
+    shortLabel: 'Engine Sensors & Gauges Guide',
+    title: 'Marine Engine Pressure Switches, Transmitters, RPM & Oil Mist Spares Guide',
+    metaTitle: 'Marine Engine Sensors, RPM & Oil Mist Guide | Corona Marine',
+    metaDescription:
+      'Match Nagano Keiki C430-288, Rosemount 3051CD2A, KINAX WT707, SMC ISG 220-031, Nakakita TE2-36, Komeco RPM, STX TM-01, Schaller MK5 & Cummins spares.',
+    primaryKeyword: 'marine engine pressure transmitter and sensor guide',
+    keywords: [
+      'Nagano Keiki C430-288 pressure switch',
+      'Rosemount 3051CD2A marine transmitter',
+      'Camille Bauer KINAX WT707 rudder transmitter',
+      'Schaller Dr. Kuhn MK5 Komeco STX Engine',
+      'Nakakita TE2-36 SMC ISG 220-031',
+    ],
+    excerpt:
+      'Essential pressure-range, thread, 4-20 mA output, thermocouple, and mechanical fit checks before ordering marine engine instrumentation and machinery spares.',
+    image: '/products-hero.png',
+    date: '2026-12-21T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['engine-machinery-spare-parts', 'marine-automation', 'engine-alarms', 'steering-gear-panels'],
+    relatedBrandSlugs: ['nagano-keiki', 'rosemount', 'smc', 'camille-bauer', 'nakakita', 'komeco', 'stx-engine', 'schaller-automation', 'cummins'],
+    relatedLinks: [
+      { label: 'Engine & Machinery Spares', href: '/products/engine-machinery-spare-parts' },
+      { label: 'Rosemount 3051CD2A Model Guide', href: '/blog/rosemount-3051cd2a-model-code-guide' },
+      { label: 'Nagano Keiki Spares', href: '/brand/nagano-keiki' },
+      { label: 'Schaller Automation Spares', href: '/brand/schaller-automation' },
+      { label: 'Request Instrumentation Quote', href: '/contact?part=Marine+Engine+Sensor' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Match process range, wet-wetted thread/flange size, electrical signal (4-20 mA, dry contact, thermocouple), and complete model string on your existing instrumentation tag before ordering engine-room sensors or mechanical spares.</p>
+
+      <h2>Instrumentation &amp; Engine Room Matching Notes</h2>
+      <ul>
+        <li><strong>Pressure Switches, Gauges &amp; Differential Transmitters:</strong> Confirm calibrated range and microswitch contact rating on <a href="/product/nagano-keiki-c430288-pressure-switch-1-mpa-range">Nagano Keiki C430-288</a>, <a href="/product/nks-nagano-marine-pressure-gauge-04-kgcm-engine-machinery-spare-parts-marine-spare-parts">NKS NAGANO 0-4 kg/cm² Pressure Gauge</a>, <a href="/product/smc-isg-220031-pressure-control-switch">SMC ISG 220-031</a>, and HART range codes on <a href="/product/rosemount-3051cd2a-differential-pressure-transmitter-marine-automation-marine-spare-parts">Rosemount 3051CD2A</a>.</li>
+        <li><strong>Angular Position &amp; Temperature Control:</strong> Check shaft coupling geometry and angular travel on <a href="/product/kinax-wt707-angular-position-converter-marine-automation-marine-spare-parts">Camille Bauer KINAX WT707</a> and steam/seawater heater setpoints on <a href="/product/nakakita-te236-marine-temperature-controller-for-tank-cleaning-sw-heater">Nakakita TE2-36</a>.</li>
+        <li><strong>RPM, Exhaust &amp; Crankcase Safety Monitors:</strong> Verify pickup pulse count, K/J thermocouple channels, and oil-mist detector revisions for <a href="/product/komeco-esp2000a-marine-engine-speed-measuring-unit-rpm-monitor">Komeco ESP-2000-A</a>, <a href="/product/stx-engine-tm01-12channel-exhaust-gas-temperature-monitor-panel">STX Engine TM-01</a>, and <a href="/product/sybille-schaller-dr-kuhn-gmbh-safety-and-monitoring-evaluator-mk5">Schaller / Dr. Kuhn MK5</a>.</li>
+        <li><strong>Diesel Fuel &amp; Mechanical Engine Spares:</strong> Always match full maker injector numbers on heavy engine components such as the <a href="/product/cummins-fuel-injector-340660420-engine-machinery-spare-parts-marine-spare-parts">Cummins Fuel Injector 3406604-20</a>.</li>
+      </ul>
+
+      <h2>Fast Export from Bhavnagar / Alang, India</h2>
+      <p>Send a nameplate or dial photo to verify exact thread/range compatibility. In-stock spares dispatch within 24 hours to every major marine port worldwide under our 30-day return policy.</p>
     `,
   },
 ];
+
+const GUIDE_BY_SLUG = new Map(EDITORIAL_GUIDES.map((g) => [g.slug.toLowerCase(), g]));
+
+export function classifyProductGuideSlug(product: any): string {
+  if (!product) return 'how-to-identify-marine-automation-part-nameplate';
+  const slug = getProductSlug(product).toLowerCase();
+  const catSlug = typeof product.category === 'object' ? getCategorySlug(product.category).toLowerCase() : '';
+  const haystack = [
+    slug,
+    product.title,
+    product.brandName,
+    product.brand?.name,
+    product.modelNumber,
+    product.primaryKeyword,
+    catSlug,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  // 1. Fire Alarm & Smoke Detection
+  if (
+    catSlug.includes('fire') ||
+    /fire|smoke|salwico|consilium|eltek|nittan|ravel|safetec|spk-2|spk2|cs3000|nsac|sds-48|sds48|bg02\.600|afc\.04|afc04|utk-2|utk2/.test(
+      haystack
+    )
+  ) {
+    return 'marine-fire-alarm-panels-smoke-detection-spares-guide';
+  }
+
+  // 2. ODME, 15ppm Bilge Alarms, Chlorine & Tanker Water Monitors
+  if (
+    /odme|oil discharge|bilge|focas|cleantrack|oilcon|brannstrom|vaf|fellow kogyo|chlorine|h scientific|techcross|tcl-4|salinometer|ds21|m3000|vapour pressure/.test(
+      haystack
+    )
+  ) {
+    return 'marine-odme-15ppm-bilge-alarm-chlorine-monitor-guide';
+  }
+
+  // 3. AVRs, Generator Controls, Switchboard Power & Auxiliary Bridge Controls
+  if (
+    catSlug === 'ship-electrical-components' ||
+    /cosimat|avk|leroy-somer|r448|selco|c6200|flexgen|t2900|quint power|phoenix contact|wiper|wgp-zrp|se-corp|secorp|kahlenberg|m-611|takuyo|tr-205/.test(
+      haystack
+    )
+  ) {
+    return 'marine-avr-generator-protection-power-supply-guide';
+  }
+
+  // 4. Engine Sensors, Pressure Switches, Transmitters, Temperature, RPM, Oil Mist & Mechanical
+  if (
+    catSlug === 'engine-machinery-spare-parts' ||
+    /pressure|nagano|rosemount|3051|smc|isg|kinax|wt707|camille bauer|nakakita|te2-36|te236|komeco|esp-2000|esp2000|stx engine|tm-01|tm01|schaller|dr\. kuhn|mk5|cummins|injector|gauge/.test(
+      haystack
+    )
+  ) {
+    return 'marine-pressure-temperature-angle-engine-sensors-guide';
+  }
+
+  // 5. Automation, PLC/I/O, PCB Cards & Consoles (default)
+  return 'how-to-identify-marine-automation-part-nameplate';
+}
+
+export function getGuideForProduct(product: any): EditorialGuide {
+  const slug = classifyProductGuideSlug(product);
+  return GUIDE_BY_SLUG.get(slug) || EDITORIAL_GUIDES[0];
+}
+
+export function getProductsForGuide(guideSlugOrId: string, allProducts: any[]): any[] {
+  const target = decodeURIComponent(guideSlugOrId || '').trim().toLowerCase();
+  if (!Array.isArray(allProducts) || allProducts.length === 0) return [];
+
+  // Special handling for DB-authored product guides
+  if (target.includes('rosemount') || target.includes('3051')) {
+    return allProducts.filter((p) => {
+      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''}`.toLowerCase();
+      return /rosemount|3051|nagano|smc|kinax/.test(h);
+    });
+  }
+  if (target.includes('twin-disc') || target.includes('transmission')) {
+    return allProducts.filter((p) => {
+      const catSlug = typeof p.category === 'object' ? getCategorySlug(p.category).toLowerCase() : '';
+      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''}`.toLowerCase();
+      return (
+        catSlug === 'engine-machinery-spare-parts' ||
+        /cummins|komeco|stx engine|schaller|nakakita/.test(h)
+      );
+    });
+  }
+
+  const matchedGuide = EDITORIAL_GUIDES.find(
+    (g) => g.slug.toLowerCase() === target || g._id.toLowerCase() === target
+  );
+  if (!matchedGuide) return [];
+
+  return allProducts.filter((p) => classifyProductGuideSlug(p) === matchedGuide.slug);
+}
+
+export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide[] {
+  const key = (categorySlugOrName || '').trim().toLowerCase();
+  const matched = EDITORIAL_GUIDES.filter(
+    (g) =>
+      g.relatedCategorySlugs.includes(key) ||
+      (key.includes('fire') && g.slug.includes('fire-alarm')) ||
+      (key.includes('engine') && g.slug.includes('engine-sensors')) ||
+      (key.includes('electrical') && g.slug.includes('avr-generator')) ||
+      (key.includes('control-panels') &&
+        (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('nameplate')))
+  );
+  if (!matched.some((g) => g.slug === EDITORIAL_GUIDES[0].slug)) {
+    matched.push(EDITORIAL_GUIDES[0]);
+  }
+  return matched;
+}
+
+export function getGuidesForBrand(brandSlugOrName: string, brandProducts: any[] = []): EditorialGuide[] {
+  const brandSlug = brandToSlug(brandSlugOrName || '');
+  const seen = new Set<string>();
+  const out: EditorialGuide[] = [];
+
+  for (const p of brandProducts) {
+    const g = getGuideForProduct(p);
+    if (!seen.has(g.slug)) {
+      seen.add(g.slug);
+      out.push(g);
+    }
+  }
+
+  for (const g of EDITORIAL_GUIDES) {
+    if (g.relatedBrandSlugs.includes(brandSlug) && !seen.has(g.slug)) {
+      seen.add(g.slug);
+      out.push(g);
+    }
+  }
+
+  if (!seen.has(EDITORIAL_GUIDES[0].slug)) {
+    out.push(EDITORIAL_GUIDES[0]);
+  }
+
+  return out;
+}
 
 export function getEditorialGuideBySlug(slugOrId: string): EditorialGuide | undefined {
   const target = decodeURIComponent(slugOrId || '').trim().toLowerCase();

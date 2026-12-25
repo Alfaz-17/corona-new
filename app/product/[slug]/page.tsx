@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
 import { getProductBySlugOrId, getProducts, getRelatedProducts } from '@/lib/catalog-data'
+import { getEditorialGuideBySlug, getGuideForProduct } from '@/lib/editorial-guides'
 import {
   formatAbsoluteSeoTitle,
   getPrimaryBrandLabel,
@@ -187,6 +188,25 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   const relatedProducts = product ? await getRelatedProducts(product, 4) : [];
+  const primaryGuide = getGuideForProduct(product);
+  const nameplateGuide = getEditorialGuideBySlug('how-to-identify-marine-automation-part-nameplate');
+  const relatedGuides: Array<{ slug: string; title: string; shortLabel?: string }> = [
+    { slug: primaryGuide.slug, title: primaryGuide.title, shortLabel: primaryGuide.shortLabel },
+  ];
+  if (/rosemount|3051/i.test(`${canonicalSlug} ${product.title || ''} ${product.brandName || ''}`)) {
+    relatedGuides.push({
+      slug: 'rosemount-3051cd2a-model-code-guide',
+      title: 'How to Read a Rosemount 3051CD2A Model Code Before Ordering',
+      shortLabel: '3051CD2A Model Code Guide',
+    });
+  }
+  if (nameplateGuide && nameplateGuide.slug !== primaryGuide.slug) {
+    relatedGuides.push({
+      slug: nameplateGuide.slug,
+      title: nameplateGuide.title,
+      shortLabel: nameplateGuide.shortLabel,
+    });
+  }
 
   return (
     <>
@@ -195,6 +215,7 @@ export default async function ProductDetailPage({ params }: Props) {
         slug={canonicalSlug}
         initialProduct={product}
         initialRelatedProducts={relatedProducts}
+        initialRelatedGuides={relatedGuides}
       />
     </>
   );

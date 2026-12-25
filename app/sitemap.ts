@@ -184,7 +184,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const brands = await Brand.find({}, 'name slug description updatedAt').lean()
     const seenBrandUrls = new Set<string>()
     const brandRoutes: MetadataRoute.Sitemap = brands.reduce<MetadataRoute.Sitemap>((acc, b: any) => {
-      const slug = b.slug || brandToSlug(b.name || '')
+      const slug = brandToSlug(b.name || b.slug || '')
       if (!slug) return acc
       if (!brandHasLiveStock(slug, b) && !b.description?.trim()) return acc
       const url = `${baseUrl}/brand/${slug}`

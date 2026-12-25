@@ -174,51 +174,91 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
   }
 }
 
+function hashSlug(value: string): number {
+  let hash = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+function sortBySlugAsc(items: any[]): any[] {
+  return [...items].sort((a, b) =>
+    getProductSlug(a).localeCompare(getProductSlug(b))
+  );
+}
+
 export async function getRelatedProducts(product: any, limit = 4) {
   try {
     if (!product) return [];
     const results: any[] = [];
-    const seenIds = new Set<string>([String(product._id)]);
+    const myId = String(product._id);
+    const mySlug = getProductSlug(product) || myId;
+    const seenIds = new Set<string>([myId]);
 
-    if (product.category?._id) {
-      const sameCategory = await getProducts({ categoryId: product.category._id, limit: limit + 4 });
-      for (const p of sameCategory) {
-        if (!seenIds.has(String(p._id))) {
-          seenIds.add(String(p._id));
-          results.push(p);
-          if (results.length >= limit) return results;
+    const allPublished = sortBySlugAsc(await getProducts());
+    const catId = product.category?._id ? String(product.category._id) : String(product.category || '');
+    const brandName = (product.brandName || product.brand?.name || '').trim().toLowerCase();
+    const brandSlug = brandName ? brandToSlug(brandName) : '';
+
+    // 1. Include up to 1 cross-category same-brand peer when available so isolated/single-item categories remain interconnected
+    if (brandSlug) {
+      const crossCategoryBrandPeers = allPublished.filter((p) => {
+        if (seenIds.has(String(p._id))) return false;
+        const pCatId = p.category?._id ? String(p.category._id) : String(p.category || '');
+        if (catId && pCatId === catId) return false;
+        const pBrand = (p.brandName || p.brand?.name || '').trim();
+        return Boolean(pBrand && brandToSlug(pBrand) === brandSlug);
+      });
+      if (crossCategoryBrandPeers.length > 0) {
+        const picked = crossCategoryBrandPeers[hashSlug(mySlug) % crossCategoryBrandPeers.length];
+        seenIds.add(String(picked._id));
+        results.push(picked);
+      }
+    }
+
+    // 2. Deterministic circular ring over same-category products sorted by slug so every product receives inbound links
+    if (catId && results.length < limit) {
+      const sameCategory = allPublished.filter((p) => {
+        const pCatId = p.category?._id ? String(p.category._id) : String(p.category || '');
+        return pCatId === catId;
+      });
+      const myIdx = sameCategory.findIndex((p) => String(p._id) === myId);
+      const startIdx = myIdx >= 0 ? myIdx + 1 : hashSlug(mySlug);
+      for (let offset = 0; offset < sameCategory.length && results.length < limit; offset += 1) {
+        const candidate = sameCategory[(startIdx + offset) % sameCategory.length];
+        if (!seenIds.has(String(candidate._id))) {
+          seenIds.add(String(candidate._id));
+          results.push(candidate);
         }
       }
     }
 
-    const brandName = (product.brandName || product.brand?.name || '').trim();
-    if (brandName && results.length < limit) {
-      await connectToDatabase();
-      const sameBrand = await Product.find({
-        ...PUBLIC_PRODUCT_FILTER,
-        brandName: new RegExp(escapeRegex(brandName), 'i'),
-      })
-        .select(PRODUCT_LIST_PROJECTION)
-        .populate('category', 'name slug')
-        .populate('brand', 'name slug')
-        .limit(limit + 2)
-        .lean();
-      for (const p of serialize(sameBrand) as any[]) {
-        if (!seenIds.has(String(p._id))) {
-          seenIds.add(String(p._id));
-          results.push(p);
-          if (results.length >= limit) return results;
+    // 3. Same-brand peers within or across categories rotated by slug hash
+    if (brandSlug && results.length < limit) {
+      const sameBrand = allPublished.filter((p) => {
+        if (seenIds.has(String(p._id))) return false;
+        const pBrand = (p.brandName || p.brand?.name || '').trim();
+        return Boolean(pBrand && brandToSlug(pBrand) === brandSlug);
+      });
+      const startIdx = hashSlug(mySlug);
+      for (let offset = 0; offset < sameBrand.length && results.length < limit; offset += 1) {
+        const candidate = sameBrand[(startIdx + offset) % sameBrand.length];
+        if (!seenIds.has(String(candidate._id))) {
+          seenIds.add(String(candidate._id));
+          results.push(candidate);
         }
       }
     }
 
-    if (results.length < limit) {
-      const fallback = await getFeaturedProductsOrLatest(limit + 4);
-      for (const p of fallback) {
-        if (!seenIds.has(String(p._id))) {
-          seenIds.add(String(p._id));
-          results.push(p);
-          if (results.length >= limit) return results;
+    // 4. Slug-hash rotated fallback across remaining live inventory (spreads inbound links instead of repeating top-4)
+    if (results.length < limit && allPublished.length > 0) {
+      const startIdx = hashSlug(mySlug) % allPublished.length;
+      for (let offset = 0; offset < allPublished.length && results.length < limit; offset += 1) {
+        const candidate = allPublished[(startIdx + offset) % allPublished.length];
+        if (!seenIds.has(String(candidate._id))) {
+          seenIds.add(String(candidate._id));
+          results.push(candidate);
         }
       }
     }
