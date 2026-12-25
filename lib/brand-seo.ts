@@ -1,4 +1,5 @@
 import { FaqEntry } from '@/lib/seo-faqs';
+import { formatAbsoluteSeoTitle } from '@/lib/site-config';
 import { formatBrandDisplayName } from '@/lib/utils';
 
 export interface BrandSeoProfile {
@@ -82,7 +83,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
   return {
     slug: spec.slug,
     name: display,
-    metaTitle: metaTitle.length <= 64 ? metaTitle : `${display} Marine Spare Parts | Corona Marine`,
+    metaTitle: formatAbsoluteSeoTitle(metaTitle, 60),
     metaDescription: metaDescription.length <= 160 ? metaDescription : metaDescription.slice(0, 157) + '...',
     keywords,
     h1: spec.h1Override || `${display} Marine Spare Parts`,
@@ -922,6 +923,57 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
     ],
     matchPatterns: ['kinax', 'wt707', 'camille bauer', 'gossen metrawatt'],
     extraKeywords: ['KINAX WT707 angular position converter', 'marine rudder angle transmitter'],
+  },
+  {
+    slug: 'camille-bauer',
+    name: 'Camille Bauer',
+    titleFocus: 'Marine Signal Transmitters & Converters',
+    summaryFocus: 'KINAX angular position converters and signal transmitters',
+    systemDomain: 'rudder angle, pitch feedback, and marine process instrumentation',
+    productFamilies: [
+      'Camille Bauer KINAX WT707 angular position converters',
+      'Marine 4-20 mA signal transmitters and measuring transducers',
+    ],
+    relatedCategories: [
+      { name: 'Marine Automation', slug: 'marine-automation' },
+      { name: 'Steering Gear & Rudder Panels', slug: 'steering-gear-panels' },
+    ],
+    matchPatterns: ['camille bauer', 'kinax', 'wt707'],
+    extraKeywords: ['Camille Bauer KINAX WT707', 'Camille Bauer marine spare parts India'],
+  },
+  {
+    slug: 'musasino',
+    name: 'Musasino',
+    titleFocus: 'Tank Gauging & Level PCB Spares',
+    summaryFocus: 'MEW-113 microprocessor CPU control boards and tank gauging PCBs',
+    systemDomain: 'cargo and ballast tank level gauging systems',
+    productFamilies: [
+      'Musasino MEW-113 microprocessor CPU control PCB boards',
+      'Tank level gauging amplifier and display interface modules',
+    ],
+    relatedCategories: [
+      { name: 'PCB Cards', slug: 'pcb-cards' },
+      { name: 'Tank Gauging & Level Monitoring', slug: 'tank-gauging' },
+    ],
+    matchPatterns: ['musasino', 'mew-113', 'mew113', 'mew-120', 'mew120'],
+    extraKeywords: ['Musasino MEW-113 PCB', 'Musasino tank gauging spares Alang'],
+  },
+  {
+    slug: 'schaller-automation',
+    name: 'Schaller Automation',
+    titleFocus: 'Visatron Oil Mist Detectors & Spares',
+    summaryFocus: 'oil mist detection monitors, evaluator units, and engine safety spares',
+    systemDomain: 'main and auxiliary marine diesel crankcase oil mist protection',
+    productFamilies: [
+      'Schaller / Dr. Kuhn safety and monitoring evaluator MK5 units',
+      'Marine oil mist detection evaluation and alarm spares',
+    ],
+    relatedCategories: [
+      { name: 'Engine Alarm Systems', slug: 'engine-alarms' },
+      { name: 'Marine Automation', slug: 'marine-automation' },
+    ],
+    matchPatterns: ['schaller', 'dr. kuhn', 'visatron', 'evaluator mk5'],
+    extraKeywords: ['Schaller Automation Visatron spares', 'Schaller MK5 evaluator marine'],
   },
   {
     slug: 'mtl',

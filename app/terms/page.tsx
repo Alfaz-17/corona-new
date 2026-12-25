@@ -38,18 +38,18 @@ export default function TermsPage() {
             Buyers are advised to share full manufacturer name, model, part number, and nameplate photos so compatibility can be checked
             prior to dispatch.
           </p>
-          <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">3. Warranty, Returns &amp; Shipping</h2>
+          <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">3. 30-Day Return, 24-Hour Dispatch &amp; Shipping</h2>
           <p>
-            Specific warranty coverage, return eligibility, and export Incoterms are stated on each formal quotation and commercial invoice.
+            In-stock items qualify for dispatch within 24 hours of order confirmation to major Indian and international ports worldwide, and carry a 30-day return policy (subject to original tamper-evident seals and inspection terms). Specific warranty coverage and export Incoterms are stated on each formal quotation and commercial invoice.
             See our{' '}
             <Link href="/warranty-and-testing" className="text-primary font-bold underline">
-              Testing &amp; Warranty
+              30-Day Return &amp; Testing Policy
             </Link>{' '}
             and{' '}
             <Link href="/shipping-and-export" className="text-primary font-bold underline">
-              Shipping &amp; Export
+              24-Hour Dispatch &amp; Every-Port Shipping
             </Link>{' '}
-            pages for general details.
+            pages for full details.
           </p>
           <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">4. Jurisdiction &amp; Contact</h2>
           <p>

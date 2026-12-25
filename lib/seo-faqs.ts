@@ -10,19 +10,19 @@ export const HOMEPAGE_FAQS: FaqEntry[] = [
       'We supply new, reconditioned, and used marine spare parts sourced from commercial vessels and approved suppliers. The exact condition is clearly stated on each product page and confirmed on your quotation.',
   },
   {
-    question: 'Do you ship marine spare parts internationally?',
+    question: 'Do you ship marine spare parts to every port worldwide?',
     answer:
-      'Yes. We ship marine automation modules, electronics, and ship spare parts worldwide from Bhavnagar/Alang, Gujarat, India via international air courier and sea/air freight based on urgency and part weight.',
+      'Yes. In-stock marine spares dispatch within 24 hours from Bhavnagar/Alang, Gujarat, India via international air courier and freight to every major port worldwide — including Singapore, Dubai, Fujairah, Rotterdam, Piraeus, Istanbul, Houston, and Indian ports (Mumbai, Mundra, Kandla, Kochi, Chennai, Visakhapatnam).',
   },
   {
     question: 'How do you verify part condition before dispatch?',
     answer:
-      'Every component is physically inspected for nameplate matching, terminal and board integrity, and visual wear prior to dispatch, with functional bench checks carried out where applicable.',
+      'Every component is physically inspected for nameplate matching, terminal and board integrity, and visual wear prior to dispatch, with functional bench checks carried out where applicable and pre-dispatch photos shared before courier handover.',
   },
   {
-    question: 'What warranty do you offer?',
+    question: 'What warranty and return policy do you offer?',
     answer:
-      'Warranty coverage depends on the equipment type and condition (new, reconditioned, or used). Specific warranty terms and duration are provided in writing on your quotation before order confirmation.',
+      'All supplied spare parts include a 30-day return & replacement policy alongside unit warranty coverage stated in writing on your quotation prior to confirmation.',
   },
   {
     question: 'Can you source an obsolete or discontinued part number?',
@@ -52,8 +52,8 @@ export function getCategoryFaqs(categoryName: string): FaqEntry[] {
       answer: `Please share the manufacturer name, model or part number, nameplate photo if available, required quantity, and destination port or city. We respond with availability, condition, and pricing.`,
     },
     {
-      question: `Which countries do you ship ${lower} to?`,
-      answer: `We export worldwide to repair yards, ship managers, and vessel agents across Asia, the Middle East, Europe, and the Americas via DHL/FedEx air courier and international freight.`,
+      question: `Which ports do you ship ${lower} to?`,
+      answer: `In-stock ${lower} units dispatch within 24 hours from Gujarat, India to every major global port across Asia, the Middle East, Europe, and the Americas via DHL/FedEx air courier and international freight.`,
     },
   ];
 }
@@ -73,12 +73,12 @@ export function getProductFaqs(
       answer: `Send your vessel equipment model, existing part number, or nameplate photo via WhatsApp or our enquiry form. Our technical team will verify part-number compatibility before you confirm the order.`,
     },
     {
-      question: `Do you ship ${productTitle} internationally?`,
-      answer: `Yes. Corona Marine Parts dispatches worldwide from Alang/Bhavnagar, Gujarat, India using export-grade packaging and international courier or air/sea freight.`,
+      question: `How fast do you ship ${productTitle}, and to which ports?`,
+      answer: `Confirmed in-stock units dispatch within 24 hours from Alang/Bhavnagar, Gujarat, India using ESD export packaging with worldwide courier and freight delivery to every major marine port globally.`,
     },
     {
-      question: `Are warranty terms included with ${productTitle}?`,
-      answer: `Applicable warranty terms and inspection documentation for this ${categoryName.toLowerCase()} unit are stated clearly on your formal quote before payment and dispatch.`,
+      question: `What return and warranty policy applies to ${productTitle}?`,
+      answer: `Every supplied ${categoryName.toLowerCase()} unit is backed by our 30-day return policy (terms and written warranty duration stated clearly on your formal quote before payment and dispatch).`,
     },
   ];
 }

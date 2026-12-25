@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Marine Spare Parts Stock List | Part Numbers & Models | Corona Marine Parts',
+    absolute: 'Marine Spare Parts Stock List | Corona Marine Parts',
   },
   description:
     'Searchable live inventory of marine automation modules, PLCs, I/O cards, alarm panels, radar spares, and instrumentation stocked by Corona Marine Parts in Alang, India.',

@@ -88,7 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const c of categories as any[]) {
       const slug = getCategorySlug(c)
       if (!slug || isObjectIdString(slug)) continue
-      const canonicalSlug = getCategorySeoProfile(slug || c.name || '').slug
+      const profileSlug = getCategorySeoProfile(slug || c.name || '').slug
+      const canonicalSlug = !/alaram/i.test(slug) ? slug : profileSlug
       const url = `${baseUrl}/products/${canonicalSlug}`
       if (!seenUrls.has(url)) {
         seenUrls.add(url)
@@ -104,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })
       }
       coveredProfileSlugs.add(canonicalSlug)
+      coveredProfileSlugs.add(profileSlug)
     }
 
     for (const coreSlug of ALL_SEO_CATEGORY_SLUGS) {

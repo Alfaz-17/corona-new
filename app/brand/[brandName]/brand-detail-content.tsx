@@ -130,15 +130,16 @@ export default function BrandDetailContent({
               >
                 Request {displayName} Quote
               </Link>
-              <a
-                href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackConversion('whatsapp_click', { location: 'brand_empty', brand: displayName })}
-                className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  trackConversion('whatsapp_click', { location: 'brand_empty', brand: displayName })
+                  window.open(`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`, '_blank', 'noopener,noreferrer')
+                }}
+                className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors cursor-pointer"
               >
                 WhatsApp Part Number
-              </a>
+              </button>
             </div>
           </div>
         ) : (
@@ -232,15 +233,16 @@ export default function BrandDetailContent({
               >
                 Call +91 93765 02550
               </a>
-              <a
-                href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackConversion('whatsapp_click', { location: 'brand_page', brand: displayName })}
-                className="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  trackConversion('whatsapp_click', { location: 'brand_page', brand: displayName })
+                  window.open(`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`, '_blank', 'noopener,noreferrer')
+                }}
+                className="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors cursor-pointer"
               >
                 WhatsApp Inquiry
-              </a>
+              </button>
             </div>
           </div>
         </div>

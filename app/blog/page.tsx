@@ -6,7 +6,9 @@ import { SITE_URL } from '@/lib/site-config'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Industry Insights & Marine Technical Guides',
+  title: {
+    absolute: 'Marine Engineering Blog & Guides | Corona Marine Parts',
+  },
   description:
     'Practical guides on marine automation modules, testing, obsolete spares sourcing, and equipment maintenance from Corona Marine Parts.',
   keywords: [

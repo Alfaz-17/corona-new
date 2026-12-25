@@ -6,6 +6,7 @@ import {
   SITE_URL,
   toAbsoluteImageUrl,
 } from '@/lib/site-config';
+import { getProductSlug } from '@/lib/utils';
 
 export const revalidate = 86400;
 
@@ -74,6 +75,7 @@ export async function GET(
 
     const bytes = await upstream.arrayBuffer();
     const contentType = upstream.headers.get('content-type') || 'image/jpeg';
+    const canonicalSlug = getProductSlug(product) || decodeURIComponent(slug);
 
     return new NextResponse(bytes, {
       status: 200,
@@ -81,6 +83,7 @@ export async function GET(
         'Content-Type': contentType,
         'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
         'X-Content-Type-Options': 'nosniff',
+        'Link': `<${SITE_URL}/product/${canonicalSlug}>; rel="canonical"`,
       },
     });
   } catch (error) {

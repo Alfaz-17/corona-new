@@ -12,16 +12,17 @@ import {
   KONGSBERG_FAMILY_HUBS,
   KongsbergFamilyHub,
 } from '@/lib/kongsberg-presets';
-import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
+import { COMPANY_INFO, formatAbsoluteSeoTitle, SITE_URL } from '@/lib/site-config';
 import { getProductSlug } from '@/lib/utils';
 
 export function getKongsbergHubMetadata(hubSlug: string): Metadata {
   const hub = KONGSBERG_FAMILY_HUBS[hubSlug];
   if (!hub) return {};
+  const formattedTitle = formatAbsoluteSeoTitle(hub.metaTitle, 60);
 
   return {
     title: {
-      absolute: hub.metaTitle,
+      absolute: formattedTitle,
     },
     description: hub.metaDescription,
     keywords: [...hub.keywords, 'Kongsberg marine automation India', 'Corona Marine Parts'],
@@ -29,14 +30,14 @@ export function getKongsbergHubMetadata(hubSlug: string): Metadata {
       canonical: `/${hub.slug}`,
     },
     openGraph: {
-      title: `${hub.metaTitle} | Corona Marine Parts`,
+      title: formattedTitle,
       description: hub.metaDescription,
       url: `${SITE_URL}/${hub.slug}`,
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${hub.metaTitle} | Corona Marine Parts`,
+      title: formattedTitle,
       description: hub.metaDescription,
     },
     robots: {
@@ -76,7 +77,7 @@ export default async function KongsbergFamilyPage({ hubSlug }: { hubSlug: string
     notFound();
   }
 
-  const allProducts = await getProducts();
+  const allProducts = await getProducts({ includeKeywords: true });
   const matcher = new RegExp(hub.matchRegexSource, 'i');
   const matchedProducts = allProducts.filter((product: any) => productMatchesHub(product, matcher));
 

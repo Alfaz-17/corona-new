@@ -19,7 +19,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     _id: 'guide-identify-marine-automation-nameplate',
     slug: 'how-to-identify-marine-automation-part-nameplate',
     title: 'How to Identify a Marine Automation Part from Its Nameplate',
-    metaTitle: 'How to Identify a Marine Automation Part from Its Nameplate',
+    metaTitle: 'Identify Marine Automation Part by Nameplate | Corona Marine',
     metaDescription:
       'Record the maker, model, part number, revision and serial number, then photograph the nameplate and both sides of the unit for fast ship spares quotes.',
     primaryKeyword: 'identify marine automation part nameplate',

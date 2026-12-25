@@ -1,9 +1,15 @@
 import { Metadata } from 'next'
-import { permanentRedirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import ProductDetailContent from './product-detail-content'
 import ProductStructuredData from '@/components/seo/product-structured-data'
 import { getProductBySlugOrId, getProducts, getRelatedProducts } from '@/lib/catalog-data'
-import { getProductAngleAlt, getProductSeoImageUrls, SITE_URL } from '@/lib/site-config'
+import {
+  formatAbsoluteSeoTitle,
+  getPrimaryBrandLabel,
+  getProductAngleAlt,
+  getProductSeoImageUrls,
+  SITE_URL,
+} from '@/lib/site-config'
 import { getProductSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -21,14 +27,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!product) {
       const readableTitle = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
       return {
-        title: `${readableTitle} | Marine Spare Parts`,
+        title: { absolute: formatAbsoluteSeoTitle(readableTitle, 60) },
         description: `${readableTitle} marine spare parts from Alang, India with worldwide shipping. Contact Corona Marine Parts to request availability and a quote.`,
         keywords: [readableTitle, 'marine spare parts', 'ship automation spares', 'Alang India', 'Corona Marine Parts'],
+        alternates: {
+          canonical: `${SITE_URL}/product/${slug}`,
+        },
+        robots: {
+          index: false,
+          follow: true,
+        },
       }
     }
 
     const canonicalSlug = getProductSlug(product)
-    const brandName = product.brandName || (product.brand?.name) || ''
+    const brandName = getPrimaryBrandLabel(product)
     const categoryName = product.category?.name || 'Marine Equipment'
     const partCode = (product.mpn || product.sku || '').trim()
     const conditionLabel =
@@ -58,13 +71,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? product.metaTitle.trim()
       : defaultTitle
 
-    // Keep meta titles around 50-60 chars: do not re-append site template when long or already customized
-    const title =
-      product.metaTitle?.trim() ||
-      baseTitle.toLowerCase().includes('corona marine') ||
-      baseTitle.length > 44
-        ? { absolute: baseTitle }
-        : baseTitle
+    const formattedTitle = formatAbsoluteSeoTitle(baseTitle, 60)
+    const title = { absolute: formattedTitle }
 
     const unitCodeSuffix =
       partCode && partCode.toLowerCase() !== (product.modelNumber || '').trim().toLowerCase()
@@ -99,7 +107,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         canonical: `${SITE_URL}/product/${canonicalSlug}`,
       },
       openGraph: {
-        title: baseTitle.toLowerCase().includes('corona marine') ? baseTitle : `${baseTitle} | Corona Marine Parts`,
+        title: formattedTitle,
         description,
         images: [{
           url: ogImage,
@@ -113,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       twitter: {
         card: 'summary_large_image',
-        title: baseTitle.toLowerCase().includes('corona marine') ? baseTitle : `${baseTitle} | Corona Marine Parts`,
+        title: formattedTitle,
         description,
         images: [ogImage],
       },
@@ -131,8 +139,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch (error) {
     const readableTitle = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
     return {
-      title: `${readableTitle} | Marine Spare Parts`,
+      title: { absolute: formatAbsoluteSeoTitle(readableTitle, 60) },
       description: `${readableTitle} marine spare parts from Alang, India. Worldwide shipping available.`,
+      alternates: {
+        canonical: `${SITE_URL}/product/${slug}`,
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
     }
   }
 }
@@ -153,10 +168,17 @@ export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
   const product = await getProductBySlugOrId(decodedSlug);
-  const canonicalSlug = product ? getProductSlug(product) : decodedSlug;
+
+  if (!product) {
+    if (isObjectIdString(decodedSlug)) {
+      permanentRedirect('/products');
+    }
+    notFound();
+  }
+
+  const canonicalSlug = getProductSlug(product);
 
   if (
-    product &&
     canonicalSlug &&
     canonicalSlug !== decodedSlug &&
     (isObjectIdString(decodedSlug) || decodedSlug === product._id?.toString() || decodedSlug.toLowerCase().includes('alaram'))

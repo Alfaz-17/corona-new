@@ -1,3 +1,5 @@
+import { formatAbsoluteSeoTitle } from '@/lib/site-config';
+
 export interface CategorySeoProfile {
   slug: string;
   name: string;
@@ -16,17 +18,18 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-automation': {
     slug: 'marine-automation',
     name: 'Marine Automation',
-    title: 'Marine Automation Spare Parts: PLC, I/O and Control Units',
+    title: 'Marine Automation Spare Parts | Corona Marine Parts',
     metaDescription:
       'Marine PLC, I/O modules, control units and PCB cards with stated condition. Request a quote by part number.',
     keywords: [
       'marine automation parts',
       'marine automation spares',
-      'ship PLC modules',
+      'marine automation spare parts supplier India',
+      'used and reconditioned marine automation equipment',
+      'ship PLC HMI I/O modules',
       'marine remote I/O modules',
-      'Kongsberg automation spares',
-      'ABB ship automation spares',
-      'Alang marine automation parts',
+      'Kongsberg ABB Siemens Alang marine automation',
+      'Alang ship spare parts stockist',
     ],
     h1: 'Marine Automation Spare Parts',
     intro:
@@ -50,7 +53,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'industrial-electronics': {
     slug: 'industrial-electronics',
     name: 'Industrial Electronics',
-    title: 'Marine Industrial Electronics and Power Supplies',
+    title: 'Marine Industrial Electronics | Corona Marine Parts',
     metaDescription:
       'Power supplies, indicators, interface modules and control electronics for marine systems. Request availability and a quote from Bhavnagar, India.',
     keywords: [
@@ -83,7 +86,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'fire-and-safety': {
     slug: 'fire-and-safety',
     name: 'Fire & Safety Electronics',
-    title: 'Marine Fire Detection and Safety Spares',
+    title: 'Marine Fire & Safety Spares | Corona Marine Parts',
     metaDescription:
       'Fire detection panels, detectors, alarms and emergency bridge electronics for vessels. Send your model for compatible spares.',
     keywords: [
@@ -179,7 +182,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'pumps': {
     slug: 'pumps',
     name: 'Pumps & Purifier Controls',
-    title: 'Marine Pumps and Purifier Control Spares',
+    title: 'Marine Pumps & Purifier Controls | Corona Marine',
     metaDescription:
       'Marine pumps, oil purifier control units, centrifugal pump spares, and separator electronics from Alang, India with worldwide shipping.',
     keywords: [
@@ -309,7 +312,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'steering-gear-panels': {
     slug: 'steering-gear-panels',
     name: 'Steering Gear & Rudder Panels',
-    title: 'Steering Gear Alarm & Rudder Indicator Panels | Corona Marine',
+    title: 'Steering Gear & Rudder Panels | Corona Marine',
     metaDescription:
       'Rolls-Royce steering gear alarm panels, dual pump control modules, rudder angle indicators, and autopilot pump panels from Alang, India.',
     keywords: [
@@ -375,7 +378,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'odme-oil-discharge-monitoring': {
     slug: 'odme-oil-discharge-monitoring',
     name: 'ODME & Bilge Alarm Systems',
-    title: 'ODME Oil Discharge Monitoring & 15ppm Bilge Alarms | Corona Marine',
+    title: 'ODME & 15ppm Bilge Alarms | Corona Marine Parts',
     metaDescription:
       'Marine ODME equipment, ODME MK III, Brannstrom CleanTrack 1000, VAF OILCON, and Fellow Kogyo FOCAS1800 15ppm bilge alarms from Alang, India.',
     keywords: [
@@ -404,6 +407,40 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     inspectionNote:
       'ODME computers and 15 ppm monitors undergo nameplate/serial verification, housing & terminal checks, and secure crating before international dispatch.',
     matchPatterns: ['odme', 'oil discharge', 'cleantrack', 'oilcon', 'focas1800', '15ppm', 'bilge alarm'],
+  },
+  'marine-fire-alarm-system': {
+    slug: 'marine-fire-alarm-system',
+    name: 'Marine Fire Alarm System',
+    title: 'Marine Fire Alarm Systems & Panels | Corona Marine',
+    metaDescription:
+      'Marine fire alarm panels, loop modules, smoke detectors, and repeater units sourced from Alang, India. Condition stated in writing. Request a quote.',
+    keywords: [
+      'marine fire alarm system spares',
+      'ship fire alarm panel modules',
+      'Consilium Salwico CS3000 NSAC1 spares',
+      'Eltek AFC04 AFC05 fire detection repeater',
+      'Safetec SDS-48 smoke detection panel',
+      'Autronica Nittan Ravel marine fire panel',
+      'Alang ship fire alarm spares',
+    ],
+    h1: 'Marine Fire Alarm Systems & Panels',
+    intro:
+      'A reliable vessel fire alarm system is essential for bridge and engine room safety. Corona Marine Parts supplies inspected marine fire detection panels, repeater units, addressable smoke/heat sensors, and loop boards sourced in Alang, India, with condition grading and export paperwork confirmed on every quote.',
+    popularBrands: [
+      { name: 'Consilium', slug: 'consilium' },
+      { name: 'Autronica', slug: 'autronica' },
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Honeywell', slug: 'honeywell' },
+    ],
+    applications: [
+      'Wheelhouse and ECR fire alarm control and repeater panels',
+      'Machinery space addressable smoke, heat, and flame detection loops',
+      'Fixed CO2 release, sprinkler supervision, and zone annunciators',
+      'Replacement fire alarm PCB cards, relays, and power modules',
+    ],
+    inspectionNote:
+      'Marine fire alarm panels and detector modules are checked for model/part markings, display clarity, terminal integrity, and ESD packaging before worldwide export.',
+    matchPatterns: ['fire alarm', 'smoke detection', 'consilium', 'salwico', 'eltek', 'safetec', 'ravel', 'nittan'],
   },
   'fire-detection-spares': {
     slug: 'fire-detection-spares',
@@ -506,7 +543,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-control-panels': {
     slug: 'marine-control-panels',
     name: 'Marine Control Panels',
-    title: 'Marine Control Panel Spares & Bridge Monitors | Corona Marine',
+    title: 'Marine Control Panel Spares | Corona Marine',
     metaDescription:
       'Marine control panels, engine room alarm displays, operator interfaces, and rotary panel spares from Alang, India. Request a quote.',
     keywords: [
@@ -552,6 +589,8 @@ const ALIAS_MAP: Record<string, string> = {
   'fire-and-safety': 'fire-and-safety',
   'fire-alarm': 'fire-detection-spares',
   'fire-alaram': 'fire-detection-spares',
+  'marine-fire-alarm-system': 'marine-fire-alarm-system',
+  'marine-fire-alaram-system': 'marine-fire-alarm-system',
   'fire-detection': 'fire-detection-spares',
   'fire-detection-spares': 'fire-detection-spares',
   'engine-spare-parts': 'engine-alarms',
@@ -612,6 +651,27 @@ export function isKnownCategorySeoSlug(slug: string): boolean {
   return Boolean(PROFILES[key] || (mapped && PROFILES[mapped]));
 }
 
+function formatCategoryDisplayName(rawName: string): string {
+  const acronyms = new Set(['pcb', 'plc', 'odme', 'avr', 'io', 'i/o', 'hmi', 'vfd']);
+  return String(rawName || '')
+    .trim()
+    .replace(/alaram/gi, 'Alarm')
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (acronyms.has(lower)) return word.toUpperCase();
+      if (/^[A-Z0-9&/-]+$/.test(word) && word.length > 4) {
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }
+      if (/^[a-z]/.test(word)) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }
+      return word;
+    })
+    .join(' ');
+}
+
 export function getCategorySeoProfile(
   slugOrName: string,
   fallbackName?: string
@@ -619,23 +679,35 @@ export function getCategorySeoProfile(
   const key = slugOrName.toLowerCase().trim();
   const mappedKey = ALIAS_MAP[key];
   if (mappedKey && PROFILES[mappedKey]) {
-    return PROFILES[mappedKey];
+    const profile = PROFILES[mappedKey];
+    return {
+      ...profile,
+      title: formatAbsoluteSeoTitle(profile.title, 60),
+    };
   }
 
   for (const [alias, target] of Object.entries(ALIAS_MAP)) {
     if (key.includes(alias) && PROFILES[target]) {
-      return PROFILES[target];
+      const profile = PROFILES[target];
+      return {
+        ...profile,
+        title: formatAbsoluteSeoTitle(profile.title, 60),
+      };
     }
   }
 
-  const displayName =
+  const rawDisplay =
     fallbackName ||
-    slugOrName.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+    slugOrName.replace(/-/g, ' ');
+  const displayName = formatCategoryDisplayName(rawDisplay);
+  const rawSeoTitle = /spare parts$/i.test(displayName)
+    ? `${displayName}, Alang`
+    : `${displayName} Spare Parts, Alang`;
 
   return {
     slug: slugOrName,
     name: displayName,
-    title: `${displayName} Spare Parts, Alang India`,
+    title: formatAbsoluteSeoTitle(rawSeoTitle, 60),
     metaDescription: `Supply of new, reconditioned and used ${displayName.toLowerCase()} from Bhavnagar, near Alang, India. Inspected before dispatch with worldwide shipping.`,
     keywords: [
       `${displayName.toLowerCase()} marine spare parts`,
@@ -644,7 +716,7 @@ export function getCategorySeoProfile(
       'Corona Marine Parts',
       'marine spares exporter India',
     ],
-    h1: `${displayName} Spare Parts`,
+    h1: /spare parts$/i.test(displayName) ? displayName : `${displayName} Spare Parts`,
     intro: `Corona Marine Parts supplies ${displayName.toLowerCase()} sourced from commercial vessels in Alang Shipyard and approved suppliers. From our Bhavnagar facility in Gujarat, India, we inspect every unit for nameplate accuracy and physical condition before dispatch, and support ship owners, fleet managers, and repair yards with worldwide air courier and freight logistics.`,
     popularBrands: [
       { name: 'Kongsberg', slug: 'kongsberg' },

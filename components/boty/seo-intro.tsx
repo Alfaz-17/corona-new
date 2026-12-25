@@ -17,11 +17,11 @@ export function SEOIntro() {
   ]
 
   const whyBuyFromUs = [
-    "Parts sourced directly from Alang Ship Recycling Yard",
-    "Physical & nameplate inspection before dispatch",
-    "Written condition & warranty terms per quote",
-    "Export documentation and worldwide courier or freight",
-    "Technical team that matches part numbers and alternates",
+    "Stocked marine automation, PLC, HMI, PCB cards & sensor spares from Alang Yard",
+    "Nameplate, revision & pin/terminal inspection with pre-dispatch photos",
+    "24-hour dispatch for in-stock orders in ESD anti-static export packing",
+    "30-day return & replacement policy with transparent condition grading",
+    "Every-port global delivery via DHL/FedEx air courier and sea freight",
   ]
 
   return (
@@ -44,19 +44,16 @@ export function SEOIntro() {
                 <span className="text-accent italic">Ship Spare Parts</span> from Alang
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed">
-                Corona Marine Parts supplies new, reconditioned, and used marine automation parts to ship owners,
-                managers, and repair yards. We source from Alang, India, inspect each unit before dispatch, and ship
-                worldwide. Send us the maker, model, and part number to check stock.
+                Corona Marine Parts supplies new, reconditioned, and used marine automation parts, ship electronics, PLC/I/O modules, and machinery spares from Alang, Bhavnagar, India. Every stocked item ships within 24 hours to every major global port with a 30-day return policy.
               </p>
             </div>
 
             <div className="p-5 sm:p-6 md:p-8 bg-muted/20 border-l-4 border-accent">
               <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-primary mb-2">
-                Founded 2023 · Fast Part-Number Quotes
+                24-Hour Dispatch · 30-Day Return · Every-Port Delivery
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Send us a manufacturer name, model, or part number and we will confirm stock availability,
-                exact unit condition, applicable warranty terms, and shipping options.
+                Send your maker, model, or exact part number to confirm live availability, hardware condition (new, reconditioned, or used), and express port delivery worldwide.
               </p>
             </div>
 

@@ -7,7 +7,7 @@ import { COMPANY_INFO, SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Obsolete Marine Automation Parts Sourcing | Corona Marine Parts',
+    absolute: 'Obsolete Marine Automation Spares | Corona Marine',
   },
   description:
     'Source obsolete marine automation parts, discontinued PLC cards, I/O modules, and hard-to-find ship electronics from Alang, India. Send your part number and nameplate photo.',

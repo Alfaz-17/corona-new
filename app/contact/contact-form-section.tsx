@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion"
 import Image from "next/image"
@@ -9,28 +9,29 @@ import api from "@/lib/api";
 import { trackConversion } from "@/lib/analytics";
 import { uploadToCloudinary } from "@/lib/utils/cloudinary";
 
-export default function ContactFormSection() {
+function PartQueryPrefill({ onPrefill }: { onPrefill: (part: string) => void }) {
   const searchParams = useSearchParams();
-  const initialPartParam = searchParams?.get("part") || "";
+  useEffect(() => {
+    const partFromUrl = searchParams?.get("part");
+    if (partFromUrl) onPrefill(partFromUrl);
+  }, [searchParams, onPrefill]);
+  return null;
+}
 
+export default function ContactFormSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
     country: "",
-    partNumber: initialPartParam,
+    partNumber: "",
     message: "",
   });
 
-  useEffect(() => {
-    const partFromUrl = searchParams?.get("part");
-    if (partFromUrl) {
-      setFormData((prev) =>
-        prev.partNumber ? prev : { ...prev, partNumber: partFromUrl }
-      );
-    }
-  }, [searchParams]);
+  const handlePrefill = React.useCallback((part: string) => {
+    setFormData((prev) => (prev.partNumber ? prev : { ...prev, partNumber: part }));
+  }, []);
 
   const [nameplateFile, setNameplateFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
@@ -119,6 +120,9 @@ export default function ContactFormSection() {
 
   return (
     <div className="bg-white">
+      <Suspense fallback={null}>
+        <PartQueryPrefill onPrefill={handlePrefill} />
+      </Suspense>
       {/* Hero Section */}
       <section className="relative min-h-[60dvh] pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 flex items-center justify-center bg-primary overflow-hidden">
         <div className="absolute inset-0">
@@ -359,6 +363,36 @@ export default function ContactFormSection() {
                 </form>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quote Preparation & Export Information */}
+      <section className="py-12 sm:py-16 bg-muted/20 border-y border-border">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="bg-white p-6 border border-border space-y-3">
+            <h2 className="text-base font-bold text-primary uppercase tracking-wider">
+              1. Share Your Part Number
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Send the manufacturer name, model code, exact part number with suffixes or revision, and quantity needed. Attaching a clear photograph of your existing unit nameplate helps our Bhavnagar technical team verify terminal layout and hardware revisions before quoting.
+            </p>
+          </div>
+          <div className="bg-white p-6 border border-border space-y-3">
+            <h2 className="text-base font-bold text-primary uppercase tracking-wider">
+              2. Condition &amp; Inspection Confirmation
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Corona Marine Parts supplies New, Unused Surplus, Reconditioned, and inspected Used marine automation and ship machinery spares sourced near Alang Shipyard. Every quotation confirms unit condition, pre-dispatch photographs, and written warranty terms upfront.
+            </p>
+          </div>
+          <div className="bg-white p-6 border border-border space-y-3">
+            <h2 className="text-base font-bold text-primary uppercase tracking-wider">
+              3. Worldwide Air &amp; Sea Dispatch
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              We prepare ESD-safe protective packing and commercial export documentation for urgent air courier or freight deliveries to Singapore, Dubai, Rotterdam, Piraeus, Houston, and major Indian ports including Mumbai, Kochi, Chennai, and Visakhapatnam.
+            </p>
           </div>
         </div>
       </section>

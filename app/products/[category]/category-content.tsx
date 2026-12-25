@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { useParams } from "next/navigation"
+import { useParams, usePathname, useSearchParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Search, ChevronRight } from "lucide-react"
@@ -22,14 +22,18 @@ export default function CategoryContent({
   initialAllCategories,
   faqs,
   seoProfile,
+  initialPage = 1,
 }: {
   initialProducts?: any[]
   initialCategory?: any
   initialAllCategories?: any[]
   faqs?: FaqEntry[]
   seoProfile?: CategorySeoProfile
+  initialPage?: number
 }) {
   const params = useParams()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   const categorySlug = params.category as string
   
   const [products, setProducts] = useState<any[]>(initialProducts || [])
@@ -37,8 +41,29 @@ export default function CategoryContent({
   const [allCategories, setAllCategories] = useState<any[]>(initialAllCategories || [])
   const [searchTerm, setSearchTerm] = useState("")
   const [loading, setLoading] = useState(initialProducts === undefined)
-  const [currentPage, setCurrentPage] = useState(1)
+  const [currentPage, setCurrentPage] = useState(() => {
+    const p = Number(searchParams.get('page'))
+    return Number.isFinite(p) && p > 0 ? p : Math.max(1, initialPage)
+  })
   const itemsPerPage = 24
+
+  const buildPageHref = (pageNum: number) => {
+    const nextParams = new URLSearchParams(searchParams.toString())
+    if (pageNum <= 1) {
+      nextParams.delete('page')
+    } else {
+      nextParams.set('page', String(pageNum))
+    }
+    const qs = nextParams.toString()
+    return qs ? `${pathname}?${qs}` : pathname
+  }
+
+  useEffect(() => {
+    const pageFromUrl = Math.max(1, Number(searchParams.get('page')) || 1)
+    if (pageFromUrl !== currentPage) {
+      setCurrentPage(pageFromUrl)
+    }
+  }, [searchParams])
 
   useEffect(() => {
     if (initialProducts !== undefined && initialCategory !== undefined) return;
@@ -81,10 +106,17 @@ export default function CategoryContent({
   }, [categorySlug, initialProducts, initialCategory])
 
   const filteredProducts = useMemo(() => {
-    if (!searchTerm) return products
+    const term = searchTerm.trim().toLowerCase()
+    if (!term) return products
     return products.filter((product) =>
-      product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.description?.toLowerCase().includes(searchTerm.toLowerCase())
+      product.title?.toLowerCase().includes(term) ||
+      product.summary?.toLowerCase().includes(term) ||
+      product.description?.toLowerCase().includes(term) ||
+      product.brandName?.toLowerCase().includes(term) ||
+      product.modelNumber?.toLowerCase().includes(term) ||
+      product.mpn?.toLowerCase().includes(term) ||
+      product.sku?.toLowerCase().includes(term) ||
+      product.primaryKeyword?.toLowerCase().includes(term)
     )
   }, [products, searchTerm])
 
@@ -98,7 +130,7 @@ export default function CategoryContent({
     () => seoProfile || getCategorySeoProfile(categorySlug, categoryInfo?.name),
     [seoProfile, categorySlug, categoryInfo?.name]
   )
-  const categoryName = categoryInfo?.name || activeSeoProfile.name
+  const categoryName = activeSeoProfile.name || categoryInfo?.name || categorySlug
   const categoryFaqs = faqs && faqs.length > 0 ? faqs : getCategoryFaqs(categoryName)
 
   if (loading) return <MarineLoader />
@@ -197,36 +229,49 @@ export default function CategoryContent({
           </AnimatePresence>
         </div>
 
-        {/* Pagination */}
+        {/* Crawlable Pagination */}
         {totalPages > 1 && (
           <div className="mt-20 flex items-center justify-center gap-2">
-            <button
-              onClick={() => { setCurrentPage(prev => Math.max(1, prev - 1)); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
-              disabled={currentPage === 1}
-              className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white disabled:opacity-30 transition-all"
-            >
-              Prev
-            </button>
+            {currentPage > 1 ? (
+              <Link
+                href={buildPageHref(currentPage - 1)}
+                onClick={() => setCurrentPage(currentPage - 1)}
+                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
+              >
+                Prev
+              </Link>
+            ) : (
+              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
+                Prev
+              </span>
+            )}
             <div className="flex items-center gap-1">
               {[...Array(totalPages)].map((_, i) => (
-                <button
+                <Link
                   key={i}
-                  onClick={() => { setCurrentPage(i + 1); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
+                  href={buildPageHref(i + 1)}
+                  onClick={() => setCurrentPage(i + 1)}
                   className={`w-10 h-10 flex items-center justify-center text-[10px] font-bold transition-all ${
                     currentPage === i + 1 ? "bg-accent text-white" : "border border-border hover:bg-muted"
                   }`}
                 >
                   {i + 1}
-                </button>
+                </Link>
               ))}
             </div>
-            <button
-              onClick={() => { setCurrentPage(prev => Math.min(totalPages, prev + 1)); window.scrollTo({ top: 400, behavior: 'smooth' }); }}
-              disabled={currentPage === totalPages}
-              className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white disabled:opacity-30 transition-all"
-            >
-              Next
-            </button>
+            {currentPage < totalPages ? (
+              <Link
+                href={buildPageHref(currentPage + 1)}
+                onClick={() => setCurrentPage(currentPage + 1)}
+                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
+              >
+                Next
+              </Link>
+            ) : (
+              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
+                Next
+              </span>
+            )}
           </div>
         )}
 
@@ -247,15 +292,16 @@ export default function CategoryContent({
               >
                 Request a Quote
               </Link>
-              <a
-                href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please check stock and quote for ${categoryName} spare parts.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackConversion('whatsapp_click', { location: 'category_empty_state', category: categoryName })}
-                className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  trackConversion('whatsapp_click', { location: 'category_empty_state', category: categoryName })
+                  window.open(`https://wa.me/919376502550?text=${encodeURIComponent(`Please check stock and quote for ${categoryName} spare parts.`)}`, '_blank', 'noopener,noreferrer')
+                }}
+                className="px-8 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors cursor-pointer"
               >
                 WhatsApp Part Number
-              </a>
+              </button>
               <Link
                 href="/products"
                 className="px-8 py-3 border border-border text-primary text-xs font-bold uppercase tracking-widest hover:bg-muted transition-colors"
@@ -403,15 +449,16 @@ export default function CategoryContent({
                 >
                   Call: +91 93765 02550
                 </a>
-                <a
-                  href={`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${categoryName} marine spare parts`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackConversion('whatsapp_click', { location: 'category_page', category: categoryName })}
-                  className="block w-full py-3 text-center bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackConversion('whatsapp_click', { location: 'category_page', category: categoryName })
+                    window.open(`https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${categoryName} marine spare parts`)}`, '_blank', 'noopener,noreferrer')
+                  }}
+                  className="block w-full py-3 text-center bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors cursor-pointer"
                 >
                   WhatsApp Inquiry
-                </a>
+                </button>
               </div>
             </div>
           </div>

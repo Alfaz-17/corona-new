@@ -4,7 +4,7 @@ import ProductsContent from './products-content'
 import { MarineLoader } from '@/components/common/marine-loader'
 import ItemListStructuredData from '@/components/seo/item-list-structured-data'
 import { getCategories, getProducts } from '@/lib/catalog-data'
-import { SITE_URL } from '@/lib/site-config'
+import { formatAbsoluteSeoTitle, SITE_URL } from '@/lib/site-config'
 
 export const revalidate = 3600
 
@@ -14,13 +14,21 @@ type ProductsPageProps = {
 
 export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
   const resolvedParams = await searchParams
-  const hasFilterQuery = Object.values(resolvedParams || {}).some((val) => {
+  const pageNum = Math.max(1, Number(resolvedParams?.page) || 1)
+  const hasFilterQuery = Object.entries(resolvedParams || {}).some(([key, val]) => {
+    if (key === 'page') return false
     if (Array.isArray(val)) return val.some((item) => item.trim().length > 0)
     return typeof val === 'string' && val.trim().length > 0
   })
 
+  const rawTitle = pageNum > 1
+    ? `Marine Spare Parts Inventory - Page ${pageNum} | Corona Marine`
+    : 'Marine Spare Parts Inventory | Corona Marine Parts'
+  const formattedTitle = formatAbsoluteSeoTitle(rawTitle, 60)
+  const canonicalUrl = pageNum > 1 && !hasFilterQuery ? `/products?page=${pageNum}` : '/products'
+
   return {
-    title: 'Marine Spare Parts Inventory',
+    title: { absolute: formattedTitle },
     description:
       'Browse marine automation, engine alarm, PLC, navigation and safety spares. Part-number search, tested condition, export from Alang, India.',
     keywords: [
@@ -33,13 +41,13 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
       'Corona Marine Parts catalog',
     ],
     alternates: {
-      canonical: '/products',
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title: 'Marine Spare Parts Inventory | Corona Marine Parts',
+      title: formattedTitle,
       description:
         'Browse marine automation, engine alarm, PLC, navigation and safety spares sourced from Alang, India.',
-      url: `${SITE_URL}/products`,
+      url: `${SITE_URL}${canonicalUrl}`,
       type: 'website',
       images: [{
         url: `${SITE_URL}/products-hero.png`,
@@ -50,7 +58,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Marine Spare Parts Inventory | Corona Marine Parts',
+      title: formattedTitle,
       description:
         'Browse marine automation, engine alarm, PLC, navigation and safety spares exported from Alang, India.',
       images: [`${SITE_URL}/products-hero.png`],
@@ -68,7 +76,9 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
   }
 }
 
-export default async function ProductsPage() {
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const resolvedParams = await searchParams;
+  const pageNum = Math.max(1, Number(resolvedParams?.page) || 1);
   const [products, categories] = await Promise.all([
     getProducts(),
     getCategories(),
@@ -82,7 +92,11 @@ export default async function ProductsPage() {
         listUrl={`${SITE_URL}/products`}
       />
       <Suspense fallback={<MarineLoader />}>
-        <ProductsContent initialProducts={products} initialCategories={categories} />
+        <ProductsContent
+          initialProducts={products}
+          initialCategories={categories}
+          initialPage={pageNum}
+        />
       </Suspense>
     </>
   )

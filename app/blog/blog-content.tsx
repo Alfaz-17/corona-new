@@ -141,6 +141,29 @@ export default function BlogContent({ initialBlogs }: { initialBlogs?: any[] }) 
              <h2 className="text-2xl font-bold text-muted-foreground uppercase opacity-50 tracking-widest italic font-serif">Deep sea of content, yet no match found</h2>
           </div>
         )}
+
+        <div className="mt-20 p-8 md:p-12 bg-muted/20 border border-border grid md:grid-cols-2 gap-10">
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold text-primary uppercase tracking-wider">
+              Practical Marine Technical Documentation
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Our engineering notes help chief engineers, electro-technical officers (ETOs), and fleet superintendents identify exact PCB revisions, compare Kongsberg RCU/RIO modules, inspect marine electronics prior to installation, and prepare accurate RFQs for discontinued shipboard equipment from Alang, India.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold text-primary uppercase tracking-wider">
+              Explore Catalog &amp; Sourcing Hubs
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Looking for a specific spare part right now? Browse our{" "}
+              <Link href="/stock-list" className="text-primary font-bold underline hover:text-accent">Live Stock List</Link>, explore{" "}
+              <Link href="/products/marine-automation" className="text-primary font-bold underline hover:text-accent">Marine Automation Spares</Link>, review{" "}
+              <Link href="/kongsberg-rio-420-modules" className="text-primary font-bold underline hover:text-accent">Kongsberg RIO Modules</Link>, or{" "}
+              <Link href="/contact" className="text-primary font-bold underline hover:text-accent">send a nameplate photo for quotation</Link>.
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   );

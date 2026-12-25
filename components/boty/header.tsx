@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Search, ChevronDown, ArrowRight, Instagram, Linkedin, Phone } from "lucide-react"
+import { Menu, X, Search, ChevronDown, ArrowRight, Mail, Linkedin, Phone } from "lucide-react"
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
 import { Logo } from "@/components/common/logo"
+import { COMPANY_INFO } from "@/lib/site-config"
 import { getCategorySeoProfile } from "@/lib/category-seo"
 import { getCategorySlug } from "@/lib/utils"
 
@@ -19,12 +20,12 @@ const CORE_MENU_CATEGORIES = [
   { name: "Fire & Safety Electronics", href: "/products/fire-and-safety", description: "Fire detection and safety spares." },
 ];
 
-export function Header() {
+export function Header({ initialCategories }: { initialCategories?: any[] }) {
   const pathname = usePathname()
   const isHome = pathname === "/"
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [categories, setCategories] = useState<any[]>([])
+  const [categories, setCategories] = useState<any[]>(initialCategories || [])
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
 
@@ -35,6 +36,7 @@ export function Header() {
     window.addEventListener("scroll", handleScroll)
     
     const fetchData = async () => {
+      if (initialCategories && initialCategories.length > 0) return;
       try {
         const catRes = await api.get("/categories")
         setCategories(catRes.data)
@@ -45,7 +47,7 @@ export function Header() {
     
     fetchData()
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [initialCategories])
 
   // Scroll locking for mobile menu
   useEffect(() => {
@@ -76,10 +78,10 @@ export function Header() {
       .map((cat) => {
         const rawSlug = getCategorySlug(cat);
         const profile = getCategorySeoProfile(rawSlug || cat.name || "", cat.name);
-        const href = `/products/${profile.slug}`;
-        const cleanName = String(cat.name || profile.name).replace(/alaram/gi, "Alarm");
+        const hrefSlug = rawSlug && !/alaram/i.test(rawSlug) ? rawSlug : profile.slug;
+        const href = `/products/${hrefSlug}`;
         return {
-          name: cleanName === "Automation" ? "Marine Automation" : cleanName,
+          name: profile.name === "Automation" ? "Marine Automation" : profile.name,
           href,
           description: cat.description || "Essential marine inventory.",
         };
@@ -347,8 +349,8 @@ export function Header() {
 
                 <div className="shrink-0 p-8 border-t border-border bg-card/5">
                    <div className="flex items-center gap-6 justify-center">
-                      <a href="#" className="p-2 text-primary hover:text-accent transition-colors"><Instagram className="w-5 h-5" /></a>
-                      <a href="#" className="p-2 text-primary hover:text-accent transition-colors"><Linkedin className="w-5 h-5" /></a>
+                      <a href={`mailto:${COMPANY_INFO.email}`} aria-label="Email Corona Marine Parts" className="p-2 text-primary hover:text-accent transition-colors"><Mail className="w-5 h-5" /></a>
+                      <button type="button" onClick={() => window.open(COMPANY_INFO.linkedin, '_blank', 'noopener,noreferrer')} aria-label="LinkedIn - Corona Marine Parts" className="p-2 text-primary hover:text-accent transition-colors cursor-pointer"><Linkedin className="w-5 h-5" /></button>
                    </div>
                 </div>
               </motion.div>

@@ -48,20 +48,22 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
     4. mpn: Exact manufacturer part number printed on label (e.g. "306712"), otherwise "".
     5. sku: Same verified part number or empty string if absent.
     6. metaTitle (50-60 chars): "Brand Model Part no. Type | Corona Marine". If > 60 chars, drop "| Corona Marine" first — NEVER drop the part number.
-    7. metaDescription (130-160 chars): "Condition + Brand Model (Part no.) + Type + from Alang, India. Request unit photos, revision, test status and price today." (Default condition to "Reconditioned" unless visibly new packaging).
+    7. metaDescription (130-160 chars): "Condition + Brand Model (Part no.) + Type from Alang, India. 24h dispatch to every port worldwide & 30-day return." (Default condition to "Reconditioned" unless visibly new packaging).
     8. slug: lowercase "brand-model-partnumber-type" (e.g. "kongsberg-rmp420-306712-io-module").
     9. imageAlt: "Brand Model Type, front view" (NO "| Corona Marine" suffix).
-    10. primaryKeyword: lowercase "brand model partnumber type" search phrase.
-    11. keywords: 5-7 factual marine search terms (brand + part no., model variants, ship systems).
-    12. description: Follow this exact line structure cleanly (90-130 words total, factual B2B tone):
+    10. summary: 1 concise technical sentence summarizing what it is and what system it serves.
+    11. primaryKeyword: lowercase "brand model partnumber type" search phrase.
+    12. keywords: 5-7 factual marine search terms (brand + part no., model spacing variants, ship systems).
+    13. alternatePartNumbers: formatting variants of the exact printed model/part no. (e.g. hyphen/no-hyphen).
+    14. description: Follow this exact line structure cleanly (110-160 words total, factual B2B tone):
         What it is: [Brand] [Model] is a [type] used in [system].
         What it does: [Two to three factual sentences on its function.]
         This unit: [Condition], revision/quantity/test verification stated on quotation and pre-dispatch nameplate photos.
         Compatibility: [Confirmed systems only, and instruct buyer to match nameplate part number & revision.]
-        Supply: [Written warranty on quote, worldwide dispatch from Alang, India.]
+        Supply: [24-hour dispatch for stocked items in ESD export packing to every port worldwide, 30-day return policy.]
         Action: Send your label photo for a quote.
-    13. faqs: 2 or 3 real buyer questions & concise factual answers (compatibility, revision check, shipping).
-    14. specifications: Key-value object of visible nameplate specs (e.g., Brand, Model, Part Number, Supply Voltage, Application).
+    15. faqs: 3 real buyer questions & concise factual answers (compatibility, 30-day return & inspection, 24h every-port dispatch).
+    16. specifications: Key-value object of visible nameplate specs (e.g., Brand, Model, Part Number, Supply Voltage, Application).
 
     Return valid JSON in this exact shape:
     {
@@ -73,12 +75,14 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
       "primaryKeyword": "...",
       "metaTitle": "...",
       "metaDescription": "...",
+      "summary": "...",
       "imageAlt": "...",
       "slug": "...",
       "description": "...",
       "categoryName": "${categoriesPrompt}",
       "specifications": { "Key": "Value" },
       "keywords": ["kw1", "kw2"],
+      "alternatePartNumbers": ["alt1", "alt2"],
       "faqs": [{ "question": "...", "answer": "..." }]
     }
   `;
@@ -161,28 +165,31 @@ export async function generateProductSeoSuggestions(input: ProductSeoSuggestionI
     Exact Formulas Required:
     1. title (Product name / H1): Brand + Model + Part number + Type (e.g. "Kongsberg RMP420 306712 Multipurpose I/O Module").
     2. metaTitle (50-60 chars): "Brand Model Part no. Type | Corona Marine". If > 60 chars, drop "| Corona Marine" first — NEVER drop the part number.
-    3. metaDescription (130-160 chars): "${conditionLabel} + Brand Model (Part no.) + Type + from Alang, India. Request unit photos, revision, test status and price today."
+    3. metaDescription (130-160 chars): "${conditionLabel} + Brand Model (Part no.) + Type from Alang, India. 24h dispatch to every port worldwide & 30-day return."
     4. slug: "brand-model-partnumber-type" (lowercase, hyphenated, never "alaram").
     5. imageAlt: "Brand Model Type, front view".
-    6. primaryKeyword: lowercase "brand model partnumber type" search phrase.
-    7. keywords: 5-7 relevant search phrases.
-    8. description: Must follow this 6-line B2B structure (90-130 words, plain technical English, no fluff):
+    6. summary: 1 concise technical sentence summarizing what it is and its shipboard role.
+    7. primaryKeyword: lowercase "brand model partnumber type" search phrase.
+    8. keywords: 5-7 relevant search phrases + alternatePartNumbers (hyphen/space variants).
+    9. description: Must follow this 6-line B2B structure (110-160 words, plain technical English, no fluff):
        What it is: [Brand] [Model] is a [type] used in [system].
        What it does: [2-3 sentences on function.]
        This unit: ${conditionLabel} condition (${partNumber || input.modelNumber || "verified label"}), revision & test details confirmed on quote with unit photos.
        Compatibility: [Confirmed systems only, instruct buyer to check label part # & revision.]
-       Supply: Written warranty on quotation, worldwide shipping from Alang, India.
+       Supply: 24-hour dispatch for stocked items in ESD export packing to every major port worldwide, backed by our 30-day return policy.
        Action: Send your label photo for a quote.
-    9. faqs: 2 or 3 real buyer Q&As.
+    10. faqs: 3 real buyer Q&As (compatibility/revision, 30-day return & inspection, 24h every-port delivery).
 
     Return valid JSON:
     {
       "title": "...",
       "primaryKeyword": "...",
       "keywords": ["..."],
+      "alternatePartNumbers": ["..."],
       "slug": "...",
       "metaTitle": "...",
       "metaDescription": "...",
+      "summary": "...",
       "imageAlt": "...",
       "description": "...",
       "faqs": [{ "question": "...", "answer": "..." }]

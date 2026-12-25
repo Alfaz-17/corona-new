@@ -1,7 +1,5 @@
-import { Suspense } from 'react'
 import { Metadata } from 'next'
 import ContactFormSection from './contact-form-section'
-import { MarineLoader } from '@/components/common/marine-loader'
 import { SITE_URL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -33,9 +31,5 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  return (
-    <Suspense fallback={<MarineLoader />}>
-      <ContactFormSection />
-    </Suspense>
-  )
+  return <ContactFormSection />
 }

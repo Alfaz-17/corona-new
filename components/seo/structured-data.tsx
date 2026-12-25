@@ -14,7 +14,15 @@ export default function StructuredData() {
       "width": 512,
       "height": 512
     },
-    "description": "Supplier of reconditioned and new marine spare parts, automation systems, and ship machinery components from Alang Shipyard, India with worldwide shipping.",
+    "description": "Supplier of new, reconditioned and used marine automation systems, ship electronics and spare parts from Alang Shipyard, India with 24-hour dispatch to every port worldwide and a 30-day return policy.",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "IN",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "merchantReturnLink": `${SITE_URL}/warranty-and-testing`
+    },
     "foundingDate": COMPANY_INFO.foundingDate,
     "telephone": COMPANY_INFO.phoneSchema,
     "email": COMPANY_INFO.email,
@@ -94,7 +102,7 @@ export default function StructuredData() {
     "name": COMPANY_INFO.name,
     "alternateName": COMPANY_INFO.alternateName,
     "url": SITE_URL,
-    "description": "Reconditioned and new marine automation, electronics, and ship spare parts from Alang, India.",
+    "description": "New, reconditioned and used marine automation, electronics, and ship spare parts from Alang, India — 24h dispatch to every port & 30-day return policy.",
     "publisher": {
       "@type": "Organization",
       "name": COMPANY_INFO.name,

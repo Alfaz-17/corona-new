@@ -1,5 +1,5 @@
 import React from 'react';
-import { collectProductImageUrls, SITE_URL } from '@/lib/site-config';
+import { collectProductImageUrls, getPrimaryBrandLabel, SITE_URL } from '@/lib/site-config';
 import { getProductFaqs } from '@/lib/seo-faqs';
 import FaqStructuredData from './faq-schema';
 
@@ -35,7 +35,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   const hasRealReviews = reviewCount > 0;
   const hasRealPrice = typeof product.price === 'number' && product.price > 0;
 
-  const brandName = product.brandName || (product.brand && product.brand.name) || '';
+  const brandName = getPrimaryBrandLabel(product);
   const categoryName = product.category?.name || 'Marine Equipment';
   const allImages = collectProductImageUrls(product, SITE_URL);
   const pageUrl = `${SITE_URL}/product/${slug}`;
@@ -62,10 +62,10 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
       ? customFaqs
       : getProductFaqs(product.title, categoryName, conditionLabel);
 
-  // Google Product Snippets & Merchant Listings require a real numeric price > 0 or real reviews.
-  // For B2B Request-Quote items with no public price and no reviews yet, emit valid ItemPage schema
-  // so Google Search Console / Rich Results Test reports zero invalid Product/Offer errors.
-  if (!hasRealPrice && !hasRealReviews) {
+  // Google Product Snippets & Merchant Listings require a numeric price > 0 / valid Offer.
+  // For B2B Request-Quote items without a listed price, emit valid ItemPage schema
+  // so Rich Results Test & Search Console report zero missing price/offers errors.
+  if (!hasRealPrice) {
     const itemPageSchema: Record<string, any> = {
       "@context": "https://schema.org",
       "@type": "ItemPage",

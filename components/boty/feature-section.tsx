@@ -12,8 +12,8 @@ const orderSteps = [
   },
   {
     icon: ClipboardCheck,
-    title: "02. Availability & Quote",
-    description: "Receive confirmation of stock, exact unit condition (new, reconditioned, or used), warranty terms, and pricing."
+    title: "02. Availability & 30-Day Return",
+    description: "Receive confirmation of stock, exact unit condition (new, reconditioned, or used), 30-day return terms, and pricing."
   },
   {
     icon: ShieldCheck,
@@ -22,8 +22,8 @@ const orderSteps = [
   },
   {
     icon: PackageCheck,
-    title: "04. Export Packing & Dispatch",
-    description: "We pack for transit, prepare commercial export documentation, and ship via courier or freight."
+    title: "04. Dispatch Within 24 Hours",
+    description: "Stocked items ship within 24 hours in ESD-safe export packaging with commercial documentation."
   },
   {
     icon: Cpu,
@@ -32,8 +32,8 @@ const orderSteps = [
   },
   {
     icon: Globe,
-    title: "Worldwide Port Logistics",
-    description: "Air courier and freight dispatch from Bhavnagar/Alang, Gujarat to major maritime hubs globally."
+    title: "Every-Port Global Delivery",
+    description: "Air courier and freight dispatch from Bhavnagar/Alang, Gujarat to every major marine port worldwide."
   }
 ]
 

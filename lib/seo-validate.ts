@@ -15,9 +15,11 @@ export interface ProductSeoSuggestionDraft {
   title?: string;
   primaryKeyword?: string;
   keywords?: string[];
+  alternatePartNumbers?: string[];
   slug?: string;
   metaTitle?: string;
   metaDescription?: string;
+  summary?: string;
   imageAlt?: string;
   description?: string;
   faqs?: Array<{ question: string; answer: string }>;
@@ -173,20 +175,20 @@ export function formatFormulaMetaDescription(input: ProductSeoGuardrailInput): s
     .replace(/\s+/g, ' ')
     .trim();
 
-  const primary = `${head} from Alang, India. Request unit photos, revision, test status and price today.`;
+  const primary = `${head} from Alang, India. 24h dispatch to every port & 30-day return. Request quote.`;
   if (primary.length <= 160 && primary.length >= 130) {
     return primary;
   }
   if (primary.length < 130) {
-    const extended = `${head} from Alang, India. Request unit label photos, hardware revision, test status, warranty and price today.`;
+    const extended = `${head} inspected in Alang, India. 24h dispatch to every port worldwide & 30-day return.`;
     if (extended.length <= 160) return extended;
     return primary;
   }
 
-  const shorterCta = `${head} from Alang, India. Request photos, revision, test status & quote.`;
+  const shorterCta = `${head} from Alang, India. 24h dispatch to every port & 30-day return.`;
   if (shorterCta.length <= 160) return shorterCta;
 
-  const minCta = `${head} from Alang, India. Request photos & quote today.`;
+  const minCta = `${head} from Alang, India. 24h dispatch & 30-day return.`;
   if (minCta.length <= 160) return minCta;
 
   const slice = minCta.slice(0, 157);
@@ -210,13 +212,13 @@ export function buildDefaultProductFaqs(
         'Send a clear photo of your installed nameplate showing the exact part number, suffix, and hardware revision so our team can confirm an exact match before dispatch.',
     },
     {
-      question: `What condition and inspection details apply to this ${unitCode}?`,
-      answer: `Supplied in ${conditionWord.toLowerCase()} condition from Alang, Gujarat. Visual inspection, terminal checks, close-up unit photos, and written warranty terms are shared with your quotation.`,
+      question: `What condition and return policy apply to this ${unitCode}?`,
+      answer: `Supplied in ${conditionWord.toLowerCase()} condition from Alang, Gujarat. Visual inspection, terminal checks, close-up unit photos, and our 30-day return policy apply to every order.`,
     },
     {
-      question: 'Do you ship worldwide and quote multiple units?',
+      question: 'How fast is dispatch and which ports do you ship to?',
       answer:
-        'Yes. Send your destination port or shipping address and required quantity to receive courier or freight options along with price and availability.',
+        'Confirmed in-stock units dispatch within 24 hours in ESD export packing via courier or air/sea freight to every major marine port worldwide (Singapore, Dubai, Rotterdam, Piraeus, Houston, and Indian ports).',
     },
   ];
 }
@@ -250,7 +252,7 @@ export function buildStructuredProductDescription(input: {
     `What it does: Designed to maintain reliable signal monitoring, control interfacing, or protection operation onboard commercial vessels. Replacing like-for-like hardware keeps alarm and machinery control loops stable without panel rewiring.`,
     `This unit: ${conditionWord} condition${codeText ? ` (${codeText})` : ''}; physical inspection, terminal check, close-up unit photos, and revision confirmation provided prior to dispatch.`,
     `Compatibility: ${compatText}.`,
-    `Supply: Written warranty terms stated on quote, export packed from Alang, Bhavnagar, India for worldwide courier dispatch.`,
+    `Supply: 24-hour dispatch for stocked items in ESD export packing from Bhavnagar/Alang, India to every major port worldwide, backed by our 30-day return policy.`,
     `Action: Send your label photo for a quote.`,
   ].join('\n');
 }
@@ -426,18 +428,30 @@ export function repairProductSeoSuggestion(
     imageAlt = `${expectedBase.slice(0, 110)}, front view`.trim();
   }
 
-  // 8. Description: keep structured multi-line template cleanly within 180 words
+  // 8. Description: keep structured multi-line template cleanly within 205 words
   let description = raw.description
     ? String(raw.description)
         .replace(/\bthis listing presents (a |an )?(high-quality )?/gi, '')
         .trim()
     : '';
   const hasTemplateSections =
-    /what it is:/i.test(description) && /what it does:/i.test(description);
+    /what it is:/i.test(description) && (/what it does:/i.test(description) || /marine system role/i.test(description));
   const words = description ? description.split(/\s+/).filter(Boolean) : [];
-  if (!description || !hasTemplateSections || words.length > 175 || isLegacyBloatedDescription(description)) {
+  if (!description || !hasTemplateSections || words.length > 205 || isLegacyBloatedDescription(description)) {
     description = fallbackFramework.description;
   }
+
+  const summary =
+    (raw.summary || '').trim() ||
+    `${brand ? `${brand} ` : ''}${model || title} marine spare part from Alang, India (${conditionWord.toLowerCase()} condition, 24h dispatch & 30-day return).`.replace(/\s+/g, ' ').trim();
+
+  const alternatePartNumbers = normalizeKeywordsInput([
+    ...(Array.isArray(raw.alternatePartNumbers) ? raw.alternatePartNumbers : []),
+    model,
+    partNumber,
+    model ? model.replace(/-/g, ' ') : '',
+    model ? model.replace(/[\s-]+/g, '') : '',
+  ]).slice(0, 6);
 
   const faqs =
     Array.isArray(raw.faqs) && raw.faqs.length >= 2
@@ -451,9 +465,11 @@ export function repairProductSeoSuggestion(
     title,
     primaryKeyword,
     keywords,
+    alternatePartNumbers,
     slug,
     metaTitle,
     metaDescription,
+    summary,
     imageAlt,
     description,
     faqs,

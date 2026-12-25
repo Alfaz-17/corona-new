@@ -22,15 +22,16 @@ export const metadata: Metadata = {
     absolute: 'Marine Automation Parts Supplier in India | Corona Marine',
   },
   description:
-    'New, reconditioned and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
+    'New, reconditioned & used marine automation spares from Alang, India. 24-hour dispatch, every-port shipping & 30-day return policy.',
   keywords: [
     'marine automation parts supplier India',
-    'marine automation parts supplier',
-    'Alang ship spare parts exporter',
+    'marine automation spare parts supplier',
+    'Alang ship spare parts stockist exporter',
     'used marine electronics Bhavnagar',
-    'reconditioned marine automation parts',
-    'marine PLC I/O module supplier',
-    'Kongsberg ABB Siemens marine spares',
+    'reconditioned ship automation spares India',
+    'marine PLC HMI PCB I/O module supplier',
+    'surplus marine automation & ship spares',
+    'Kongsberg ABB Siemens Consilium marine spares',
     'Corona Marine Parts',
   ],
   alternates: {

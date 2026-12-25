@@ -8,7 +8,7 @@ import SellSurplusForm from './sell-surplus-form';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Sell Surplus Marine Automation & Ship Spares | Corona Marine Parts',
+    absolute: 'Sell Surplus Marine Spares | Corona Marine Parts',
   },
   description:
     'Sell surplus marine automation modules, PLCs, vessel bridge electronics, and excess shipowner spare parts directly to Corona Marine Parts in Bhavnagar / Alang, India.',

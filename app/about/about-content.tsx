@@ -79,13 +79,13 @@ export default function AboutContent() {
               </h3>
               <div className="space-y-4 sm:space-y-5 md:space-y-6 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed italic">
                 <p>
-                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies marine automation, electronics, and ship machinery spares to vessel operators, ship managers, and repair yards worldwide.
+                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies new, reconditioned, and used marine automation equipment, ship electronics, PLC/I/O boards, fire alarm panels, and engine machinery spares to shipowners, managers, and repair yards worldwide.
                 </p>
                 <p>
-                  Our inventory covers marine automation modules, PLC and I/O cards, navigation equipment, engine room components, and deck machinery in new, reconditioned, and used condition—with the exact condition grade stated on every quote.
+                  Backed by our 30-day return policy and 24-hour dispatch for stocked spares, we pack and export to every major Indian and international port—confirming exact unit condition, pre-dispatch photographs, and compatibility before shipping.
                 </p>
                 <p>
-                  Each item is physically inspected and verified against manufacturer part numbers and nameplates before export dispatch.
+                  Each unit is physically inspected and verified against manufacturer part numbers, revisions, and nameplates prior to ESD-safe export crating.
                 </p>
               </div>
               <div className="mt-10 flex flex-wrap gap-4">
@@ -196,9 +196,9 @@ export default function AboutContent() {
               <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
                 <Shield className="w-8 h-8 text-accent group-hover:text-white" />
               </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Inspected Inventory</h4>
+              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">30-Day Return Guarantee</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                We supply new, reconditioned, and used marine spare parts sourced from Alang Shipyard and trusted channels. Each unit is physically inspected and verified against nameplate details prior to dispatch.
+                Every new, reconditioned, and used spare part sourced from Alang Shipyard is verified against nameplate markings and carries our transparent 30-day return &amp; replacement policy.
               </p>
             </div>
 
@@ -207,9 +207,9 @@ export default function AboutContent() {
               <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
                 <Globe className="w-8 h-8 text-accent group-hover:text-white" />
               </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Worldwide Export</h4>
+              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">24h Dispatch · Every Port</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                From our warehouse in Bhavnagar, Gujarat, we pack and export ship spares by international air courier and sea/air freight with commercial export documentation.
+                In-stock spares dispatch within 24 hours from Bhavnagar, Gujarat in ESD/export packing via air courier and freight to every major maritime port globally.
               </p>
             </div>
 

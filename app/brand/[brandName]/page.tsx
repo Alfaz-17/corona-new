@@ -5,7 +5,7 @@ import ItemListStructuredData from '@/components/seo/item-list-structured-data'
 import FaqStructuredData from '@/components/seo/faq-schema'
 import { getBrandInfoAndProducts, getBrands } from '@/lib/catalog-data'
 import { ALL_CURATED_BRAND_SLUGS, getBrandSeoProfile, isKnownCuratedBrandSlug } from '@/lib/brand-seo'
-import { SITE_URL } from '@/lib/site-config'
+import { SITE_URL, formatAbsoluteSeoTitle } from '@/lib/site-config'
 import { brandToSlug, formatBrandDisplayName, normalizeKeywordsInput } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -26,12 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     cleanSlug === 'kongsberg'
 
   const rawTitle = (brandInfo as any)?.metaTitle?.trim() || brandProfile.metaTitle
-  const title = rawTitle.toLowerCase().includes('corona marine')
-    ? { absolute: rawTitle }
-    : rawTitle
-  const ogTitle = rawTitle.toLowerCase().includes('corona marine')
-    ? rawTitle
-    : `${rawTitle} | Corona Marine Parts`
+  const formattedTitle = formatAbsoluteSeoTitle(rawTitle, 60)
+  const title = { absolute: formattedTitle }
+  const ogTitle = formattedTitle
   const description =
     (brandInfo as any)?.metaDescription?.trim() ||
     brandInfo?.description?.trim() ||

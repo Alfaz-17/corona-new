@@ -32,6 +32,16 @@ export default function robots(): MetadataRoute.Robots {
         disallow: disallowed,
       },
       {
+        userAgent: 'ChatGPT-User',
+        allow: '/',
+        disallow: disallowed,
+      },
+      {
+        userAgent: 'ClaudeBot',
+        allow: '/',
+        disallow: disallowed,
+      },
+      {
         userAgent: 'Googlebot-Image',
         allow: '/',
       },

@@ -46,9 +46,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Corona Marine Parts' }],
   creator: 'Corona Marine Parts',
   publisher: 'Corona Marine Parts',
-  alternates: {
-    canonical: '/',
-  },
   robots: {
     index: true,
     follow: true,
@@ -130,7 +127,7 @@ export default async function RootLayout({
         )}
         <StructuredData />
         <AuthProvider>
-          <Header />
+          <Header initialCategories={categories} />
           <div className="flex flex-col min-h-screen">
             {children}
           </div>

@@ -14,9 +14,11 @@ import { getCategorySlug } from "@/lib/utils"
 export default function ProductsContent({
   initialProducts,
   initialCategories,
+  initialPage = 1,
 }: {
   initialProducts?: any[]
   initialCategories?: any[]
+  initialPage?: number
 }) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -31,7 +33,7 @@ export default function ProductsContent({
   const [showFilters, setShowFilters] = useState(false)
   const [currentPage, setCurrentPage] = useState(() => {
     const p = Number(searchParams.get('page'))
-    return Number.isFinite(p) && p > 0 ? p : 1
+    return Number.isFinite(p) && p > 0 ? p : Math.max(1, initialPage)
   })
   const itemsPerPage = 24
 

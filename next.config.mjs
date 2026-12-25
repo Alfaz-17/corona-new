@@ -116,6 +116,56 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/sitemap_index.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/products/marine-fire-alaram-system',
+        destination: '/products/marine-fire-alarm-system',
+        permanent: true,
+      },
+      {
+        source: '/product/fire-alarm',
+        destination: '/products/marine-fire-alarm-system',
+        permanent: true,
+      },
+      {
+        source: '/product/fire-alaram',
+        destination: '/products/marine-fire-alarm-system',
+        permanent: true,
+      },
+      {
+        source: '/product/marine-fire-alarm-system',
+        destination: '/products/marine-fire-alarm-system',
+        permanent: true,
+      },
+      {
+        source: '/product/odme',
+        destination: '/products/odme-oil-discharge-monitoring',
+        permanent: true,
+      },
+      {
+        source: '/product/mew113-microprocessor-cpu-control-board',
+        destination: '/product/mew113-marine-automation-system-control-pcb',
+        permanent: true,
+      },
+      {
+        source: '/product/hyundai-nor-control-sau-8810-marine-signal-acquisition-unit',
+        destination: '/product/hyundai-nor-control-sau-8810-signal-acquisition-unit',
+        permanent: true,
+      },
+      {
+        source: '/product/norcontrol-automation-sau-8810-marine-engine-signal-acquisition-unit',
+        destination: '/product/hyundai-nor-control-sau-8810-signal-acquisition-unit',
+        permanent: true,
+      },
+      {
+        source: '/product/royce-dual-pump-control-panel-module-for-marine-applications',
+        destination: '/brand/rolls-royce',
+        permanent: true,
+      },
+      {
         source: '/products/fire-alarm-system',
         destination: '/products/fire-detection-spares',
         permanent: true,

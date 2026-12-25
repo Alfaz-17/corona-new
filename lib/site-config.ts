@@ -51,13 +51,76 @@ export function getProductRawImages(product?: {
   return raw;
 }
 
+const PLACEHOLDER_BRAND_NAMES = new Set([
+  'unbranded',
+  'unknown',
+  'n/a',
+  'na',
+  'none',
+  'generic',
+  'other',
+  'unspecified',
+]);
+
+export function isPlaceholderBrand(name?: string | null): boolean {
+  if (!name) return true;
+  const normalized = name.trim().toLowerCase();
+  return !normalized || PLACEHOLDER_BRAND_NAMES.has(normalized);
+}
+
 export function getPrimaryBrandLabel(product?: {
   brandName?: string | null;
   brand?: { name?: string | null } | null;
 } | null): string {
   const raw = (product?.brandName || product?.brand?.name || '').trim();
   if (!raw) return '';
-  return raw.split('/')[0].trim();
+  const primary = raw.split('/')[0].trim();
+  return isPlaceholderBrand(primary) ? '' : primary;
+}
+
+/**
+ * Ensures any page <title> fits cleanly within Google/Semrush <= maxLen (60) chars
+ * and returns a string safe to pass as Next.js `title: { absolute: ... }`.
+ */
+export function formatAbsoluteSeoTitle(
+  rawTitle: string,
+  maxLen = 60,
+  brandSuffix = 'Corona Marine Parts'
+): string {
+  let clean = String(rawTitle || '')
+    .replace(/alaram/gi, (m) => (m === m.toUpperCase() ? 'ALARM' : m[0] === 'A' ? 'Alarm' : 'alarm'))
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!clean) return 'Corona Marine Parts';
+
+  // Strip duplicate trailing site names (e.g. "... | Corona Marine Parts | Corona Marine Parts")
+  clean = clean.replace(/(\s*\|\s*Corona Marine(?:\s+Parts)?){2,}$/i, ' | Corona Marine Parts');
+
+  const hasBrand = /corona marine/i.test(clean);
+  if (!hasBrand) {
+    if (clean.length + 3 + brandSuffix.length <= maxLen) {
+      return `${clean} | ${brandSuffix}`;
+    }
+    const shortBrand = 'Corona Marine';
+    if (clean.length + 3 + shortBrand.length <= maxLen) {
+      return `${clean} | ${shortBrand}`;
+    }
+  }
+
+  if (clean.length <= maxLen) return clean;
+
+  // Try shortening " | Corona Marine Parts" -> " | Corona Marine"
+  const shorterBrand = clean.replace(/\s*\|\s*Corona Marine Parts$/i, ' | Corona Marine');
+  if (shorterBrand.length <= maxLen) return shorterBrand;
+
+  // Drop trailing brand suffix so model/part numbers survive truncation
+  const stripped = clean.replace(/\s*\|\s*Corona Marine(?:\s+Parts)?$/i, '').trim();
+  if (stripped.length <= maxLen && stripped.length > 0) return stripped;
+
+  const source = stripped || clean;
+  const sliced = source.slice(0, maxLen).replace(/\s+\S*$/, '').replace(/[\s\-|:,/]+$/, '').trim();
+  return sliced || source.slice(0, maxLen).trim();
 }
 
 export function getProductAngleSlug(index: number): string {

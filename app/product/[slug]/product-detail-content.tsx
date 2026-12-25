@@ -12,10 +12,12 @@ import Breadcrumbs from "@/components/seo/breadcrumbs"
 import { FaqSection } from "@/components/boty/faq-section"
 import { getProductFaqs } from "@/lib/seo-faqs"
 import {
+  getPrimaryBrandLabel,
   getProductAngleAlt,
   getProductAngleLabel,
   getProductRawImages,
   getProductSeoImageUrl,
+  isPlaceholderBrand,
   SITE_URL,
 } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
@@ -101,7 +103,10 @@ export default function ProductDetailContent({
     setSelectedImageIndex((prev) => (prev === totalImages - 1 ? 0 : prev + 1));
   };
 
-  const brandLabel = product.brandName || product.brand?.name || '';
+  const brandLabel = getPrimaryBrandLabel(product);
+  const validReviews = Array.isArray(product.reviews)
+    ? product.reviews.filter((r: any) => r && Number(r.rating) > 0)
+    : [];
   const conditionLabel =
     product.condition === 'new'
       ? 'Brand New'
@@ -337,15 +342,15 @@ export default function ProductDetailContent({
             <div className="grid grid-cols-3 gap-4 mb-10 pb-10 border-b border-border">
                <div className="text-center">
                   <ShieldCheck className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Inspected</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">30-Day Return</span>
                </div>
                <div className="text-center">
                   <Cpu className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Verified</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">24h Dispatch</span>
                </div>
                <div className="text-center">
                   <Globe className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Export Ready</span>
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Every-Port Export</span>
                </div>
             </div>
 
@@ -364,15 +369,20 @@ export default function ProductDetailContent({
                   >
                     <Phone className="w-4 h-4" /> Call Specialist
                   </a>
-                  <a
-                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.mpn || product.sku || product.modelNumber ? ` (${[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ')})` : ''}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackConversion('whatsapp_click', { location: 'product_detail', product: product.title })}
-                    className="flex items-center justify-center gap-2 py-4 border border-[#25D366] text-[#25D366] font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-white transition-all"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackConversion('whatsapp_click', { location: 'product_detail', product: product.title });
+                      window.open(
+                        `https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.mpn || product.sku || product.modelNumber ? ` (${[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ')})` : ''}`)}`,
+                        '_blank',
+                        'noopener,noreferrer'
+                      );
+                    }}
+                    className="flex items-center justify-center gap-2 py-4 border border-[#25D366] text-[#25D366] font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-white transition-all cursor-pointer"
                   >
                      <Phone className="w-4 h-4" /> WhatsApp Inquiry
-                  </a>
+                  </button>
                </div>
                <div className="text-center">
                  <Link
@@ -433,29 +443,57 @@ export default function ProductDetailContent({
                     <span className="text-[10px] uppercase font-bold text-primary">{product.compatibleWith}</span>
                   </div>
                 )}
-                {product.specifications && Object.entries(product.specifications).map(([key, value]: [string, any], idx) => (
-                  <div key={key} className={`grid grid-cols-2 py-3 px-4 border-b border-border ${idx % 2 === 0 ? '' : 'bg-muted/30'}`}>
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">{key}</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{String(value)}</span>
-                  </div>
-                ))}
+                {(() => {
+                  const specs = product.specifications && typeof product.specifications === 'object' ? product.specifications : {};
+                  const reservedKeys = new Set([
+                    'condition',
+                    'sourcing',
+                    ...(brandLabel ? ['manufacturer', 'brand', 'maker'] : []),
+                    ...(product.modelNumber ? ['model', 'model number', 'model no'] : []),
+                    ...((product.mpn || product.sku) ? ['part number', 'part no', 'mpn', 'sku'] : []),
+                    ...(Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 ? ['alternate part numbers'] : []),
+                    ...(product.compatibleWith ? ['compatible with', 'compatible systems', 'compatibility'] : []),
+                  ]);
+                  const seenSpecKeys = new Set<string>();
+                  const cleanedSpecs = Object.entries(specs).filter(([key, value]) => {
+                    const normKey = key.trim().toLowerCase();
+                    const strVal = String(value ?? '').trim();
+                    if (!strVal || isPlaceholderBrand(strVal)) return false;
+                    if (reservedKeys.has(normKey) || seenSpecKeys.has(normKey)) return false;
+                    seenSpecKeys.add(normKey);
+                    return true;
+                  });
+                  return cleanedSpecs.map(([key, value]: [string, any], idx) => (
+                    <div key={key} className={`grid grid-cols-2 py-3 px-4 border-b border-border ${idx % 2 === 0 ? '' : 'bg-muted/30'}`}>
+                      <span className="text-[10px] uppercase font-bold text-muted-foreground">{key}</span>
+                      <span className="text-[10px] uppercase font-bold text-primary">{String(value)}</span>
+                    </div>
+                  ));
+                })()}
               </div>
 
               {/* Testing, Warranty & Shipping Policy Strip */}
               <div className="mt-8 p-5 bg-muted/20 border border-border space-y-3 text-xs text-muted-foreground">
                 <p>
-                  <strong className="text-primary uppercase tracking-wider">Inspection &amp; Warranty:</strong>{" "}
-                  Unit nameplate and condition are verified prior to quotation, with clear unit photos shared before
-                  dispatch and written warranty terms per order.{" "}
+                  <strong className="text-primary uppercase tracking-wider">30-Day Return &amp; Inspection:</strong>{" "}
+                  Unit nameplate, terminals, and condition are verified prior to quotation, with clear front and label photos shared before
+                  dispatch and our 30-day return &amp; replacement guarantee per order.{" "}
                   <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent font-semibold">
-                    Testing &amp; Warranty Policy
+                    30-Day Return &amp; Testing Policy
                   </Link>
                 </p>
                 <p>
-                  <strong className="text-primary uppercase tracking-wider">Worldwide Export:</strong>{" "}
-                  International air courier and freight dispatch from Bhavnagar, Gujarat, India with commercial export documentation.{" "}
+                  <strong className="text-primary uppercase tracking-wider">Compatibility &amp; ESD Packing:</strong>{" "}
+                  Send your existing nameplate or board revision photo for pre-order fit checks. Electronic units ship in anti-static ESD protective packaging.{" "}
+                  <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary underline hover:text-accent font-semibold">
+                    Nameplate Guide
+                  </Link>
+                </p>
+                <p>
+                  <strong className="text-primary uppercase tracking-wider">24-Hour Dispatch to Every Port:</strong>{" "}
+                  In-stock spares dispatch within 24 hours from Bhavnagar, Gujarat, India via air courier or freight to every major global marine port (Singapore, Dubai, Rotterdam, Piraeus, Houston &amp; Indian ports).{" "}
                   <Link href="/shipping-and-export" className="text-primary underline hover:text-accent font-semibold">
-                    Shipping &amp; Export Info
+                    Shipping &amp; Every-Port Export
                   </Link>
                 </p>
               </div>
@@ -510,91 +548,44 @@ export default function ProductDetailContent({
           </section>
         )}
 
-        {/* Customer Reviews Section - Unlocks Star Ratings in Google */}
-        <div className="mt-40 pt-20 border-t border-border">
-           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div>
-                <h2 className="text-2xl font-bold text-primary uppercase tracking-widest mb-2">Technical Reliability & Reviews</h2>
-                <div className="flex items-center gap-4">
-                   <div className="flex text-accent">
-                      {[...Array(5)].map((_, i) => (
-                        <span key={i} className="text-xl">
-                          {i < Math.round(product.reviews?.reduce((acc: number, r: any) => acc + r.rating, 0) / (product.reviews?.length || 1) || 5) ? '★' : '☆'}
-                        </span>
-                      ))}
-                   </div>
-                   <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                     {product.reviews?.length || 0} Verified Installations
-                   </span>
+        {/* Verified Customer Reviews (hidden until real reviews exist) */}
+        {validReviews.length > 0 && (
+          <div className="mt-40 pt-20 border-t border-border">
+             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                  <h2 className="text-2xl font-bold text-primary uppercase tracking-widest mb-2">Technical Reliability &amp; Reviews</h2>
+                  <div className="flex items-center gap-4">
+                     <div className="flex text-accent">
+                        {[...Array(5)].map((_, i) => (
+                          <span key={i} className="text-xl">
+                            {i < Math.round(validReviews.reduce((acc: number, r: any) => acc + Number(r.rating), 0) / validReviews.length) ? '★' : '☆'}
+                          </span>
+                        ))}
+                     </div>
+                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                       {validReviews.length} Verified Installations
+                     </span>
+                  </div>
                 </div>
-              </div>
-              <button 
-                onClick={() => setOpenAccordion(openAccordion === 'review-form' ? null : 'review-form')}
-                className="px-6 py-2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-accent transition-colors"
-              >
-                Write a Review
-              </button>
-           </div>
+             </div>
 
-           {/* Review Form */}
-           {openAccordion === 'review-form' && (
-             <motion.div 
-               initial={{ opacity: 0, y: -20 }}
-               animate={{ opacity: 1, y: 0 }}
-               className="mb-12 p-8 bg-muted/20 border border-border max-w-2xl"
-             >
-               <form onSubmit={async (e) => {
-                 e.preventDefault();
-                 const formData = new FormData(e.currentTarget);
-                 const data = {
-                   userName: formData.get('userName'),
-                   rating: Number(formData.get('rating')),
-                   comment: formData.get('comment'),
-                 };
-                 try {
-                   await api.post(`/products/${product._id}/review`, data);
-                   alert('Review submitted! It will appear after verification.');
-                   setOpenAccordion(null);
-                 } catch (err) {
-                   alert('Failed to submit review.');
-                 }
-               }} className="space-y-4">
-                 <div className="grid grid-cols-2 gap-4">
-                   <input name="userName" placeholder="Your Name" required className="w-full p-3 bg-white border border-border text-xs uppercase font-bold tracking-widest" />
-                   <select name="rating" required className="w-full p-3 bg-white border border-border text-xs uppercase font-bold tracking-widest">
-                     <option value="5">5 Stars</option>
-                     <option value="4">4 Stars</option>
-                     <option value="3">3 Stars</option>
-                     <option value="2">2 Stars</option>
-                     <option value="1">1 Star</option>
-                   </select>
-                 </div>
-                 <textarea name="comment" placeholder="Technical Feedback..." required className="w-full p-3 bg-white border border-border text-xs min-h-[100px]" />
-                 <button type="submit" className="w-full py-3 bg-accent text-white font-bold uppercase tracking-[0.2em] text-[10px]">Submit Technical Review</button>
-               </form>
-             </motion.div>
-           )}
-           
-           <div className="grid md:grid-cols-2 gap-8">
-              {product.reviews && product.reviews.length > 0 ? (
-                product.reviews.map((rev: any, i: number) => (
+             <div className="grid md:grid-cols-2 gap-8">
+                {validReviews.map((rev: any, i: number) => (
                   <div key={i} className="p-8 bg-muted/20 border border-border">
                     <div className="flex text-accent mb-4">
                       {[...Array(5)].map((_, star) => (
                         <span key={star}>{star < rev.rating ? '★' : '☆'}</span>
                       ))}
                     </div>
-                    <p className="text-sm italic text-primary mb-4 leading-relaxed">"{rev.comment}"</p>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">- {rev.userName}, {new Date(rev.date).toLocaleDateString()}</p>
+                    {rev.comment && <p className="text-sm italic text-primary mb-4 leading-relaxed">"{rev.comment}"</p>}
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                      - {rev.userName || 'Verified Buyer'}{rev.date ? `, ${new Date(rev.date).toLocaleDateString()}` : ''}
+                    </p>
                   </div>
-                ))
-              ) : (
-                <div className="col-span-2 text-center py-12 border-2 border-dashed border-border">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">No installation reviews yet. Be the first to verify this component.</p>
-                </div>
-              )}
-           </div>
-        </div>
+                ))}
+             </div>
+          </div>
+        )}
 
         {/* Visible Product FAQs matching FAQPage JSON-LD */}
         <FaqSection

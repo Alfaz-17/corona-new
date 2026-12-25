@@ -28,9 +28,9 @@ const ORDER_STEPS = [
   },
   {
     step: "04",
-    title: "Pack, Document & Ship Worldwide",
+    title: "24h Dispatch to Every Port",
     description:
-      "Electronics are ESD-packed and machinery securely crated with export documentation for air courier or freight dispatch globally.",
+      "In-stock spares dispatch within 24 hours in ESD/export-grade packing to every major port worldwide with our 30-day return policy.",
     icon: Plane,
   },
 ]
@@ -91,15 +91,20 @@ export function HowToOrder() {
             <span>Send Part Number / Nameplate</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-          <a
-            href="https://wa.me/919376502550?text=Hello%20Corona%20Marine%20Parts%2C%20I%20would%20like%20to%20request%20a%20spare%20part%20quote."
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackConversion('whatsapp_click', { location: 'homepage_how_to_order' })}
-            className="px-8 py-3.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors"
+          <button
+            type="button"
+            onClick={() => {
+              trackConversion('whatsapp_click', { location: 'homepage_how_to_order' });
+              window.open(
+                'https://wa.me/919376502550?text=Hello%20Corona%20Marine%20Parts%2C%20I%20would%20like%20to%20request%20a%20spare%20part%20quote.',
+                '_blank',
+                'noopener,noreferrer'
+              );
+            }}
+            className="px-8 py-3.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1da851] transition-colors cursor-pointer"
           >
             WhatsApp Your Requirement
-          </a>
+          </button>
         </div>
       </div>
     </section>

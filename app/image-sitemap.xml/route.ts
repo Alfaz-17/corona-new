@@ -4,10 +4,12 @@ import { Blog, Category, Product } from '@/lib/models'
 import {
   collectProductImageUrls,
   escapeXmlAttr,
+  getProductAngleAlt,
   isIndexableImageUrl,
   SITE_URL,
   toAbsoluteImageUrl,
 } from '@/lib/site-config'
+import { getCategorySeoProfile } from '@/lib/category-seo'
 import { getBlogSlug, getCategorySlug, getProductSlug, isObjectIdString } from '@/lib/utils'
 
 // Image Sitemap - Accessible at: /image-sitemap.xml
@@ -32,14 +34,20 @@ export async function GET() {
     // Homepage hero images
     xml += `  <url>
     <loc>${escapeXmlAttr(baseUrl)}</loc>
-    <image:image><image:loc>${escapeXmlAttr(`${baseUrl}/hero-desktop.png`)}</image:loc></image:image>
-    <image:image><image:loc>${escapeXmlAttr(`${baseUrl}/hero-mobile.png`)}</image:loc></image:image>
+    <image:image>
+      <image:loc>${escapeXmlAttr(`${baseUrl}/hero-desktop.png`)}</image:loc>
+      <image:title>${escapeXmlAttr('Corona Marine Parts - Marine Automation & Ship Spare Parts Supplier India')}</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXmlAttr(`${baseUrl}/hero-mobile.png`)}</image:loc>
+      <image:title>${escapeXmlAttr('Corona Marine Parts - Alang Ship Automation & Electronics Inventory')}</image:title>
+    </image:image>
   </url>
 `
 
     const seenPageUrls = new Set<string>([baseUrl])
 
-    // Product images (front, nameplate, rear/terminals, gallery)
+    // Product images (front, nameplate, rear/terminals, gallery) with descriptive title/caption
     for (const product of products as any[]) {
       const slug = getProductSlug(product)
       if (!slug || isObjectIdString(slug)) continue
@@ -50,13 +58,21 @@ export async function GET() {
 
       if (imageUrls.length > 0) {
         seenPageUrls.add(productUrl)
+        const cleanSummary = product.summary
+          ? String(product.summary).trim().slice(0, 180)
+          : `${product.title} supplied from Alang, India with 24h dispatch to every port and 30-day return.`
         xml += `  <url>
     <loc>${escapeXmlAttr(productUrl)}</loc>
 `
-        for (const imgUrl of imageUrls) {
-          xml += `    <image:image><image:loc>${escapeXmlAttr(imgUrl)}</image:loc></image:image>
+        imageUrls.forEach((imgUrl, idx) => {
+          const angleAlt = getProductAngleAlt(product, idx)
+          xml += `    <image:image>
+      <image:loc>${escapeXmlAttr(imgUrl)}</image:loc>
+      <image:title>${escapeXmlAttr(angleAlt)}</image:title>
+      <image:caption>${escapeXmlAttr(`${angleAlt} — ${cleanSummary}`)}</image:caption>
+    </image:image>
 `
-        }
+        })
         xml += `  </url>
 `
       }
@@ -64,15 +80,20 @@ export async function GET() {
 
     // Category cover images
     for (const category of categories as any[]) {
-      const slug = getCategorySlug(category)
-      if (!slug || isObjectIdString(slug) || !isIndexableImageUrl(category.image)) continue
-      const catUrl = `${baseUrl}/products/${slug}`
+      const rawSlug = getCategorySlug(category)
+      if (!rawSlug || isObjectIdString(rawSlug) || !isIndexableImageUrl(category.image)) continue
+      const profile = getCategorySeoProfile(rawSlug || category.name || '', category.name)
+      const canonicalSlug = !/alaram/i.test(rawSlug) ? rawSlug : profile.slug
+      const catUrl = `${baseUrl}/products/${canonicalSlug}`
       if (seenPageUrls.has(catUrl)) continue
       seenPageUrls.add(catUrl)
 
       xml += `  <url>
     <loc>${escapeXmlAttr(catUrl)}</loc>
-    <image:image><image:loc>${escapeXmlAttr(toAbsoluteImageUrl(category.image, baseUrl))}</image:loc></image:image>
+    <image:image>
+      <image:loc>${escapeXmlAttr(toAbsoluteImageUrl(category.image, baseUrl))}</image:loc>
+      <image:title>${escapeXmlAttr(`${profile.name} - Corona Marine Parts`)}</image:title>
+    </image:image>
   </url>
 `
     }
@@ -87,7 +108,10 @@ export async function GET() {
 
       xml += `  <url>
     <loc>${escapeXmlAttr(blogUrl)}</loc>
-    <image:image><image:loc>${escapeXmlAttr(toAbsoluteImageUrl(blog.image, baseUrl))}</image:loc></image:image>
+    <image:image>
+      <image:loc>${escapeXmlAttr(toAbsoluteImageUrl(blog.image, baseUrl))}</image:loc>
+      <image:title>${escapeXmlAttr(blog.title || 'Marine Engineering Guide')}</image:title>
+    </image:image>
   </url>
 `
     }

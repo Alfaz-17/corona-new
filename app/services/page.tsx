@@ -3,7 +3,9 @@ import ServicesContent from './services-content'
 import { SITE_URL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Marine Services & Engineering Support',
+  title: {
+    absolute: 'Marine Services & Engineering Support | Corona Marine',
+  },
   description:
     'Marine automation sourcing, part-number matching, condition inspection, and worldwide export logistics from Alang, Gujarat, India.',
   keywords: [

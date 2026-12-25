@@ -22,6 +22,33 @@ function escapeRegex(str: string): string {
 
 const PUBLIC_PRODUCT_FILTER = { published: { $ne: false } };
 
+// Keep list payloads light so RSC HTML avoids embedding full descriptions/FAQs/reviews/keywords/all gallery images on archive pages
+const PRODUCT_LIST_PROJECTION: Record<string, any> = {
+  _id: 1,
+  title: 1,
+  slug: 1,
+  summary: 1,
+  category: 1,
+  brand: 1,
+  brandName: 1,
+  modelNumber: 1,
+  mpn: 1,
+  sku: 1,
+  alternatePartNumbers: 1,
+  compatibleWith: 1,
+  condition: 1,
+  availability: 1,
+  image: 1,
+  images: { $slice: 1 },
+  imageAlt: 1,
+  primaryKeyword: 1,
+};
+
+const PRODUCT_HUB_PROJECTION: Record<string, any> = {
+  ...PRODUCT_LIST_PROJECTION,
+  keywords: 1,
+};
+
 export async function getCategories() {
   try {
     await connectToDatabase();
@@ -77,6 +104,8 @@ export async function getProducts(options?: {
   featured?: boolean;
   limit?: number;
   includeDrafts?: boolean;
+  full?: boolean;
+  includeKeywords?: boolean;
 }) {
   try {
     await connectToDatabase();
@@ -85,6 +114,7 @@ export async function getProducts(options?: {
     if (options?.featured) query.featured = true;
 
     let cursor = Product.find(query)
+      .select(options?.full ? {} : options?.includeKeywords ? PRODUCT_HUB_PROJECTION : PRODUCT_LIST_PROJECTION)
       .populate('category', 'name slug')
       .populate('brand', 'name slug')
       .sort({ createdAt: -1 });
@@ -129,6 +159,7 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
           { description: { $regex: pattern } },
         ],
       })
+        .select(PRODUCT_LIST_PROJECTION)
         .populate('category', 'name slug')
         .populate('brand', 'name slug')
         .sort({ createdAt: -1 })
@@ -167,6 +198,7 @@ export async function getRelatedProducts(product: any, limit = 4) {
         ...PUBLIC_PRODUCT_FILTER,
         brandName: new RegExp(escapeRegex(brandName), 'i'),
       })
+        .select(PRODUCT_LIST_PROJECTION)
         .populate('category', 'name slug')
         .populate('brand', 'name slug')
         .limit(limit + 2)
@@ -302,6 +334,7 @@ export async function getBrandInfoAndProducts(brandParam: string) {
     }
 
     const products = await Product.find({ ...PUBLIC_PRODUCT_FILTER, $or: orConditions })
+      .select(PRODUCT_LIST_PROJECTION)
       .populate('category', 'name slug')
       .populate('brand', 'name slug')
       .sort({ createdAt: -1 })
