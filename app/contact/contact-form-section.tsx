@@ -383,7 +383,7 @@ export default function ContactFormSection() {
               2. Condition &amp; Inspection Confirmation
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Corona Marine Parts supplies New, Unused Surplus, Reconditioned, and inspected Used marine automation and ship machinery spares sourced near Alang Shipyard. Every quotation confirms unit condition, pre-dispatch photographs, and written warranty terms upfront.
+              Corona Marine Parts supplies New, Unused Surplus, and inspected Used marine automation and ship machinery spares sourced near Alang Shipyard. Every quotation confirms unit condition, pre-dispatch photographs, and written warranty terms upfront.
             </p>
           </div>
           <div className="bg-white p-6 border border-border space-y-3">

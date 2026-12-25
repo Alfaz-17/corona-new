@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Corona Marine Parts | Marine Automation & Ship Spare Parts Supplier',
     short_name: 'Corona Marine',
     description:
-      'Supplier and exporter of inspected new, reconditioned, and used marine automation, engine alarms, fire detection, ODME, and ship spare parts from Bhavnagar, near Alang, India.',
+      'Supplier and exporter of inspected new, unused surplus, and used marine automation, engine alarms, fire detection, ODME, and ship spare parts from Bhavnagar, near Alang, India.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0E2A47',

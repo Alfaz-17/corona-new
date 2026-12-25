@@ -48,9 +48,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
       ? 'New'
       : product.condition === 'unused'
         ? 'Unused'
-        : product.condition === 'used'
-          ? 'Used'
-          : 'Reconditioned';
+        : 'Used';
 
   const customFaqs = Array.isArray(product.faq)
     ? product.faq
@@ -168,9 +166,7 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
   const itemCondition =
     product.condition === 'new' || product.condition === 'unused'
       ? "https://schema.org/NewCondition"
-      : product.condition === 'used'
-        ? "https://schema.org/UsedCondition"
-        : "https://schema.org/RefurbishedCondition";
+      : "https://schema.org/UsedCondition";
 
   if (hasRealPrice) {
     const validUntilYear = new Date().getUTCFullYear() + 1;

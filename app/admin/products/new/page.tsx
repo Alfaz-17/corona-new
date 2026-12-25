@@ -47,7 +47,7 @@ export default function AdminProductFormPage() {
     sku: '',
     alternatePartNumbers: [] as string[],
     compatibleWith: '',
-    condition: 'refurbished',
+    condition: 'used',
     availability: 'in-stock',
     price: 0,
     keywords: [] as string[],
@@ -334,7 +334,7 @@ export default function AdminProductFormPage() {
         sku: '',
         alternatePartNumbers: [],
         compatibleWith: '',
-        condition: 'refurbished',
+        condition: 'used',
         availability: 'in-stock',
         price: 0,
         keywords: [],
@@ -387,7 +387,7 @@ export default function AdminProductFormPage() {
         <KongsbergPresetBar
           onApplyPreset={(preset: KongsbergModulePreset) => {
             setFormData((prev) => {
-              const activeCondition = prev.condition || 'refurbished';
+              const activeCondition = prev.condition || 'used';
               const condWord = formatProductConditionLabel(activeCondition);
               const metaDescription = formatFormulaMetaDescription({
                 title: preset.productTitle,
@@ -658,10 +658,9 @@ export default function AdminProductFormPage() {
                       value={formData.condition}
                       onChange={handleChange}
                     >
-                      <option value="refurbished">Refurbished</option>
+                      <option value="used">Used</option>
                       <option value="new">New</option>
                       <option value="unused">Unused Surplus</option>
-                      <option value="used">Used</option>
                     </select>
                  </div>
                  <div className="space-y-2">

@@ -14,7 +14,7 @@ const customerSectors = [
   },
   {
     title: "Offshore Vessels & Port Operators",
-    description: "Reconditioned, used, and surplus industrial marine electronics shipped worldwide with export documentation.",
+    description: "Inspected used and unused surplus industrial marine electronics shipped worldwide with export documentation.",
   },
 ];
 

@@ -139,7 +139,7 @@ export const PRODUCT_SEO_CATALOG_73: CuratedProductSeoEntry[] = [
       'engine room alarm panel',
     ],
     metaTitle: 'Hyundai Operation Alarm Indication Panel | Corona Marine',
-    metaDescription: 'Hyundai marine operation alarm indication control panel. Used and reconditioned stock from Alang, India. Request a quote.',
+    metaDescription: 'Hyundai marine operation alarm indication control panel. Used stock from Alang, India. Request a quote.',
     pageContent: 'This Hyundai operation alarm indication panel shows machinery and system alarm status for the watchkeeper. It is a common replacement item on vessels with Hyundai automation. Corona Marine Parts sources the panel in Alang, verifies the nameplate and condition, and ships worldwide with export papers. Send your model or part number to check stock.',
     fixedSlug: 'hyundai-operation-alarm-indication-panel',
     brandName: 'Hyundai',

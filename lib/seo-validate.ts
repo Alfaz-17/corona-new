@@ -36,8 +36,7 @@ export function formatProductConditionLabel(condition?: string | null): string {
   const c = String(condition || '').trim().toLowerCase();
   if (c === 'new') return 'New';
   if (c === 'unused') return 'Unused';
-  if (c === 'used') return 'Used';
-  return 'Reconditioned';
+  return 'Used';
 }
 
 function escapeRegExp(value: string): string {

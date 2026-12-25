@@ -40,7 +40,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
   const intro =
     spec.introOverride ||
     (`Corona Marine Parts supplies ${display} ${spec.summaryFocus} for commercial ships, tankers, bulk carriers, and offshore support vessels from our facility in Bhavnagar near Alang Shipyard, Gujarat, India. ` +
-      `Many vessels operate ${display} ${spec.systemDomain} where original factory parts are either discontinued or carry multi-week maker lead times. Sourcing directly from decommissioned ships in Alang as well as verified surplus stock, we supply inspected modules—including ${familiesInline}—in New, Reconditioned, or Used condition with condition grading confirmed clearly on every quotation. ` +
+      `Many vessels operate ${display} ${spec.systemDomain} where original factory parts are either discontinued or carry multi-week maker lead times. Sourcing directly from decommissioned ships in Alang as well as verified surplus stock, we supply inspected modules—including ${familiesInline}—in New, Unused Surplus, or Used condition with condition grading confirmed clearly on every quotation. ` +
       `Before packing and international dispatch by air courier or freight, our team checks each ${display} unit against your nameplate code, model suffix, hardware revision, and connector pin condition, and provides clear pre-dispatch photographs along with written warranty terms per order. We are an independent supplier unless explicitly stated otherwise.`);
 
   const metaTitle = spec.metaTitleOverride || `${display} ${spec.titleFocus} | Corona Marine`;
@@ -51,7 +51,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
       `${display} marine spare parts`,
       `${display} ship automation spares`,
       `used ${display} marine parts`,
-      `reconditioned ${display} spares India`,
+      `used ${display} marine parts India`,
       `${display} marine parts Alang`,
       ...(spec.extraKeywords || []),
       'Corona Marine Parts',
@@ -72,7 +72,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
     },
     {
       question: `What condition are your ${display} parts supplied in?`,
-      answer: `Depending on stock availability near Alang, we supply ${display} items in New, Reconditioned, or Used condition. The exact condition grade, inspection findings, and warranty terms are stated in writing on every quote.`,
+      answer: `Depending on stock availability near Alang, we supply ${display} items in New, Unused Surplus, or Used condition. The exact condition grade, inspection findings, and warranty terms are stated in writing on every quote.`,
     },
     {
       question: `Do you ship ${display} marine spares outside India?`,

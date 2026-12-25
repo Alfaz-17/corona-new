@@ -30,7 +30,7 @@ export default function TermsPage() {
           <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">1. Quotations &amp; Availability</h2>
           <p>
             Product listings represent stocked or sourceable marine automation, electronic, and mechanical spares. Because inventory
-            includes salvaged and reconditioned vessel units, availability, exact condition grade (new, reconditioned, or used),
+            includes salvaged and used vessel units, availability, exact condition grade (new, unused surplus, or used),
             pricing, and lead time are confirmed in writing via formal quotation.
           </p>
           <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">2. Part-Number &amp; Compatibility Verification</h2>

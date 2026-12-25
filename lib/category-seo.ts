@@ -25,7 +25,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'marine automation parts',
       'marine automation spares',
       'marine automation spare parts supplier India',
-      'used and reconditioned marine automation equipment',
+      'used and surplus marine automation equipment',
       'ship PLC HMI I/O modules',
       'marine remote I/O modules',
       'Kongsberg ABB Siemens Alang marine automation',
@@ -33,7 +33,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     h1: 'Marine Automation Spare Parts',
     intro:
-      'Find control units, I/O modules, PCB cards, transmitters and monitoring equipment for ships. Every listing states whether the item is new, reconditioned or used. If your part is not listed, send a nameplate photo and we will search for it.',
+      'Find control units, I/O modules, PCB cards, transmitters and monitoring equipment for ships. Every listing states whether the item is new, unused surplus or used. If your part is not listed, send a nameplate photo and we will search for it.',
     popularBrands: [
       { name: 'Kongsberg', slug: 'kongsberg' },
       { name: 'ABB', slug: 'abb' },
@@ -131,7 +131,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     h1: 'Engine Alarm and Control Systems',
     intro:
-      'Engine room reliability depends on accurate alarm monitoring units, speed governors, pressure/temperature switches, and propulsion control levers. Corona Marine Parts supplies engine alarm panels, monitoring modules, and engine room machinery components sourced in Alang, Gujarat. Every item is supplied with clear condition grading (new, reconditioned, or used) and verified part numbers before dispatch to ship repair yards and vessel managers globally.',
+      'Engine room reliability depends on accurate alarm monitoring units, speed governors, pressure/temperature switches, and propulsion control levers. Corona Marine Parts supplies engine alarm panels, monitoring modules, and engine room machinery components sourced in Alang, Gujarat. Every item is supplied with clear condition grading (new, unused surplus, or used) and verified part numbers before dispatch to ship repair yards and vessel managers globally.',
     popularBrands: [
       { name: 'Woodward', slug: 'woodward' },
       { name: 'Wartsila', slug: 'wartsila' },
@@ -487,11 +487,11 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Kongsberg RIO 420 I/O modules',
       'Siemens S7 marine PLC spares',
       'ABB Advant I/O module India',
-      'reconditioned marine I/O card',
+      'used marine I/O card',
     ],
     h1: 'Marine PLC & Remote I/O Modules',
     intro:
-      'Corona Marine Parts supplies new, reconditioned, and used marine PLC processors, remote I/O cards, and field termination boards for engine room and cargo automation cabinets. Every listing states unit condition clearly, and our Alang team verifies exact part numbers and hardware revisions from your nameplate photo before quoting.',
+      'Corona Marine Parts supplies new, unused surplus, and used marine PLC processors, remote I/O cards, and field termination boards for engine room and cargo automation cabinets. Every listing states unit condition clearly, and our Alang team verifies exact part numbers and hardware revisions from your nameplate photo before quoting.',
     popularBrands: [
       { name: 'Kongsberg', slug: 'kongsberg' },
       { name: 'Siemens', slug: 'siemens' },
@@ -708,7 +708,7 @@ export function getCategorySeoProfile(
     slug: slugOrName,
     name: displayName,
     title: formatAbsoluteSeoTitle(rawSeoTitle, 60),
-    metaDescription: `Supply of new, reconditioned and used ${displayName.toLowerCase()} from Bhavnagar, near Alang, India. Inspected before dispatch with worldwide shipping.`,
+    metaDescription: `Supply of new, unused surplus and used ${displayName.toLowerCase()} from Bhavnagar, near Alang, India. Inspected before dispatch with worldwide shipping.`,
     keywords: [
       `${displayName.toLowerCase()} marine spare parts`,
       `ship ${displayName.toLowerCase()}`,

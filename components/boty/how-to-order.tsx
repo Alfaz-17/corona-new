@@ -16,7 +16,7 @@ const ORDER_STEPS = [
     step: "02",
     title: "Verify Availability & Condition",
     description:
-      "We confirm live stock near Alang Shipyard and state the exact condition grade (New, Reconditioned, or Used) clearly in writing.",
+      "We confirm live stock near Alang Shipyard and state the exact condition grade (New, Unused Surplus, or Used) clearly in writing.",
     icon: ShieldCheck,
   },
   {

@@ -89,7 +89,7 @@ export default function ProductDetailContent({
 
   const accordionItems = [
     { id: "details", title: "Technical Specifications", content: "Built to withstand extreme maritime conditions, this component features high-grade corrosion resistance and is fully compliant with international shipping standards." },
-    { id: "shipping", title: "Logistics & Delivery", content: "Sourced directly from the Alang ship breaking yard, this part is refurbished, tested, and ready for global dispatch. We offer worldwide shipping via premium freight partners." }
+    { id: "shipping", title: "Logistics & Delivery", content: "Sourced directly from the Alang ship breaking yard, this part is used, inspected, and ready for global dispatch. We offer worldwide shipping via premium freight partners." }
   ];
 
   // Navigation functions
@@ -115,17 +115,13 @@ export default function ProductDetailContent({
       ? 'Brand New'
       : product.condition === 'unused'
         ? 'Unused Surplus'
-        : product.condition === 'used'
-          ? 'Used'
-          : 'Reconditioned';
+        : 'Used';
   const conditionFaqLabel =
     product.condition === 'new'
       ? 'New'
       : product.condition === 'unused'
         ? 'Unused'
-        : product.condition === 'used'
-          ? 'Used'
-          : 'Reconditioned';
+        : 'Used';
   const customFaqs = Array.isArray(product.faq)
     ? product.faq
         .filter((f: any) => f && f.question?.trim() && f.answer?.trim())

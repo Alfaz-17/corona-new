@@ -48,7 +48,7 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
     4. mpn: Exact manufacturer part number printed on label (e.g. "306712"), otherwise "".
     5. sku: Same verified part number or empty string if absent.
     6. metaTitle (50-60 chars): "Brand Model Part no. Type | Corona Marine". If > 60 chars, drop "| Corona Marine" first — NEVER drop the part number.
-    7. metaDescription (130-160 chars): "Condition + Brand Model (Part no.) + Type from Alang, India. 24h dispatch to every port worldwide & 30-day return." (Default condition to "Reconditioned" unless visibly new packaging).
+    7. metaDescription (130-160 chars): "Condition + Brand Model (Part no.) + Type from Alang, India. 24h dispatch to every port worldwide & 30-day return." (Default condition to "Used" unless visibly new packaging).
     8. slug: lowercase "brand-model-partnumber-type" (e.g. "kongsberg-rmp420-306712-io-module").
     9. imageAlt: "Brand Model Type, front view" (NO "| Corona Marine" suffix).
     10. summary: 1 concise technical sentence summarizing what it is and what system it serves.
@@ -116,7 +116,7 @@ export async function analyzeProductImage(imageBuffer: Buffer, mimeType: string,
       modelNumber: parsed.modelNumber || "",
       mpn: parsed.mpn || parsed.sku || "",
       sku: parsed.sku || parsed.mpn || "",
-      condition: typeof parsed.specifications?.Condition === "string" ? parsed.specifications.Condition : "refurbished",
+      condition: typeof parsed.specifications?.Condition === "string" ? parsed.specifications.Condition : "used",
     });
     return {
       ...parsed,

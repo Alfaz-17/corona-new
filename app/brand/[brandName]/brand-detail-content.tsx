@@ -225,7 +225,7 @@ export default function BrandDetailContent({
               ))}
             </ul>
             <p className="text-xs text-muted-foreground mb-6">
-              Condition grade (New, Reconditioned, or Used), pre-dispatch inspection findings, and written warranty terms are confirmed on your quote.{" "}
+              Condition grade (New, Unused Surplus, or Used), pre-dispatch inspection findings, and written warranty terms are confirmed on your quote.{" "}
               <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary underline hover:text-accent font-semibold">
                 Nameplate Guide
               </Link>{" "}

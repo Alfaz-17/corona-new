@@ -50,7 +50,7 @@ const SOURCING_FAQS = [
   {
     question: 'What condition are discontinued marine spares supplied in?',
     answer:
-      'Depending on unit availability, spares are offered in unused surplus, reconditioned, or inspected used condition—clearly stated with photos on your written quote.',
+      'Depending on unit availability, spares are offered in unused surplus or inspected used condition—clearly stated with photos on your written quote.',
   },
 ];
 

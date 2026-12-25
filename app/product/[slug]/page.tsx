@@ -50,9 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? 'New'
         : product.condition === 'unused'
           ? 'Unused'
-          : product.condition === 'used'
-            ? 'Used'
-            : 'Reconditioned'
+          : 'Used'
 
     const rawTitleParts = [
       brandName && !product.title.toLowerCase().includes(brandName.toLowerCase()) ? brandName : '',

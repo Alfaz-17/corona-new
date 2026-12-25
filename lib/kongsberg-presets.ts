@@ -41,11 +41,11 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     slug: 'kongsberg-rcu502-330924-remote-controller-unit',
     metaTitle: 'Kongsberg RCU502 330924 Controller Unit | Corona Marine',
     metaDescription:
-      'Reconditioned Kongsberg RCU502 (330924) remote controller unit from Alang, India. Request unit photos, revision, test status and price today.',
+      'Used Kongsberg RCU502 (330924) remote controller unit from Alang, India. Request unit photos, revision, test status and price today.',
     summary:
       'Kongsberg RCU502 (330924) remote controller unit for marine automation systems, supplied from Alang, India.',
     description:
-      'What it is: Kongsberg RCU502 is a remote controller unit used in Kongsberg marine automation and alarm monitoring systems.\nWhat it does: It executes real-time propulsion, machinery control, and alarm processing loops while communicating with remote I/O and serial interface modules over dual control buses.\nThis unit: Reconditioned condition (Part # 330924); revision code, quantity, physical inspection checks, and pre-dispatch unit photos are confirmed on quotation.\nCompatibility: Kongsberg K-Chief & AutoChief systems — match the exact 330924 part number and hardware revision against your existing module label (not interchangeable with RCU502i).\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RCU502 is a remote controller unit used in Kongsberg marine automation and alarm monitoring systems.\nWhat it does: It executes real-time propulsion, machinery control, and alarm processing loops while communicating with remote I/O and serial interface modules over dual control buses.\nThis unit: Used condition (Part # 330924); revision code, quantity, physical inspection checks, and pre-dispatch unit photos are confirmed on quotation.\nCompatibility: Kongsberg K-Chief & AutoChief systems — match the exact 330924 part number and hardware revision against your existing module label (not interchangeable with RCU502i).\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg K-Chief & AutoChief marine automation networks (verify part # 330924 & revision)',
     imageAlt: 'Kongsberg RCU502 Remote Controller Unit, front view',
     faqs: [
@@ -83,11 +83,11 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     slug: 'kongsberg-rtb420-326843-termination-board',
     metaTitle: 'Kongsberg RTB420 326843 Termination Board | Corona Marine',
     metaDescription:
-      'Reconditioned Kongsberg RTB420 (326843) remote termination board from Alang, India. Request unit photos, revision, test status and price today.',
+      'Used Kongsberg RTB420 (326843) remote termination board from Alang, India. Request unit photos, revision, test status and price today.',
     summary:
       'Kongsberg RTB420 (326843) remote termination board for marine automation, supplied for single or bulk vessel orders.',
     description:
-      'What it is: Kongsberg RTB420 is a remote termination board used in Kongsberg RIO 420 marine automation racks.\nWhat it does: It provides passive field wiring termination and clean signal distribution between shipboard sensor cables and compatible RIO I/O modules. Some catalogs mislabel this board as an active I/O module, so check the printed part number before ordering.\nThis unit: Reconditioned condition (Part # 326843); board revision, available quantity, terminal block inspection, and unit photos are shared prior to order.\nCompatibility: Kongsberg RIO 420 remote I/O assemblies — confirm part number 326843 and hardware revision against your installed unit label.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RTB420 is a remote termination board used in Kongsberg RIO 420 marine automation racks.\nWhat it does: It provides passive field wiring termination and clean signal distribution between shipboard sensor cables and compatible RIO I/O modules. Some catalogs mislabel this board as an active I/O module, so check the printed part number before ordering.\nThis unit: Used condition (Part # 326843); board revision, available quantity, terminal block inspection, and unit photos are shared prior to order.\nCompatibility: Kongsberg RIO 420 remote I/O assemblies — confirm part number 326843 and hardware revision against your installed unit label.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg RIO 420 remote I/O termination assemblies',
     imageAlt: 'Kongsberg RTB420 Remote Termination Board, front view',
     faqs: [
@@ -121,11 +121,11 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     slug: 'kongsberg-rdior420-306713-digital-io-relay-module',
     metaTitle: 'Kongsberg RDIOR420 306713 Digital I/O Relay Module',
     metaDescription:
-      'Reconditioned Kongsberg RDIOR420 (306713) digital I/O relay module from Alang, India. Request unit photos, revision, test status and price today.',
+      'Used Kongsberg RDIOR420 (306713) digital I/O relay module from Alang, India. Request unit photos, revision, test status and price today.',
     summary:
       'Kongsberg RDIOR420 (306713) remote digital I/O and relay module for 24 VDC marine automation systems.',
     description:
-      'What it is: Kongsberg RDIOR420 is a remote digital input, output, and relay module used in Kongsberg marine automation cabinets.\nWhat it does: Operating from a 24 VDC shipboard supply, it interfaces binary status contacts and relay switching outputs between machinery equipment and the remote I/O controller bus.\nThis unit: Reconditioned condition (Part # 306713); revision code, quantity, terminal inspection, and close-up unit photos are confirmed on quotation.\nCompatibility: Kongsberg RIO 420 24 VDC loops — verify part number 306713 and revision on your installed unit (do not assume swap compatibility with RDIO420S).\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RDIOR420 is a remote digital input, output, and relay module used in Kongsberg marine automation cabinets.\nWhat it does: Operating from a 24 VDC shipboard supply, it interfaces binary status contacts and relay switching outputs between machinery equipment and the remote I/O controller bus.\nThis unit: Used condition (Part # 306713); revision code, quantity, terminal inspection, and close-up unit photos are confirmed on quotation.\nCompatibility: Kongsberg RIO 420 24 VDC loops — verify part number 306713 and revision on your installed unit (do not assume swap compatibility with RDIO420S).\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg RIO 420 remote I/O 24 VDC digital/relay loops',
     imageAlt: 'Kongsberg RDIOR420 Digital I/O Relay Module, front view',
     faqs: [
@@ -163,7 +163,7 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     summary:
       'Kongsberg RMP420 (306712) 32-channel remote multipurpose I/O module for shipboard alarm and control systems.',
     description:
-      'What it is: Kongsberg RMP420 is a 32-channel remote multipurpose I/O module used in Kongsberg K-Chief and RIO 420 marine automation systems.\nWhat it does: It configures 32 channels across digital input/output, analog I/O, potentiometer, and PT100 temperature inputs while communicating with main controllers over a single or dual 24 VDC remote I/O bus.\nThis unit: Used / reconditioned stock (confirm real condition grade on quote, Part # 306712); revision, quantity, inspection status, and nameplate photos are shared prior to dispatch.\nCompatibility: Kongsberg K-Chief / RIO 420 cabinets — match part number 306712 and revision strictly (not identical to RMP420S or RMP422).\nSupply: Written warranty terms stated on quote, packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RMP420 is a 32-channel remote multipurpose I/O module used in Kongsberg K-Chief and RIO 420 marine automation systems.\nWhat it does: It configures 32 channels across digital input/output, analog I/O, potentiometer, and PT100 temperature inputs while communicating with main controllers over a single or dual 24 VDC remote I/O bus.\nThis unit: Used condition (Part # 306712); revision, quantity, inspection status, and nameplate photos are shared prior to dispatch.\nCompatibility: Kongsberg K-Chief / RIO 420 cabinets — match part number 306712 and revision strictly (not identical to RMP420S or RMP422).\nSupply: Written warranty terms stated on quote, packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg K-Chief / RIO 420 24 VDC remote I/O bus',
     imageAlt: 'Kongsberg RMP420 Multipurpose I/O Module, front view',
     faqs: [
@@ -197,11 +197,11 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     slug: 'kongsberg-rhub200-5-603442-rbus-hub-module',
     metaTitle: 'Kongsberg RHUB200-5 603442 RBUS Hub | Corona Marine',
     metaDescription:
-      'Reconditioned Kongsberg RHUB200-5 (603442) RBUS hub and repeater from Alang, India. Request unit photos, revision, test status and price today.',
+      'Used Kongsberg RHUB200-5 (603442) RBUS hub and repeater from Alang, India. Request unit photos, revision, test status and price today.',
     summary:
       'Five-channel Kongsberg RHUB200-5 (603442) RBUS hub and repeater from the RIO200 module family.',
     description:
-      'What it is: Kongsberg RHUB200-5 is a five-channel galvanically isolated RBUS hub and repeater in the Kongsberg RIO200 family.\nWhat it does: It distributes and repeats communication signals cleanly between Kongsberg automation controllers and RBUS I/O rail segments across engine control rooms and machinery spaces.\nThis unit: Reconditioned condition (Part # 603442); hardware revision, available stock quantity, inspection notes, and nameplate photos are provided with your quotation.\nCompatibility: Kongsberg RIO200 & RBUS rail automation networks — confirm the 603442 part number and hardware revision against your existing label.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RHUB200-5 is a five-channel galvanically isolated RBUS hub and repeater in the Kongsberg RIO200 family.\nWhat it does: It distributes and repeats communication signals cleanly between Kongsberg automation controllers and RBUS I/O rail segments across engine control rooms and machinery spaces.\nThis unit: Used condition (Part # 603442); hardware revision, available stock quantity, inspection notes, and nameplate photos are provided with your quotation.\nCompatibility: Kongsberg RIO200 & RBUS rail automation networks — confirm the 603442 part number and hardware revision against your existing label.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg RIO200 & RBUS rail automation networks',
     imageAlt: 'Kongsberg RHUB200-5 RBUS Hub and Repeater, front view',
     faqs: [
@@ -235,11 +235,11 @@ export const KONGSBERG_MODULE_PRESETS: KongsbergModulePreset[] = [
     slug: 'kongsberg-rser200-4-603444-serial-interface-module',
     metaTitle: 'Kongsberg RSER200-4 603444 Serial Interface Module',
     metaDescription:
-      'Reconditioned Kongsberg RSER200-4 (603444) serial line interface module from Alang, India. Request unit photos, revision, test status and price today.',
+      'Used Kongsberg RSER200-4 (603444) serial line interface module from Alang, India. Request unit photos, revision, test status and price today.',
     summary:
       'Four-channel Kongsberg RSER200-4 (603444) isolated serial interface supporting RS232, RS422, RS485, and NMEA 0183.',
     description:
-      'What it is: Kongsberg RSER200-4 is a four-channel galvanically isolated serial line interface module in the Kongsberg RIO200 automation family.\nWhat it does: Each isolated field channel configures independently for RS232, RS422, RS485, or NMEA 0183 bridge/machinery serial links and interfaces with up to three RCU controllers.\nThis unit: Reconditioned condition (Part # 603444); hardware revision, quantity, terminal checks, and unit label photos are provided with your quotation.\nCompatibility: Kongsberg RIO200 & RCU controller networks — verify part number 603444 and revision code on your installed unit nameplate.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
+      'What it is: Kongsberg RSER200-4 is a four-channel galvanically isolated serial line interface module in the Kongsberg RIO200 automation family.\nWhat it does: Each isolated field channel configures independently for RS232, RS422, RS485, or NMEA 0183 bridge/machinery serial links and interfaces with up to three RCU controllers.\nThis unit: Used condition (Part # 603444); hardware revision, quantity, terminal checks, and unit label photos are provided with your quotation.\nCompatibility: Kongsberg RIO200 & RCU controller networks — verify part number 603444 and revision code on your installed unit nameplate.\nSupply: Written warranty terms stated on quote, export packed for worldwide courier dispatch from Alang, India.\nAction: Send your label photo for a quote.',
     compatibleWith: 'Kongsberg RIO200 serial & RCU controller networks',
     imageAlt: 'Kongsberg RSER200-4 Serial Line Interface Module, front view',
     faqs: [

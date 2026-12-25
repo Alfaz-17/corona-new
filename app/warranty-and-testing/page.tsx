@@ -7,17 +7,17 @@ export const metadata: Metadata = {
   title: {
     absolute: '30-Day Return, Testing & Warranty | Corona Marine',
   },
-  description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades (new, reconditioned, used), 24-hour dispatch, and 30-day return policy.',
+  description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades (new, unused surplus, used), 24-hour dispatch, and 30-day return policy.',
   keywords: [
     'marine spare parts testing process',
-    'reconditioned vs used marine parts',
+    'used vs new marine spare parts',
     'ship automation warranty policy',
     'Corona Marine Parts inspection',
   ],
   alternates: { canonical: '/warranty-and-testing' },
   openGraph: {
     title: 'Testing Process, Condition Grades & Warranty | Corona Marine Parts',
-    description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades explained (new, reconditioned, used), and warranty & return terms.',
+    description: 'How Corona Marine Parts inspects marine automation and ship spares, condition grades explained (new, unused surplus, used), and warranty & return terms.',
     url: `${SITE_URL}/warranty-and-testing`,
   },
   twitter: {
@@ -49,8 +49,8 @@ export default function WarrantyAndTestingPage() {
           <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">2. Condition Grades</h2>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>New:</strong> Unused OEM or surplus equipment in original or unused condition.</li>
-            <li><strong>Reconditioned:</strong> Salvaged or pre-owned marine equipment cleaned, inspected, and verified for operation.</li>
-            <li><strong>Used:</strong> Removed directly from commercial vessels and sold as inspected, with exact condition shown in photos.</li>
+            <li><strong>Unused Surplus:</strong> Unused marine spares held in clean shelf stock with original factory build.</li>
+            <li><strong>Used:</strong> Removed from commercial vessels, cleaned, inspected, and verified for physical condition as shown in pre-dispatch photos.</li>
           </ul>
 
           <h2 className="text-lg font-bold text-primary uppercase tracking-wider pt-2">3. 30-Day Return &amp; Warranty Policy</h2>

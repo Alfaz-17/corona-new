@@ -38,7 +38,7 @@ export default function AdminProductEditPage() {
     sku: '',
     alternatePartNumbers: [] as string[],
     compatibleWith: '',
-    condition: 'refurbished',
+    condition: 'used',
     availability: 'in-stock',
     price: 0,
     keywords: [] as string[],
@@ -106,7 +106,7 @@ export default function AdminProductEditPage() {
           sku: prod.sku || '',
           alternatePartNumbers: Array.isArray(prod.alternatePartNumbers) ? prod.alternatePartNumbers : [],
           compatibleWith: prod.compatibleWith || '',
-          condition: prod.condition || 'refurbished',
+          condition: prod.condition === 'refurbished' ? 'used' : (prod.condition || 'used'),
           availability: prod.availability || 'in-stock',
           price: Number(prod.price) || 0,
           keywords: Array.isArray(prod.keywords) ? prod.keywords : [],
@@ -567,10 +567,9 @@ export default function AdminProductEditPage() {
                       value={formData.condition}
                       onChange={handleChange}
                     >
-                      <option value="refurbished">Refurbished</option>
+                      <option value="used">Used</option>
                       <option value="new">New</option>
                       <option value="unused">Unused Surplus</option>
-                      <option value="used">Used</option>
                     </select>
                  </div>
                  <div className="space-y-2">

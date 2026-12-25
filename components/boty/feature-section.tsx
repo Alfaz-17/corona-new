@@ -13,7 +13,7 @@ const orderSteps = [
   {
     icon: ClipboardCheck,
     title: "02. Availability & 30-Day Return",
-    description: "Receive confirmation of stock, exact unit condition (new, reconditioned, or used), 30-day return terms, and pricing."
+    description: "Receive confirmation of stock, exact unit condition (new, unused surplus, or used), 30-day return terms, and pricing."
   },
   {
     icon: ShieldCheck,
@@ -137,7 +137,7 @@ export function FeatureSection() {
                 </div>
                 <div className="flex items-center gap-3 text-white/90 text-[10px] font-bold uppercase tracking-widest">
                   <div className="w-1.5 h-1.5 bg-accent" />
-                  <span>Transparent Condition Grades (New / Reconditioned / Used)</span>
+                  <span>Transparent Condition Grades (New / Unused Surplus / Used)</span>
                 </div>
                 <div className="flex items-center gap-3 text-white/90 text-[10px] font-bold uppercase tracking-widest">
                   <div className="w-1.5 h-1.5 bg-accent" />

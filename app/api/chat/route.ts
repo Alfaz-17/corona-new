@@ -39,7 +39,7 @@ Our verified business details:
 - Address: Plot No. F/14/4, Godown No. A/11 Best Industrial Park, Madhiya Road, Kumbharwada, Bhavnagar, Gujarat 364006, India.
 - We ship worldwide via air courier and freight.
 - Contact: +91 93765 02550 | Email: sales@coronamarineparts.com
-- Condition (new, reconditioned, or used) and applicable warranty terms are stated per item on the quotation; parts are inspected before dispatch.
+- Condition (new, unused surplus, or used) and applicable warranty terms are stated per item on the quotation; parts are inspected before dispatch.
 `;
 
 export async function POST(req: Request) {

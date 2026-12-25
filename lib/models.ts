@@ -53,7 +53,7 @@ const ProductSchema = new Schema({
   keywords: [{ type: String }],
   sku: { type: String },
   price: { type: Number, default: 0 },
-  condition: { type: String, enum: ['refurbished', 'new', 'unused', 'used'], default: 'refurbished' },
+  condition: { type: String, enum: ['refurbished', 'new', 'unused', 'used'], default: 'used' },
   availability: { type: String, enum: ['in-stock', 'out-of-stock', 'on-demand'], default: 'in-stock' },
   published: { type: Boolean, default: true },
   image: { type: String },

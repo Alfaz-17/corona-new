@@ -177,7 +177,7 @@ export default function CategoryContent({
             transition={{ delay: 0.2 }}
             className="text-lg text-white/75 max-w-2xl mx-auto"
           >
-            New, reconditioned &amp; used marine spares · Bhavnagar, near Alang Shipyard, India · Worldwide Export
+            New, unused surplus &amp; used marine spares · Bhavnagar, near Alang Shipyard, India · Worldwide Export
           </motion.p>
         </div>
       </div>
@@ -424,7 +424,7 @@ export default function CategoryContent({
                   <span className="text-accent font-bold">02.</span>
                   <span>
                     <strong>Clear Condition Grades:</strong> Every {categoryName.toLowerCase()} listing states New,
-                    Unused Surplus, Reconditioned, or Used condition transparently on the quote.
+                    Unused Surplus, or Used condition transparently on the quote.
                   </span>
                 </li>
                 <li className="flex gap-4">

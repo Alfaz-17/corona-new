@@ -44,7 +44,7 @@ export function SEOIntro() {
                 <span className="text-accent italic">Ship Spare Parts</span> from Alang
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed">
-                Corona Marine Parts supplies new, reconditioned, and used marine automation parts, ship electronics, PLC/I/O modules, and machinery spares from Alang, Bhavnagar, India. Every stocked item ships within 24 hours to every major global port with a 30-day return policy.
+                Corona Marine Parts supplies new, unused surplus, and used marine automation parts, ship electronics, PLC/I/O modules, and machinery spares from Alang, Bhavnagar, India. Every stocked item ships within 24 hours to every major global port with a 30-day return policy.
               </p>
             </div>
 
@@ -53,7 +53,7 @@ export function SEOIntro() {
                 24-Hour Dispatch · 30-Day Return · Every-Port Delivery
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Send your maker, model, or exact part number to confirm live availability, hardware condition (new, reconditioned, or used), and express port delivery worldwide.
+                Send your maker, model, or exact part number to confirm live availability, hardware condition (new, unused surplus, or used), and express port delivery worldwide.
               </p>
             </div>
 

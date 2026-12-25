@@ -15,7 +15,7 @@ interface StockListContentProps {
 const CONDITION_LABELS: Record<string, string> = {
   new: 'New',
   unused: 'Unused Surplus',
-  refurbished: 'Reconditioned',
+  refurbished: 'Used',
   used: 'Used',
 };
 
@@ -36,7 +36,7 @@ export default function StockListContent({
         return false;
       }
 
-      const cond = String(product.condition || 'refurbished').toLowerCase();
+      const cond = String(product.condition || 'used').toLowerCase();
       if (selectedCondition !== 'all' && cond !== selectedCondition) {
         return false;
       }
@@ -115,10 +115,9 @@ export default function StockListContent({
               className="w-full px-3 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs font-medium text-primary"
             >
               <option value="all">All Conditions</option>
+              <option value="used">Used</option>
               <option value="new">New</option>
               <option value="unused">Unused Surplus</option>
-              <option value="refurbished">Reconditioned</option>
-              <option value="used">Used</option>
             </select>
           </div>
         </div>
@@ -180,7 +179,7 @@ export default function StockListContent({
                   const brand = getPrimaryBrandLabel(product) || 'Marine OEM';
                   const partCode = [product.modelNumber, product.mpn].filter(Boolean).join(' · ') || product.sku || 'See unit label';
                   const conditionText =
-                    CONDITION_LABELS[String(product.condition || '').toLowerCase()] || 'Reconditioned';
+                    CONDITION_LABELS[String(product.condition || '').toLowerCase()] || 'Used';
 
                   return (
                     <tr key={product._id} className="hover:bg-muted/10 transition-colors">

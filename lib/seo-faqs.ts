@@ -7,7 +7,7 @@ export const HOMEPAGE_FAQS: FaqEntry[] = [
   {
     question: 'Are your marine spare parts new or used?',
     answer:
-      'We supply new, reconditioned, and used marine spare parts sourced from commercial vessels and approved suppliers. The exact condition is clearly stated on each product page and confirmed on your quotation.',
+      'We supply new, unused surplus, and used marine spare parts sourced from commercial vessels and approved suppliers. The exact condition is clearly stated on each product page and confirmed on your quotation.',
   },
   {
     question: 'Do you ship marine spare parts to every port worldwide?',

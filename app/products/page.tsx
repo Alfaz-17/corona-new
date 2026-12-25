@@ -37,7 +37,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
       'part number marine spares search',
       'marine engine alarm modules',
       'Alang ship spares stock',
-      'reconditioned marine PLC parts',
+      'used marine PLC parts',
       'Corona Marine Parts catalog',
     ],
     alternates: {

@@ -89,7 +89,7 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
           <div className="col-span-2 md:col-span-1">
             <Logo size="md" variant="dark" className="mb-4 sm:mb-6 h-8 sm:h-10" />
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4 sm:mb-6">
-              Supplier of reconditioned and new marine automation, electronics, and ship machinery spares from Alang, Bhavnagar, Gujarat, India.
+              Supplier of used and new marine automation, electronics, and ship machinery spares from Alang, Bhavnagar, Gujarat, India.
             </p>
             <div className="flex gap-3 sm:gap-4">
               <button

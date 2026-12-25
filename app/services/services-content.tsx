@@ -9,7 +9,7 @@ export default function ServicesContent() {
   const services = [
     {
       title: "Marine Spare Parts Sourcing",
-      description: "Direct sourcing of reconditioned, used, and new marine spare parts from Alang Shipyard for main engines, auxiliary machinery, pumps, purifiers, and deck equipment.",
+      description: "Direct sourcing of used, unused surplus, and new marine spare parts from Alang Shipyard for main engines, auxiliary machinery, pumps, purifiers, and deck equipment.",
       icon: Package,
       features: ["Part-Number & Nameplate Matching", "Engine, Pump & Purifier Spares", "Transparent Condition Grading"]
     },

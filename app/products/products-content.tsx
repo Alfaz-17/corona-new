@@ -208,7 +208,7 @@ export default function ProductsContent({
           </h2>
           <p className="text-muted-foreground leading-relaxed text-lg max-w-4xl">
             Sourced near Alang Ship Recycling Yard in Gujarat, India, <strong>Corona Marine Parts</strong> supplies
-            new, reconditioned, and used marine automation modules, engine alarm panels, fire &amp; safety
+            new, unused surplus, and used marine automation modules, engine alarm panels, fire &amp; safety
             electronics, and navigation spares—inspected before dispatch and exported worldwide.
           </p>
         </div>
@@ -432,7 +432,7 @@ export default function ProductsContent({
             <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">Marine Equipment Guide</h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               When sourcing replacement marine electronics or machinery spares, exact part number and
-              revision matching are critical. Supplying inspected new, reconditioned, and used equipment
+              revision matching are critical. Supplying inspected new, unused surplus, and used equipment
               from Bhavnagar near Alang helps ship owners keep legacy and discontinued shipboard systems in service.
             </p>
             <div className="flex flex-wrap gap-4 mt-4 text-xs font-bold uppercase tracking-widest">
@@ -453,7 +453,7 @@ export default function ProductsContent({
               </li>
               <li className="flex gap-4 text-sm text-muted-foreground">
                 <span className="text-accent font-bold">02.</span>
-                <span>Clear condition grading (New, Reconditioned, or Used) confirmed on every quote.</span>
+                <span>Clear condition grading (New, Unused Surplus, or Used) confirmed on every quote.</span>
               </li>
               <li className="flex gap-4 text-sm text-muted-foreground">
                 <span className="text-accent font-bold">03.</span>

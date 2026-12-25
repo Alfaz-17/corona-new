@@ -47,9 +47,7 @@ export async function GET() {
       const condition =
         p.condition === 'new' || p.condition === 'unused'
           ? 'new'
-          : p.condition === 'used'
-            ? 'used'
-            : 'refurbished'
+          : 'used'
 
       xml += `    <item>
       <g:id>${escapeXmlAttr(p._id.toString())}</g:id>

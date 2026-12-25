@@ -58,7 +58,7 @@ export function Hero() {
               transition={{ delay: 0.2 }}
               className="text-[11px] sm:text-sm md:text-[11px] lg:text-sm xl:text-base text-slate-600 mb-2.5 sm:mb-4 lg:mb-6 max-w-md font-sans leading-snug lg:leading-relaxed"
             >
-              New, reconditioned &amp; used marine automation spares from Alang, India, inspected and shipped worldwide.
+              New, unused surplus &amp; used marine automation spares from Alang, India, inspected and shipped worldwide.
             </motion.p>
 
             <motion.div

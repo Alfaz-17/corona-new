@@ -79,7 +79,7 @@ export default function AboutContent() {
               </h3>
               <div className="space-y-4 sm:space-y-5 md:space-y-6 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed italic">
                 <p>
-                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies new, reconditioned, and used marine automation equipment, ship electronics, PLC/I/O boards, fire alarm panels, and engine machinery spares to shipowners, managers, and repair yards worldwide.
+                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies new, unused surplus, and used marine automation equipment, ship electronics, PLC/I/O boards, fire alarm panels, and engine machinery spares to shipowners, managers, and repair yards worldwide.
                 </p>
                 <p>
                   Backed by our 30-day return policy and 24-hour dispatch for stocked spares, we pack and export to every major Indian and international port—confirming exact unit condition, pre-dispatch photographs, and compatibility before shipping.
@@ -198,7 +198,7 @@ export default function AboutContent() {
               </div>
               <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">30-Day Return Guarantee</h4>
               <p className="text-sm text-muted-foreground leading-relaxed italic">
-                Every new, reconditioned, and used spare part sourced from Alang Shipyard is verified against nameplate markings and carries our transparent 30-day return &amp; replacement policy.
+                Every new, unused surplus, and used spare part sourced from Alang Shipyard is verified against nameplate markings and carries our transparent 30-day return &amp; replacement policy.
               </p>
             </div>
 

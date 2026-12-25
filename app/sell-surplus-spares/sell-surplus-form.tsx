@@ -230,7 +230,7 @@ export default function SellSurplusForm() {
               >
                 <option value="Unused / New Surplus">Unused / New Surplus</option>
                 <option value="Removed / Working Used">Removed / Working Used</option>
-                <option value="Reconditioned">Reconditioned</option>
+                <option value="Used / Tested Spare">Used / Tested Spare</option>
                 <option value="Mixed Lot">Mixed Lot (Multiple Conditions)</option>
               </select>
             </div>
