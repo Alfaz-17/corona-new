@@ -41,8 +41,11 @@ export function BrandGrid({ initialBrands }: { initialBrands?: any[] }) {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-[10px] tracking-[0.4em] uppercase text-accent font-bold mb-4">Strategic Partners</h2>
-          <h3 className="text-3xl md:text-5xl font-extrabold text-primary uppercase tracking-tighter">Global Brand Integration</h3>
+          <h2 className="text-[10px] tracking-[0.4em] uppercase text-accent font-bold mb-4">Brands We Supply</h2>
+          <h3 className="text-3xl md:text-5xl font-extrabold text-primary uppercase tracking-tighter">Independent Marine Spares Supplier</h3>
+          <p className="text-xs text-muted-foreground max-w-2xl mx-auto mt-3">
+            Corona Marine Parts is an independent supplier. Manufacturer names, logos, and part numbers are referenced strictly for identification and compatibility.
+          </p>
         </motion.div>
       </div>
 

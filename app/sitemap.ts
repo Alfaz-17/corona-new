@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
 import connectToDatabase from '@/lib/db'
 import { Product, Category, Blog, Brand } from '@/lib/models'
-import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
+import { ALL_CURATED_BRAND_SLUGS, getBrandSeoProfile } from '@/lib/brand-seo'
 import { ALL_SEO_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
+import { EDITORIAL_GUIDES } from '@/lib/editorial-guides'
 import { ALL_KONGSBERG_FAMILY_SLUGS } from '@/lib/kongsberg-presets'
 import {
   collectProductImageUrls,
@@ -33,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${baseUrl}/stock-list`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.85 },
     { url: `${baseUrl}/sell-surplus-spares`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/obsolete-marine-automation-parts`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     ...ALL_KONGSBERG_FAMILY_SLUGS.map((slug) => ({
       url: `${baseUrl}/${slug}`,
       lastModified: new Date(),
@@ -86,7 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const c of categories as any[]) {
       const slug = getCategorySlug(c)
       if (!slug || isObjectIdString(slug)) continue
-      const url = `${baseUrl}/products/${slug}`
+      const canonicalSlug = getCategorySeoProfile(slug || c.name || '').slug
+      const url = `${baseUrl}/products/${canonicalSlug}`
       if (!seenUrls.has(url)) {
         seenUrls.add(url)
         const catImages = isIndexableImageUrl(c.image)
@@ -100,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ...(catImages.length > 0 ? { images: catImages } : {}),
         })
       }
-      coveredProfileSlugs.add(getCategorySeoProfile(slug || c.name || '').slug)
+      coveredProfileSlugs.add(canonicalSlug)
     }
 
     for (const coreSlug of ALL_SEO_CATEGORY_SLUGS) {
@@ -140,11 +143,48 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return acc
     }, [])
 
-    const brands = await Brand.find({}, 'name slug updatedAt').lean()
+    for (const guide of EDITORIAL_GUIDES) {
+      const url = `${baseUrl}/blog/${guide.slug}`
+      if (!seenBlogUrls.has(url)) {
+        seenBlogUrls.add(url)
+        blogRoutes.push({
+          url,
+          lastModified: new Date(guide.date),
+          changeFrequency: 'monthly' as const,
+          priority: 0.72,
+          ...(guide.image ? { images: [escapeXmlAttr(`${baseUrl}${guide.image}`)] } : {}),
+        })
+      }
+    }
+
+    const brandHasLiveStock = (brandSlug: string, brandObj?: any): boolean => {
+      const profile = getBrandSeoProfile(brandSlug, brandObj?.name)
+      const patterns = profile.matchPatterns
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => (p.length <= 4 ? `\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b` : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+      const patternRegex = patterns.length > 0 ? new RegExp(patterns.join('|'), 'i') : null
+
+      return (products as any[]).some((p: any) => {
+        if (brandObj?._id && String(p.brand?._id || p.brand || '') === String(brandObj._id)) {
+          return true
+        }
+        const pBrandSlug = brandToSlug(p.brandName || p.brand?.name || '')
+        if (pBrandSlug && pBrandSlug === brandSlug) return true
+        if (!patternRegex) return false
+        const haystack = [p.title, p.primaryKeyword, p.modelNumber, p.mpn, p.sku, p.brandName]
+          .filter(Boolean)
+          .join(' ')
+        return patternRegex.test(haystack)
+      })
+    }
+
+    const brands = await Brand.find({}, 'name slug description updatedAt').lean()
     const seenBrandUrls = new Set<string>()
     const brandRoutes: MetadataRoute.Sitemap = brands.reduce<MetadataRoute.Sitemap>((acc, b: any) => {
       const slug = b.slug || brandToSlug(b.name || '')
       if (!slug) return acc
+      if (!brandHasLiveStock(slug, b) && !b.description?.trim()) return acc
       const url = `${baseUrl}/brand/${slug}`
       if (!seenBrandUrls.has(url)) {
         seenBrandUrls.add(url)
@@ -159,6 +199,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }, [])
 
     for (const curatedSlug of ALL_CURATED_BRAND_SLUGS) {
+      if (curatedSlug !== 'kongsberg' && !brandHasLiveStock(curatedSlug)) continue
       const url = `${baseUrl}/brand/${curatedSlug}`
       if (!seenBrandUrls.has(url)) {
         seenBrandUrls.add(url)

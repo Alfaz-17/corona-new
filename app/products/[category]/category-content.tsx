@@ -152,20 +152,17 @@ export default function CategoryContent({
           { label: categoryName, href: `/products/${categorySlug}` },
         ]} />
 
-        {/* SEO Content Section - unique content per category */}
-        <div className="mt-8 mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-4">
-            {categoryName} — Marine Spare Parts Supplier Near Alang
-          </h2>
-          <p className="text-muted-foreground leading-relaxed text-lg max-w-4xl">
+        {/* Direct AEO Intro — Concise 2-3 Sentence Answer */}
+        <div className="mt-8 mb-8">
+          <p className="text-muted-foreground leading-relaxed text-base md:text-lg max-w-4xl">
             {categoryInfo?.description && categoryInfo.description.trim().length > 80
               ? categoryInfo.description
               : activeSeoProfile.intro}
           </p>
         </div>
 
-        {/* Search within category */}
-        <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-12 pb-8 border-b border-border">
+        {/* Product List First — Search Bar + Inventory Grid */}
+        <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-10 pb-6 border-b border-border">
           <div className="relative w-full md:max-w-md">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <input 
@@ -308,57 +305,63 @@ export default function CategoryContent({
           </div>
         </div>
 
-        {/* Related Categories - Internal Linking for SEO */}
+        {/* Related Categories - Normalized Canonical Links */}
         {allCategories.length > 1 && (
-          <div className="mt-32 pt-20 border-t border-border">
+          <div className="mt-24 pt-16 border-t border-border">
             <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-8">
               Browse More Marine Parts Categories
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {allCategories
-                .filter(c => getCategorySlug(c) !== categorySlug && c._id !== categoryInfo?._id)
-                .map((cat) => (
-                  <Link 
-                    key={cat._id} 
-                    href={`/products/${getCategorySlug(cat)}`}
-                    className="flex items-center justify-between p-4 bg-muted/20 border border-border hover:border-accent hover:bg-accent/5 transition-all group"
-                  >
-                    <span className="text-xs font-bold uppercase tracking-widest text-primary group-hover:text-accent transition-colors">
-                      {cat.name}
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
-                  </Link>
-                ))}
+                .filter(c => getCategorySeoProfile(getCategorySlug(c) || c.name || '', c.name).slug !== activeSeoProfile.slug && c._id !== categoryInfo?._id)
+                .map((cat) => {
+                  const profile = getCategorySeoProfile(getCategorySlug(cat) || cat.name || '', cat.name)
+                  const cleanLabel = String(cat.name || profile.name).replace(/alaram/gi, 'Alarm')
+                  return (
+                    <Link 
+                      key={cat._id} 
+                      href={`/products/${profile.slug}`}
+                      className="flex items-center justify-between p-4 bg-muted/20 border border-border hover:border-accent hover:bg-accent/5 transition-all group"
+                    >
+                      <span className="text-xs font-bold uppercase tracking-widest text-primary group-hover:text-accent transition-colors">
+                        {cleanLabel === 'Automation' ? 'Marine Automation' : cleanLabel}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
+                    </Link>
+                  )
+                })}
             </div>
           </div>
         )}
 
-        {/* Bottom SEO Content */}
+        {/* Buying Help: Reading Part Numbers, Condition Grades & Quote Checklist */}
         <div className="mt-20 pt-16 border-t border-border">
           <div className="grid md:grid-cols-2 gap-16">
             <div>
               <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">
-                Condition Grades, Inspection &amp; Export
+                Buying Help: Part Numbers, Condition &amp; Export
               </h3>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">01.</span>
                   <span>
-                    <strong>Clear Condition Grading:</strong> Every {categoryName.toLowerCase()} listing states New,
-                    Reconditioned, or Used condition transparently before quotation.
+                    <strong>How to Read a Part Number:</strong> Match the maker code, exact part number (including suffix/revision), and voltage label. See our{" "}
+                    <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary underline hover:text-accent font-semibold">
+                      Nameplate Identification Guide
+                    </Link>.
                   </span>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">02.</span>
                   <span>
-                    <strong>Inspection Process:</strong> {activeSeoProfile.inspectionNote}
+                    <strong>Clear Condition Grades:</strong> Every {categoryName.toLowerCase()} listing states New,
+                    Unused Surplus, Reconditioned, or Used condition transparently on the quote.
                   </span>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">03.</span>
                   <span>
-                    <strong>Warranty &amp; Verification:</strong> Pre-dispatch unit photographs and written warranty
-                    terms are confirmed on each proforma quote. Read our{" "}
+                    <strong>Inspection &amp; Warranty:</strong> {activeSeoProfile.inspectionNote}{" "}
                     <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent">
                       Testing &amp; Warranty Policy
                     </Link>.
@@ -367,8 +370,11 @@ export default function CategoryContent({
                 <li className="flex gap-4">
                   <span className="text-accent font-bold">04.</span>
                   <span>
-                    <strong>Worldwide Shipping:</strong> Export documentation and courier or freight dispatch from
-                    Gujarat, India. See our{" "}
+                    <strong>Obsolete &amp; Worldwide Shipping:</strong> Looking for a discontinued item? Check{" "}
+                    <Link href="/obsolete-marine-automation-parts" className="text-primary underline hover:text-accent">
+                      Obsolete Spares Sourcing
+                    </Link>{" "}
+                    or read our{" "}
                     <Link href="/shipping-and-export" className="text-primary underline hover:text-accent">
                       Shipping &amp; Export Details
                     </Link>.
@@ -378,15 +384,14 @@ export default function CategoryContent({
             </div>
             <div className="bg-muted/30 p-8 border border-border">
               <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">
-                Need Help Finding {categoryName}?
+                What to Send for a {categoryName} Quote
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Send your manufacturer name, model, and part number. Our Bhavnagar technical sourcing team
-                confirms compatibility, unit condition, and export lead time within 24 hours.
+                Send the maker, model, exact part number (plus revision if shown), required quantity, and a clear nameplate photograph. Our Bhavnagar desk confirms condition, photos, and shipping options.
               </p>
               <div className="space-y-3">
                 <Link
-                  href="/contact"
+                  href={`/contact?part=${encodeURIComponent(categoryName)}`}
                   className="block w-full py-3 text-center bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-primary transition-colors"
                 >
                   Request a Quote Online

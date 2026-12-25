@@ -6,13 +6,14 @@ import { CheckCircle2, Package, Cpu, Gauge, ShieldCheck, Wrench, Compass, Search
 
 export function SEOIntro() {
   const supplyCategories = [
-    { title: "Marine automation & control modules", icon: Cpu, href: "/products/automation" },
-    { title: "PLC & I/O modules", icon: Package, href: "/products/automation" },
-    { title: "Engine alarm & monitoring systems", icon: Gauge, href: "/products/engine-spare-parts" },
-    { title: "Fire detection & safety electronics", icon: ShieldCheck, href: "/products/safety" },
+    { title: "Marine automation & control modules", icon: Cpu, href: "/products/marine-automation" },
+    { title: "PLC & I/O modules", icon: Package, href: "/products/plc-and-io-modules" },
+    { title: "Marine PCB cards & boards", icon: Cpu, href: "/products/pcb-cards" },
+    { title: "Engine alarm & monitoring systems", icon: Gauge, href: "/products/engine-alarms" },
+    { title: "Fire detection & safety electronics", icon: ShieldCheck, href: "/products/fire-and-safety" },
     { title: "Navigation & radar equipment", icon: Compass, href: "/products/navigation" },
     { title: "Pumps, purifier controls & hydraulics", icon: Wrench, href: "/products/pumps" },
-    { title: "Obsolete & hard-to-find spares", icon: Search, href: "/contact" },
+    { title: "Obsolete & hard-to-find spares", icon: Search, href: "/obsolete-marine-automation-parts" },
   ]
 
   const whyBuyFromUs = [
@@ -43,9 +44,9 @@ export function SEOIntro() {
                 <span className="text-accent italic">Ship Spare Parts</span> from Alang
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed">
-                Corona Marine Parts supplies reconditioned, used, and new marine automation, engine room electronics,
-                navigation equipment, and ship machinery spares to ship owners, managers, and repair yards worldwide.
-                Every unit is sourced in Alang, inspected before dispatch, and shipped with export documentation.
+                Corona Marine Parts supplies new, reconditioned, and used marine automation parts to ship owners,
+                managers, and repair yards. We source from Alang, India, inspect each unit before dispatch, and ship
+                worldwide. Send us the maker, model, and part number to check stock.
               </p>
             </div>
 

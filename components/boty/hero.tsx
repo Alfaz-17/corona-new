@@ -39,7 +39,7 @@ export function Hero() {
             >
               <span className="w-5 sm:w-8 h-[2px] bg-[#B88B32]" />
               <span className="text-[9px] sm:text-xs md:text-[9px] lg:text-[11px] xl:text-xs font-bold text-primary/80 uppercase tracking-[0.2em] sm:tracking-[0.28em]">
-                Marine Spare Parts Supplier
+                Alang, Bhavnagar · India
               </span>
             </motion.div>
 
@@ -47,10 +47,9 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-[21px] sm:text-3xl md:text-[22px] lg:text-[32px] xl:text-[42px] 2xl:text-[52px] font-sans font-extrabold text-primary leading-[1.08] uppercase tracking-tight mb-1.5 sm:mb-3 lg:mb-4"
+              className="text-[20px] sm:text-3xl md:text-[22px] lg:text-[32px] xl:text-[42px] 2xl:text-[50px] font-sans font-extrabold text-primary leading-[1.08] uppercase tracking-tight mb-1.5 sm:mb-3 lg:mb-4"
             >
-              Quality <span className="text-[#B88B32]">Marine Parts</span>{" "}
-              <span className="block">Delivered Worldwide</span>
+              Marine Automation <span className="text-[#B88B32] block">Parts Supplier</span>
             </motion.h1>
 
             <motion.p
@@ -59,7 +58,7 @@ export function Hero() {
               transition={{ delay: 0.2 }}
               className="text-[11px] sm:text-sm md:text-[11px] lg:text-sm xl:text-base text-slate-600 mb-2.5 sm:mb-4 lg:mb-6 max-w-md font-sans leading-snug lg:leading-relaxed"
             >
-              Genuine marine automation, bridge consoles &amp; ship machinery.
+              New, reconditioned &amp; used marine automation spares from Alang, India, inspected and shipped worldwide.
             </motion.p>
 
             <motion.div

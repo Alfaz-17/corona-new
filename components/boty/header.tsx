@@ -7,7 +7,17 @@ import { Menu, X, Search, ChevronDown, ArrowRight, Instagram, Linkedin, Phone } 
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
 import { Logo } from "@/components/common/logo"
+import { getCategorySeoProfile } from "@/lib/category-seo"
 import { getCategorySlug } from "@/lib/utils"
+
+const CORE_MENU_CATEGORIES = [
+  { name: "Marine Automation", href: "/products/marine-automation", description: "PLC, I/O and control units." },
+  { name: "PLC & I/O Modules", href: "/products/plc-and-io-modules", description: "Ship remote I/O and CPU racks." },
+  { name: "PCB Cards", href: "/products/pcb-cards", description: "Ship control circuit boards." },
+  { name: "Marine Control Panels", href: "/products/marine-control-panels", description: "Alarm and operator consoles." },
+  { name: "Engine Alarms", href: "/products/engine-alarms", description: "Governors & alarm systems." },
+  { name: "Fire & Safety Electronics", href: "/products/fire-and-safety", description: "Fire detection and safety spares." },
+];
 
 export function Header() {
   const pathname = usePathname()
@@ -60,6 +70,33 @@ export function Header() {
 
   if (pathname?.startsWith("/admin")) return null;
 
+  const normalizedDropdown = (() => {
+    const seenHrefs = new Set<string>(CORE_MENU_CATEGORIES.map((c) => c.href));
+    const dbItems = categories
+      .map((cat) => {
+        const rawSlug = getCategorySlug(cat);
+        const profile = getCategorySeoProfile(rawSlug || cat.name || "", cat.name);
+        const href = `/products/${profile.slug}`;
+        const cleanName = String(cat.name || profile.name).replace(/alaram/gi, "Alarm");
+        return {
+          name: cleanName === "Automation" ? "Marine Automation" : cleanName,
+          href,
+          description: cat.description || "Essential marine inventory.",
+        };
+      })
+      .filter((item) => {
+        if (seenHrefs.has(item.href)) return false;
+        seenHrefs.add(item.href);
+        return true;
+      });
+    return [
+      ...CORE_MENU_CATEGORIES,
+      ...dbItems,
+      { name: "Obsolete Spares Sourcing", href: "/obsolete-marine-automation-parts", description: "Discontinued ship electronics." },
+      { name: "Live Stock List", href: "/stock-list", description: "Search active part numbers." },
+    ];
+  })();
+
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
@@ -67,11 +104,7 @@ export function Header() {
     { 
       name: "Products", 
       href: "/products",
-      dropdown: categories.map(cat => ({ 
-        name: cat.name, 
-        href: `/products/${getCategorySlug(cat)}`,
-        description: cat.description || "Essential marine inventory."
-      }))
+      dropdown: normalizedDropdown,
     },
     { 
       name: "Brands", 
@@ -136,7 +169,7 @@ export function Header() {
                   >
                     <div className="bg-white border border-border shadow-2xl p-6 backdrop-blur-xl bg-white/95">
                       <div className="space-y-3">
-                        {link.dropdown.slice(0, 8).map((item: any, idx: number) => (
+                        {link.dropdown.slice(0, 12).map((item: any, idx: number) => (
                           <Link 
                             key={`${link.name}-${idx}-${item.name}`} 
                             href={item.href}
@@ -186,7 +219,7 @@ export function Header() {
                     >
                       <div className="bg-white border border-border shadow-2xl p-6 backdrop-blur-xl bg-white/95">
                         <div className="space-y-3">
-                          {link.dropdown.slice(0, 8).map((item: any, idx: number) => (
+                          {link.dropdown.slice(0, 12).map((item: any, idx: number) => (
                             <Link 
                               key={`${link.name}-${idx}-${item.name}`} 
                               href={item.href}

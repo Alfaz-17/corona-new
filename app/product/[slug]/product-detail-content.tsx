@@ -351,7 +351,11 @@ export default function ProductDetailContent({
 
             {/* CTAs */}
             <div className="space-y-4 mb-12">
-               <OrderForm productId={product._id} productTitle={product.title} />
+               <OrderForm
+                 productId={product._id}
+                 productTitle={product.title}
+                 partNumber={[brandLabel, product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' ') || product.title}
+               />
                <div className="grid grid-cols-2 gap-4">
                   <a
                     href={`tel:+919376502550`}
@@ -361,7 +365,7 @@ export default function ProductDetailContent({
                     <Phone className="w-4 h-4" /> Call Specialist
                   </a>
                   <a
-                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.sku || product.modelNumber ? ` (${[product.modelNumber, product.sku].filter(Boolean).join(' / ')})` : ''}`)}`}
+                    href={`https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.mpn || product.sku || product.modelNumber ? ` (${[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ')})` : ''}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackConversion('whatsapp_click', { location: 'product_detail', product: product.title })}
@@ -369,6 +373,14 @@ export default function ProductDetailContent({
                   >
                      <Phone className="w-4 h-4" /> WhatsApp Inquiry
                   </a>
+               </div>
+               <div className="text-center">
+                 <Link
+                   href={`/contact?part=${encodeURIComponent([brandLabel, product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' ') || product.title)}`}
+                   className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-accent underline underline-offset-4"
+                 >
+                   Or Send Full RFQ Form with Pre-Filled Part # &rarr;
+                 </Link>
                </div>
             </div>
 

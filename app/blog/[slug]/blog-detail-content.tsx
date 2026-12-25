@@ -62,18 +62,23 @@ export default function BlogDetailContent({ blog }: { blog: any }) {
                <div className="mt-16 p-6 bg-muted/20 border border-border">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Related Resources</h3>
                   <div className="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wider">
-                    <Link href="/products" className="text-accent hover:text-primary underline underline-offset-4">
-                      Marine Spare Parts Inventory
-                    </Link>
-                    <Link href="/products/automation" className="text-accent hover:text-primary underline underline-offset-4">
-                      Marine Automation Modules
-                    </Link>
-                    <Link href="/brands" className="text-accent hover:text-primary underline underline-offset-4">
-                      Browse by Brand
-                    </Link>
-                    <Link href="/contact" className="text-accent hover:text-primary underline underline-offset-4">
-                      Request a Part Quote
-                    </Link>
+                    {(Array.isArray(blog.relatedLinks) && blog.relatedLinks.length > 0
+                      ? blog.relatedLinks
+                      : [
+                          { label: 'Marine Spare Parts Inventory', href: '/products' },
+                          { label: 'Marine Automation Modules', href: '/products/marine-automation' },
+                          { label: 'Browse by Brand', href: '/brands' },
+                          { label: 'Request a Part Quote', href: '/contact' },
+                        ]
+                    ).map((item: { label: string; href: string }) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="text-accent hover:text-primary underline underline-offset-4"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
                   </div>
                </div>
 

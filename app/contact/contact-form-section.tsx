@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion"
 import Image from "next/image"
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Upload } from "lucide-react";
@@ -9,15 +10,27 @@ import { trackConversion } from "@/lib/analytics";
 import { uploadToCloudinary } from "@/lib/utils/cloudinary";
 
 export default function ContactFormSection() {
+  const searchParams = useSearchParams();
+  const initialPartParam = searchParams?.get("part") || "";
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
     country: "",
-    partNumber: "",
+    partNumber: initialPartParam,
     message: "",
   });
+
+  useEffect(() => {
+    const partFromUrl = searchParams?.get("part");
+    if (partFromUrl) {
+      setFormData((prev) =>
+        prev.partNumber ? prev : { ...prev, partNumber: partFromUrl }
+      );
+    }
+  }, [searchParams]);
 
   const [nameplateFile, setNameplateFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");

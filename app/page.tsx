@@ -19,12 +19,13 @@ const Newsletter = dynamic(() => import("@/components/boty/newsletter").then(m =
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Marine Automation Spare Parts Supplier, Alang | Corona Marine',
+    absolute: 'Marine Automation Parts Supplier in India | Corona Marine',
   },
   description:
-    'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Tested, warranty-backed, worldwide shipping. Request a quote.',
+    'New, reconditioned and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
   keywords: [
-    'marine automation spare parts supplier India',
+    'marine automation parts supplier India',
+    'marine automation parts supplier',
     'Alang ship spare parts exporter',
     'used marine electronics Bhavnagar',
     'reconditioned marine automation parts',
@@ -36,23 +37,23 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Marine Automation Spare Parts Supplier, Alang | Corona Marine',
+    title: 'Marine Automation Parts Supplier in India | Corona Marine',
     description:
-      'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Tested, warranty-backed, worldwide shipping.',
+      'New, reconditioned and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
     url: SITE_URL,
     type: 'website',
     images: [{
       url: `${SITE_URL}/hero-desktop.png`,
       width: 1920,
       height: 800,
-      alt: 'Corona Marine Parts - Marine Automation & Ship Spare Parts Supplier from Alang, India',
+      alt: 'Corona Marine Parts - Marine Automation Parts Supplier from Alang, India',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Marine Automation Spare Parts Supplier, Alang | Corona Marine',
+    title: 'Marine Automation Parts Supplier in India | Corona Marine',
     description:
-      'Reconditioned and new marine automation, electronics and ship spare parts from Alang, India. Worldwide shipping available.',
+      'New, reconditioned and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
     images: [`${SITE_URL}/hero-desktop.png`],
   },
 }

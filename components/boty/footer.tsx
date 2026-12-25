@@ -8,6 +8,7 @@ import { useEffect, useState } from "react"
 import api from "@/lib/api"
 import { COMPANY_INFO } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
+import { getCategorySeoProfile } from "@/lib/category-seo"
 import { getCategorySlug } from "@/lib/utils"
 
 export function Footer({ initialCategories }: { initialCategories?: any[] }) {
@@ -29,21 +30,32 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
 
   if (pathname?.startsWith("/admin")) return null
 
-  const shopLinks = categories.length > 0
-    ? [
-        ...categories.slice(0, 6).map(cat => ({
-          name: cat.name,
-          href: `/products/${getCategorySlug(cat)}`,
-        })),
-        { name: "All Products", href: "/products" },
-      ]
-    : [
-        { name: "Marine Automation", href: "/products/marine-automation" },
-        { name: "Industrial Electronics", href: "/products/industrial-electronics" },
-        { name: "Fire & Safety Electronics", href: "/products/fire-and-safety" },
-        { name: "Engine Alarm Systems", href: "/products/engine-alarms" },
-        { name: "All Products", href: "/products" },
-      ]
+  const shopLinks = (() => {
+    const core = [
+      { name: "Marine Automation", href: "/products/marine-automation" },
+      { name: "PLC & I/O Modules", href: "/products/plc-and-io-modules" },
+      { name: "PCB Cards", href: "/products/pcb-cards" },
+      { name: "Marine Control Panels", href: "/products/marine-control-panels" },
+      { name: "Engine Alarms", href: "/products/engine-alarms" },
+      { name: "Fire & Safety Electronics", href: "/products/fire-and-safety" },
+    ]
+    const seen = new Set(core.map((c) => c.href))
+    const extras = categories
+      .map((cat) => {
+        const profile = getCategorySeoProfile(getCategorySlug(cat) || cat.name || "", cat.name)
+        const cleanName = String(cat.name || profile.name).replace(/alaram/gi, "Alarm")
+        return {
+          name: cleanName === "Automation" ? "Marine Automation" : cleanName,
+          href: `/products/${profile.slug}`,
+        }
+      })
+      .filter((item) => {
+        if (seen.has(item.href)) return false
+        seen.add(item.href)
+        return true
+      })
+    return [...core, ...extras.slice(0, 2), { name: "All Products", href: "/products" }]
+  })()
 
   const aboutLinks = [
     { name: "About Us", href: "/about" },
@@ -55,6 +67,7 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
 
   const supportLinks = [
     { name: "Live Stock List", href: "/stock-list" },
+    { name: "Obsolete Spares Sourcing", href: "/obsolete-marine-automation-parts" },
     { name: "Sell Surplus Spares", href: "/sell-surplus-spares" },
     { name: "Request a Quote", href: "/contact" },
     { name: "Technical Guides", href: "/blog" },

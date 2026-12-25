@@ -85,6 +85,25 @@ export default function BrandDetailContent({
               ? brandInfo.description
               : activeProfile.intro}
           </p>
+          <p className="text-xs text-muted-foreground mt-3 max-w-4xl">
+            <strong className="text-primary uppercase tracking-wider">Independent Supplier Notice:</strong> Corona Marine Parts is an independent marine spare parts supplier and is not an authorised OEM distributor unless expressly stated otherwise.
+          </p>
+          {cleanSlug === 'kongsberg' && (
+            <div className="flex flex-wrap gap-3 mt-5">
+              <Link href="/kongsberg-rcu-controllers" className="px-3.5 py-2 bg-white border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent transition-colors">
+                RCU502 Controllers Hub &rarr;
+              </Link>
+              <Link href="/kongsberg-rio-420-modules" className="px-3.5 py-2 bg-white border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent transition-colors">
+                RIO 420 Modules (RMP420 / RDIOR420 / RTB420) &rarr;
+              </Link>
+              <Link href="/kongsberg-rio200-modules" className="px-3.5 py-2 bg-white border border-border text-[10px] font-bold uppercase tracking-widest text-primary hover:border-accent hover:text-accent transition-colors">
+                RIO200 Modules (RHUB200-5 / RSER200-4) &rarr;
+              </Link>
+              <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="px-3.5 py-2 bg-white border border-border text-[10px] font-bold uppercase tracking-widest text-accent hover:border-primary transition-colors">
+                Nameplate Identification Guide &rarr;
+              </Link>
+            </div>
+          )}
           {products.length > 0 && (
             <p className="text-muted-foreground uppercase tracking-widest text-xs font-bold mt-4">
               {products.length} {displayName} {products.length === 1 ? 'item' : 'items'} matched
@@ -106,7 +125,7 @@ export default function BrandDetailContent({
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-2">
               <Link
-                href="/contact"
+                href={`/contact?part=${encodeURIComponent(displayName)}`}
                 className="px-8 py-3 bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors"
               >
                 Request {displayName} Quote
@@ -187,6 +206,10 @@ export default function BrandDetailContent({
             </ul>
             <p className="text-xs text-muted-foreground mb-6">
               Condition grade (New, Reconditioned, or Used), pre-dispatch inspection findings, and written warranty terms are confirmed on your quote.{" "}
+              <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary underline hover:text-accent font-semibold">
+                Nameplate Guide
+              </Link>{" "}
+              &middot;{" "}
               <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent font-semibold">
                 Testing &amp; Warranty Policy
               </Link>{" "}
@@ -197,7 +220,7 @@ export default function BrandDetailContent({
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href={`/contact?part=${encodeURIComponent(displayName)}`}
                 className="px-6 py-3 bg-accent text-white text-xs font-bold uppercase tracking-widest hover:bg-primary transition-colors"
               >
                 Request Quote

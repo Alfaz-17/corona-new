@@ -2,6 +2,7 @@ import connectToDatabase from '@/lib/db';
 import { Blog, Brand, Category, Product } from '@/lib/models';
 import { CategorySeoProfile, getCategorySeoProfile, isKnownCategorySeoSlug } from '@/lib/category-seo';
 import { getBrandSeoProfile } from '@/lib/brand-seo';
+import { EDITORIAL_GUIDES, getEditorialGuideBySlug } from '@/lib/editorial-guides';
 import {
   brandToSlug,
   getBlogSlug,
@@ -319,11 +320,17 @@ export async function getBrandInfoAndProducts(brandParam: string) {
 export async function getBlogs() {
   try {
     await connectToDatabase();
-    const blogs = await Blog.find({}).sort({ date: -1 }).lean();
-    return serialize(blogs);
+    const dbBlogs = serialize(await Blog.find({}).sort({ date: -1 }).lean()) as any[];
+    const seenSlugs = new Set(dbBlogs.map((b) => getBlogSlug(b).toLowerCase()));
+    const staticGuides = EDITORIAL_GUIDES.filter(
+      (g) => !seenSlugs.has(g.slug.toLowerCase())
+    );
+    return [...dbBlogs, ...staticGuides].sort(
+      (a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()
+    );
   } catch (error) {
     console.error('Error fetching blogs:', error);
-    return [];
+    return EDITORIAL_GUIDES;
   }
 }
 
@@ -333,7 +340,7 @@ export async function getBlogBySlugOrId(slugOrId: string) {
     const decoded = decodeURIComponent(slugOrId).trim();
     if (isObjectIdString(decoded)) {
       const byId = await Blog.findById(decoded).lean();
-      return byId ? serialize(byId) : null;
+      return byId ? serialize(byId) : (getEditorialGuideBySlug(decoded) || null);
     }
 
     const bySlug = await Blog.findOne({ slug: decoded }).lean();
@@ -346,9 +353,10 @@ export async function getBlogBySlugOrId(slugOrId: string) {
         getBlogSlug(b) === normalizedTarget ||
         slugifyText(b.title || '') === normalizedTarget
     );
-    return matched ? serialize(matched) : null;
+    if (matched) return serialize(matched);
+    return getEditorialGuideBySlug(decoded) || null;
   } catch (error) {
     console.error('Error fetching blog:', error);
-    return null;
+    return getEditorialGuideBySlug(slugOrId) || null;
   }
 }

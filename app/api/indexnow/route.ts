@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 import connectToDatabase from '@/lib/db'
 import { Blog, Brand, Category, Product } from '@/lib/models'
 import { getSession } from '@/lib/auth'
-import { ALL_SEO_CATEGORY_SLUGS } from '@/lib/category-seo'
+import { ALL_SEO_CATEGORY_SLUGS, getCategorySeoProfile } from '@/lib/category-seo'
 import { ALL_CURATED_BRAND_SLUGS } from '@/lib/brand-seo'
+import { EDITORIAL_GUIDES } from '@/lib/editorial-guides'
 import { ALL_KONGSBERG_FAMILY_SLUGS } from '@/lib/kongsberg-presets'
 import { submitUrlsToIndexNow } from '@/lib/indexnow'
 import { SITE_URL } from '@/lib/site-config'
@@ -59,7 +60,9 @@ async function handleIndexNow(req: Request) {
         `${SITE_URL}/products`,
         `${SITE_URL}/stock-list`,
         `${SITE_URL}/sell-surplus-spares`,
+        `${SITE_URL}/obsolete-marine-automation-parts`,
         ...ALL_KONGSBERG_FAMILY_SLUGS.map((slug) => `${SITE_URL}/${slug}`),
+        ...EDITORIAL_GUIDES.map((g) => `${SITE_URL}/blog/${g.slug}`),
         `${SITE_URL}/brands`,
         `${SITE_URL}/about`,
         `${SITE_URL}/services`,
@@ -73,7 +76,8 @@ async function handleIndexNow(req: Request) {
       for (const c of categories as any[]) {
         const slug = getCategorySlug(c)
         if (slug && !isObjectIdString(slug)) {
-          urlSet.add(`${SITE_URL}/products/${slug}`)
+          const canonicalSlug = getCategorySeoProfile(slug || (c as any).name || '').slug
+          urlSet.add(`${SITE_URL}/products/${canonicalSlug}`)
         }
       }
       for (const slug of ALL_SEO_CATEGORY_SLUGS) {

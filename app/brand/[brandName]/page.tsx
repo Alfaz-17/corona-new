@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const brandProfile = getBrandSeoProfile(cleanSlug, brandInfo?.name)
   const displayName = brandProfile.name || formatBrandDisplayName(brandInfo?.name || brandName)
   const shouldIndex =
-    products.length >= 3 ||
+    products.length > 0 ||
     Boolean(brandInfo?.description?.trim()) ||
-    isKnownCuratedBrandSlug(cleanSlug)
+    cleanSlug === 'kongsberg'
 
   const rawTitle = (brandInfo as any)?.metaTitle?.trim() || brandProfile.metaTitle
   const title = rawTitle.toLowerCase().includes('corona marine')

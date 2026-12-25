@@ -76,6 +76,36 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/products/automation',
+        destination: '/products/marine-automation',
+        permanent: true,
+      },
+      {
+        source: '/products/safety',
+        destination: '/products/fire-and-safety',
+        permanent: true,
+      },
+      {
+        source: '/products/engine-spare-parts',
+        destination: '/products/engine-alarms',
+        permanent: true,
+      },
+      {
+        source: '/products/electronics',
+        destination: '/products/industrial-electronics',
+        permanent: true,
+      },
+      {
+        source: '/products/fire-alarm',
+        destination: '/products/fire-detection-spares',
+        permanent: true,
+      },
+      {
+        source: '/products/fire-detection',
+        destination: '/products/fire-detection-spares',
+        permanent: true,
+      },
+      {
         source: '/products/fire-alaram',
         destination: '/products/fire-detection-spares',
         permanent: true,

@@ -27,6 +27,9 @@ interface CompactBrandSpec {
   matchPatterns: string[];
   extraKeywords?: string[];
   identificationTip?: string;
+  h1Override?: string;
+  introOverride?: string;
+  metaTitleOverride?: string;
 }
 
 function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
@@ -34,11 +37,12 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
   const familiesInline = spec.productFamilies.slice(0, 3).join(', ').toLowerCase();
 
   const intro =
-    `Corona Marine Parts supplies ${display} ${spec.summaryFocus} for commercial ships, tankers, bulk carriers, and offshore support vessels from our facility in Bhavnagar near Alang Shipyard, Gujarat, India. ` +
-    `Many vessels operate ${display} ${spec.systemDomain} where original factory parts are either discontinued or carry multi-week maker lead times. Sourcing directly from decommissioned ships in Alang as well as verified surplus stock, we supply inspected modules—including ${familiesInline}—in New, Reconditioned, or Used condition with condition grading confirmed clearly on every quotation. ` +
-    `Before packing and international dispatch by air courier or freight, our team checks each ${display} unit against your nameplate code, model suffix, hardware revision, and connector pin condition, and provides clear pre-dispatch photographs along with written warranty terms per order.`;
+    spec.introOverride ||
+    (`Corona Marine Parts supplies ${display} ${spec.summaryFocus} for commercial ships, tankers, bulk carriers, and offshore support vessels from our facility in Bhavnagar near Alang Shipyard, Gujarat, India. ` +
+      `Many vessels operate ${display} ${spec.systemDomain} where original factory parts are either discontinued or carry multi-week maker lead times. Sourcing directly from decommissioned ships in Alang as well as verified surplus stock, we supply inspected modules—including ${familiesInline}—in New, Reconditioned, or Used condition with condition grading confirmed clearly on every quotation. ` +
+      `Before packing and international dispatch by air courier or freight, our team checks each ${display} unit against your nameplate code, model suffix, hardware revision, and connector pin condition, and provides clear pre-dispatch photographs along with written warranty terms per order. We are an independent supplier unless explicitly stated otherwise.`);
 
-  const metaTitle = `${display} ${spec.titleFocus} | Corona Marine`;
+  const metaTitle = spec.metaTitleOverride || `${display} ${spec.titleFocus} | Corona Marine`;
   const metaDescription = `Inspected ${display} ${spec.summaryFocus} sourced in Alang, India. Condition stated in writing with worldwide shipping. Request a quote.`;
 
   const keywords = Array.from(
@@ -81,7 +85,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
     metaTitle: metaTitle.length <= 64 ? metaTitle : `${display} Marine Spare Parts | Corona Marine`,
     metaDescription: metaDescription.length <= 160 ? metaDescription : metaDescription.slice(0, 157) + '...',
     keywords,
-    h1: `${display} Marine Spare Parts`,
+    h1: spec.h1Override || `${display} Marine Spare Parts`,
     intro,
     productFamilies: spec.productFamilies,
     identificationTips,
@@ -96,6 +100,10 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
     slug: 'kongsberg',
     name: 'Kongsberg',
     titleFocus: 'Marine Automation Spares',
+    h1Override: 'Kongsberg Marine Automation Spares',
+    metaTitleOverride: 'Kongsberg Marine Automation Spares | Corona Marine',
+    introOverride:
+      'We supply Kongsberg modules including RCU502, RTB420, RMP420, RHUB200-5, RSER200-4 and RDIOR420, subject to availability. We are an independent supplier. Send the part number and revision for a quote.',
     summaryFocus: 'automation modules, remote I/O cards, and bridge control electronics',
     systemDomain: 'AutoChief, K-Chief, and Norcontrol machinery automation systems',
     productFamilies: [

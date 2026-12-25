@@ -16,21 +16,21 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-automation': {
     slug: 'marine-automation',
     name: 'Marine Automation',
-    title: 'Marine Automation Spare Parts, Alang India',
+    title: 'Marine Automation Spare Parts: PLC, I/O and Control Units',
     metaDescription:
-      'PLC, I/O modules, control units and automation spares for ships and offshore vessels. Reconditioned and tested. Quote within 24 hours.',
+      'Marine PLC, I/O modules, control units and PCB cards with stated condition. Request a quote by part number.',
     keywords: [
-      'marine automation spare parts',
+      'marine automation parts',
+      'marine automation spares',
       'ship PLC modules',
       'marine remote I/O modules',
       'Kongsberg automation spares',
       'ABB ship automation spares',
-      'reconditioned marine automation India',
       'Alang marine automation parts',
     ],
     h1: 'Marine Automation Spare Parts',
     intro:
-      'Corona Marine Parts supplies reconditioned, used, and new marine automation spare parts for commercial ships, offshore vessels, and repair yards worldwide. From our Bhavnagar facility near Alang Shipyard, Gujarat, we source control modules, PLC processors, remote I/O cards, operator panels, and power supply units removed from decommissioned tonnage as well as surplus stock. Every module is checked for nameplate accuracy, PCB and connector integrity, and bench-powered where applicable before export packing. Send us your manufacturer, model, and part number for current stock and condition details.',
+      'Find control units, I/O modules, PCB cards, transmitters and monitoring equipment for ships. Every listing states whether the item is new, reconditioned or used. If your part is not listed, send a nameplate photo and we will search for it.',
     popularBrands: [
       { name: 'Kongsberg', slug: 'kongsberg' },
       { name: 'ABB', slug: 'abb' },
@@ -438,12 +438,114 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Fire alarm panels and loop modules are inspected for nameplate code, PCB condition, terminal screws, and display glass before anti-static dispatch.',
     matchPatterns: ['fire', 'smoke detection', 'co2 release', 'sprinkler', 'consilium', 'salwico', 'safetec', 'eltek', 'nittan', 'ravel'],
   },
+  'plc-and-io-modules': {
+    slug: 'plc-and-io-modules',
+    name: 'PLC & I/O Modules',
+    title: 'Marine PLC Modules & Ship Remote I/O Cards | Corona Marine',
+    metaDescription:
+      'Marine PLC processors, ship remote I/O modules, and termination boards (Kongsberg, Siemens, ABB) in stated condition from Alang, India.',
+    keywords: [
+      'marine PLC modules',
+      'ship PLC I/O cards',
+      'Kongsberg RIO 420 I/O modules',
+      'Siemens S7 marine PLC spares',
+      'ABB Advant I/O module India',
+      'reconditioned marine I/O card',
+    ],
+    h1: 'Marine PLC & Remote I/O Modules',
+    intro:
+      'Corona Marine Parts supplies new, reconditioned, and used marine PLC processors, remote I/O cards, and field termination boards for engine room and cargo automation cabinets. Every listing states unit condition clearly, and our Alang team verifies exact part numbers and hardware revisions from your nameplate photo before quoting.',
+    popularBrands: [
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Siemens', slug: 'siemens' },
+      { name: 'ABB', slug: 'abb' },
+      { name: 'Mitsubishi Electric', slug: 'mitsubishi-electric' },
+    ],
+    applications: [
+      'Engine room remote I/O racks and distributed signal cabinets',
+      'Vessel alarm monitoring and machinery control PLC processors',
+      'Serial communication interfaces (RS422/RS485/NMEA 0183) and RBUS hubs',
+      'Analog PT100, 4-20 mA, and digital relay termination assemblies',
+    ],
+    inspectionNote:
+      'PLC and remote I/O modules undergo nameplate verification, backplane pin checks, terminal inspection, and ESD packaging prior to worldwide export.',
+    matchPatterns: ['plc', 'i/o', 'io module', 'rcu502', 'rmp420', 'rdior420', 'rtb420', 'rhub200', 'rser200', 'simatic', 's7-', 'cpu'],
+  },
+  'pcb-cards': {
+    slug: 'pcb-cards',
+    name: 'Marine PCB Cards',
+    title: 'Marine PCB Cards & Ship Control Boards | Corona Marine',
+    metaDescription:
+      'Inspected marine PCB cards, ship control boards, amplifier cards, and tank gauging PCBs from Alang, India. Send board code for a quote.',
+    keywords: [
+      'marine PCB cards',
+      'ship control PCB',
+      'marine automation circuit board',
+      'boiler and burner control PCB marine',
+      'ship amplifier PCB spares Alang',
+    ],
+    h1: 'Marine PCB Cards & Control Boards',
+    intro:
+      'Marine control consoles, alarm racks, and level gauging panels rely on specialized PCB cards that are often obsolete from original makers. Corona Marine Parts sources and inspects replacement control PCBs by printed board code and revision in Alang, India, sharing close-up board and component photos with every quote.',
+    popularBrands: [
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Consilium', slug: 'consilium' },
+      { name: 'ABB', slug: 'abb' },
+      { name: 'Honeywell', slug: 'honeywell' },
+    ],
+    applications: [
+      'Tank gauging, rudder indicator, and amplifier rack PCBs',
+      'Fire detection and engine alarm loop interface boards',
+      'Power supply and rectifier regulation circuit boards',
+      'Obsolete marine console motherboards and I/O backplanes',
+    ],
+    inspectionNote:
+      'Printed circuit boards are inspected for capacitor condition, solder joints, burn marks, and exact edge-connector/part-number matching before ESD shipping.',
+    matchPatterns: ['pcb', 'circuit board', 'amplifier', 'mew113', 'mew-113', 'mew120', 'board', 'card'],
+  },
+  'marine-control-panels': {
+    slug: 'marine-control-panels',
+    name: 'Marine Control Panels',
+    title: 'Marine Control Panel Spares & Bridge Monitors | Corona Marine',
+    metaDescription:
+      'Marine control panels, engine room alarm displays, operator interfaces, and rotary panel spares from Alang, India. Request a quote.',
+    keywords: [
+      'marine control panel spares',
+      'ship alarm indication control panel',
+      'marine HMI display panel',
+      'engine room monitoring console spares',
+      'marine operator panel Alang',
+    ],
+    h1: 'Marine Control Panel Spares',
+    intro:
+      'Corona Marine Parts supplies inspected marine control panels, operator alarm indication units, and marine-grade display monitors from Alang Shipyard, India. Every unit shows its true condition grade and undergoes display, bezel, switch, and terminal inspection before dispatch.',
+    popularBrands: [
+      { name: 'Rolls-Royce', slug: 'rolls-royce' },
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Consilium', slug: 'consilium' },
+      { name: 'Siemens', slug: 'siemens' },
+    ],
+    applications: [
+      'Main and auxiliary engine alarm indication panels',
+      'Bridge steering flat and ballast pump operator panels',
+      'Fire detection repeater displays and CO2 release cabinets',
+      'Marine control room monitors and HMI stations',
+    ],
+    inspectionNote:
+      'Control panels are inspected for LCD/LED visibility, membrane switch feel, enclosure seals, and terminal labelling prior to shipping.',
+    matchPatterns: ['control panel', 'alarm indication', 'display monitor', 'display unit', 'operator', 'monitoring panel'],
+  },
 };
 
 const ALIAS_MAP: Record<string, string> = {
   'automation': 'marine-automation',
   'marine-automation': 'marine-automation',
-  'plc-and-io-modules': 'marine-automation',
+  'plc-and-io-modules': 'plc-and-io-modules',
+  'plc-modules': 'plc-and-io-modules',
+  'pcb-cards': 'pcb-cards',
+  'marine-pcb-cards': 'pcb-cards',
+  'marine-control-panels': 'marine-control-panels',
+  'control-panels': 'marine-control-panels',
   'electronics': 'industrial-electronics',
   'industrial-electronics': 'industrial-electronics',
   'safety': 'fire-and-safety',
@@ -485,6 +587,9 @@ export const CORE_CATEGORY_SLUGS = [
 ] as const;
 
 export const FUNCTIONAL_CATEGORY_SLUGS = [
+  'plc-and-io-modules',
+  'pcb-cards',
+  'marine-control-panels',
   'automatic-voltage-regulators',
   'oil-purifier-controls',
   'steering-gear-panels',

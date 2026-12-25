@@ -10,10 +10,12 @@ import { uploadToCloudinary } from "@/lib/utils/cloudinary"
 interface OrderFormProps {
   productId: string
   productTitle: string
+  partNumber?: string
   onClose?: () => void
 }
 
-export function OrderForm({ productId, productTitle, onClose }: OrderFormProps) {
+export function OrderForm({ productId, productTitle, partNumber, onClose }: OrderFormProps) {
+  const initialNotes = partNumber ? `Part Number / Model: ${partNumber}\n` : ""
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -26,7 +28,7 @@ export function OrderForm({ productId, productTitle, onClose }: OrderFormProps) 
     customerEmail: "",
     country: "",
     quantity: 1,
-    notes: ""
+    notes: initialNotes
   })
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,7 +83,7 @@ export function OrderForm({ productId, productTitle, onClose }: OrderFormProps) 
           customerEmail: "",
           country: "",
           quantity: 1,
-          notes: ""
+          notes: initialNotes
         })
       }, 2000)
     } catch (err: any) {
@@ -135,7 +137,10 @@ export function OrderForm({ productId, productTitle, onClose }: OrderFormProps) 
               ) : (
                 <>
                   <h2 className="text-xl font-bold text-primary uppercase tracking-wider mb-2">Request Spare Part Quote</h2>
-                  <p className="text-sm text-muted-foreground mb-6 line-clamp-1">{productTitle}</p>
+                  <p className="text-sm text-muted-foreground mb-1 line-clamp-1">{productTitle}</p>
+                  {partNumber && (
+                    <p className="text-xs font-mono font-bold text-accent mb-5">Part #: {partNumber}</p>
+                  )}
 
                   {error && (
                     <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm border border-red-200">
