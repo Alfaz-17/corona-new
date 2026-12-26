@@ -9,7 +9,7 @@ interface LogoProps {
 
 export function Logo({ className = "", variant = "dark", size = "md", scrolled = false }: LogoProps) {
   const boxClasses = {
-    sm: scrolled ? "w-[68px] h-[68px] sm:w-[74px] sm:h-[74px]" : "w-[80px] h-[80px] sm:w-[88px] sm:h-[88px]",
+    sm: scrolled ? "w-[56px] h-[56px] sm:w-[64px] sm:h-[64px]" : "w-[64px] h-[64px] sm:w-[72px] sm:h-[72px]",
     md: scrolled ? "w-[80px] h-[80px] sm:w-[86px] sm:h-[86px]" : "w-[96px] h-[96px] sm:w-[108px] sm:h-[108px]",
     lg: "w-[112px] h-[112px] sm:w-[128px] sm:h-[128px]",
   }

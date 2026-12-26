@@ -156,8 +156,8 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
       <nav
         className={`w-full max-w-[1440px] border-2 transition-all duration-400 ease-out ${
           isScrolled
-            ? "bg-white/97 backdrop-blur-xl border-primary-dark rounded-2xl md:rounded-full shadow-[0_12px_40px_rgba(14,42,71,0.16)] py-2 px-5 lg:px-9"
-            : "bg-transparent border-transparent rounded-none py-4 px-5 lg:px-9"
+            ? "bg-white/97 backdrop-blur-xl border-primary-dark rounded-2xl md:rounded-full shadow-[0_12px_40px_rgba(14,42,71,0.16)] py-1.5 lg:py-2 px-3.5 sm:px-5 lg:px-9"
+            : "bg-transparent border-transparent rounded-none py-2.5 lg:py-4 px-3.5 sm:px-5 lg:px-9"
         }`}
       >
         {/* Desktop Navigation */}
@@ -353,16 +353,16 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
         </div>
 
         {/* Mobile / Tablet Navigation (Centered Logo, Left Hamburger) */}
-        <div className="flex lg:hidden items-center justify-between relative min-h-[82px] sm:min-h-[92px]">
+        <div className="flex lg:hidden items-center justify-between relative min-h-[60px] sm:min-h-[68px]">
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-label="Open menu"
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
               isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/15"
             }`}
           >
-            <Menu className="w-7 h-7" />
+            <Menu className="w-6 h-6" />
           </button>
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center" aria-label="Corona Marine Parts Home">
@@ -376,11 +376,11 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
             }}
             aria-label="WhatsApp"
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               isScrolled ? "text-[#1DA851] hover:bg-[#25D366]/10" : "text-white hover:bg-white/15"
             }`}
           >
-            <MessageCircle className="w-6 h-6" />
+            <MessageCircle className="w-5 h-5" />
           </button>
         </div>
       </nav>
