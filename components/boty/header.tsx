@@ -14,9 +14,11 @@ import { getCategorySlug } from "@/lib/utils"
 const CORE_MENU_CATEGORIES = [
   { name: "Marine Automation", href: "/products/marine-automation", description: "PLC, I/O and control units." },
   { name: "PLC & I/O Modules", href: "/products/plc-and-io-modules", description: "Ship remote I/O and CPU racks." },
+  { name: "Control Modules", href: "/products/marine-automation-control-modules", description: "Generator, AVR & process units." },
+  { name: "Sensors & Transmitters", href: "/products/marine-automation-sensors", description: "Pressure, angle & temperature." },
   { name: "PCB Cards", href: "/products/pcb-cards", description: "Ship control circuit boards." },
   { name: "Marine Control Panels", href: "/products/marine-control-panels", description: "Alarm and operator consoles." },
-  { name: "Engine Alarms", href: "/products/engine-alarms", description: "Governors & alarm systems." },
+  { name: "Engine Alarms", href: "/products/engine-alarms", description: "RPM, exhaust & alarm systems." },
   { name: "Fire & Safety Electronics", href: "/products/fire-and-safety", description: "Fire detection and safety spares." },
 ];
 

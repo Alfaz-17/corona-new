@@ -65,7 +65,51 @@ export default function BrandsContent({ initialBrands }: { initialBrands?: any[]
       </div>
 
       {/* Brands Grid */}
-      <section className="py-16 container mx-auto px-6 lg:px-8">
+      <section id="marine-automation" className="py-16 container mx-auto px-6 lg:px-8">
+        <div className="mb-12 p-6 bg-muted/20 border border-border">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent block mb-2">
+            Topic Cluster · Automation OEMs
+          </span>
+          <h2 className="text-xl font-bold text-primary uppercase tracking-widest mb-3">
+            Marine Automation Manufacturers in Stock
+          </h2>
+          <p className="text-sm text-muted-foreground mb-5 max-w-3xl">
+            Browse stocked automation controllers, sensors, PCBs, and alarm displays by maker, or view our{' '}
+            <Link href="/products/marine-automation" className="text-primary font-bold underline hover:text-accent">
+              Marine Automation Spare Parts
+            </Link>{' '}
+            hub.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { name: 'Hyundai', slug: 'hyundai' },
+              { name: 'Norcontrol', slug: 'norcontrol' },
+              { name: 'Wartsila', slug: 'wartsila' },
+              { name: 'Honeywell', slug: 'honeywell' },
+              { name: 'Rosemount', slug: 'rosemount' },
+              { name: 'Camille Bauer', slug: 'camille-bauer' },
+              { name: 'Rolls-Royce', slug: 'rolls-royce' },
+              { name: 'Musasino', slug: 'musasino' },
+              { name: 'Omron', slug: 'omron' },
+              { name: 'SELCO', slug: 'selco' },
+              { name: 'Panasia', slug: 'panasia' },
+              { name: 'SF-Control', slug: 'sfcontrol' },
+              { name: 'Nagano Keiki', slug: 'nagano-keiki' },
+              { name: 'Komeco', slug: 'komeco' },
+              { name: 'STX Engine', slug: 'stx-engine' },
+              { name: 'Schaller Automation', slug: 'schaller-automation' },
+            ].map((item) => (
+              <Link
+                key={item.slug}
+                href={`/brand/${item.slug}`}
+                className="px-3.5 py-2 bg-white border border-border text-xs font-bold uppercase tracking-wider text-primary hover:border-accent hover:text-accent transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <h2 className="text-2xl font-bold text-primary uppercase tracking-widest mb-4">
           Marine Equipment Manufacturers & Brands
         </h2>

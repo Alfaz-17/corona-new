@@ -47,9 +47,9 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-[20px] sm:text-3xl md:text-[22px] lg:text-[32px] xl:text-[42px] 2xl:text-[50px] font-sans font-extrabold text-primary leading-[1.08] uppercase tracking-tight mb-1.5 sm:mb-3 lg:mb-4"
+              className="text-[19px] sm:text-3xl md:text-[21px] lg:text-[28px] xl:text-[36px] 2xl:text-[44px] font-sans font-extrabold text-primary leading-[1.08] uppercase tracking-tight mb-1.5 sm:mb-3 lg:mb-4"
             >
-              Marine Automation <span className="text-[#B88B32] block">Parts Supplier</span>
+              Marine Automation <span className="text-[#B88B32] block">Parts Supplier in India</span>
             </motion.h1>
 
             <motion.p

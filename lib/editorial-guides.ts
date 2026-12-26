@@ -45,9 +45,10 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     relatedBrandSlugs: ['kongsberg', 'hyundai', 'norcontrol', 'wartsila', 'musasino', 'omron', 'panasia', 'sfcontrol', 'honeywell', 'rolls-royce'],
     relatedLinks: [
       { label: 'Marine Automation Spare Parts', href: '/products/marine-automation' },
+      { label: 'Marine PLC & I/O Modules', href: '/products/plc-and-io-modules' },
+      { label: 'Marine Automation Control Modules', href: '/products/marine-automation-control-modules' },
+      { label: 'Marine PCB Cards', href: '/products/pcb-cards' },
       { label: 'Marine Control Panels', href: '/products/marine-control-panels' },
-      { label: 'PCB Cards', href: '/products/pcb-cards' },
-      { label: 'Kongsberg Automation Spares', href: '/brand/kongsberg' },
       { label: 'Obsolete Spares Sourcing', href: '/obsolete-marine-automation-parts' },
       { label: 'Request a Quote (Attach Photo)', href: '/contact' },
     ],
@@ -261,10 +262,11 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     image: '/products-hero.png',
     date: '2026-12-21T10:00:00.000Z',
     author: 'Corona Marine Technical Team',
-    relatedCategorySlugs: ['engine-machinery-spare-parts', 'marine-automation', 'engine-alarms', 'steering-gear-panels'],
+    relatedCategorySlugs: ['engine-machinery-spare-parts', 'marine-automation', 'marine-automation-sensors', 'engine-alarms', 'steering-gear-panels'],
     relatedBrandSlugs: ['nagano-keiki', 'rosemount', 'smc', 'camille-bauer', 'nakakita', 'komeco', 'stx-engine', 'schaller-automation', 'cummins'],
     relatedLinks: [
-      { label: 'Engine & Machinery Spares', href: '/products/engine-machinery-spare-parts' },
+      { label: 'Marine Sensors & Transmitters', href: '/products/marine-automation-sensors' },
+      { label: 'Engine Alarm & Monitoring Systems', href: '/products/engine-alarms' },
       { label: 'Rosemount 3051CD2A Model Guide', href: '/blog/rosemount-3051cd2a-model-code-guide' },
       { label: 'Nagano Keiki Spares', href: '/brand/nagano-keiki' },
       { label: 'Schaller Automation Spares', href: '/brand/schaller-automation' },
@@ -283,6 +285,90 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
 
       <h2>Fast Export from Bhavnagar / Alang, India</h2>
       <p>Send a nameplate or dial photo to verify exact thread/range compatibility. In-stock spares dispatch within 24 hours to every major marine port worldwide under our 30-day return policy.</p>
+    `,
+  },
+  {
+    _id: 'guide-marine-automation-control-modules',
+    slug: 'marine-automation-control-modules-types-applications',
+    shortLabel: 'Control Modules Guide',
+    title: 'Marine Automation Control Modules: Types and Shipboard Applications',
+    metaTitle: 'Marine Automation Control Modules Guide | Corona Marine',
+    metaDescription:
+      'Overview of marine signal acquisition, generator AVR, communication, and machinery control modules and how to verify replacement part numbers.',
+    primaryKeyword: 'marine automation control modules',
+    keywords: [
+      'marine control modules applications',
+      'ship signal acquisition unit SAU 8810',
+      'Hyundai PRU-4 PNU Wartsila RM401',
+      'Honeywell TA3840C SELCO C6200',
+    ],
+    excerpt:
+      'A practical breakdown of engine control modules, signal acquisition units, generator AVRs, and communication controllers used aboard commercial ships.',
+    image: '/products-hero.png',
+    date: '2026-12-20T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-automation-control-modules', 'marine-automation', 'plc-and-io-modules', 'pcb-cards'],
+    relatedBrandSlugs: ['hyundai', 'norcontrol', 'wartsila', 'honeywell', 'selco', 'avk', 'leroy-somer'],
+    relatedLinks: [
+      { label: 'Marine Automation Control Modules', href: '/products/marine-automation-control-modules' },
+      { label: 'Marine Automation Parts Hub', href: '/products/marine-automation' },
+      { label: 'Marine PLC & I/O Modules', href: '/products/plc-and-io-modules' },
+      { label: 'Marine PCB Cards', href: '/products/pcb-cards' },
+      { label: 'Request Control Module Quote', href: '/contact?part=Marine+Control+Module' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Shipboard automation systems divide control hardware into signal acquisition modules, generator protection/AVR boards, communication interfaces, and machinery monitoring cards. Before sourcing a replacement, match the exact maker code, supply voltage, and revision printed on the unit label.</p>
+
+      <h2>Common Control Module Types in Vessel Installations</h2>
+      <ul>
+        <li><strong>Signal Acquisition &amp; Engine Room Modules:</strong> Collect analog/binary sensor signals from machinery spaces into the main alarm bus—such as the <a href="/product/hyundai-nor-control-sau-8810-signal-acquisition-unit">Hyundai Nor Control SAU 8810</a>, <a href="/product/pru4-pnu-marine-automation-control-module-hyundai-cosmopia">Hyundai PRU-4 PNU</a>, and <a href="/product/wartsila-rm401-control-module-marine-automation-marine-spare-parts">Wartsila RM401 Control Module</a>.</li>
+        <li><strong>Generator AVR &amp; Power Management Controllers:</strong> Stabilize alternator voltage and synchronise load sharing using modules like the <a href="/product/selco-flexgen-advanced-c6200-generator-control-unit">SELCO C6200</a>, <a href="/product/avk-cosimatn-generator-voltage-regulator-module">AVK Cosimat N</a>, and <a href="/product/leroysomer-r448lsb-automatic-voltage-regulator-avr">Leroy-Somer R448 LSB</a>.</li>
+        <li><strong>Tank Gauging, Communication &amp; Environmental Control Units:</strong> Bridge field loops to CCR monitors on equipment including <a href="/product/honeywell-ta3840c-marine-communication-and-control-unit">Honeywell TA3840C</a> and <a href="/product/techcross-tcl-4-ecsex2-marine-pressurized-control-enclosure">Techcross TCL-4 ECS-Ex2</a>.</li>
+      </ul>
+
+      <h2>Verification &amp; Worldwide Dispatch</h2>
+      <p>Share your cabinet nameplate photograph to confirm pinout, suffix, and hardware compatibility before shipping from Bhavnagar, India.</p>
+    `,
+  },
+  {
+    _id: 'guide-new-vs-used-marine-automation-parts',
+    slug: 'new-vs-used-marine-automation-parts-buyers-guide',
+    shortLabel: 'New vs Used Spares Guide',
+    title: 'New vs Used Marine Automation Parts: What Vessel Buyers Should Check',
+    metaTitle: 'New vs Used Marine Automation Parts Guide | Corona Marine',
+    metaDescription:
+      'What to verify when buying new, unused surplus, or inspected used marine automation boards, control panels, and legacy ship electronics from Alang.',
+    primaryKeyword: 'used marine automation parts guide',
+    keywords: [
+      'new vs used marine automation parts',
+      'buying used ship electronics from Alang',
+      'legacy marine PCB card verification',
+      'Musasino MEW-113 Wartsila DEM401 Rolls-Royce UN 912',
+    ],
+    excerpt:
+      'When OEM control modules are discontinued or carry long lead times, checking label revisions, connectors, photos, and return terms makes sourcing used electronics straightforward.',
+    image: '/products-hero.png',
+    date: '2026-12-19T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-automation', 'pcb-cards', 'marine-control-panels', 'plc-and-io-modules'],
+    relatedBrandSlugs: ['musasino', 'omron', 'wartsila', 'rolls-royce', 'panasia', 'sfcontrol'],
+    relatedLinks: [
+      { label: 'Marine Automation Spare Parts', href: '/products/marine-automation' },
+      { label: 'Marine PCB Cards', href: '/products/pcb-cards' },
+      { label: 'Testing & 30-Day Return Policy', href: '/warranty-and-testing' },
+      { label: 'Shipping & Every-Port Export', href: '/shipping-and-export' },
+      { label: 'Request Part Availability', href: '/contact' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> When an OEM marine automation board or display is out of production, an inspected used or unused-surplus spare often avoids a costly control retrofit. Always verify exact part number, revision suffix, front/rear condition photos, and written return terms before ordering.</p>
+
+      <h2>Four Buyer Checks for Legacy &amp; Used Electronics</h2>
+      <ol>
+        <li><strong>Confirm True Condition Grade:</strong> Ask for written confirmation whether the unit is New, Unused Surplus, or Used—for example on legacy PCBs like <a href="/product/mew113-marine-automation-system-control-pcb">Musasino MEW-113</a>, <a href="/product/omron-xcsa6422-mew120-electronic-control-pcb-board">Omron XCSA-6422 MEW-120</a>, or <a href="/product/wartsila-dem401-pcb-module-2711304320-pcb-cards-marine-spare-parts">Wartsila DEM401 2711304320</a>.</li>
+        <li><strong>Inspect Real Close-Up Photos:</strong> Request front, nameplate, and terminal images—vital for panels like <a href="/product/rollsroyce-marine-display-unit-un-912">Rolls-Royce UN 912</a> and <a href="/product/sfcontrol-leveldatic-100s-multipoint-display-unit-mdu-100s">SF-Control MDU 100S</a>.</li>
+        <li><strong>Verify ESD Packaging &amp; Lead Time:</strong> Confirm anti-static wrapping and air courier options from India to your next port of call.</li>
+        <li><strong>Check Return Policy Terms:</strong> All Corona Marine Parts orders include written 30-day return &amp; replacement terms on the quotation.</li>
+      </ol>
     `,
   },
 ];
@@ -358,6 +444,20 @@ export function getProductsForGuide(guideSlugOrId: string, allProducts: any[]): 
   const target = decodeURIComponent(guideSlugOrId || '').trim().toLowerCase();
   if (!Array.isArray(allProducts) || allProducts.length === 0) return [];
 
+  // Special handling for new topic-cluster buyer guides
+  if (target === 'marine-automation-control-modules-types-applications') {
+    return allProducts.filter((p) => {
+      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''} ${p.summary || ''}`.toLowerCase();
+      return /control module|control unit|voltage regulator|avr|sau 8810|pru-4|ta3840c|rm401|cosimat|r448|c6200|cleantrack|tcl-4|bg02\.600/.test(h);
+    });
+  }
+  if (target === 'new-vs-used-marine-automation-parts-buyers-guide') {
+    return allProducts.filter((p) => {
+      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''} ${p.summary || ''}`.toLowerCase();
+      return /pcb|mew-113|mew-120|dem401|un 912|l00121549|pa-1300|au-2032|mdu 100s|flexgen|rm401/.test(h);
+    });
+  }
+
   // Special handling for DB-authored product guides
   if (target.includes('rosemount') || target.includes('3051')) {
     return allProducts.filter((p) => {
@@ -391,9 +491,11 @@ export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide
       g.relatedCategorySlugs.includes(key) ||
       (key.includes('fire') && g.slug.includes('fire-alarm')) ||
       (key.includes('engine') && g.slug.includes('engine-sensors')) ||
+      (key.includes('sensors') && g.slug.includes('engine-sensors')) ||
+      (key.includes('control-modules') && g.slug.includes('control-modules')) ||
       (key.includes('electrical') && g.slug.includes('avr-generator')) ||
       (key.includes('control-panels') &&
-        (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('nameplate')))
+        (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('nameplate') || g.slug.includes('new-vs-used')))
   );
   if (!matched.some((g) => g.slug === EDITORIAL_GUIDES[0].slug)) {
     matched.push(EDITORIAL_GUIDES[0]);

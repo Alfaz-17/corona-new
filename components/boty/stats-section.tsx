@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Shield, Award, Clock, Anchor, Globe } from "lucide-react";
 
 const stats = [
-  { icon: Award, label: "Years Experience", value: "15+" },
-  { icon: Globe, label: "Exporting Regions", value: "40+" },
-  { icon: Anchor, label: "Satisfied Clients", value: "1000+" },
-  { icon: Shield, label: "Certified Spares", value: "100%" },
+  { icon: Award, label: "Founded in Bhavnagar", value: "2023" },
+  { icon: Clock, label: "In-Stock Dispatch", value: "24h" },
+  { icon: Anchor, label: "Return Policy", value: "30 Days" },
+  { icon: Shield, label: "Pre-Dispatch Inspection", value: "Verified" },
 ];
 
 export function StatsSection() {

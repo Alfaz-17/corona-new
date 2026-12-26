@@ -170,6 +170,21 @@ const nextConfig = {
         destination: '/products/fire-detection-spares',
         permanent: true,
       },
+      {
+        source: '/products/engine-alarm-monitoring-systems',
+        destination: '/products/engine-alarms',
+        permanent: true,
+      },
+      {
+        source: '/products/marine-automation-pcb-cards',
+        destination: '/products/pcb-cards',
+        permanent: true,
+      },
+      {
+        source: '/brands/marine-automation',
+        destination: '/brands',
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -243,6 +243,10 @@ export default function ProductsContent({
             By System / Function:
           </span>
           {[
+            { slug: "plc-and-io-modules", label: "PLC & I/O Modules" },
+            { slug: "marine-automation-control-modules", label: "Control Modules" },
+            { slug: "marine-automation-sensors", label: "Sensors & Transmitters" },
+            { slug: "pcb-cards", label: "Marine PCB Cards" },
             { slug: "odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
             { slug: "fire-detection-spares", label: "Fire Detection Panels" },
             { slug: "automatic-voltage-regulators", label: "AVR Modules" },

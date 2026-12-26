@@ -7,23 +7,23 @@ import { motion } from "framer-motion"
 const badges = [
   {
     icon: ShieldCheck,
-    title: "Class Approved",
-    description: "Certified by major maritime classification societies."
+    title: "Pre-Dispatch Photos",
+    description: "Nameplate, pin & unit photographs shared before confirmation."
   },
   {
     icon: Anchor,
-    title: "Genuine Spares",
-    description: "OEM quality parts salvaged from professional vessels."
+    title: "Alang Yard Sourcing",
+    description: "Sourced in Bhavnagar near Alang Shipyard from commercial vessels."
   },
   {
     icon: Globe,
-    title: "Global Export",
-    description: "Exporting to over 40 countries with secure logistics."
+    title: "Global Port Export",
+    description: "Air courier and freight export paperwork to worldwide ports."
   },
   {
     icon: Cpu,
-    title: "Tech Tested",
-    description: "Every electronic component undergoes rigorous testing."
+    title: "30-Day Return",
+    description: "Written return & replacement terms confirmed on every quotation."
   }
 ]
 

@@ -186,16 +186,26 @@ export default function CategoryContent({
         {/* Breadcrumb - helps Google understand page hierarchy */}
         <Breadcrumbs items={[
           { label: 'Products', href: '/products' },
+          ...(activeSeoProfile.parentCluster ? [{ label: activeSeoProfile.parentCluster.label, href: activeSeoProfile.parentCluster.href }] : []),
           { label: categoryName, href: `/products/${categorySlug}` },
         ]} />
 
         {/* Direct AEO Intro — Concise 2-3 Sentence Answer */}
-        <div className="mt-8 mb-8">
+        <div className="mt-8 mb-8 space-y-4">
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg max-w-4xl">
             {categoryInfo?.description && categoryInfo.description.trim().length > 80
               ? categoryInfo.description
               : activeSeoProfile.intro}
           </p>
+          {activeSeoProfile.parentCluster && (
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+              Part of the{" "}
+              <Link href={activeSeoProfile.parentCluster.href} className="text-accent underline hover:text-primary">
+                {activeSeoProfile.parentCluster.label}
+              </Link>{" "}
+              range
+            </p>
+          )}
         </div>
 
         {/* Product List First — Search Bar + Inventory Grid */}
@@ -313,6 +323,49 @@ export default function CategoryContent({
               >
                 Browse All Products
               </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Marine Automation Topic Cluster Navigation */}
+        {Array.isArray(activeSeoProfile.relatedClusterLinks) && activeSeoProfile.relatedClusterLinks.length > 0 && (
+          <div className="mt-20 pt-16 border-t border-border">
+            <h2 className="text-lg font-bold text-primary uppercase tracking-widest mb-2">
+              Marine Automation Topic Cluster
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
+              Explore related automation categories and control subsystems stocked by Corona Marine Parts.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {activeSeoProfile.parentCluster && (
+                <Link
+                  href={activeSeoProfile.parentCluster.href}
+                  className="p-4 bg-primary text-white border border-primary hover:bg-accent hover:border-accent transition-colors flex flex-col justify-between"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider">
+                    &larr; Main: {activeSeoProfile.parentCluster.label}
+                  </span>
+                  <span className="text-[11px] text-white/75 mt-1">
+                    Full marine automation hub &amp; overview
+                  </span>
+                </Link>
+              )}
+              {activeSeoProfile.relatedClusterLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="p-4 bg-muted/20 border border-border hover:border-accent hover:bg-accent/5 transition-colors flex flex-col justify-between"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                    {item.label} &rarr;
+                  </span>
+                  {item.note && (
+                    <span className="text-[11px] text-muted-foreground mt-1">
+                      {item.note}
+                    </span>
+                  )}
+                </Link>
+              ))}
             </div>
           </div>
         )}

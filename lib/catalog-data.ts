@@ -139,9 +139,18 @@ export async function getFeaturedProductsOrLatest(limit = 8) {
 
 export async function getProductsForCategory(categoryObj: any, seoProfile: CategorySeoProfile) {
   try {
+    const merged: any[] = [];
+    const seenIds = new Set<string>();
+
     if (categoryObj?._id) {
       const explicitProducts = await getProducts({ categoryId: categoryObj._id });
-      if (explicitProducts.length > 0) return explicitProducts;
+      for (const p of explicitProducts) {
+        const id = String(p._id);
+        if (!seenIds.has(id)) {
+          seenIds.add(id);
+          merged.push(p);
+        }
+      }
     }
 
     if (seoProfile.matchPatterns && seoProfile.matchPatterns.length > 0) {
@@ -156,6 +165,9 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
           { title: { $regex: pattern } },
           { primaryKeyword: { $regex: pattern } },
           { keywords: { $in: [pattern] } },
+          { modelNumber: { $regex: pattern } },
+          { sku: { $regex: pattern } },
+          { summary: { $regex: pattern } },
           { description: { $regex: pattern } },
         ],
       })
@@ -164,10 +176,17 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
         .populate('brand', 'name slug')
         .sort({ createdAt: -1 })
         .lean();
-      return serialize(matched);
+
+      for (const p of serialize(matched) as any[]) {
+        const id = String(p._id);
+        if (!seenIds.has(id)) {
+          seenIds.add(id);
+          merged.push(p);
+        }
+      }
     }
 
-    return [];
+    return merged;
   } catch (error) {
     console.error('Error fetching products for category view:', error);
     return [];

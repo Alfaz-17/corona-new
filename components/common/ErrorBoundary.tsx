@@ -32,9 +32,9 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="w-16 h-16 bg-red-50 flex items-center justify-center rounded-full mb-6">
             <AlertTriangle className="w-8 h-8 text-red-500" />
           </div>
-          <h2 className="text-xl font-bold text-primary uppercase tracking-tighter mb-2">Systems Failure Detected</h2>
+          <h2 className="text-xl font-bold text-primary uppercase tracking-tighter mb-2">Unexpected Page Error</h2>
           <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-8 text-center max-w-md">
-            The administrative interface encountered an unexpected interruption in the telemetry stream.
+            The interface encountered an unexpected interruption while loading data.
           </p>
           <button
             onClick={() => window.location.reload()}

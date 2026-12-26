@@ -2,18 +2,18 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { CheckCircle2, Package, Cpu, Gauge, ShieldCheck, Wrench, Compass, Search } from "lucide-react"
+import { CheckCircle2, Package, Cpu, Gauge, ShieldCheck, Compass, Search } from "lucide-react"
 
 export function SEOIntro() {
   const supplyCategories = [
-    { title: "Marine automation & control modules", icon: Cpu, href: "/products/marine-automation" },
-    { title: "PLC & I/O modules", icon: Package, href: "/products/plc-and-io-modules" },
-    { title: "Marine PCB cards & boards", icon: Cpu, href: "/products/pcb-cards" },
+    { title: "Marine automation spare parts", icon: Cpu, href: "/products/marine-automation" },
+    { title: "Marine PLC & I/O modules", icon: Package, href: "/products/plc-and-io-modules" },
+    { title: "Automation control modules", icon: Cpu, href: "/products/marine-automation-control-modules" },
+    { title: "Marine sensors & transmitters", icon: Compass, href: "/products/marine-automation-sensors" },
     { title: "Engine alarm & monitoring systems", icon: Gauge, href: "/products/engine-alarms" },
-    { title: "Fire detection & safety electronics", icon: ShieldCheck, href: "/products/fire-and-safety" },
-    { title: "Navigation & radar equipment", icon: Compass, href: "/products/navigation" },
-    { title: "Pumps, purifier controls & hydraulics", icon: Wrench, href: "/products/pumps" },
-    { title: "Obsolete & hard-to-find spares", icon: Search, href: "/obsolete-marine-automation-parts" },
+    { title: "Marine automation PCB cards", icon: Cpu, href: "/products/pcb-cards" },
+    { title: "Marine control panels", icon: ShieldCheck, href: "/products/marine-control-panels" },
+    { title: "Technical buying guides", icon: Search, href: "/blog" },
   ]
 
   const whyBuyFromUs = [

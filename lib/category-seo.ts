@@ -1,5 +1,11 @@
 import { formatAbsoluteSeoTitle } from '@/lib/site-config';
 
+export interface ClusterLinkItem {
+  label: string;
+  href: string;
+  note?: string;
+}
+
 export interface CategorySeoProfile {
   slug: string;
   name: string;
@@ -12,7 +18,18 @@ export interface CategorySeoProfile {
   applications: string[];
   inspectionNote: string;
   matchPatterns?: string[];
+  parentCluster?: ClusterLinkItem;
+  relatedClusterLinks?: ClusterLinkItem[];
 }
+
+const MARINE_AUTOMATION_CLUSTER_LINKS: ClusterLinkItem[] = [
+  { label: 'PLC & I/O Modules', href: '/products/plc-and-io-modules', note: 'Signal acquisition, control & CPU racks' },
+  { label: 'Marine Automation Control Modules', href: '/products/marine-automation-control-modules', note: 'Generator, AVR & process controllers' },
+  { label: 'Marine Sensors & Transmitters', href: '/products/marine-automation-sensors', note: 'Pressure, temperature, angle & 15ppm monitors' },
+  { label: 'Engine Alarm & Monitoring Systems', href: '/products/engine-alarms', note: 'RPM, exhaust temp & engine safety evaluators' },
+  { label: 'Marine PCB Cards', href: '/products/pcb-cards', note: 'Microprocessor control & tank gauging boards' },
+  { label: 'Marine Control Panels', href: '/products/marine-control-panels', note: 'Bridge displays & operator panels' },
+];
 
 const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-automation': {
@@ -20,35 +37,36 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     name: 'Marine Automation',
     title: 'Marine Automation Spare Parts | Corona Marine Parts',
     metaDescription:
-      'Marine PLC, I/O modules, control units and PCB cards with stated condition. Request a quote by part number.',
+      'Marine automation spare parts, PLC & I/O modules, control units, sensors and PCB cards from Bhavnagar, India. Send part number for availability.',
     keywords: [
       'marine automation parts',
       'marine automation spares',
       'marine automation spare parts supplier India',
-      'used and surplus marine automation equipment',
+      'used marine automation equipment',
       'ship PLC HMI I/O modules',
       'marine remote I/O modules',
-      'Kongsberg ABB Siemens Alang marine automation',
+      'marine control system spare parts',
       'Alang ship spare parts stockist',
     ],
     h1: 'Marine Automation Spare Parts',
     intro:
-      'Find control units, I/O modules, PCB cards, transmitters and monitoring equipment for ships. Every listing states whether the item is new, unused surplus or used. If your part is not listed, send a nameplate photo and we will search for it.',
+      'Corona Marine Parts supplies marine automation spare parts and electronic control equipment for vessel operators, marine engineers, ship managers, and repair yards. From Bhavnagar near Alang Shipyard, India, our range covers control modules, PLC/I/O units, sensors, transmitters, monitoring panels, and PCB cards in verified new, unused surplus, or used condition.',
     popularBrands: [
-      { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'ABB', slug: 'abb' },
-      { name: 'Siemens', slug: 'siemens' },
+      { name: 'Hyundai', slug: 'hyundai' },
+      { name: 'Wartsila', slug: 'wartsila' },
       { name: 'Honeywell', slug: 'honeywell' },
-      { name: 'Yokogawa', slug: 'yokogawa' },
+      { name: 'Camille Bauer', slug: 'camille-bauer' },
+      { name: 'Rosemount', slug: 'rosemount' },
     ],
     applications: [
-      'Engine control room (ECR) consoles and PLC racks',
-      'Cargo, ballast, and tank level monitoring systems',
-      'Power management and generator load-sharing panels',
-      'Bridge and machinery alarm & monitoring stations',
+      'Engine control room (ECR) monitoring and alarm consoles',
+      'Cargo, ballast, and tank level gauging & water ingress loops',
+      'Generator AVR, excitation, and load-sharing switchboards',
+      'Oil discharge monitoring (ODME) and 15 ppm bilge control loops',
     ],
     inspectionNote:
-      'Automation boards and PLC/I/O cards undergo visual PCB inspection, pin/terminal verification, nameplate matching, and anti-static export packaging prior to dispatch.',
+      'Automation modules, sensors, and control boards undergo visual PCB inspection, pin/terminal verification, nameplate matching, and anti-static export packaging prior to dispatch.',
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
   },
   'industrial-electronics': {
     slug: 'industrial-electronics',
@@ -117,35 +135,38 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   },
   'engine-alarms': {
     slug: 'engine-alarms',
-    name: 'Engine Spare Parts & Alarms',
-    title: 'Engine Room Alarm and Control Spares',
+    name: 'Engine Alarm & Monitoring Systems',
+    title: 'Marine Engine Alarm & Monitoring Systems | Corona Marine',
     metaDescription:
-      'Engine remote control, alarm monitoring, sensors, and machinery spare parts for ships. Condition stated and shipped worldwide from Gujarat, India.',
+      'Engine room alarm monitoring systems, RPM monitors, exhaust temperature panels, and pressure alarms sourced from Alang, India.',
     keywords: [
-      'engine room alarm systems',
-      'marine governor speed control',
-      'Woodward 2301D marine governor',
-      'ship engine monitoring modules',
-      'Wartsila automation spares',
-      'engine control spares Alang',
+      'marine engine alarm systems',
+      'ship engine monitoring system',
+      'marine alarm monitoring parts',
+      'Komeco ESP-2000-A engine RPM monitor',
+      'STX Engine TM-01 exhaust temperature monitor',
+      'Schaller MK5 oil mist evaluator',
     ],
-    h1: 'Engine Alarm and Control Systems',
+    h1: 'Marine Engine Alarm and Monitoring Systems',
     intro:
-      'Engine room reliability depends on accurate alarm monitoring units, speed governors, pressure/temperature switches, and propulsion control levers. Corona Marine Parts supplies engine alarm panels, monitoring modules, and engine room machinery components sourced in Alang, Gujarat. Every item is supplied with clear condition grading (new, unused surplus, or used) and verified part numbers before dispatch to ship repair yards and vessel managers globally.',
+      'Engine room safety depends on accurate alarm monitoring racks, exhaust gas temperature displays, shaft RPM monitors, pressure switches, and crankcase oil mist evaluators. Corona Marine Parts supplies inspected marine engine alarm systems and monitoring spares from Bhavnagar, India, confirming exact part numbers, hardware condition, and pre-dispatch unit photos before international shipping.',
     popularBrands: [
-      { name: 'Woodward', slug: 'woodward' },
+      { name: 'Komeco', slug: 'komeco' },
+      { name: 'STX Engine', slug: 'stx-engine' },
+      { name: 'Schaller Automation', slug: 'schaller-automation' },
       { name: 'Wartsila', slug: 'wartsila' },
-      { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'Rolls-Royce', slug: 'rolls-royce' },
     ],
     applications: [
-      'Main and auxiliary engine alarm & monitoring racks',
-      'Bridge-to-engine-room telegraph and remote propulsion control',
-      'Generator load sharing, governor, and overspeed protection',
-      'Exhaust gas temperature, lube oil, and cooling water monitoring',
+      'Main and auxiliary engine RPM speed and overspeed monitoring',
+      '12-channel diesel cylinder exhaust gas temperature supervision',
+      'Crankcase oil mist safety evaluation and machinery alarm loops',
+      'Cargo tank vapour pressure and cooling/lube pressure alarms',
     ],
     inspectionNote:
       'Engine control and alarm spares are inspected for connector pins, calibration tags, and nameplate part numbers, with unit photos sent prior to dispatch.',
+    matchPatterns: ['engine speed', 'rpm monitor', 'exhaust gas', 'oil mist', 'sau 8810', 'sau-8810', 'pru-4', 'tm-01', 'esp-2000', 'komeco', 'stx engine', 'schaller', 'mk5', 'm3000', 'cummins', 'pressure gauge', 'c430-288'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/engine-alarms'),
   },
   'navigation': {
     slug: 'navigation',
@@ -478,99 +499,176 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'plc-and-io-modules': {
     slug: 'plc-and-io-modules',
     name: 'PLC & I/O Modules',
-    title: 'Marine PLC Modules & Ship Remote I/O Cards | Corona Marine',
+    title: 'Marine PLC & I/O Modules Supplier | Corona Marine',
     metaDescription:
-      'Marine PLC processors, ship remote I/O modules, and termination boards (Kongsberg, Siemens, ABB) in stated condition from Alang, India.',
+      'Marine PLC, signal acquisition, and remote I/O control modules from Alang, India. Verified nameplate part numbers and worldwide export.',
     keywords: [
       'marine PLC modules',
-      'ship PLC I/O cards',
-      'Kongsberg RIO 420 I/O modules',
-      'Siemens S7 marine PLC spares',
-      'ABB Advant I/O module India',
+      'marine remote I/O modules',
+      'ship automation PLC',
+      'Hyundai Nor Control SAU 8810',
+      'Hyundai PRU-4 PNU control module',
       'used marine I/O card',
     ],
-    h1: 'Marine PLC & Remote I/O Modules',
+    h1: 'Marine PLC and I/O Modules for Ship Automation',
     intro:
-      'Corona Marine Parts supplies new, unused surplus, and used marine PLC processors, remote I/O cards, and field termination boards for engine room and cargo automation cabinets. Every listing states unit condition clearly, and our Alang team verifies exact part numbers and hardware revisions from your nameplate photo before quoting.',
+      'Corona Marine Parts supplies marine automation I/O acquisition units, bus interface modules, and control rack spares for shipboard engine room and machinery monitoring systems. Each listing states unit condition clearly, and our Bhavnagar team matches exact maker part numbers, terminal layouts, and hardware revisions from your nameplate photo before quoting.',
     popularBrands: [
-      { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'Siemens', slug: 'siemens' },
-      { name: 'ABB', slug: 'abb' },
-      { name: 'Mitsubishi Electric', slug: 'mitsubishi-electric' },
+      { name: 'Hyundai', slug: 'hyundai' },
+      { name: 'Norcontrol', slug: 'norcontrol' },
+      { name: 'Wartsila', slug: 'wartsila' },
+      { name: 'Honeywell', slug: 'honeywell' },
     ],
     applications: [
-      'Engine room remote I/O racks and distributed signal cabinets',
-      'Vessel alarm monitoring and machinery control PLC processors',
-      'Serial communication interfaces (RS422/RS485/NMEA 0183) and RBUS hubs',
-      'Analog PT100, 4-20 mA, and digital relay termination assemblies',
+      'Engine room signal acquisition and remote I/O field racks',
+      'Vessel alarm monitoring and distributed control modules',
+      'Serial and bus communication interfaces in ECR cabinets',
+      'Power supply and termination cards inside automation cubicles',
     ],
     inspectionNote:
       'PLC and remote I/O modules undergo nameplate verification, backplane pin checks, terminal inspection, and ESD packaging prior to worldwide export.',
-    matchPatterns: ['plc', 'i/o', 'io module', 'rcu502', 'rmp420', 'rdior420', 'rtb420', 'rhub200', 'rser200', 'simatic', 's7-', 'cpu'],
+    matchPatterns: ['plc', 'i/o', 'io module', 'signal acquisition', 'sau 8810', 'sau-8810', 'pru-4', 'pru4', 'rm401', 'ta3840c', 'rcu502', 'rmp420', 'rdior420', 'rtb420', 'rhub200', 'rser200'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/plc-and-io-modules'),
+  },
+  'marine-automation-control-modules': {
+    slug: 'marine-automation-control-modules',
+    name: 'Marine Automation Control Modules',
+    title: 'Marine Automation Control Modules & Spares | Corona Marine',
+    metaDescription:
+      'Marine automation control modules, generator AVR controllers, signal acquisition units, and ODME control enclosures from Alang, India.',
+    keywords: [
+      'marine automation control modules',
+      'ship control modules',
+      'marine electronic control units',
+      'Hyundai PRU-4 PNU Wartsila RM401',
+      'Honeywell TA3840C SELCO C6200 AVK Cosimat N',
+    ],
+    h1: 'Marine Automation Control Modules',
+    intro:
+      'Vessel engine rooms, switchboards, and ballast systems rely on dedicated electronic control modules for generator voltage regulation, signal acquisition, process communication, and monitoring. Corona Marine Parts supplies inspected marine control modules from Bhavnagar, India—confirming nameplate part codes, revisions, and photos prior to dispatch.',
+    popularBrands: [
+      { name: 'Honeywell', slug: 'honeywell' },
+      { name: 'SELCO', slug: 'selco' },
+      { name: 'AVK', slug: 'avk' },
+      { name: 'Leroy-Somer', slug: 'leroy-somer' },
+    ],
+    applications: [
+      'Engine control room automation & signal acquisition cabinets',
+      'Auxiliary generator excitation, AVR & differential protection',
+      'Oil discharge monitoring computers and pressurized ECS enclosures',
+      'Communication controllers and switchboard power modules',
+    ],
+    inspectionNote:
+      'Electronic control modules are checked for model suffixes, hardware revisions, connector pins, and ESD safe export packing.',
+    matchPatterns: ['control module', 'control unit', 'voltage regulator', 'avr', 'sau 8810', 'sau-8810', 'pru-4', 'pru4', 'ta3840c', 'rm401', 'cosimat', 'r448', 'c6200', 'cleantrack', 'tcl-4', 'bg02.600'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/marine-automation-control-modules'),
+  },
+  'marine-automation-sensors': {
+    slug: 'marine-automation-sensors',
+    name: 'Marine Automation Sensors & Transmitters',
+    title: 'Marine Sensors & Transmitters | Corona Marine Parts',
+    metaDescription:
+      'Marine pressure transmitters, angle converters, pressure switches, temperature controllers, and 15ppm bilge sensors from Alang, India.',
+    keywords: [
+      'marine automation sensors',
+      'marine pressure transmitter',
+      'marine temperature sensor',
+      'Rosemount 3051CD2A marine transmitter',
+      'Camille Bauer KINAX WT707',
+      'Nagano Keiki C430-288 SMC ISG 220-031',
+    ],
+    h1: 'Marine Automation Sensors and Transmitters',
+    intro:
+      'Accurate shipboard process instrumentation requires matching measurement range, output signal, and process fitting code. Corona Marine Parts supplies marine differential pressure transmitters, angular position converters, pressure switches, temperature controllers, and water/bilge monitors sourced from Alang, India with verified nameplate codes.',
+    popularBrands: [
+      { name: 'Rosemount', slug: 'rosemount' },
+      { name: 'Camille Bauer', slug: 'camille-bauer' },
+      { name: 'Nagano Keiki', slug: 'nagano-keiki' },
+      { name: 'SMC', slug: 'smc' },
+    ],
+    applications: [
+      'Differential pressure tank level, filter & steam 4-20 mA HART loops',
+      'Rudder angle, controllable-pitch propeller & valve feedback',
+      'Main engine lube oil, air & cooling pressure switches and gauges',
+      'Tank cleaning heater control, 15 ppm bilge & chlorine analyzers',
+    ],
+    inspectionNote:
+      'Sensors, switches, and transmitters are checked for full model-code digits, wetted thread condition, electrical terminals, and protective packing.',
+    matchPatterns: ['transmitter', 'sensor', 'pressure switch', 'pressure gauge', 'temperature controller', 'angle transmitter', 'kinax', 'wt707', 'rosemount', '3051', 'c430-288', 'isg 220-031', 'te2-36', 'tm-01', 'focas', 'oilcon', 'chlorine monitor', 'salinometer'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/marine-automation-sensors'),
   },
   'pcb-cards': {
     slug: 'pcb-cards',
     name: 'Marine PCB Cards',
-    title: 'Marine PCB Cards & Ship Control Boards | Corona Marine',
+    title: 'Marine Automation PCB Cards & Boards | Corona Marine',
     metaDescription:
-      'Inspected marine PCB cards, ship control boards, amplifier cards, and tank gauging PCBs from Alang, India. Send board code for a quote.',
+      'Inspected marine automation PCB cards, microprocessor control boards, and tank gauging PCBs from Alang, India. Send board code for a quote.',
     keywords: [
-      'marine PCB cards',
-      'ship control PCB',
-      'marine automation circuit board',
-      'boiler and burner control PCB marine',
-      'ship amplifier PCB spares Alang',
+      'marine automation PCB cards',
+      'marine control PCB',
+      'ship automation circuit boards',
+      'Musasino MEW-113 PCB card',
+      'Omron XCSA-6422 MEW-120 PCB',
+      'Wartsila DEM401 2711304320 PCB module',
     ],
-    h1: 'Marine PCB Cards & Control Boards',
+    h1: 'Marine Automation PCB Cards and Electronic Boards',
     intro:
-      'Marine control consoles, alarm racks, and level gauging panels rely on specialized PCB cards that are often obsolete from original makers. Corona Marine Parts sources and inspects replacement control PCBs by printed board code and revision in Alang, India, sharing close-up board and component photos with every quote.',
+      'Marine control consoles, engine alarm racks, steering pump panels, and tank gauging cabinets depend on dedicated circuit boards often discontinued by makers. Corona Marine Parts supplies inspected marine automation PCB cards by printed board number and revision from Bhavnagar, India, sharing close-up board photos before dispatch.',
     popularBrands: [
-      { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'Consilium', slug: 'consilium' },
-      { name: 'ABB', slug: 'abb' },
-      { name: 'Honeywell', slug: 'honeywell' },
+      { name: 'Musasino', slug: 'musasino' },
+      { name: 'Omron', slug: 'omron' },
+      { name: 'Wartsila', slug: 'wartsila' },
+      { name: 'Rolls-Royce', slug: 'rolls-royce' },
     ],
     applications: [
-      'Tank gauging, rudder indicator, and amplifier rack PCBs',
-      'Fire detection and engine alarm loop interface boards',
-      'Power supply and rectifier regulation circuit boards',
-      'Obsolete marine console motherboards and I/O backplanes',
+      'Tank level gauging microprocessor and interface PCBs (MEW-113 / MEW-120)',
+      'Main engine automation & monitoring backplane boards (DEM401)',
+      'Autopilot and hydraulic steering pump control PCBs (L00121549)',
+      'Obsolete marine alarm and instrumentation amplifier boards',
     ],
     inspectionNote:
       'Printed circuit boards are inspected for capacitor condition, solder joints, burn marks, and exact edge-connector/part-number matching before ESD shipping.',
-    matchPatterns: ['pcb', 'circuit board', 'amplifier', 'mew113', 'mew-113', 'mew120', 'board', 'card'],
+    matchPatterns: ['pcb', 'circuit board', 'mew-113', 'mew113', 'mew-120', 'mew120', 'dem401', '2711304320', 'xcsa-6422', 'l00121549'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/pcb-cards'),
   },
   'marine-control-panels': {
     slug: 'marine-control-panels',
     name: 'Marine Control Panels',
-    title: 'Marine Control Panel Spares | Corona Marine',
+    title: 'Marine Control Panels & Spares Supplier | Corona Marine',
     metaDescription:
-      'Marine control panels, engine room alarm displays, operator interfaces, and rotary panel spares from Alang, India. Request a quote.',
+      'Marine control panels, generator panels, tank level displays, and bridge operator consoles from Alang, India. Request availability.',
     keywords: [
-      'marine control panel spares',
-      'ship alarm indication control panel',
-      'marine HMI display panel',
-      'engine room monitoring console spares',
-      'marine operator panel Alang',
+      'marine control panels',
+      'ship control panels',
+      'marine engine control panel parts',
+      'Rolls-Royce UN 912 display unit',
+      'Panasia PA-1300 AU-2032 panel',
+      'SF-Control MDU 100S SELCO FlexGen UI',
     ],
-    h1: 'Marine Control Panel Spares',
+    h1: 'Marine Control Panels and Automation Equipment',
     intro:
-      'Corona Marine Parts supplies inspected marine control panels, operator alarm indication units, and marine-grade display monitors from Alang Shipyard, India. Every unit shows its true condition grade and undergoes display, bezel, switch, and terminal inspection before dispatch.',
+      'Corona Marine Parts supplies inspected marine control panels, bridge indication units, generator panels, and tank level consoles sourced in Bhavnagar near Alang Shipyard, India. Each unit shows its true condition grade and undergoes display, bezel, switch, and terminal inspection before dispatch.',
     popularBrands: [
       { name: 'Rolls-Royce', slug: 'rolls-royce' },
-      { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'Consilium', slug: 'consilium' },
-      { name: 'Siemens', slug: 'siemens' },
+      { name: 'Panasia', slug: 'panasia' },
+      { name: 'SELCO', slug: 'selco' },
+      { name: 'SF-Control', slug: 'sfcontrol' },
     ],
     applications: [
-      'Main and auxiliary engine alarm indication panels',
-      'Bridge steering flat and ballast pump operator panels',
-      'Fire detection repeater displays and CO2 release cabinets',
-      'Marine control room monitors and HMI stations',
+      'Bridge steering gear, depth, horn & window wiper control panels',
+      'Cargo tank level, vapour pressure & hold water ingress panels',
+      'Generator switchboard displays and freshwater salinometer units',
+      'Shipboard smoke/fire repeater panels and operator displays',
     ],
     inspectionNote:
       'Control panels are inspected for LCD/LED visibility, membrane switch feel, enclosure seals, and terminal labelling prior to shipping.',
-    matchPatterns: ['control panel', 'alarm indication', 'display monitor', 'display unit', 'operator', 'monitoring panel'],
+    matchPatterns: ['control panel', 'display unit', 'display monitor', 'alarm panel', 'indicator', 'wiper control', 'signal controller', 'depth control'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/marine-control-panels'),
   },
 };
 
@@ -579,8 +677,13 @@ const ALIAS_MAP: Record<string, string> = {
   'marine-automation': 'marine-automation',
   'plc-and-io-modules': 'plc-and-io-modules',
   'plc-modules': 'plc-and-io-modules',
+  'marine-automation-control-modules': 'marine-automation-control-modules',
+  'automation-control-modules': 'marine-automation-control-modules',
+  'marine-automation-sensors': 'marine-automation-sensors',
+  'marine-sensors': 'marine-automation-sensors',
   'pcb-cards': 'pcb-cards',
   'marine-pcb-cards': 'pcb-cards',
+  'marine-automation-pcb-cards': 'pcb-cards',
   'marine-control-panels': 'marine-control-panels',
   'control-panels': 'marine-control-panels',
   'electronics': 'industrial-electronics',
@@ -595,6 +698,7 @@ const ALIAS_MAP: Record<string, string> = {
   'fire-detection-spares': 'fire-detection-spares',
   'engine-spare-parts': 'engine-alarms',
   'engine-alarms': 'engine-alarms',
+  'engine-alarm-monitoring-systems': 'engine-alarms',
   'generators': 'engine-alarms',
   'navigation': 'navigation',
   'navigation-and-radar': 'navigation',
@@ -627,6 +731,8 @@ export const CORE_CATEGORY_SLUGS = [
 
 export const FUNCTIONAL_CATEGORY_SLUGS = [
   'plc-and-io-modules',
+  'marine-automation-control-modules',
+  'marine-automation-sensors',
   'pcb-cards',
   'marine-control-panels',
   'automatic-voltage-regulators',

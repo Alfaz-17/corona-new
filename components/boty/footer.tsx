@@ -34,6 +34,8 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
     const core = [
       { name: "Marine Automation", href: "/products/marine-automation" },
       { name: "PLC & I/O Modules", href: "/products/plc-and-io-modules" },
+      { name: "Control Modules", href: "/products/marine-automation-control-modules" },
+      { name: "Sensors & Transmitters", href: "/products/marine-automation-sensors" },
       { name: "PCB Cards", href: "/products/pcb-cards" },
       { name: "Marine Control Panels", href: "/products/marine-control-panels" },
       { name: "Engine Alarms", href: "/products/engine-alarms" },
