@@ -1,4 +1,5 @@
 import { formatAbsoluteSeoTitle } from '@/lib/site-config';
+import { getCategorySlug } from '@/lib/utils';
 
 export interface ClusterLinkItem {
   label: string;
@@ -66,6 +67,39 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Automation modules, sensors, and control boards undergo visual PCB inspection, pin/terminal verification, nameplate matching, and anti-static export packaging prior to dispatch.',
+    matchPatterns: [
+      'marine automation',
+      'automation control',
+      'signal acquisition',
+      'sau 8810',
+      'sau-8810',
+      'pru-4',
+      'pru4',
+      'rm401',
+      'dem401',
+      'ta3840c',
+      'mew-113',
+      'mew-120',
+      'xcsa-6422',
+      'pa-1300',
+      'au-2032',
+      'mdu 100s',
+      'un 912',
+      'l00121549',
+      'cosimat',
+      'r448',
+      't2900',
+      'c6200',
+      'quint power',
+      'tcl-4',
+      'tr-205w-b',
+      'm-611',
+      'kinax',
+      '3051cd2a',
+      'c430-288',
+      'isg 220-031',
+      'te2-36',
+    ],
     relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
   },
   'industrial-electronics': {
@@ -100,6 +134,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Electronic modules are verified against exact part/revision codes, inspected for moisture or heat damage, and packed in moisture-barrier ESD protection.',
+    matchPatterns: ['phoenix contact', 'quint power', 'power supply', 't2900', 'differential current', 'bg02.600'],
   },
   'fire-and-safety': {
     slug: 'fire-and-safety',
@@ -164,7 +199,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Engine control and alarm spares are inspected for connector pins, calibration tags, and nameplate part numbers, with unit photos sent prior to dispatch.',
-    matchPatterns: ['engine speed', 'rpm monitor', 'exhaust gas', 'oil mist', 'sau 8810', 'sau-8810', 'pru-4', 'tm-01', 'esp-2000', 'komeco', 'stx engine', 'schaller', 'mk5', 'm3000', 'cummins', 'pressure gauge', 'c430-288'],
+    matchPatterns: ['engine speed', 'rpm monitor', 'exhaust gas', 'oil mist', 'sau 8810', 'sau-8810', 'pru-4', 'tm-01', 'esp-2000-a', 'esp-2000', 'komeco', 'stx engine', 'schaller', 'mk5', 'm3000', 'cummins', 'pressure gauge', 'c430-288', 'rm401', 'dem401'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/engine-alarms'),
   },
@@ -199,6 +234,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Bridge navigation units are inspected for display condition, board cleanliness, and exact model/serial compatibility before export packing.',
+    matchPatterns: ['navigation', 'radar', 'rudder', 'wiper', 'sound and light', 'depth control', 'kahlenberg', 'takuyo riken', 'se-corp', 'secorp', 'un 912', 'un-912', 'wt707', 'tr-205w-b', 'wgp-zrp', 'm-611', 'l00121549'],
   },
   'pumps': {
     slug: 'pumps',
@@ -263,6 +299,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Hydraulic and pneumatic units are checked for port threads, seals, housing integrity, and model plate codes prior to export crating.',
+    matchPatterns: ['hydraulic', 'pneumatic', 'smc', 'isg 220-031', 'isg220031'],
   },
   'automatic-voltage-regulators': {
     slug: 'automatic-voltage-regulators',
@@ -295,7 +332,9 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Generator AVR boards are checked for potentiometer integrity, sensing terminal blocks, PCB solder joints, and maker part numbers before dispatch.',
-    matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 'alternator regulator'],
+    matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 'alternator regulator', 'c6200', 'flexgen'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
   },
   'oil-purifier-controls': {
     slug: 'oil-purifier-controls',
@@ -361,7 +400,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Steering gear and rudder displays are inspected for indicator readability, PCB connector pins, nameplate codes, and protective shock-safe packaging.',
-    matchPatterns: ['steering gear', 'rudder', 'dual pump', 'autopilot pump', 'l00121549'],
+    matchPatterns: ['steering gear', 'rudder', 'dual pump', 'autopilot pump', 'l00121549', 'un 912', 'un-912', 'wt707'],
   },
   'tank-gauging': {
     slug: 'tank-gauging',
@@ -394,7 +433,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Tank monitoring panels and gauging cards are checked for exact model/PCB revisions, terminal strips, and display integrity prior to export.',
-    matchPatterns: ['tank level', 'tank gauging', 'water ingress', 'vapour pressure', 'leveldatic', 'mdu-100s', 'mew113', 'mew120', 'pa1300', 'au2032'],
+    matchPatterns: ['tank level', 'tank gauging', 'water ingress', 'vapour pressure', 'leveldatic', 'mdu-100s', 'mdu 100s', 'mew113', 'mew-113', 'mew120', 'mew-120', 'pa1300', 'pa-1300', 'au2032', 'au-2032', 'm3000', '3051cd2a'],
   },
   'odme-oil-discharge-monitoring': {
     slug: 'odme-oil-discharge-monitoring',
@@ -427,7 +466,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'ODME computers and 15 ppm monitors undergo nameplate/serial verification, housing & terminal checks, and secure crating before international dispatch.',
-    matchPatterns: ['odme', 'oil discharge', 'cleantrack', 'oilcon', 'focas1800', '15ppm', 'bilge alarm'],
+    matchPatterns: ['odme', 'oil discharge', 'cleantrack', 'oilcon', 'focas1800', 'focas-1800', '15ppm', 'bilge alarm', 'chlorine monitor', 'cdx'],
   },
   'marine-fire-alarm-system': {
     slug: 'marine-fire-alarm-system',
@@ -596,7 +635,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Sensors, switches, and transmitters are checked for full model-code digits, wetted thread condition, electrical terminals, and protective packing.',
-    matchPatterns: ['transmitter', 'sensor', 'pressure switch', 'pressure gauge', 'temperature controller', 'angle transmitter', 'kinax', 'wt707', 'rosemount', '3051', 'c430-288', 'isg 220-031', 'te2-36', 'tm-01', 'focas', 'oilcon', 'chlorine monitor', 'salinometer'],
+    matchPatterns: ['differential pressure transmitter', 'angle transmitter', 'pressure switch', 'pressure control switch', 'pressure gauge', 'temperature controller', 'exhaust gas temperature', 'rpm monitor', 'oil mist', 'chlorine monitor', 'bilge alarm', 'salinometer', 'kinax', 'wt707', 'rosemount', '3051cd2a', 'c430-288', 'isg 220-031', 'te2-36', 'tm-01', 'esp-2000-a', 'focas-1800', 'focas1800', 'oilcon', 'cdx', 'mk5'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/marine-automation-sensors'),
   },
@@ -666,9 +705,74 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     inspectionNote:
       'Control panels are inspected for LCD/LED visibility, membrane switch feel, enclosure seals, and terminal labelling prior to shipping.',
-    matchPatterns: ['control panel', 'display unit', 'display monitor', 'alarm panel', 'indicator', 'wiper control', 'signal controller', 'depth control'],
+    matchPatterns: ['control panel', 'display unit', 'display monitor', 'alarm panel', 'indicator', 'wiper control', 'signal controller', 'depth control', 'cs3000', 'nsac-1', 'sds-48', 're-104', 'afc.04', 'salinometer ds21', 'pa-1300', 'mdu 100s', 'tm-01', 'esp-2000-a'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/marine-control-panels'),
+  },
+  'ship-electrical-components': {
+    slug: 'ship-electrical-components',
+    name: 'Ship Electrical Components',
+    title: 'Ship Electrical Components & AVR Spares | Corona Marine',
+    metaDescription:
+      'Ship electrical components, switchboard power supplies, generator AVR regulators, and differential current relays from Alang, India.',
+    keywords: [
+      'ship electrical components',
+      'marine 24V power supply',
+      'AVK Cosimat N Phoenix Contact QUINT POWER',
+      'SELCO T2900 SELCO FlexGen UI',
+      'SE-CORP wiper box Kahlenberg M-611',
+    ],
+    h1: 'Ship Electrical Components & Power Spares',
+    intro:
+      'Marine main switchboards, auxiliary generator panels, and wheelhouse consoles rely on regulated 24 VDC power supplies, generator AVR modules, differential current protection relays, and electrical controller boxes. Corona Marine Parts supplies inspected ship electrical components from Bhavnagar near Alang Shipyard, India.',
+    popularBrands: [
+      { name: 'SELCO', slug: 'selco' },
+      { name: 'Phoenix Contact', slug: 'phoenix-contact' },
+      { name: 'AVK', slug: 'avk' },
+      { name: 'Leroy-Somer', slug: 'leroy-somer' },
+    ],
+    applications: [
+      '24 VDC switchboard redundancy and automation rack power supplies',
+      'Alternator voltage regulation and differential current protection',
+      'Bridge electrical horn, whistle, and wiper control boxes',
+      'Switchboard control power modules and safety relays',
+    ],
+    inspectionNote:
+      'Electrical modules are checked for terminal blocks, rated input/output plate codes, and insulation condition before ESD export packing.',
+    matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 't2900', 'quint power', 'power supply', 'differential current', 'bg02.600', 'flexgen', 'wgp-zrp', 'm-611'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
+  },
+  'engine-machinery-spare-parts': {
+    slug: 'engine-machinery-spare-parts',
+    name: 'Engine & Machinery Spare Parts',
+    title: 'Marine Engine & Machinery Spare Parts | Corona Marine',
+    metaDescription:
+      'Marine diesel engine injectors, alternator AVR units, pressure gauges, exhaust temperature monitors, and machinery spares from Alang, India.',
+    keywords: [
+      'marine engine machinery spare parts',
+      'Cummins fuel injector 3406604-20',
+      'Leroy-Somer R448 LSB AVR',
+      'STX Engine TM-01 Komeco ESP-2000-A',
+    ],
+    h1: 'Marine Engine and Machinery Spare Parts',
+    intro:
+      'Corona Marine Parts supplies inspected main and auxiliary marine diesel engine components, fuel injection spares, alternator AVRs, pressure gauges, and engine monitoring hardware from Bhavnagar near Alang Shipyard, India.',
+    popularBrands: [
+      { name: 'STX Engine', slug: 'stx-engine' },
+      { name: 'Leroy-Somer', slug: 'leroy-somer' },
+      { name: 'Cummins', slug: 'cummins' },
+      { name: 'Wartsila', slug: 'wartsila' },
+    ],
+    applications: [
+      'Main and auxiliary diesel fuel injection & valve gear',
+      'Generator alternator AVR and excitation control',
+      'Exhaust gas temperature and shaft RPM alarm loops',
+      'Crankcase oil mist detection and engine pressure instrumentation',
+    ],
+    inspectionNote:
+      'Engine and machinery parts are checked for maker part numbers, mechanical threads/seals, and clean export packing.',
+    matchPatterns: ['cummins', 'injector', 'r448', 'tm-01', 'esp-2000-a', 'schaller', 'mk5', 'pressure gauge'],
   },
 };
 
@@ -699,6 +803,8 @@ const ALIAS_MAP: Record<string, string> = {
   'engine-spare-parts': 'engine-alarms',
   'engine-alarms': 'engine-alarms',
   'engine-alarm-monitoring-systems': 'engine-alarms',
+  'engine-machinery-spare-parts': 'engine-machinery-spare-parts',
+  'ship-electrical-components': 'ship-electrical-components',
   'generators': 'engine-alarms',
   'navigation': 'navigation',
   'navigation-and-radar': 'navigation',
@@ -741,6 +847,8 @@ export const FUNCTIONAL_CATEGORY_SLUGS = [
   'tank-gauging',
   'odme-oil-discharge-monitoring',
   'fire-detection-spares',
+  'ship-electrical-components',
+  'engine-machinery-spare-parts',
 ] as const;
 
 export const ALL_SEO_CATEGORY_SLUGS = [
@@ -837,4 +945,85 @@ export function getCategorySeoProfile(
     ],
     inspectionNote: `Every ${displayName.toLowerCase()} unit is inspected for model plate verification, housing and terminal condition, and safe export packaging.`,
   };
+}
+
+const PRODUCT_CLUSTER_CANDIDATE_SLUGS = [
+  'plc-and-io-modules',
+  'marine-automation-control-modules',
+  'marine-automation-sensors',
+  'pcb-cards',
+  'engine-alarms',
+  'fire-detection-spares',
+  'marine-fire-alarm-system',
+  'automatic-voltage-regulators',
+  'odme-oil-discharge-monitoring',
+  'tank-gauging',
+  'steering-gear-panels',
+  'oil-purifier-controls',
+  'ship-electrical-components',
+  'marine-control-panels',
+  'navigation',
+  'industrial-electronics',
+  'hydraulic',
+  'marine-automation',
+] as const;
+
+function matchesCategoryPatterns(haystack: string, patterns?: string[]): boolean {
+  if (!patterns || patterns.length === 0) return false;
+  return patterns.some((raw) => {
+    const token = raw.trim().toLowerCase();
+    if (!token) return false;
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = token.length <= 4 ? new RegExp(`\\b${escaped}\\b`, 'i') : new RegExp(escaped, 'i');
+    return regex.test(haystack);
+  });
+}
+
+export function getRelevantCategoriesForProduct(
+  product: any,
+  max = 5
+): Array<{ slug: string; name: string }> {
+  const results: Array<{ slug: string; name: string }> = [];
+  const seen = new Set<string>();
+
+  const pushSlug = (slug: string, fallbackName?: string) => {
+    if (!slug || seen.has(slug) || results.length >= max) return;
+    const profile = getCategorySeoProfile(slug, fallbackName);
+    if (!profile || seen.has(profile.slug)) return;
+    seen.add(profile.slug);
+    results.push({ slug: profile.slug, name: profile.name });
+  };
+
+  if (product?.category && typeof product.category === 'object') {
+    const primarySlug = getCategorySlug(product.category);
+    if (primarySlug) {
+      pushSlug(primarySlug, product.category.name);
+    }
+  }
+
+  const haystack = [
+    product?.slug,
+    product?.title,
+    product?.primaryKeyword,
+    Array.isArray(product?.keywords) ? product.keywords.join(' ') : '',
+    product?.modelNumber,
+    product?.sku,
+    product?.summary,
+    product?.description,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  if (!haystack) return results;
+
+  for (const candidateSlug of PRODUCT_CLUSTER_CANDIDATE_SLUGS) {
+    if (results.length >= max) break;
+    if (seen.has(candidateSlug)) continue;
+    const profile = PROFILES[candidateSlug];
+    if (profile && matchesCategoryPatterns(haystack, profile.matchPatterns)) {
+      pushSlug(profile.slug, profile.name);
+    }
+  }
+
+  return results;
 }

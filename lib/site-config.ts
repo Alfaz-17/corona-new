@@ -1,4 +1,4 @@
-import { getProductSlug, isObjectIdString, slugifyText } from '@/lib/utils';
+import { brandToSlug, formatBrandDisplayName, getProductSlug, isObjectIdString, slugifyText } from '@/lib/utils';
 
 const rawSiteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.coronamarineparts.com'
@@ -76,6 +76,54 @@ export function getPrimaryBrandLabel(product?: {
   if (!raw) return '';
   const primary = raw.split('/')[0].trim();
   return isPlaceholderBrand(primary) ? '' : primary;
+}
+
+export function getProductBrandLinks(product?: {
+  title?: string | null;
+  brandName?: string | null;
+  brand?: { name?: string | null } | null;
+} | null): Array<{ name: string; slug: string }> {
+  const raw = (product?.brandName || product?.brand?.name || '').trim();
+  if (!raw || isPlaceholderBrand(raw)) return [];
+
+  const titleLower = (product?.title || '').toLowerCase();
+  const lower = `${raw} ${titleLower}`.toLowerCase();
+  const entries: Array<{ name: string; slug: string }> = [];
+  const seen = new Set<string>();
+
+  const pushEntry = (label: string, explicitSlug?: string) => {
+    const clean = label.trim();
+    if (!clean || isPlaceholderBrand(clean)) return;
+    const slug = explicitSlug || brandToSlug(clean);
+    if (!slug || seen.has(slug)) return;
+    seen.add(slug);
+    entries.push({ name: formatBrandDisplayName(clean), slug });
+  };
+
+  if (lower.includes('hyundai') && (lower.includes('nor control') || lower.includes('norcontrol'))) {
+    pushEntry('Norcontrol', 'norcontrol');
+    pushEntry('Hyundai', 'hyundai');
+    return entries;
+  }
+  if (lower.includes('camille bauer') && lower.includes('kinax')) {
+    pushEntry('Camille Bauer', 'camille-bauer');
+    pushEntry('KINAX', 'kinax');
+    return entries;
+  }
+  if (lower.includes('consilium')) {
+    pushEntry('Consilium', 'consilium');
+    return entries;
+  }
+  if (lower.includes('schaller')) {
+    pushEntry('Schaller Automation', 'schaller-automation');
+    return entries;
+  }
+
+  for (const part of raw.split('/')) {
+    pushEntry(part);
+  }
+
+  return entries;
 }
 
 /**

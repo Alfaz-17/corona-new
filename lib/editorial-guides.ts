@@ -375,10 +375,31 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
 
 const GUIDE_BY_SLUG = new Map(EDITORIAL_GUIDES.map((g) => [g.slug.toLowerCase(), g]));
 
-export function classifyProductGuideSlug(product: any): string {
-  if (!product) return 'how-to-identify-marine-automation-part-nameplate';
+export interface GuideSummary {
+  slug: string;
+  title: string;
+  shortLabel?: string;
+}
+
+const DB_GUIDE_META: Record<string, GuideSummary> = {
+  'rosemount-3051cd2a-model-code-guide': {
+    slug: 'rosemount-3051cd2a-model-code-guide',
+    title: 'How to Read a Rosemount 3051CD2A Model Code Before Ordering',
+    shortLabel: '3051CD2A Model Code Guide',
+  },
+  'twin-disc-mg-3201-marine-transmission-reliable-power-for-marine-applications': {
+    slug: 'twin-disc-mg-3201-marine-transmission-reliable-power-for-marine-applications',
+    title: 'Twin Disc MG-3201 Marine Transmission & Propulsion Power Guide',
+    shortLabel: 'Engine & Transmission Guide',
+  },
+};
+
+export function getGuideSlugsForProduct(product: any): string[] {
+  if (!product) return ['how-to-identify-marine-automation-part-nameplate'];
+
   const slug = getProductSlug(product).toLowerCase();
-  const catSlug = typeof product.category === 'object' ? getCategorySlug(product.category).toLowerCase() : '';
+  const catSlug =
+    typeof product.category === 'object' ? getCategorySlug(product.category).toLowerCase() : '';
   const haystack = [
     slug,
     product.title,
@@ -392,6 +413,11 @@ export function classifyProductGuideSlug(product: any): string {
     .join(' ')
     .toLowerCase();
 
+  const slugs: string[] = [];
+  const push = (guideSlug: string) => {
+    if (!slugs.includes(guideSlug)) slugs.push(guideSlug);
+  };
+
   // 1. Fire Alarm & Smoke Detection
   if (
     catSlug.includes('fire') ||
@@ -399,26 +425,28 @@ export function classifyProductGuideSlug(product: any): string {
       haystack
     )
   ) {
-    return 'marine-fire-alarm-panels-smoke-detection-spares-guide';
+    push('marine-fire-alarm-panels-smoke-detection-spares-guide');
   }
 
-  // 2. ODME, 15ppm Bilge Alarms, Chlorine & Tanker Water Monitors
+  // 2. ODME, 15ppm Bilge Alarms, Chlorine, Salinometer & Tanker Vapour Monitors
   if (
     /odme|oil discharge|bilge|focas|cleantrack|oilcon|brannstrom|vaf|fellow kogyo|chlorine|h scientific|techcross|tcl-4|salinometer|ds21|m3000|vapour pressure/.test(
       haystack
     )
   ) {
-    return 'marine-odme-15ppm-bilge-alarm-chlorine-monitor-guide';
+    push('marine-odme-15ppm-bilge-alarm-chlorine-monitor-guide');
   }
 
   // 3. AVRs, Generator Controls, Switchboard Power & Auxiliary Bridge Controls
   if (
     catSlug === 'ship-electrical-components' ||
-    /cosimat|avk|leroy-somer|r448|selco|c6200|flexgen|t2900|quint power|phoenix contact|wiper|wgp-zrp|se-corp|secorp|kahlenberg|m-611|takuyo|tr-205/.test(
+    /cosimat|avk|leroy-somer|r448|selco|c6200|flexgen|t2900|quint power|phoenix contact|wiper|wgp-zrp|se-corp|secorp|kahlenberg|m-611|takuyo|tr-205|bg02\.600/.test(
       haystack
     )
   ) {
-    return 'marine-avr-generator-protection-power-supply-guide';
+    if (!/m3000/.test(haystack)) {
+      push('marine-avr-generator-protection-power-supply-guide');
+    }
   }
 
   // 4. Engine Sensors, Pressure Switches, Transmitters, Temperature, RPM, Oil Mist & Mechanical
@@ -428,11 +456,52 @@ export function classifyProductGuideSlug(product: any): string {
       haystack
     )
   ) {
-    return 'marine-pressure-temperature-angle-engine-sensors-guide';
+    if (!/leroy-somer|r448|m3000|vapour pressure/.test(haystack)) {
+      push('marine-pressure-temperature-angle-engine-sensors-guide');
+    }
   }
 
-  // 5. Automation, PLC/I/O, PCB Cards & Consoles (default)
-  return 'how-to-identify-marine-automation-part-nameplate';
+  // Rosemount 3051CD2A DB model-code guide
+  if (/rosemount|3051/.test(haystack)) {
+    push('rosemount-3051cd2a-model-code-guide');
+  }
+
+  // 5. Automation Control Modules Guide (symmetric with module hub)
+  if (
+    /control module|control unit|voltage regulator|avr|sau 8810|sau-8810|pru-4|pru4|ta3840c|rm401|cosimat|r448|c6200|cleantrack|tcl-4|bg02\.600/.test(
+      haystack
+    )
+  ) {
+    push('marine-automation-control-modules-types-applications');
+  }
+
+  // 6. Legacy PCB & Display Buyer Guide (New vs Used)
+  if (/pcb|mew-113|mew113|mew-120|mew120|dem401|un 912|l00121549|pa-1300|au-2032|mdu 100s|flexgen/.test(haystack)) {
+    push('new-vs-used-marine-automation-parts-buyers-guide');
+  }
+
+  // 7. DB Engine & Transmission Guide for diesel machinery spares
+  if (catSlug === 'engine-machinery-spare-parts' || /cummins|stx engine|tm-01/.test(haystack)) {
+    if (!/leroy-somer|r448/.test(haystack)) {
+      push('twin-disc-mg-3201-marine-transmission-reliable-power-for-marine-applications');
+    }
+  }
+
+  // 8. Nameplate Identification Guide (primary for core automation/PCB/bridge items + fallback)
+  if (
+    slugs.length === 0 ||
+    /sau 8810|sau-8810|pru-4|pru4|rm401|dem401|ta3840c|mew-113|mew-120|xcsa-6422|au-2032|pa-1300|mdu 100s|un 912|l00121549|mk5|wgp-zrp|m-611|tr-205|m3000/.test(
+      haystack
+    )
+  ) {
+    push('how-to-identify-marine-automation-part-nameplate');
+  }
+
+  return slugs;
+}
+
+export function classifyProductGuideSlug(product: any): string {
+  return getGuideSlugsForProduct(product)[0] || 'how-to-identify-marine-automation-part-nameplate';
 }
 
 export function getGuideForProduct(product: any): EditorialGuide {
@@ -440,48 +509,34 @@ export function getGuideForProduct(product: any): EditorialGuide {
   return GUIDE_BY_SLUG.get(slug) || EDITORIAL_GUIDES[0];
 }
 
+export function getRelevantGuidesForProduct(product: any): GuideSummary[] {
+  const slugs = getGuideSlugsForProduct(product);
+  const out: GuideSummary[] = [];
+  for (const s of slugs) {
+    const editorial = GUIDE_BY_SLUG.get(s.toLowerCase());
+    if (editorial) {
+      out.push({
+        slug: editorial.slug,
+        title: editorial.title,
+        shortLabel: editorial.shortLabel,
+      });
+    } else if (DB_GUIDE_META[s]) {
+      out.push(DB_GUIDE_META[s]);
+    }
+  }
+  return out;
+}
+
 export function getProductsForGuide(guideSlugOrId: string, allProducts: any[]): any[] {
   const target = decodeURIComponent(guideSlugOrId || '').trim().toLowerCase();
   if (!Array.isArray(allProducts) || allProducts.length === 0) return [];
 
-  // Special handling for new topic-cluster buyer guides
-  if (target === 'marine-automation-control-modules-types-applications') {
-    return allProducts.filter((p) => {
-      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''} ${p.summary || ''}`.toLowerCase();
-      return /control module|control unit|voltage regulator|avr|sau 8810|pru-4|ta3840c|rm401|cosimat|r448|c6200|cleantrack|tcl-4|bg02\.600/.test(h);
-    });
-  }
-  if (target === 'new-vs-used-marine-automation-parts-buyers-guide') {
-    return allProducts.filter((p) => {
-      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''} ${p.summary || ''}`.toLowerCase();
-      return /pcb|mew-113|mew-120|dem401|un 912|l00121549|pa-1300|au-2032|mdu 100s|flexgen|rm401/.test(h);
-    });
-  }
-
-  // Special handling for DB-authored product guides
-  if (target.includes('rosemount') || target.includes('3051')) {
-    return allProducts.filter((p) => {
-      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''}`.toLowerCase();
-      return /rosemount|3051|nagano|smc|kinax/.test(h);
-    });
-  }
-  if (target.includes('twin-disc') || target.includes('transmission')) {
-    return allProducts.filter((p) => {
-      const catSlug = typeof p.category === 'object' ? getCategorySlug(p.category).toLowerCase() : '';
-      const h = `${p.slug || ''} ${p.title || ''} ${p.brandName || ''}`.toLowerCase();
-      return (
-        catSlug === 'engine-machinery-spare-parts' ||
-        /cummins|komeco|stx engine|schaller|nakakita/.test(h)
-      );
-    });
-  }
-
-  const matchedGuide = EDITORIAL_GUIDES.find(
+  const editorial = EDITORIAL_GUIDES.find(
     (g) => g.slug.toLowerCase() === target || g._id.toLowerCase() === target
   );
-  if (!matchedGuide) return [];
+  const resolvedSlug = editorial ? editorial.slug : target;
 
-  return allProducts.filter((p) => classifyProductGuideSlug(p) === matchedGuide.slug);
+  return allProducts.filter((p) => getGuideSlugsForProduct(p).includes(resolvedSlug));
 }
 
 export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide[] {
@@ -490,12 +545,16 @@ export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide
     (g) =>
       g.relatedCategorySlugs.includes(key) ||
       (key.includes('fire') && g.slug.includes('fire-alarm')) ||
-      (key.includes('engine') && g.slug.includes('engine-sensors')) ||
-      (key.includes('sensors') && g.slug.includes('engine-sensors')) ||
+      ((key.includes('engine') || key.includes('sensors')) && g.slug.includes('engine-sensors')) ||
       (key.includes('control-modules') && g.slug.includes('control-modules')) ||
-      (key.includes('electrical') && g.slug.includes('avr-generator')) ||
+      ((key.includes('electrical') || key.includes('voltage')) && g.slug.includes('avr-generator')) ||
+      ((key.includes('odme') || key.includes('purifier')) && g.slug.includes('odme')) ||
+      (key.includes('navigation') &&
+        (g.slug.includes('avr-generator') || g.slug.includes('new-vs-used') || g.slug.includes('engine-sensors'))) ||
+      (key.includes('tank-gauging') &&
+        (g.slug.includes('new-vs-used') || g.slug.includes('odme') || g.slug.includes('engine-sensors'))) ||
       (key.includes('control-panels') &&
-        (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('nameplate') || g.slug.includes('new-vs-used')))
+        (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('fire-alarm') || g.slug.includes('nameplate') || g.slug.includes('new-vs-used')))
   );
   if (!matched.some((g) => g.slug === EDITORIAL_GUIDES[0].slug)) {
     matched.push(EDITORIAL_GUIDES[0]);
@@ -509,10 +568,12 @@ export function getGuidesForBrand(brandSlugOrName: string, brandProducts: any[] 
   const out: EditorialGuide[] = [];
 
   for (const p of brandProducts) {
-    const g = getGuideForProduct(p);
-    if (!seen.has(g.slug)) {
-      seen.add(g.slug);
-      out.push(g);
+    for (const guideSlug of getGuideSlugsForProduct(p)) {
+      const g = GUIDE_BY_SLUG.get(guideSlug.toLowerCase());
+      if (g && !seen.has(g.slug)) {
+        seen.add(g.slug);
+        out.push(g);
+      }
     }
   }
 

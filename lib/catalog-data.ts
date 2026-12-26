@@ -156,7 +156,12 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
     if (seoProfile.matchPatterns && seoProfile.matchPatterns.length > 0) {
       await connectToDatabase();
       const pattern = new RegExp(
-        seoProfile.matchPatterns.map((p) => escapeRegex(p)).join('|'),
+        seoProfile.matchPatterns
+          .map((p) => {
+            const trimmed = p.trim();
+            return trimmed.length <= 4 ? `\\b${escapeRegex(trimmed)}\\b` : escapeRegex(trimmed);
+          })
+          .join('|'),
         'i'
       );
       const matched = await Product.find({

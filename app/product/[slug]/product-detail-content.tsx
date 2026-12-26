@@ -15,6 +15,7 @@ import {
   getPrimaryBrandLabel,
   getProductAngleAlt,
   getProductAngleLabel,
+  getProductBrandLinks,
   getProductRawImages,
   getProductSeoImageUrl,
   isPlaceholderBrand,
@@ -22,17 +23,22 @@ import {
 } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
 import { brandToSlug, formatBrandDisplayName, getCategorySlug, getProductSlug } from "@/lib/utils"
-import { getGuideForProduct } from "@/lib/editorial-guides"
+import { getRelevantCategoriesForProduct } from "@/lib/category-seo"
+import { getRelevantGuidesForProduct } from "@/lib/editorial-guides"
 
 export default function ProductDetailContent({
   slug,
   initialProduct,
   initialRelatedProducts,
+  initialRelatedCategories,
+  initialRelatedBrands,
   initialRelatedGuides,
 }: {
   slug: string;
   initialProduct?: any;
   initialRelatedProducts?: any[];
+  initialRelatedCategories?: Array<{ slug: string; name: string }>;
+  initialRelatedBrands?: Array<{ slug: string; name: string }>;
   initialRelatedGuides?: Array<{ slug: string; title: string; shortLabel?: string }>;
 }) {
   const [product, setProduct] = useState<any>(initialProduct || null)
@@ -271,13 +277,27 @@ export default function ProductDetailContent({
                 </div>
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Brand</span>
-                  {brandLabel ? (
-                    <Link href={`/brand/${brandToSlug(brandLabel)}`} className="font-bold text-primary hover:text-accent underline-offset-2 hover:underline">
-                      {formatBrandDisplayName(brandLabel)}
-                    </Link>
-                  ) : (
-                    <span className="font-semibold text-primary">Supplied on Quote</span>
-                  )}
+                  {(() => {
+                    const matchedBrands =
+                      Array.isArray(initialRelatedBrands) && initialRelatedBrands.length > 0
+                        ? initialRelatedBrands
+                        : getProductBrandLinks(product);
+                    if (matchedBrands.length === 0) {
+                      return <span className="font-semibold text-primary">Supplied on Quote</span>;
+                    }
+                    return (
+                      <span className="font-bold text-primary">
+                        {matchedBrands.map((b, bIdx) => (
+                          <span key={b.slug}>
+                            {bIdx > 0 ? " / " : ""}
+                            <Link href={`/brand/${b.slug}`} className="hover:text-accent underline-offset-2 hover:underline">
+                              {b.name}
+                            </Link>
+                          </span>
+                        ))}
+                      </span>
+                    );
+                  })()}
                 </div>
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Model / Part No.</span>
@@ -321,28 +341,47 @@ export default function ProductDetailContent({
 
               {/* Tags & Direct Internal Hub Links */}
               {(() => {
+                const matchedCategories =
+                  Array.isArray(initialRelatedCategories) && initialRelatedCategories.length > 0
+                    ? initialRelatedCategories
+                    : getRelevantCategoriesForProduct(product, 5);
+                const matchedBrands =
+                  Array.isArray(initialRelatedBrands) && initialRelatedBrands.length > 0
+                    ? initialRelatedBrands
+                    : getProductBrandLinks(product);
                 const matchedGuides =
                   Array.isArray(initialRelatedGuides) && initialRelatedGuides.length > 0
                     ? initialRelatedGuides
-                    : [getGuideForProduct(product)];
-                const primaryGuide = matchedGuides[0];
+                    : getRelevantGuidesForProduct(product);
                 return (
                   <div className="flex flex-wrap gap-2 mb-8">
-                    {product.category && (
-                      <Link href={`/products/${getCategorySlug(product.category)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                        {product.category.name || 'Marine Parts'} &rarr;
+                    {matchedCategories.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        href={`/products/${cat.slug}`}
+                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
+                      >
+                        {cat.name} &rarr;
                       </Link>
-                    )}
-                    {brandLabel && (
-                      <Link href={`/brand/${brandToSlug(brandLabel)}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                        More {formatBrandDisplayName(brandLabel)} Spares &rarr;
+                    ))}
+                    {matchedBrands.map((b) => (
+                      <Link
+                        key={b.slug}
+                        href={`/brand/${b.slug}`}
+                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
+                      >
+                        More {b.name} Spares &rarr;
                       </Link>
-                    )}
-                    {primaryGuide && (
-                      <Link href={`/blog/${primaryGuide.slug}`} className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                        {primaryGuide.shortLabel || 'Buying Guide'} &rarr;
+                    ))}
+                    {matchedGuides.map((guide) => (
+                      <Link
+                        key={guide.slug}
+                        href={`/blog/${guide.slug}`}
+                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
+                      >
+                        {guide.shortLabel || guide.title} &rarr;
                       </Link>
-                    )}
+                    ))}
                     <Link href="/warranty-and-testing" className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
                       Inspection &amp; Warranty
                     </Link>
@@ -500,7 +539,7 @@ export default function ProductDetailContent({
                   Send your existing nameplate or board revision photo for pre-order fit checks. Electronic units ship in anti-static ESD protective packaging.{" "}
                   {(Array.isArray(initialRelatedGuides) && initialRelatedGuides.length > 0
                     ? initialRelatedGuides
-                    : [getGuideForProduct(product)]
+                    : getRelevantGuidesForProduct(product)
                   ).map((g, gIdx) => (
                     <span key={g.slug}>
                       {gIdx > 0 ? " · " : ""}
