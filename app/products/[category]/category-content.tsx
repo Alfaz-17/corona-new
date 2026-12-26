@@ -148,7 +148,7 @@ export default function CategoryContent({
         compact
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 md:pt-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8 md:pt-10">
         {/* Breadcrumbs */}
         <Breadcrumbs
           items={[
@@ -210,7 +210,7 @@ export default function CategoryContent({
 
         {/* Product Grid */}
         {currentItems.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {currentItems.map((product) => (
               <ProductCard key={product._id} product={product} tone="light" />
             ))}
@@ -274,13 +274,13 @@ export default function CategoryContent({
                 Prev
               </span>
             )}
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
               {[...Array(totalPages)].map((_, i) => (
                 <Link
                   key={i}
                   href={buildPageHref(i + 1)}
                   onClick={() => setCurrentPage(i + 1)}
-                  className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
                     currentPage === i + 1
                       ? "bg-primary text-white shadow-md"
                       : "bg-white border border-border text-primary hover:bg-primary/5"

@@ -1,9 +1,9 @@
 "use client"
 
 const FACTS = [
+  { numeric: "30", suffix: "+", line1: "Product Categories", line2: "Across Marine Systems" },
+  { numeric: "25", suffix: "+", line1: "Countries & Ports", line2: "Served Worldwide" },
   { numeric: "24", suffix: "hr", line1: "Rapid Dispatch for", line2: "In-Stock Marine Spares" },
-  { numeric: "30", suffix: "d", line1: "Return & Replacement", line2: "Policy on Every Order" },
-  { numeric: "100", suffix: "%", line1: "Pre-Dispatch Nameplate", line2: "& Photo Verification" },
 ]
 
 export function StatsSection() {

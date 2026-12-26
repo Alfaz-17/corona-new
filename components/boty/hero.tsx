@@ -4,9 +4,9 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 
 const HERO_STATS = [
-  { value: "2023", label: "Founded in Alang, India" },
+  { value: "350+", label: "Product Categories" },
+  { value: "25+", label: "Countries & Ports Served" },
   { value: "24hr", label: "Stocked Parts Dispatch" },
-  { value: "30-Day", label: "Return & Warranty Policy" },
 ]
 
 export function Hero() {
@@ -48,15 +48,6 @@ export function Hero() {
       {/* Centered Hero Copy */}
       <div className="relative z-[3] flex-1 flex items-center justify-center max-w-5xl mx-auto px-5 sm:px-8 w-full pt-8 md:pt-12">
         <div className="text-center flex flex-col items-center">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-accent-soft mb-5"
-          >
-            Alang &middot; Bhavnagar, Gujarat, India
-          </motion.span>
-
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

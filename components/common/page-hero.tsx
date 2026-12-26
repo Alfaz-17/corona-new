@@ -27,8 +27,8 @@ export function PageHero({
     <section
       className={`relative flex items-center justify-center text-center overflow-hidden bg-primary-dark text-white ${
         compact
-          ? "min-h-[240px] md:min-h-[290px] pt-32 md:pt-40 pb-10 md:pb-14"
-          : "min-h-[340px] md:min-h-[440px] pt-36 md:pt-44 pb-16 md:pb-24"
+          ? "min-h-[260px] md:min-h-[320px] pt-36 md:pt-44 pb-12 md:pb-16"
+          : "min-h-[360px] md:min-h-[460px] pt-40 md:pt-48 pb-16 md:pb-24"
       }`}
     >
       {/* Background image (easily swappable per section) */}

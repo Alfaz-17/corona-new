@@ -8,7 +8,7 @@ import { FaqSection } from "@/components/boty/faq-section"
 import FaqStructuredData from "@/components/seo/faq-schema"
 import dynamic from "next/dynamic"
 import { Metadata } from "next"
-import { getBrands, getFeaturedProductsOrLatest } from "@/lib/catalog-data"
+import { getBrands, getCategories, getFeaturedProductsOrLatest } from "@/lib/catalog-data"
 import { HOMEPAGE_FAQS } from "@/lib/seo-faqs"
 import { SITE_URL } from "@/lib/site-config"
 
@@ -63,16 +63,17 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [initialProducts, initialBrands] = await Promise.all([
+  const [initialProducts, initialBrands, initialCategories] = await Promise.all([
     getFeaturedProductsOrLatest(8),
     getBrands(),
+    getCategories(),
   ])
 
   return (
     <main>
       <FaqStructuredData faqs={HOMEPAGE_FAQS} />
       <Hero />
-      <CoreCategories />
+      <CoreCategories initialCategories={initialCategories} />
       <WhatWeDo />
       <ProductGrid initialProducts={initialProducts} />
       <StatsSection />

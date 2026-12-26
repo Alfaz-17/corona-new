@@ -121,7 +121,6 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
       ...CORE_MENU_CATEGORIES,
       ...dbItems,
       { name: "Obsolete Spares Sourcing", href: "/obsolete-marine-automation-parts" },
-      { name: "Live Stock List", href: "/stock-list" },
     ]
   })()
 
@@ -144,7 +143,6 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
       dropdown: normalizedDropdown,
     },
     { name: "Brands", href: "/brands" },
-    { name: "Stock List", href: "/stock-list" },
     { name: "Blog", href: "/blog" },
     { name: "Contact Us", href: "/contact" },
   ]
@@ -156,21 +154,21 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
       }`}
     >
       <nav
-        className={`w-full max-w-[1400px] border-2 transition-all duration-400 ease-out ${
+        className={`w-full max-w-[1440px] border-2 transition-all duration-400 ease-out ${
           isScrolled
-            ? "bg-white/97 backdrop-blur-xl border-primary-dark rounded-2xl md:rounded-full shadow-[0_12px_40px_rgba(14,42,71,0.16)] py-2 px-3 sm:px-4 lg:px-6"
-            : "bg-transparent border-transparent rounded-none py-3.5 px-3 sm:px-4 lg:px-6"
+            ? "bg-white/97 backdrop-blur-xl border-primary-dark rounded-2xl md:rounded-full shadow-[0_12px_40px_rgba(14,42,71,0.16)] py-2 px-5 lg:px-9"
+            : "bg-transparent border-transparent rounded-none py-4 px-5 lg:px-9"
         }`}
       >
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center justify-between gap-3">
+        <div className="hidden lg:flex items-center justify-between gap-4">
           {/* Logo Left */}
           <Link href="/" className="shrink-0 flex items-center" aria-label="Corona Marine Parts Home">
-            <Logo variant={isScrolled ? "dark" : "white"} size="sm" scrolled={isScrolled} />
+            <Logo variant={isScrolled ? "dark" : "white"} size="md" scrolled={isScrolled} />
           </Link>
 
           {/* Center Nav Links */}
-          <div className="flex-1 min-w-0 flex items-center justify-center gap-1 xl:gap-2">
+          <div className="flex-1 min-w-0 flex items-center justify-center gap-2 xl:gap-4">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href)
@@ -183,7 +181,7 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
                 >
                   <Link
                     href={link.href}
-                    className={`group relative inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-[14px] font-bold whitespace-nowrap transition-colors duration-200 ${
+                    className={`group relative inline-flex items-center gap-1 px-3 xl:px-4 py-2.5 text-[14.5px] xl:text-[15.5px] font-bold whitespace-nowrap transition-colors duration-200 ${
                       isScrolled
                         ? isActive
                           ? "text-primary"
@@ -226,11 +224,11 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
           </div>
 
           {/* Right Inline Search + Social Icons */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <div ref={searchContainerRef} className="relative">
               <form
                 onSubmit={handleSearchSubmit}
-                className={`flex items-center rounded-full px-3 py-1.5 border transition-all duration-300 ${
+                className={`flex items-center rounded-full px-4 py-2.5 border transition-all duration-300 ${
                   isScrolled
                     ? "bg-primary/5 border-border focus-within:bg-white focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
                     : "bg-white/12 border-white/25 backdrop-blur-sm focus-within:bg-white/20 focus-within:border-white/60"
@@ -327,7 +325,7 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Corona Marine Parts LinkedIn"
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                 isScrolled
                   ? "bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2]/20"
                   : "bg-white/15 text-white hover:bg-white/25"
@@ -343,7 +341,7 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
                 window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
               }}
               aria-label="Contact Corona Marine Parts on WhatsApp"
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                 isScrolled
                   ? "bg-[#25D366]/15 text-[#1DA851] hover:bg-[#25D366]/25"
                   : "bg-[#25D366]/85 text-white hover:bg-[#25D366]"
@@ -355,16 +353,16 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
         </div>
 
         {/* Mobile / Tablet Navigation (Centered Logo, Left Hamburger) */}
-        <div className="flex lg:hidden items-center justify-between relative min-h-[54px] sm:min-h-[60px]">
+        <div className="flex lg:hidden items-center justify-between relative min-h-[82px] sm:min-h-[92px]">
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-label="Open menu"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
               isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/15"
             }`}
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-7 h-7" />
           </button>
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center" aria-label="Corona Marine Parts Home">
@@ -378,11 +376,11 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
             }}
             aria-label="WhatsApp"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               isScrolled ? "text-[#1DA851] hover:bg-[#25D366]/10" : "text-white hover:bg-white/15"
             }`}
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-6 h-6" />
           </button>
         </div>
       </nav>

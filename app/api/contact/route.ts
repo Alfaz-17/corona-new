@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   try {
     const { name, email, phone, company, country, partNumber, attachmentUrl, message } = await req.json();
 
-    if (!name || !email || !message) {
+    if (!name || (!email && !phone) || !message) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 

@@ -8,24 +8,24 @@ interface LogoProps {
 }
 
 export function Logo({ className = "", variant = "dark", size = "md", scrolled = false }: LogoProps) {
-  const heightClasses = {
-    sm: scrolled ? "h-10 sm:h-11" : "h-12 sm:h-14",
-    md: scrolled ? "h-11 sm:h-12 md:h-13" : "h-14 sm:h-16 md:h-[68px]",
-    lg: "h-16 sm:h-20",
+  const boxClasses = {
+    sm: scrolled ? "w-[68px] h-[68px] sm:w-[74px] sm:h-[74px]" : "w-[80px] h-[80px] sm:w-[88px] sm:h-[88px]",
+    md: scrolled ? "w-[80px] h-[80px] sm:w-[86px] sm:h-[86px]" : "w-[96px] h-[96px] sm:w-[108px] sm:h-[108px]",
+    lg: "w-[112px] h-[112px] sm:w-[128px] sm:h-[128px]",
   }
 
   return (
     <div className={`flex items-center shrink-0 ${className}`}>
-      <div className={`relative flex items-center ${heightClasses[size]} w-auto transition-all duration-300`}>
+      <div
+        className={`relative flex items-center justify-center overflow-hidden ${boxClasses[size]} transition-all duration-300`}
+      >
         <Image
           src="/logo.png"
           alt="Corona Marine Parts Logo"
-          width={180}
-          height={68}
+          width={500}
+          height={500}
           priority
-          className={`h-full w-auto object-contain transition-all duration-300 ${
-            variant === "white" ? "rounded-lg bg-white/95 p-1 shadow-sm" : ""
-          }`}
+          className="w-full h-full object-contain scale-[1.45] translate-y-[6%] transition-all duration-300"
         />
       </div>
     </div>

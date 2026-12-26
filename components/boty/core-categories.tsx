@@ -1,32 +1,26 @@
 "use client"
 
+import { useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  GalleryHorizontalEnd,
+  Layers,
+  LayoutGrid,
+} from "lucide-react"
 import { HeadlineCurve } from "@/components/common/headline-curve"
+import { getCategorySlug } from "@/lib/utils"
 
-const CORE_CATEGORIES = [
-  {
-    name: "Marine Automation & PLCs",
-    slug: "marine-automation",
-    image: "/marine-automation-new.png",
-    description:
-      "PLC/I/O racks, remote controller units, signal acquisition modules, and PCB cards for commercial vessels.",
-  },
-  {
-    name: "Control Panels & Fire Safety",
-    slug: "fire-and-safety",
-    image: "/industrial-electronics-new.png",
-    description:
-      "Marine fire alarm panels, smoke detection racks, operator consoles, and bridge repeater units.",
-  },
-  {
-    name: "Engine Alarms & Machinery Spares",
-    slug: "engine-alarms",
-    image: "/engine-room.png",
-    description:
-      "Engine RPM monitors, exhaust temperature panels, pressure switches, sensors, and auxiliary spares.",
-  },
-]
+interface CategoryItem {
+  _id: string
+  name: string
+  slug?: string
+  image?: string
+  description?: string
+  metaDescription?: string
+}
 
 const SPECIALIST_LINKS = [
   { label: "PLC & I/O Modules", href: "/products/plc-and-io-modules" },
@@ -40,92 +34,211 @@ const SPECIALIST_LINKS = [
   { label: "Obsolete Spares", href: "/obsolete-marine-automation-parts" },
 ]
 
-function CategoryCard({
-  category,
-  isLarge = false,
-}: {
-  category: (typeof CORE_CATEGORIES)[number]
-  isLarge?: boolean
-}) {
+function CategorySlideCard({ category }: { category: CategoryItem }) {
+  const slug = getCategorySlug(category)
+  const [imgError, setImgError] = useState(false)
+  const hasUploadedImage = Boolean(category.image && category.image.trim() && !imgError)
+  const subtitle =
+    category.description?.trim() ||
+    category.metaDescription?.trim() ||
+    `Explore ${category.name.toLowerCase()} spares sourced from Alang, India.`
+
   return (
     <Link
-      href={`/products/${category.slug}`}
-      className={`group relative flex items-end rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(14,42,71,0.09)] hover:shadow-[0_18px_50px_rgba(7,24,43,0.18)] transition-all duration-500 ${
-        isLarge
-          ? "h-[340px] sm:h-[400px] md:h-full md:min-h-[520px]"
-          : "h-[260px] sm:h-[300px] md:h-full md:min-h-[248px]"
-      }`}
+      href={`/products/${slug}`}
+      className="group relative flex flex-col justify-end rounded-2xl overflow-hidden h-[250px] sm:h-[290px] md:h-[310px] bg-primary-dark border border-border/40 shadow-[0_10px_30px_rgba(14,42,71,0.08)] hover:shadow-[0_18px_45px_rgba(7,24,43,0.2)] transition-all duration-500 hover:-translate-y-1"
     >
-      {/* Background image (easily swappable later) */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-        style={{ backgroundImage: `url(${category.image})` }}
-      />
+      {hasUploadedImage ? (
+        <img
+          src={category.image!}
+          alt={`${category.name} marine spare parts`}
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-start justify-end p-5"
+          style={{
+            background:
+              "linear-gradient(145deg, #1A426E 0%, #0E2A47 50%, #07182B 100%)",
+          }}
+        >
+          <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+            <Layers className="w-6 h-6 text-accent-soft" />
+          </div>
+        </div>
+      )}
 
-      {/* Deep Navy Bottom Gradient */}
+      {/* Navy Bottom Gradient for Crisp Text Contrast */}
       <div
+        aria-hidden="true"
         className="absolute inset-0 transition-opacity duration-500 opacity-90 group-hover:opacity-95"
         style={{
           background:
-            "linear-gradient(to top, rgba(7,24,43,0.95) 0%, rgba(14,42,71,0.48) 45%, transparent 100%)",
+            "linear-gradient(to top, rgba(7,24,43,0.94) 0%, rgba(14,42,71,0.52) 48%, rgba(7,24,43,0.12) 100%)",
         }}
       />
 
-      <div className="relative z-10 p-6 sm:p-8 w-full">
-        <h3
-          className={`font-extrabold text-white mb-2 leading-tight ${
-            isLarge ? "text-2xl md:text-[2.1rem]" : "text-xl md:text-2xl"
-          }`}
-        >
+      <div className="relative z-10 p-5 sm:p-6 w-full">
+        <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug line-clamp-2 mb-1.5">
           {category.name}
         </h3>
-        <p className="text-sm text-white/75 leading-relaxed mb-4 max-w-md">
-          {category.description}
+        <p className="text-xs sm:text-[13px] text-white/75 line-clamp-2 leading-relaxed mb-3">
+          {subtitle}
         </p>
-        <div className="inline-flex items-center gap-1.5 text-sm font-bold text-accent opacity-100 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-400">
-          <span>Explore Equipment</span>
-          <ArrowRight className="w-4 h-4" />
-        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent group-hover:text-accent-soft transition-colors">
+          <span>Explore Parts</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
       </div>
     </Link>
   )
 }
 
-export function CoreCategories() {
-  return (
-    <section id="main-categories" className="py-14 md:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 md:mb-14">
-          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary-light block mb-2.5">
-            Equipment Categories
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary tracking-tight">
-            Explore Our Core{" "}
-            <span className="relative inline-block pb-3 md:pb-4">
-              Categories
-              <span className="absolute bottom-0 left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 rotate-[2deg] w-24 md:w-32 opacity-90 pointer-events-none">
-                <HeadlineCurve className="w-full h-3" />
-              </span>
-            </span>
-          </h2>
-        </div>
+export function CoreCategories({
+  initialCategories = [],
+}: {
+  initialCategories?: CategoryItem[]
+}) {
+  const [viewMode, setViewMode] = useState<"slider" | "grid">("slider")
+  const sliderRef = useRef<HTMLDivElement>(null)
 
-        {/* Signature Asymmetric Bento Grid: 1 Large Left + 2 Stacked Right */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          <CategoryCard category={CORE_CATEGORIES[0]} isLarge />
-          <div className="grid grid-cols-1 gap-5 md:gap-6">
-            <CategoryCard category={CORE_CATEGORIES[1]} />
-            <CategoryCard category={CORE_CATEGORIES[2]} />
+  const categories = initialCategories
+
+  const scrollSlider = (direction: "prev" | "next") => {
+    const el = sliderRef.current
+    if (!el) return
+    const scrollAmount = Math.max(280, Math.round(el.clientWidth * 0.78))
+    el.scrollBy({
+      left: direction === "next" ? scrollAmount : -scrollAmount,
+      behavior: "smooth",
+    })
+  }
+
+  return (
+    <section id="main-categories" className="py-14 md:py-20 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading Row + Slider/Grid Toggle + Arrows */}
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
+          <div>
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="w-6 h-[2px] bg-accent rounded-full" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary-light">
+                Equipment Categories
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary tracking-tight leading-[1.15]">
+              Explore Our{" "}
+              <span className="relative inline-block pb-3">
+                Categories
+                <span className="absolute bottom-0 left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 rotate-[2deg] w-24 md:w-32 opacity-90 pointer-events-none">
+                  <HeadlineCurve className="w-full h-3" />
+                </span>
+              </span>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {viewMode === "slider" && categories.length > 1 && (
+              <div className="hidden sm:flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollSlider("prev")}
+                  aria-label="Previous categories"
+                  className="w-10 h-10 rounded-full border border-border bg-white text-primary hover:bg-primary hover:text-white hover:border-primary flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollSlider("next")}
+                  aria-label="Next categories"
+                  className="w-10 h-10 rounded-full border border-border bg-white text-primary hover:bg-primary hover:text-white hover:border-primary flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            <div className="flex items-center gap-1 bg-background border border-border rounded-lg p-1 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setViewMode("slider")}
+                title="Slider View"
+                aria-label="Slider View"
+                className={`p-2 rounded-md transition-colors cursor-pointer ${
+                  viewMode === "slider"
+                    ? "bg-primary text-white"
+                    : "text-muted-foreground hover:text-primary hover:bg-white"
+                }`}
+              >
+                <GalleryHorizontalEnd className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                title="Grid View"
+                aria-label="Grid View"
+                className={`p-2 rounded-md transition-colors cursor-pointer ${
+                  viewMode === "grid"
+                    ? "bg-primary text-white"
+                    : "text-muted-foreground hover:text-primary hover:bg-white"
+                }`}
+              >
+                <LayoutGrid className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Crawlable Specialist Category Pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        {/* Dynamic Categories: Slider or Grid */}
+        {categories.length > 0 ? (
+          viewMode === "slider" ? (
+            <div className="relative">
+              <div
+                ref={sliderRef}
+                className="flex gap-4 sm:gap-5 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth no-scrollbar"
+              >
+                {categories.map((cat) => (
+                  <div
+                    key={cat._id}
+                    className="w-[78vw] min-[480px]:w-[46vw] md:w-[31%] lg:w-[23.8%] shrink-0 snap-start"
+                  >
+                    <CategorySlideCard category={cat} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 min-[440px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+              {categories.map((cat) => (
+                <CategorySlideCard key={cat._id} category={cat} />
+              ))}
+            </div>
+          )
+        ) : (
+          <div className="rounded-2xl border border-dashed border-border bg-background/60 p-10 text-center">
+            <p className="text-sm text-muted-foreground mb-4">
+              Categories will appear here as soon as they are added in the admin panel.
+            </p>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-light transition-colors"
+            >
+              Browse All Products
+            </Link>
+          </div>
+        )}
+
+        {/* Specialist System Links Row */}
+        <div className="mt-8 pt-6 border-t border-border/70 flex flex-wrap items-center justify-center gap-2">
           {SPECIALIST_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="px-4 py-2 rounded-full border border-border bg-background text-xs font-semibold text-primary hover:border-accent hover:text-accent hover:bg-white transition-all"
+              className="px-3.5 py-2 rounded-full border border-border bg-background text-xs font-semibold text-primary hover:border-accent hover:text-accent hover:bg-white transition-all"
             >
               {item.label}
             </Link>

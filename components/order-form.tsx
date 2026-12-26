@@ -2,79 +2,65 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, FileText, Check, Loader2, Upload } from "lucide-react"
+import { X, FileText, Check, Loader2 } from "lucide-react"
 import api from "@/lib/api"
 import { trackConversion } from "@/lib/analytics"
-import { uploadToCloudinary } from "@/lib/utils/cloudinary"
 
 interface OrderFormProps {
   productId: string
   productTitle: string
   partNumber?: string
   onClose?: () => void
+  triggerLabel?: string
+  triggerClassName?: string
 }
 
-export function OrderForm({ productId, productTitle, partNumber }: OrderFormProps) {
-  const initialNotes = partNumber ? `Part Number / Model: ${partNumber}\n` : ""
+export function OrderForm({
+  productId,
+  productTitle,
+  partNumber,
+  triggerLabel = "Request Quote / Check Availability",
+  triggerClassName,
+}: OrderFormProps) {
+  const autoProductInfo =
+    partNumber && partNumber !== productTitle
+      ? `${productTitle} (${partNumber})`
+      : productTitle
+
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState("")
-  const [nameplateFile, setNameplateFile] = useState<File | null>(null)
 
   const [formData, setFormData] = useState({
-    customerName: "",
-    customerPhone: "",
-    customerEmail: "",
-    country: "",
+    nameOrCompany: "",
+    contact: "",
+    productInfo: autoProductInfo,
     quantity: 1,
-    notes: initialNotes,
   })
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Nameplate image must be under 5 MB.")
-      return
-    }
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setError("Please upload a JPG, PNG, or WEBP nameplate image.")
-      return
-    }
-    setError("")
-    setNameplateFile(file)
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError("")
 
-    try {
-      let attachmentUrl = ""
-      if (nameplateFile) {
-        attachmentUrl = await uploadToCloudinary(
-          nameplateFile,
-          "rfq-attachments",
-          `rfq-nameplate-${Date.now()}`
-        )
-      }
+    const contactVal = formData.contact.trim()
+    const isEmail = contactVal.includes("@")
+    const safeQty = Math.max(1, Number(formData.quantity) || 1)
 
+    try {
       await api.post("/orders", {
-        customerName: formData.customerName,
-        customerPhone: formData.customerPhone,
-        customerEmail: formData.customerEmail,
-        country: formData.country,
-        attachmentUrl: attachmentUrl || undefined,
+        customerName: formData.nameOrCompany.trim(),
+        customerPhone: contactVal,
+        customerEmail: isEmail ? contactVal : undefined,
         items: [
           {
             product: productId,
             productTitle: productTitle,
-            quantity: formData.quantity,
+            quantity: safeQty,
           },
         ],
-        notes: formData.notes,
+        notes: `Product: ${formData.productInfo.trim() || autoProductInfo}\nQuantity: ${safeQty}`,
       })
 
       setSuccess(true)
@@ -82,14 +68,11 @@ export function OrderForm({ productId, productTitle, partNumber }: OrderFormProp
       setTimeout(() => {
         setIsOpen(false)
         setSuccess(false)
-        setNameplateFile(null)
         setFormData({
-          customerName: "",
-          customerPhone: "",
-          customerEmail: "",
-          country: "",
+          nameOrCompany: "",
+          contact: "",
+          productInfo: autoProductInfo,
           quantity: 1,
-          notes: initialNotes,
         })
       }, 2000)
     } catch (err: any) {
@@ -108,10 +91,13 @@ export function OrderForm({ productId, productTitle, partNumber }: OrderFormProp
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+        className={
+          triggerClassName ||
+          "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+        }
       >
-        <FileText className="w-4 h-4" />
-        Request Quote / Check Availability
+        <FileText className="w-4 h-4 shrink-0" />
+        <span className="truncate">{triggerLabel}</span>
       </button>
 
       <AnimatePresence>
@@ -148,22 +134,17 @@ export function OrderForm({ productId, productTitle, partNumber }: OrderFormProp
                     Quote Request Received!
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Our team will confirm availability, unit condition, and export lead time within 24 hours.
+                    Our team will reply with availability, condition, and pricing within 24 hours.
                   </p>
                 </div>
               ) : (
                 <>
                   <h2 className="text-xl font-extrabold text-primary mb-1">
-                    Request Spare Part Quote
+                    Request Quick Quote
                   </h2>
-                  <p className="text-sm text-muted-foreground mb-1 line-clamp-1">
-                    {productTitle}
+                  <p className="text-xs text-muted-foreground mb-5">
+                    Share your details and we will confirm stock and price shortly.
                   </p>
-                  {partNumber && (
-                    <p className="text-xs font-mono font-bold text-accent mb-5">
-                      Part #: {partNumber}
-                    </p>
-                  )}
 
                   {error && (
                     <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-600 text-sm border border-red-200">
@@ -174,137 +155,101 @@ export function OrderForm({ productId, productTitle, partNumber }: OrderFormProp
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-primary mb-1.5">
-                        Your Name *
+                        Name / Company Name *
                       </label>
                       <input
                         type="text"
                         required
-                        value={formData.customerName}
+                        value={formData.nameOrCompany}
                         onChange={(e) =>
-                          setFormData({ ...formData, customerName: e.target.value })
+                          setFormData({ ...formData, nameOrCompany: e.target.value })
                         }
                         className="w-full px-4 py-2.5 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm"
-                        placeholder="Enter your full name"
+                        placeholder="Your name or company name"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-primary mb-1.5">
-                        Phone Number *
+                        Email / Contact (Phone or WhatsApp) *
                       </label>
                       <input
-                        type="tel"
+                        type="text"
                         required
-                        value={formData.customerPhone}
+                        value={formData.contact}
                         onChange={(e) =>
-                          setFormData({ ...formData, customerPhone: e.target.value })
+                          setFormData({ ...formData, contact: e.target.value })
                         }
                         className="w-full px-4 py-2.5 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm"
-                        placeholder="+91 XXXXX XXXXX"
+                        placeholder="email@company.com or +91 XXXXX XXXXX"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-primary mb-1.5">
-                        Email (Optional)
+                        Product Info
                       </label>
-                      <input
-                        type="email"
-                        value={formData.customerEmail}
+                      <textarea
+                        rows={2}
+                        value={formData.productInfo}
                         onChange={(e) =>
-                          setFormData({ ...formData, customerEmail: e.target.value })
+                          setFormData({ ...formData, productInfo: e.target.value })
                         }
-                        className="w-full px-4 py-2.5 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm"
-                        placeholder="your@email.com"
+                        className="w-full px-4 py-2.5 rounded-lg bg-background border border-border focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm text-primary font-medium resize-none"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-primary mb-1.5">
-                        Quantity
+                        Quantity <span className="font-normal text-muted-foreground">(Optional)</span>
                       </label>
-                      <div className="flex items-center rounded-lg border border-border overflow-hidden">
+                      <div className="flex items-center rounded-lg border border-border overflow-hidden w-40">
                         <button
                           type="button"
                           onClick={() =>
                             setFormData({
                               ...formData,
-                              quantity: Math.max(1, formData.quantity - 1),
+                              quantity: Math.max(1, (Number(formData.quantity) || 1) - 1),
                             })
                           }
-                          className="w-11 h-11 flex items-center justify-center text-primary hover:bg-muted transition-colors text-lg font-bold cursor-pointer"
+                          aria-label="Decrease quantity"
+                          className="w-10 h-10 flex items-center justify-center text-primary hover:bg-muted transition-colors text-lg font-bold cursor-pointer"
                         >
                           −
                         </button>
-                        <span className="flex-1 text-center text-base font-bold text-primary">
-                          {formData.quantity}
-                        </span>
+                        <input
+                          type="number"
+                          min={1}
+                          value={formData.quantity}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              quantity: Math.max(1, Number(e.target.value) || 1),
+                            })
+                          }
+                          aria-label="Quantity"
+                          className="w-full text-center text-sm font-bold text-primary focus:outline-none"
+                        />
                         <button
                           type="button"
                           onClick={() =>
-                            setFormData({ ...formData, quantity: formData.quantity + 1 })
+                            setFormData({
+                              ...formData,
+                              quantity: (Number(formData.quantity) || 1) + 1,
+                            })
                           }
-                          className="w-11 h-11 flex items-center justify-center text-primary hover:bg-muted transition-colors text-lg font-bold cursor-pointer"
+                          aria-label="Increase quantity"
+                          className="w-10 h-10 flex items-center justify-center text-primary hover:bg-muted transition-colors text-lg font-bold cursor-pointer"
                         >
                           +
                         </button>
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-bold text-primary mb-1.5">
-                        Country / Delivery Port (Optional)
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.country}
-                        onChange={(e) =>
-                          setFormData({ ...formData, country: e.target.value })
-                        }
-                        className="w-full px-4 py-2.5 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm"
-                        placeholder="e.g. Singapore, Dubai, Rotterdam, India"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-primary mb-1.5">
-                        Nameplate Photo (Optional · JPG/PNG/WEBP &le; 5MB)
-                      </label>
-                      <label className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-lg border border-dashed border-border hover:border-accent cursor-pointer bg-muted/30 text-xs text-muted-foreground">
-                        <span className="truncate">
-                          {nameplateFile
-                            ? nameplateFile.name
-                            : "Upload nameplate or part label photo..."}
-                        </span>
-                        <Upload className="w-4 h-4 shrink-0 text-primary" />
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          onChange={handleFileSelect}
-                          className="hidden"
-                        />
-                      </label>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-primary mb-1.5">
-                        Notes (Optional)
-                      </label>
-                      <textarea
-                        value={formData.notes}
-                        onChange={(e) =>
-                          setFormData({ ...formData, notes: e.target.value })
-                        }
-                        className="w-full px-4 py-2.5 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm resize-none"
-                        rows={3}
-                        placeholder="Part number, vessel name, or shipping instructions..."
-                      />
-                    </div>
-
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3.5 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold uppercase tracking-wider text-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3.5 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold uppercase tracking-wider text-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer mt-2"
                     >
                       {loading ? (
                         <>

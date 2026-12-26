@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -17,17 +16,23 @@ export function EnquiryModal({ productName }: { productName?: string }) {
     e.preventDefault();
     setLoading(true);
     const formData = new FormData(e.currentTarget);
+    const contact = String(formData.get('contact') || '').trim();
+    const isEmail = contact.includes('@');
+    const qty = Math.max(1, Number(formData.get('quantity')) || 1);
+    const productInfo = String(formData.get('productInfo') || productName || '').trim();
+
     const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      phone: formData.get('phone'),
-      company: formData.get('company'),
-      message: formData.get('message'),
+      name: String(formData.get('name') || '').trim(),
+      email: isEmail ? contact : '',
+      phone: !isEmail ? contact : '',
+      company: '',
+      message: `Product: ${productInfo}\nQuantity: ${qty}`,
     };
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
 
@@ -51,47 +56,43 @@ export function EnquiryModal({ productName }: { productName?: string }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="w-full md:w-auto">Enquire Now</Button>
+        <Button size="lg" className="w-full md:w-auto">Request Quote</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] rounded-2xl">
         <DialogHeader>
-          <DialogTitle>Enquire about {productName || 'our products'}</DialogTitle>
+          <DialogTitle>Request Quick Quote</DialogTitle>
         </DialogHeader>
         {success ? (
-          <div className="text-center text-green-600 py-8">
-            <p className="font-bold">Message Sent!</p>
-            <p>We will get back to you shortly.</p>
+          <div className="text-center text-emerald-600 py-8">
+            <p className="font-bold">Quote Request Sent!</p>
+            <p className="text-sm text-muted-foreground">We will get back to you shortly.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" required placeholder="John Doe" />
+            <div className="space-y-1.5">
+              <Label htmlFor="name">Name / Company Name *</Label>
+              <Input id="name" name="name" required placeholder="Your name or company name" />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" required placeholder="your@email.com" />
+            <div className="space-y-1.5">
+              <Label htmlFor="contact">Email / Contact (Phone or WhatsApp) *</Label>
+              <Input id="contact" name="contact" required placeholder="email@company.com or +91 XXXXX XXXXX" />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" name="phone" type="tel" placeholder="+1234567890" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="company">Company</Label>
-              <Input id="company" name="company" placeholder="Business Name" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="message">Message</Label>
-              <Textarea 
-                id="message" 
-                name="message" 
-                required 
-                placeholder="I am interested in..." 
-                defaultValue={productName ? `I am interested in ${productName}. Please send me more details.` : ''}
+            <div className="space-y-1.5">
+              <Label htmlFor="productInfo">Product Info</Label>
+              <Textarea
+                id="productInfo"
+                name="productInfo"
+                rows={2}
+                defaultValue={productName || ''}
+                className="bg-background"
               />
             </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="quantity">Quantity (Optional)</Label>
+              <Input id="quantity" name="quantity" type="number" min={1} defaultValue={1} className="w-28" />
+            </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Enquiry'}
+              {loading ? 'Sending...' : 'Submit Quote Request'}
             </Button>
           </form>
         )}

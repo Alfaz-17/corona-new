@@ -281,11 +281,11 @@ export default function ProductsContent({
           }}
         />
 
-        <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-          <div className="flex gap-8">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-12">
+          <div className="flex gap-6 lg:gap-8">
             {/* Desktop Sticky Sidebar (Aarfa-marine signature) */}
             <aside className="hidden lg:block w-[270px] shrink-0">
-              <div className="sticky top-28 bg-white rounded-xl border border-border p-5 marine-shadow max-h-[calc(100vh-130px)] overflow-y-auto">
+              <div className="sticky top-32 bg-white rounded-xl border border-border p-5 marine-shadow max-h-[calc(100vh-145px)] overflow-y-auto">
                 {sidebarContent()}
               </div>
             </aside>
@@ -358,7 +358,7 @@ export default function ProductsContent({
 
               {/* Product Grid */}
               {currentItems.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                   {currentItems.map((product) => (
                     <ProductCard key={product._id} product={product} tone="light" />
                   ))}
@@ -397,13 +397,13 @@ export default function ProductsContent({
                     </span>
                   )}
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
                     {[...Array(totalPages)].map((_, i) => (
                       <Link
                         key={i}
                         href={buildPageHref(i + 1)}
                         onClick={() => setCurrentPage(i + 1)}
-                        className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
                           currentPage === i + 1
                             ? "bg-primary text-white shadow-md"
                             : "bg-white border border-border text-primary hover:bg-primary/5"
