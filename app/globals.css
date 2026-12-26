@@ -3,70 +3,78 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Corona Marine — Professional Maritime Logistics Theme */
+/* Corona Marine Parts — Color Palette Preserved, Modern Rounded Maritime Design System */
 :root {
-  /* Corona Marine Luxury Palette */
-  --background: #f9f9f9; 
-  --foreground: #0a0a0a; /* Luxury Black */
+  /* Original Corona Marine Color Palette */
+  --background: #f9f9f9;
+  --foreground: #0a0a0a;
   --card: #ffffff;
   --card-foreground: #0a0a0a;
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
   --primary: #0E2A47; /* Deep Marine Navy */
+  --primary-dark: #07182B; /* Deeper Navy for dark bands & footer */
+  --primary-light: #1A426E; /* Softer Navy for gradients & hover states */
   --primary-foreground: #f9f9f9;
   --secondary: #f1f5f9;
   --secondary-foreground: #0E2A47;
   --muted: #f1f5f9;
   --muted-foreground: #64748B;
   --accent: #C9A24D; /* Marine Gold */
+  --accent-dark: #B08B3A; /* Deeper Marine Gold for hover */
+  --accent-soft: #E2C887; /* Lighter Gold highlight for dark backgrounds */
   --accent-foreground: #ffffff;
   --destructive: #EF4444;
   --destructive-foreground: #f9f9f9;
   --border: #e2e8f0;
   --input: #e2e8f0;
   --ring: #C9A24D;
-  --radius: 0rem; /* Architectural Sharp Edges */
+  --radius: 0.5rem; /* Modern Rounded Maritime Geometry */
 }
 
 .dark {
-  --background: #2C2C2C;
-  --foreground: #F7F4EF;
-  --card: #3D3D3D;
-  --card-foreground: #F7F4EF;
-  --popover: #2C2C2C;
-  --popover-foreground: #F7F4EF;
-  --primary: #8B9A6D;
-  --primary-foreground: #2C2C2C;
-  --secondary: #4A4540;
-  --secondary-foreground: #F7F4EF;
-  --muted: #3D3D3D;
-  --muted-foreground: #B8ADA3;
-  --accent: #4A4540;
-  --accent-foreground: #F7F4EF;
-  --destructive: #A65D57;
-  --destructive-foreground: #F7F4EF;
-  --border: #4A4540;
-  --input: #3D3D3D;
-  --ring: #8B9A6D;
-  --chart-1: #8B9A6D;
-  --chart-2: #B8ADA3;
-  --chart-3: #6B6560;
-  --chart-4: #4F5B3A;
-  --chart-5: #D8CFC4;
-  --sidebar: #3D3D3D;
-  --sidebar-foreground: #F7F4EF;
-  --sidebar-primary: #8B9A6D;
-  --sidebar-primary-foreground: #2C2C2C;
-  --sidebar-accent: #4A4540;
-  --sidebar-accent-foreground: #F7F4EF;
-  --sidebar-border: #4A4540;
-  --sidebar-ring: #8B9A6D;
+  --background: #07182B;
+  --foreground: #F8FAFC;
+  --card: #0E2A47;
+  --card-foreground: #F8FAFC;
+  --popover: #0E2A47;
+  --popover-foreground: #F8FAFC;
+  --primary: #C9A24D;
+  --primary-dark: #B08B3A;
+  --primary-light: #E2C887;
+  --primary-foreground: #07182B;
+  --secondary: #1A426E;
+  --secondary-foreground: #F8FAFC;
+  --muted: #133152;
+  --muted-foreground: #CBD5E1;
+  --accent: #C9A24D;
+  --accent-dark: #B08B3A;
+  --accent-soft: #E2C887;
+  --accent-foreground: #07182B;
+  --destructive: #EF4444;
+  --destructive-foreground: #F8FAFC;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #C9A24D;
+  --chart-1: #C9A24D;
+  --chart-2: #1A426E;
+  --chart-3: #E2C887;
+  --chart-4: #0E2A47;
+  --chart-5: #CBD5E1;
+  --sidebar: #0E2A47;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #C9A24D;
+  --sidebar-primary-foreground: #07182B;
+  --sidebar-accent: #1A426E;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: #C9A24D;
 }
 
 @theme inline {
-  --font-sans: 'DM Sans', 'DM Sans Fallback', sans-serif;
-  --font-serif: 'Playfair Display', 'Playfair Display Fallback', serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --font-sans: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-serif: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -74,12 +82,16 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -91,9 +103,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
   --radius-xl: calc(var(--radius) + 8px);
   --radius-2xl: calc(var(--radius) + 16px);
   --color-sidebar: var(--sidebar);
@@ -109,23 +121,114 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+  }
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Custom soft shadow utility */
+/* Custom sleek navy scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--background);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Elevated marine shadow tokens */
 .marine-shadow {
-  box-shadow: rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
+  box-shadow: 0 10px 35px rgba(14, 42, 71, 0.08);
+}
+
+.marine-shadow-lg {
+  box-shadow: 0 20px 50px rgba(7, 24, 43, 0.14);
+}
+
+.marine-shadow-hover {
+  box-shadow: 0 25px 50px rgba(7, 24, 43, 0.18), 0 10px 20px rgba(26, 66, 110, 0.12);
 }
 
 /* Smooth transitions */
 .marine-transition {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Infinite marquee animation (for featured products & brands) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Signature bottom-up fill & shine sweep card interaction */
+.marine-card-interactive {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.marine-card-interactive::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.marine-card-interactive::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: var(--primary);
+  transition: height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: -1;
+}
+
+.marine-card-interactive:hover::before {
+  left: 200%;
+}
+
+.marine-card-interactive:hover::after {
+  height: 100%;
 }
 
 /* Blur in animation */
@@ -150,7 +253,7 @@
 @keyframes scale-fade-in {
   0% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.94);
   }
   100% {
     opacity: 1;
@@ -159,14 +262,14 @@
 }
 
 .animate-scale-fade-in {
-  animation: scale-fade-in 0.6s ease-out;
+  animation: scale-fade-in 0.55s ease-out;
 }
 
 /* Utility to hide scrollbar but maintain functionality */
 @utility no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   &::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
+    display: none;
   }
 }

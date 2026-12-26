@@ -1,231 +1,186 @@
 "use client"
 
-import { motion } from 'framer-motion';
-import { Shield, Award, Users, Globe, Clock } from 'lucide-react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from "next/link"
+import Image from "next/image"
+import { Shield, Award, Users, Globe } from "lucide-react"
+import { PageHero } from "@/components/common/page-hero"
+import { HeadlineCurve } from "@/components/common/headline-curve"
+import { WhyChoose } from "@/components/boty/why-choose"
+import { StatsSection } from "@/components/boty/stats-section"
+
+const VALUES = [
+  {
+    icon: Shield,
+    title: "Quality Assurance",
+    description:
+      "Every unit is checked for nameplate accuracy, connectors, PCB condition, and power-on checks where applicable before dispatch.",
+  },
+  {
+    icon: Users,
+    title: "Customer Focus",
+    description:
+      "Honest condition reporting and fast communication so superintendents and ETOs can approve spares confidently.",
+  },
+  {
+    icon: Award,
+    title: "Transparent Grading",
+    description:
+      "Clear New, Unused Surplus, and Used condition labels stated in writing with real unedited unit photographs.",
+  },
+  {
+    icon: Globe,
+    title: "Global Reach",
+    description:
+      "Export-ready ESD packing and 24-hour dispatch for stocked spares to major Indian and international maritime hubs.",
+  },
+]
 
 export default function AboutContent() {
-  const values = [
-    {
-      icon: Shield,
-      title: 'Quality Assurance',
-      description: 'We maintain the highest standards in all our products and services'
-    },
-    {
-      icon: Users,
-      title: 'Customer Focus',
-      description: 'Your success is our priority, and we work to exceed your expectations'
-    },
-    {
-      icon: Award,
-      title: 'Excellence',
-      description: 'Continuous improvement and innovation drive our commitment to excellence'
-    },
-    {
-      icon: Globe,
-      title: 'Global Reach',
-      description: 'Serving maritime professionals worldwide with reliable solutions'
-    }
-  ];
-
   return (
-    <div className="font-sans">
-      {/* Hero Section */}
-      <section className="relative min-h-[55dvh] pt-28 sm:pt-32 md:pt-36 flex items-center justify-center overflow-hidden bg-primary">
-         <div className="absolute inset-0 z-0">
-          <Image 
-            src="/about-hero.png" 
-            alt="About Corona Marine" 
-            fill
-            priority
-            className="object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary/40" />
-        </div>
+    <div className="bg-background">
+      <PageHero
+        title="About Corona Marine Parts"
+        subtitle="Sourcing, inspecting, and exporting marine automation modules, ship electronics, and machinery spares from Bhavnagar, near Alang Shipyard."
+        image="/about-hero.png"
+      />
 
-        <div className="relative z-10 text-center px-4 sm:px-6">
-          <motion.div
-            className="max-w-4xl"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-accent tracking-[0.2em] sm:tracking-[0.3em] uppercase text-xs sm:text-sm font-bold mb-3 sm:mb-4 block">Our Legacy</span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-sans font-bold text-white uppercase tracking-wider mb-4 sm:mb-6">
-              About Corona Marine Parts
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/80 max-w-2xl mx-auto">
-              Your Premier Partner for Marine Automation & Spare Parts
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      {/* Section 1: Who We Are */}
+      <section id="who-we-are" className="py-14 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div className="relative h-[300px] sm:h-[380px] md:h-[440px] rounded-2xl overflow-hidden shadow-[0_20px_45px_rgba(14,42,71,0.12)] border border-border">
+              <Image
+                src="/spare-parts.png"
+                alt="Corona Marine Parts Warehouse in Bhavnagar near Alang Shipyard"
+                fill
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(to top right, rgba(14,42,71,0.52) 0%, rgba(26,66,110,0.12) 100%)",
+                }}
+              />
+            </div>
 
-      {/* Company Profile */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase text-accent font-bold mb-3 sm:mb-4 font-sans">Corporate Identity</h2>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-sans font-bold text-primary mb-5 sm:mb-6 md:mb-8 tracking-tighter uppercase">
-                About Corona Marine Parts
-              </h3>
-              <div className="space-y-4 sm:space-y-5 md:space-y-6 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed italic">
-                <p>
-                  Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies new, unused surplus, and used marine automation equipment, ship electronics, PLC/I/O boards, fire alarm panels, and engine machinery spares to shipowners, managers, and repair yards worldwide.
-                </p>
-                <p>
-                  Backed by our 30-day return policy and 24-hour dispatch for stocked spares, we pack and export to every major Indian and international port—confirming exact unit condition, pre-dispatch photographs, and compatibility before shipping.
-                </p>
-                <p>
-                  Each unit is physically inspected and verified against manufacturer part numbers, revisions, and nameplates prior to ESD-safe export crating.
-                </p>
-              </div>
-              <div className="mt-10 flex flex-wrap gap-4">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent block mb-2.5">
+                Who We Are
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-primary mb-5 tracking-tight">
+                We Are{" "}
+                <span className="relative inline-block pb-3">
+                  Corona Marine
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 rotate-[1.5deg] w-28 opacity-90 pointer-events-none">
+                    <HeadlineCurve className="w-full h-3" />
+                  </span>
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
+                Founded in 2023 in Bhavnagar, Gujarat (near Alang Shipyard), Corona Marine Parts supplies new, unused surplus, and used marine automation equipment, ship electronics, PLC/I/O boards, fire alarm panels, and engine machinery spares to shipowners, managers, and repair yards worldwide.
+              </p>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-7">
+                Backed by our 30-day return policy and 24-hour dispatch for stocked spares, we pack and export to every major Indian and international port—confirming exact unit condition, pre-dispatch photographs, and compatibility before shipping.
+              </p>
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-bold text-sm uppercase tracking-wider hover:bg-primary transition-all shadow-lg"
+                  className="px-7 py-3 rounded-lg bg-primary hover:bg-primary-light text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md transition-colors"
                 >
                   Request a Quote
                 </Link>
                 <Link
                   href="/warranty-and-testing"
-                  className="inline-flex items-center justify-center px-8 py-4 border border-primary text-primary font-bold text-sm uppercase tracking-wider hover:bg-primary hover:text-white transition-all"
+                  className="px-7 py-3 rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
                 >
                   Testing &amp; Warranty
                 </Link>
               </div>
-            </motion.div>
-
-            {/* Right Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative"
-            >
-              <Image
-                src="/spare-parts.png"
-                alt="Corona Marine Parts Warehouse in Bhavnagar near Alang Shipyard"
-                width={800}
-                height={600}
-                className="rounded-2xl shadow-2xl border border-border"
-              />
-              <div className="absolute -bottom-6 -left-6 bg-accent p-8 rounded-xl hidden md:block">
-                <span className="text-4xl font-bold text-white block">2023</span>
-                <span className="text-white/90 text-sm uppercase tracking-wider">Founded · Bhavnagar, IN</span>
-              </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-24 bg-primary">
-        <div className="container mx-auto px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-sm tracking-[0.3em] uppercase text-accent font-bold mb-4">Values</h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 uppercase tracking-wide">
-              Our Core Principles
-            </h3>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
-              The foundations that drive our commitment to the maritime industry.
-            </p>
-          </motion.div>
+      {/* Section 2: Our Story & Mission (Dark Navy Band — Aarfa-marine signature) */}
+      <section id="our-story" className="py-14 md:py-20 bg-primary-dark text-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div className="md:order-2 relative h-[300px] sm:h-[380px] md:h-[420px] rounded-2xl overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.35)] border border-white/10">
+              <Image
+                src="/engine-maintenance-new.png"
+                alt="Marine automation inspection and vessel support"
+                fill
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
+            <div className="md:order-1">
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-soft block mb-2.5">
+                Since 2023 &middot; Bhavnagar, India
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-5 tracking-tight">
+                Built Beside Alang Shipyard
+              </h2>
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-4">
+                Operating directly from Bhavnagar—home to the world-famous Alang Shipbreaking Yard—gives Corona Marine Parts direct access to hard-to-find and discontinued marine automation hardware from decommissioned commercial vessels.
+              </p>
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-7">
+                Each unit is physically inspected and verified against manufacturer part numbers, revisions, and nameplates prior to anti-static ESD export packing.
+              </p>
+
+              <div className="border-l-4 border-accent pl-5 py-1 bg-white/[0.04] rounded-r-xl pr-5">
+                <h3 className="text-lg font-bold text-white mb-1">Our Mission</h3>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  To be a dependable marine spares partner by supplying genuine verified parts, dispatching stocked items within 24 hours, backing every order with a 30-day return policy, and maintaining honest, transparent pricing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Core Values */}
+      <section className="py-14 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent block mb-2">
+              Core Principles
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+              What Guides Every Order
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {VALUES.map((value) => {
+              const Icon = value.icon
               return (
-                <motion.div
+                <div
                   key={value.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white/5 backdrop-blur-sm p-8 border border-white/10 hover:border-accent/50 transition-all group"
+                  className="group p-6 rounded-xl bg-background border border-border hover:border-primary hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
                 >
-                  <div className="w-14 h-14 bg-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
-                    <Icon className="w-7 h-7 text-accent group-hover:text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 group-hover:bg-primary text-primary group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="text-xl font-bold text-white mb-4 uppercase tracking-wide">
-                    {value.title}
-                  </h4>
-                  <p className="text-white/60 leading-relaxed">
+                  <h3 className="text-lg font-bold text-primary mb-2">{value.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {value.description}
                   </p>
-                </motion.div>
-              );
+                </div>
+              )
             })}
           </div>
         </div>
       </section>
 
-      {/* Why Corona Marine Parts? */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-[10px] tracking-[0.4em] uppercase text-accent font-bold mb-4">Strategic Advantage</h2>
-            <h3 className="text-4xl md:text-6xl font-extrabold text-primary mb-6 uppercase tracking-tighter">
-              Why Partner With Us?
-            </h3>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Inspected Condition */}
-            <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
-              <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
-                <Shield className="w-8 h-8 text-accent group-hover:text-white" />
-              </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">30-Day Return Guarantee</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed italic">
-                Every new, unused surplus, and used spare part sourced from Alang Shipyard is verified against nameplate markings and carries our transparent 30-day return &amp; replacement policy.
-              </p>
-            </div>
-
-            {/* Worldwide Export */}
-            <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
-              <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
-                <Globe className="w-8 h-8 text-accent group-hover:text-white" />
-              </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">24h Dispatch · Every Port</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed italic">
-                In-stock spares dispatch within 24 hours from Bhavnagar, Gujarat in ESD/export packing via air courier and freight to every major maritime port globally.
-              </p>
-            </div>
-
-            {/* Responsive Sourcing */}
-            <div className="p-12 border border-border group hover:border-accent transition-all duration-700">
-              <div className="w-16 h-16 bg-muted flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
-                <Clock className="w-8 h-8 text-accent group-hover:text-white" />
-              </div>
-              <h4 className="text-xl font-bold text-primary mb-6 uppercase tracking-tight">Direct Technical Support</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed italic">
-                Available Monday to Saturday (08:00–18:00 Mon–Fri, 09:00–16:00 Sat) for part-number matching, availability checks, and urgent vessel enquiries.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StatsSection />
+      <WhyChoose />
     </div>
-  );
+  )
 }

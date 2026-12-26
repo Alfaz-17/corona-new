@@ -1,113 +1,119 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
-import { ArrowRight, Anchor, ShieldCheck } from "lucide-react"
 import { motion } from "framer-motion"
+
+const HERO_STATS = [
+  { value: "2023", label: "Founded in Alang, India" },
+  { value: "24hr", label: "Stocked Parts Dispatch" },
+  { value: "30-Day", label: "Return & Warranty Policy" },
+]
 
 export function Hero() {
   return (
-    <section className="relative pt-[90px] bg-[#F6F9FE] overflow-hidden">
-      <div className="relative w-full max-w-[1920px] mx-auto aspect-[9/16] md:aspect-[1920/800]">
-        {/* Mobile Hero Image */}
-        <Image
-          src="/hero-mobile.png"
-          alt="Corona Marine Parts - Marine Automation Systems, Control Consoles & Ship Spare Parts"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center md:hidden"
-        />
+    <section
+      id="hero"
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-primary-dark pt-28 sm:pt-32 md:pt-28 pb-6 md:pb-8"
+      style={{
+        backgroundImage: "url(/hero-bg.webp)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      {/* Background Hero Video (swap /hero.webm or /hero-video.mp4 anytime) */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster="/hero-bg.webp"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center z-[1] opacity-80"
+      >
+        <source src="/hero.webm" type="video/webm" />
+        <source src="/hero-video.mp4" type="video/mp4" />
+      </video>
 
-        {/* Desktop Hero Image */}
-        <Image
-          src="/hero-desktop.png"
-          alt="Corona Marine Parts - Marine Automation Systems, Oil Mist Detectors & Ship Spare Parts"
-          fill
-          priority
-          sizes="100vw"
-          className="hidden md:block object-cover object-center"
-        />
+      {/* Cinematic Navy Overlay for Crisp Readability */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[2]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(7,24,43,0.62) 0%, rgba(14,42,71,0.52) 55%, rgba(7,24,43,0.82) 100%)",
+        }}
+      />
 
-        {/* Content positioned strictly inside the empty canvas space (top 13.5%–42% on mobile, left 45% below corner on desktop) */}
-        <div className="absolute inset-x-0 top-[13.5%] bottom-[58%] px-5 sm:px-8 flex flex-col justify-center z-20 md:top-[18%] md:bottom-[5%] md:left-0 md:right-auto md:w-[45%] md:pl-8 lg:pl-14 xl:pl-20 md:pr-4">
-          <div className="max-w-xl">
-            <motion.div
-              initial={{ opacity: 0, x: -14 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 sm:gap-2.5 mb-1 sm:mb-2.5 lg:mb-3"
+      {/* Centered Hero Copy */}
+      <div className="relative z-[3] flex-1 flex items-center justify-center max-w-5xl mx-auto px-5 sm:px-8 w-full pt-8 md:pt-12">
+        <div className="text-center flex flex-col items-center">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-accent-soft mb-5"
+          >
+            Alang &middot; Bhavnagar, Gujarat, India
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold text-white leading-[1.12] tracking-tight max-w-4xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
+          >
+            Marine <span className="text-accent-soft">Automation</span> &amp; Ship{" "}
+            <span className="text-accent-soft">Spare Parts</span> Supplier in India
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16 }}
+            className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-2xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+          >
+            New, unused surplus, and used marine automation modules, PLC/I/O cards, fire panels, and machinery spares from Bhavnagar, near Alang. Send your part number or nameplate photo for stock, condition, and export pricing.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.24 }}
+            className="mt-7 sm:mt-8 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4"
+          >
+            <Link
+              href="/products"
+              className="px-7 sm:px-9 py-3 sm:py-3.5 rounded-md bg-primary hover:bg-primary-light border border-primary-light/60 text-white text-xs sm:text-[13px] font-extrabold uppercase tracking-wider shadow-[0_8px_20px_rgba(0,0,0,0.28)] hover:-translate-y-0.5 transition-all"
             >
-              <span className="w-5 sm:w-8 h-[2px] bg-[#B88B32]" />
-              <span className="text-[9px] sm:text-xs md:text-[9px] lg:text-[11px] xl:text-xs font-bold text-primary/80 uppercase tracking-[0.2em] sm:tracking-[0.28em]">
-                Alang, Bhavnagar · India
+              Explore Equipment
+            </Link>
+            <Link
+              href="/contact"
+              className="px-7 sm:px-9 py-3 sm:py-3.5 rounded-md bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/35 hover:border-white text-white text-xs sm:text-[13px] font-extrabold uppercase tracking-wider hover:-translate-y-0.5 transition-all"
+            >
+              Request Quote
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Clean Card-less Stats Bar (Aarfa-marine signature) */}
+      <div className="relative z-[3] max-w-6xl mx-auto px-5 sm:px-8 w-full mt-10 pt-5 border-t border-white/15">
+        <div className="grid grid-cols-3 gap-2 sm:gap-6">
+          {HERO_STATS.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-3 text-center"
+            >
+              <span className="text-xl sm:text-2xl md:text-[28px] font-extrabold text-accent leading-none">
+                {item.value}
               </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-[19px] sm:text-3xl md:text-[21px] lg:text-[28px] xl:text-[36px] 2xl:text-[44px] font-sans font-extrabold text-primary leading-[1.08] uppercase tracking-tight mb-1.5 sm:mb-3 lg:mb-4"
-            >
-              Marine Automation <span className="text-[#B88B32] block">Parts Supplier in India</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-[11px] sm:text-sm md:text-[11px] lg:text-sm xl:text-base text-slate-600 mb-2.5 sm:mb-4 lg:mb-6 max-w-md font-sans leading-snug lg:leading-relaxed"
-            >
-              New, unused surplus &amp; used marine automation spares from Alang, India, inspected and shipped worldwide.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-row flex-wrap gap-2.5 sm:gap-3 lg:gap-4"
-            >
-              <Link
-                href="/products"
-                className="px-4 py-2 sm:px-6 sm:py-3 md:px-4 md:py-2 lg:px-6 lg:py-3 xl:px-7 xl:py-3.5 bg-primary text-white font-bold uppercase tracking-widest text-[10px] sm:text-xs md:text-[10px] lg:text-xs hover:bg-[#B88B32] transition-all shadow-md flex items-center justify-center gap-2"
-              >
-                View Products <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="px-4 py-2 sm:px-6 sm:py-3 md:px-4 md:py-2 lg:px-6 lg:py-3 xl:px-7 xl:py-3.5 border border-primary/35 bg-white/90 backdrop-blur-sm text-primary font-bold uppercase tracking-widest text-[10px] sm:text-xs md:text-[10px] lg:text-xs hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2"
-              >
-                Get Quote <Anchor className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-              </Link>
-            </motion.div>
-
-            {/* Desktop Trust Badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="hidden lg:flex items-center gap-8 mt-5 xl:mt-7 pt-4 xl:pt-5 border-t border-primary/10"
-            >
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-6 h-6 xl:w-7 xl:h-7 text-[#B88B32] shrink-0" />
-                <div>
-                  <span className="text-xs xl:text-sm font-bold text-primary block leading-tight">Alang, India</span>
-                  <span className="text-[9px] xl:text-[10px] tracking-widest uppercase font-bold text-slate-500 block">
-                    Inspected Spares
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Anchor className="w-6 h-6 xl:w-7 xl:h-7 text-[#B88B32] shrink-0" />
-                <div>
-                  <span className="text-xs xl:text-sm font-bold text-primary block leading-tight">Global</span>
-                  <span className="text-[9px] xl:text-[10px] tracking-widest uppercase font-bold text-slate-500 block">
-                    Worldwide Export
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/85 leading-tight">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

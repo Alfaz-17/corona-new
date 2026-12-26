@@ -126,7 +126,7 @@ export function AiChatWidget() {
           <div className="flex items-center gap-2">
             <Bot size={24} />
             <div>
-              <h3 className="font-bold font-playfair text-lg leading-tight">AI Support</h3>
+              <h3 className="font-bold font-sans text-lg leading-tight">AI Support</h3>
             </div>
           </div>
           <button 

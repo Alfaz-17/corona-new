@@ -1,139 +1,154 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import Image from "next/image"
+import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowRight, Box } from "lucide-react"
+import { ArrowRight, LayoutGrid, GalleryHorizontalEnd } from "lucide-react"
 import api from "@/lib/api"
-import { motion, AnimatePresence } from "framer-motion"
-import { getProductAngleAlt, getProductSeoImageUrl } from "@/lib/site-config"
-import { getProductSlug } from "@/lib/utils"
+import { ProductCard } from "@/components/product-card"
+import { HeadlineCurve } from "@/components/common/headline-curve"
 
 export function ProductGrid({ initialProducts }: { initialProducts?: any[] }) {
   const [products, setProducts] = useState<any[]>(initialProducts || [])
   const [loading, setLoading] = useState(!initialProducts)
-  const [headerVisible, setHeaderVisible] = useState(false)
-  const headerRef = useRef<HTMLDivElement>(null)
+  const [viewMode, setViewMode] = useState<"marquee" | "grid">("marquee")
 
   useEffect(() => {
-    if (initialProducts && initialProducts.length > 0) return;
+    if (initialProducts && initialProducts.length > 0) return
     const fetchData = async () => {
       try {
-        const [prodRes] = await Promise.all([
-          api.get("/products?featured=true")
-        ]);
-        
-        let featuredProducts = prodRes.data;
-        
-        // If no featured products, fallback to showing latest products
+        const prodRes = await api.get("/products?featured=true")
+        let featuredProducts = prodRes.data || []
         if (featuredProducts.length === 0) {
-          const fallbackRes = await api.get("/products");
-          featuredProducts = fallbackRes.data;
+          const fallbackRes = await api.get("/products")
+          featuredProducts = fallbackRes.data || []
         }
-
-        setProducts(featuredProducts);
+        setProducts(featuredProducts)
       } catch (err) {
-        console.error("Error fetching homepage products:", err);
+        console.error("Error fetching homepage products:", err)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
-    fetchData();
-  }, [initialProducts]);
+    }
+    fetchData()
+  }, [initialProducts])
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setHeaderVisible(true);
-    }, { threshold: 0.1 });
-    if (headerRef.current) observer.observe(headerRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const filteredProducts = products.slice(0, 8);
-
-  if (loading && products.length === 0) return (
-     <div className="py-24 text-center">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Loading Marine Inventory...</p>
-     </div>
-  );
+  const displayProducts = products.slice(0, 8)
 
   return (
-    <section className="pb-16 sm:pb-20 md:pb-24 pt-8 sm:pt-10 md:pt-12 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8 sm:mb-10 md:mb-12">
-        <div ref={headerRef} className="space-y-6">
-            <motion.span 
-              initial={{ opacity: 0, y: 10 }}
-              animate={headerVisible ? { opacity: 1, y: 0 } : {}}
-              className="text-[10px] tracking-[0.4em] uppercase text-accent font-bold block"
+    <section id="featured-products" className="py-14 md:py-20 bg-background overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Header Row with Marquee / Grid View Toggle (Aarfa-marine signature) */}
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10 md:mb-14">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-6 h-[2px] bg-accent rounded-full" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary-light">
+                Featured Inventory
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary leading-[1.15] tracking-tight">
+              <span className="relative inline-block pb-3">
+                Equipment
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 -rotate-[2deg] w-24 md:w-28 opacity-90 pointer-events-none">
+                  <HeadlineCurve className="w-full h-3" />
+                </span>
+              </span>{" "}
+              For Every
+              <br />
+              <span className="text-primary-light">Maritime Need</span>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-white border border-border rounded-lg p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode("marquee")}
+              title="Marquee View"
+              aria-label="Marquee View"
+              className={`p-2 rounded-md transition-colors cursor-pointer ${
+                viewMode === "marquee"
+                  ? "bg-primary text-white"
+                  : "text-muted-foreground hover:text-primary hover:bg-muted"
+              }`}
             >
-              Stock &amp; Inventory
-            </motion.span>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              animate={headerVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2 }}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-extrabold text-primary leading-tight uppercase tracking-tighter">
-              Marine <span className="text-accent italic font-medium">Automation</span> &amp; Spares
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={headerVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.4 }}
-              className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto italic font-medium">
-              Inspected marine automation modules, bridge electronics, and ship spare parts sourced in Alang, India.
-            </motion.p>
-        </div>
-
-      </div>
-
-      <div className="max-w-[100vw] overflow-x-auto overflow-y-hidden px-6  lg:px-12 pb-12 no-scrollbar snap-x snap-mandatory">
-        <div className="flex gap-8 md:gap-12 min-w-max">
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product, index) => (
-              <motion.div
-                key={product._id}
-                initial={false}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ delay: index * 0.05, duration: 0.6 }}
-                className="w-[260px] sm:w-[300px] md:w-[400px] flex-none snap-center"
-                layout
-              >
-                <Link href={`/product/${getProductSlug(product)}`} className="group block relative bg-white border border-border/50 transition-all duration-700 hover:shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] h-full">
-                  <div className="aspect-[3/4] relative overflow-hidden bg-[#f3f3f3]">
-                    <Image
-                      src={getProductSeoImageUrl(product, 0) || product.image || "/placeholder.svg"}
-                      alt={getProductAngleAlt(product, 0)}
-                      fill
-                      unoptimized
-                      priority={index < 2}
-                      className="object-cover transition-all duration-700 scale-100 group-hover:scale-110"
-                    />
-                    <div className="absolute top-6 left-6">
-                      <span className="bg-primary text-white px-4 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em]">{product.category?.name || "Inventory"}</span>
-                    </div>
-                  </div>
-                  <div className="p-10 text-center transition-all duration-500 bg-white group-hover:bg-background">
-                    <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-primary mb-3 leading-snug line-clamp-2">{product.title}</h3>
-                    <div className="flex items-center justify-center gap-4 text-[10px] text-accent font-extrabold tracking-[0.2em] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                        SECURE ASSET <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              <GalleryHorizontalEnd className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              title="Grid View"
+              aria-label="Grid View"
+              className={`p-2 rounded-md transition-colors cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-primary text-white"
+                  : "text-muted-foreground hover:text-primary hover:bg-muted"
+              }`}
+            >
+              <LayoutGrid className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="text-center mt-16 sm:mt-24 md:mt-32">
+      {loading && displayProducts.length === 0 ? (
+        <div className="py-16 text-center">
+          <div className="w-10 h-10 border-4 border-primary/15 border-t-accent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            Loading Marine Inventory...
+          </p>
+        </div>
+      ) : displayProducts.length > 0 ? (
+        viewMode === "grid" ? (
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+              {displayProducts.map((product) => (
+                <ProductCard key={product._id} product={product} tone="light" />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="w-full overflow-hidden py-4">
+            <div
+              className="flex gap-4 sm:gap-6 pr-4 sm:pr-6 w-max animate-marquee"
+              style={{ animationDuration: `${Math.max(displayProducts.length, 4) * 5.5}s` }}
+            >
+              {displayProducts.map((product) => (
+                <div
+                  key={product._id}
+                  className="w-[74vw] sm:w-[270px] md:w-[320px] shrink-0"
+                >
+                  <ProductCard product={product} tone="light" />
+                </div>
+              ))}
+              {/* Seamless loop clone hidden from screen readers & crawlers */}
+              <div aria-hidden="true" className="flex gap-4 sm:gap-6">
+                {displayProducts.map((product) => (
+                  <div
+                    key={`${product._id}-clone`}
+                    className="w-[74vw] sm:w-[270px] md:w-[320px] shrink-0"
+                  >
+                    <ProductCard product={product} tone="light" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )
+      ) : (
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center py-12">
+          <p className="text-muted-foreground font-medium">
+            Currently no featured products available. Please check back later or send your part number.
+          </p>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-10 md:mt-14 text-center">
         <Link
           href="/products"
-          className="inline-flex items-center gap-4 sm:gap-6 md:gap-8 bg-primary text-white px-6 sm:px-8 md:px-12 py-4 sm:py-5 md:py-6 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.4em] hover:bg-accent transition-all duration-500 shadow-2xl relative group overflow-hidden">
-          <span className="relative z-10">View Full Collection</span>
-          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 relative z-10 group-hover:translate-x-2 transition-transform" />
-          <div className="absolute inset-0 bg-accent translate-y-full hover:translate-y-0 transition-transform duration-500" />
+          className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-md bg-primary hover:bg-primary-light text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[0_10px_25px_rgba(14,42,71,0.18)] hover:-translate-y-0.5 transition-all"
+        >
+          <span>View Full Collection</span>
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
     </section>

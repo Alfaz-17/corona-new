@@ -1,7 +1,7 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { DM_Sans, Playfair_Display } from 'next/font/google'
+import { Outfit } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Header } from "@/components/boty/header"
@@ -13,17 +13,10 @@ import { AiChatWidget } from "@/components/chat/ai-chat-widget"
 import { getCategories } from "@/lib/catalog-data"
 import { SITE_URL } from "@/lib/site-config"
 
-const dmSans = DM_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: '--font-dm-sans',
-  weight: ['400', '500', '700'],
-  display: 'swap'
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: '--font-playfair',
-  weight: ['400', '700'],
+  variable: '--font-outfit',
+  weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap'
 });
 
@@ -108,7 +101,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${playfairDisplay.variable} font-sans antialiased bg-background text-foreground`}>
+      <body className={`${outfit.variable} font-sans antialiased bg-background text-foreground`}>
         {gaMeasurementId && (
           <>
             <Script

@@ -13,7 +13,6 @@ type BreadcrumbsProps = {
 };
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
-  // Add Home to the beginning
   const allItems = [
     { label: 'Home', href: '/' },
     ...items
@@ -31,26 +30,26 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-8">
+    <nav aria-label="Breadcrumb" className="mb-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ol className="flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-y-1.5 text-sm font-medium text-muted-foreground">
         {allItems.map((item, index) => (
           <li key={item.href} className="flex items-center">
-            {index > 0 && <ChevronRight className="w-3 h-3 mx-2 text-muted-foreground/50" />}
+            {index > 0 && <ChevronRight className="w-3.5 h-3.5 mx-1.5 text-muted-foreground/50 shrink-0" />}
             {index === allItems.length - 1 ? (
-              <span className="text-accent" aria-current="page">
+              <span className="text-primary font-semibold line-clamp-1" aria-current="page">
                 {item.label}
               </span>
             ) : (
-              <Link 
+              <Link
                 href={item.href}
                 className="hover:text-primary transition-colors flex items-center gap-1"
               >
-                {index === 0 && <Home className="w-3 h-3" />}
-                {item.label}
+                {index === 0 && <Home className="w-3.5 h-3.5 shrink-0" />}
+                <span>{item.label}</span>
               </Link>
             )}
           </li>

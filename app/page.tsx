@@ -1,60 +1,63 @@
 import { Hero } from "@/components/boty/hero"
-import { SEOIntro } from "@/components/boty/seo-intro"
+import { CoreCategories } from "@/components/boty/core-categories"
+import { WhatWeDo } from "@/components/boty/what-we-do"
 import { ProductGrid } from "@/components/boty/product-grid"
+import { StatsSection } from "@/components/boty/stats-section"
+import { WhyChoose } from "@/components/boty/why-choose"
 import { FaqSection } from "@/components/boty/faq-section"
 import FaqStructuredData from "@/components/seo/faq-schema"
-import dynamic from 'next/dynamic'
-import { Metadata } from 'next'
-import { getBrands, getFeaturedProductsOrLatest } from '@/lib/catalog-data'
-import { HOMEPAGE_FAQS } from '@/lib/seo-faqs'
-import { SITE_URL } from '@/lib/site-config'
+import dynamic from "next/dynamic"
+import { Metadata } from "next"
+import { getBrands, getFeaturedProductsOrLatest } from "@/lib/catalog-data"
+import { HOMEPAGE_FAQS } from "@/lib/seo-faqs"
+import { SITE_URL } from "@/lib/site-config"
 
 export const revalidate = 3600
 
-const BrandGrid = dynamic(() => import("@/components/boty/brands-grid").then(m => m.BrandGrid), { ssr: true })
-const FeatureSection = dynamic(() => import("@/components/boty/feature-section").then(m => m.FeatureSection), { ssr: true })
-const HowToOrder = dynamic(() => import("@/components/boty/how-to-order").then(m => m.HowToOrder), { ssr: true })
-const CTABanner = dynamic(() => import("@/components/boty/cta-banner").then(m => m.CTABanner), { ssr: true })
-const Newsletter = dynamic(() => import("@/components/boty/newsletter").then(m => m.Newsletter), { ssr: true })
+const BrandGrid = dynamic(() => import("@/components/boty/brands-grid").then((m) => m.BrandGrid), { ssr: true })
+const HowToOrder = dynamic(() => import("@/components/boty/how-to-order").then((m) => m.HowToOrder), { ssr: true })
+const Newsletter = dynamic(() => import("@/components/boty/newsletter").then((m) => m.Newsletter), { ssr: true })
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Marine Automation Supplier in India | Corona Marine',
+    absolute: "Marine Automation Supplier in India | Corona Marine",
   },
   description:
-    'New, unused surplus & used marine automation spares from Alang, India. 24-hour dispatch, every-port shipping & 30-day return policy.',
+    "New, unused surplus & used marine automation spares from Alang, India. 24-hour dispatch, every-port shipping & 30-day return policy.",
   keywords: [
-    'marine automation parts supplier India',
-    'marine automation spare parts supplier',
-    'Alang ship spare parts stockist exporter',
-    'used marine electronics Bhavnagar',
-    'used ship automation spares India',
-    'marine PLC HMI PCB I/O module supplier',
-    'surplus marine automation & ship spares',
-    'Kongsberg ABB Siemens Consilium marine spares',
-    'Corona Marine Parts',
+    "marine automation parts supplier India",
+    "marine automation spare parts supplier",
+    "Alang ship spare parts stockist exporter",
+    "used marine electronics Bhavnagar",
+    "used ship automation spares India",
+    "marine PLC HMI PCB I/O module supplier",
+    "surplus marine automation & ship spares",
+    "Kongsberg ABB Siemens Consilium marine spares",
+    "Corona Marine Parts",
   ],
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
   openGraph: {
-    title: 'Marine Automation Supplier in India | Corona Marine',
+    title: "Marine Automation Supplier in India | Corona Marine",
     description:
-      'New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
+      "New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.",
     url: SITE_URL,
-    type: 'website',
-    images: [{
-      url: `${SITE_URL}/hero-desktop.png`,
-      width: 1920,
-      height: 800,
-      alt: 'Corona Marine Parts - Marine Automation Supplier in India',
-    }],
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/hero-desktop.png`,
+        width: 1920,
+        height: 800,
+        alt: "Corona Marine Parts - Marine Automation Supplier in India",
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Marine Automation Supplier in India | Corona Marine',
+    card: "summary_large_image",
+    title: "Marine Automation Supplier in India | Corona Marine",
     description:
-      'New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
+      "New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.",
     images: [`${SITE_URL}/hero-desktop.png`],
   },
 }
@@ -63,22 +66,23 @@ export default async function HomePage() {
   const [initialProducts, initialBrands] = await Promise.all([
     getFeaturedProductsOrLatest(8),
     getBrands(),
-  ]);
+  ])
 
   return (
     <main>
       <FaqStructuredData faqs={HOMEPAGE_FAQS} />
       <Hero />
-      <SEOIntro />
+      <CoreCategories />
+      <WhatWeDo />
       <ProductGrid initialProducts={initialProducts} />
+      <StatsSection />
+      <WhyChoose />
       <BrandGrid initialBrands={initialBrands} />
-      <FeatureSection />
       <HowToOrder />
-      <CTABanner />
       <FaqSection
         faqs={HOMEPAGE_FAQS}
-        eyebrow="Buyers Guide & FAQs"
         heading="Frequently Asked Questions"
+        split
       />
       <Newsletter />
     </main>

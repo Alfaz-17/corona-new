@@ -3,11 +3,12 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronLeft, ChevronRight, ChevronDown, Phone, Mail, ShieldCheck, Cpu, Globe, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Phone, Mail, ShieldCheck, Cpu, Globe, X, MessageCircle } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
+import { PageHero } from "@/components/common/page-hero"
 import { OrderForm } from "@/components/order-form"
-import { motion } from "framer-motion"
+import { ProductCard } from "@/components/product-card"
 import Breadcrumbs from "@/components/seo/breadcrumbs"
 import { FaqSection } from "@/components/boty/faq-section"
 import { getProductFaqs } from "@/lib/seo-faqs"
@@ -22,7 +23,7 @@ import {
   SITE_URL,
 } from "@/lib/site-config"
 import { trackConversion } from "@/lib/analytics"
-import { brandToSlug, formatBrandDisplayName, getCategorySlug, getProductSlug } from "@/lib/utils"
+import { getCategorySlug, getProductSlug } from "@/lib/utils"
 import { getRelevantCategoriesForProduct } from "@/lib/category-seo"
 import { getRelevantGuidesForProduct } from "@/lib/editorial-guides"
 
@@ -34,142 +35,167 @@ export default function ProductDetailContent({
   initialRelatedBrands,
   initialRelatedGuides,
 }: {
-  slug: string;
-  initialProduct?: any;
-  initialRelatedProducts?: any[];
-  initialRelatedCategories?: Array<{ slug: string; name: string }>;
-  initialRelatedBrands?: Array<{ slug: string; name: string }>;
-  initialRelatedGuides?: Array<{ slug: string; title: string; shortLabel?: string }>;
+  slug: string
+  initialProduct?: any
+  initialRelatedProducts?: any[]
+  initialRelatedCategories?: Array<{ slug: string; name: string }>
+  initialRelatedBrands?: Array<{ slug: string; name: string }>
+  initialRelatedGuides?: Array<{ slug: string; title: string; shortLabel?: string }>
 }) {
   const [product, setProduct] = useState<any>(initialProduct || null)
   const [relatedProducts, setRelatedProducts] = useState<any[]>(initialRelatedProducts || [])
   const [loading, setLoading] = useState(!initialProduct)
-  const [openAccordion, setOpenAccordion] = useState<string | null>("details")
   const [lightboxImage, setLightboxImage] = useState<string | null>(null)
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
 
   useEffect(() => {
-    if (initialProduct) return;
+    if (initialProduct) return
     const fetchProduct = async () => {
       try {
-        setLoading(true);
-        const { data } = await api.get(`/products/${slug}`);
-        setProduct(data);
-
-        // Fetch related products
+        setLoading(true)
+        const { data } = await api.get(`/products/${slug}`)
+        setProduct(data)
         if (data?.category?._id) {
-          const relatedRes = await api.get(
-            `/products?category=${data.category._id}`
-          );
-          const related = relatedRes.data
-            .filter((p: any) => p._id !== data._id)
-            .slice(0, 4);
-          setRelatedProducts(related);
+          const relatedRes = await api.get(`/products?category=${data.category._id}`)
+          setRelatedProducts(
+            relatedRes.data.filter((p: any) => p._id !== data._id).slice(0, 4)
+          )
         }
       } catch (err) {
-        console.error("Error fetching product:", err);
+        console.error("Error fetching product:", err)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
+    }
+    if (slug) fetchProduct()
+  }, [slug, initialProduct])
 
-    if (slug) fetchProduct();
-  }, [slug, initialProduct]);
-
-  // SEO URL Redirect/Cleanup
   useEffect(() => {
     if (product && product.slug && slug === product._id) {
-      // If we are on an ID-based URL but have a slug, update the browser URL without reloading
-      const newPath = `/product/${product.slug}`;
-      window.history.replaceState({ ...window.history.state, as: newPath, url: newPath }, '', newPath);
+      const newPath = `/product/${product.slug}`
+      window.history.replaceState({ ...window.history.state, as: newPath, url: newPath }, "", newPath)
     }
-  }, [product, slug]);
+  }, [product, slug])
 
-  if (loading && !product) return <MarineLoader />;
-  if (!product) return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-6">
-      <h2 className="text-3xl font-bold text-primary">System Not Found</h2>
-      <Link href="/products" className="px-8 py-3 bg-accent text-white font-bold uppercase tracking-widest">Return to Inventory</Link>
-    </div>
-  );
+  if (loading && !product) return <MarineLoader />
+  if (!product) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-5 pt-28 px-5">
+        <h2 className="text-3xl font-extrabold text-primary">System Not Found</h2>
+        <Link
+          href="/products"
+          className="px-7 py-3 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary-light transition-colors"
+        >
+          Return to Inventory
+        </Link>
+      </div>
+    )
+  }
 
-  const accordionItems = [
-    { id: "details", title: "Technical Specifications", content: "Built to withstand extreme maritime conditions, this component features high-grade corrosion resistance and is fully compliant with international shipping standards." },
-    { id: "shipping", title: "Logistics & Delivery", content: "Sourced directly from the Alang ship breaking yard, this part is used, inspected, and ready for global dispatch. We offer worldwide shipping via premium freight partners." }
-  ];
+  const rawImages = getProductRawImages(product)
+  const allSeoImages = rawImages.map((rawUrl, idx) => getProductSeoImageUrl(product, idx) || rawUrl)
+  const displayImages = allSeoImages.length > 0 ? allSeoImages : [product.image || "/placeholder.svg"]
+  const totalImages = displayImages.length
 
-  // Navigation functions
-  const rawImages = getProductRawImages(product);
-  const allSeoImages = rawImages.map((rawUrl, idx) => getProductSeoImageUrl(product, idx) || rawUrl);
-  const displayImages = allSeoImages.length > 0 ? allSeoImages : [product.image || "/placeholder.svg"];
-  const totalImages = displayImages.length;
-  
   const handlePrevImage = () => {
-    setSelectedImageIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1));
-  };
-  
+    setSelectedImageIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1))
+  }
   const handleNextImage = () => {
-    setSelectedImageIndex((prev) => (prev === totalImages - 1 ? 0 : prev + 1));
-  };
+    setSelectedImageIndex((prev) => (prev === totalImages - 1 ? 0 : prev + 1))
+  }
 
-  const brandLabel = getPrimaryBrandLabel(product);
+  const brandLabel = getPrimaryBrandLabel(product)
   const validReviews = Array.isArray(product.reviews)
     ? product.reviews.filter((r: any) => r && r.isVerified === true && Number(r.rating) > 0)
-    : [];
+    : []
   const conditionLabel =
-    product.condition === 'new'
-      ? 'Brand New'
-      : product.condition === 'unused'
-        ? 'Unused Surplus'
-        : 'Used';
+    product.condition === "new"
+      ? "Brand New"
+      : product.condition === "unused"
+        ? "Unused Surplus"
+        : "Used"
   const conditionFaqLabel =
-    product.condition === 'new'
-      ? 'New'
-      : product.condition === 'unused'
-        ? 'Unused'
-        : 'Used';
+    product.condition === "new"
+      ? "New"
+      : product.condition === "unused"
+        ? "Unused"
+        : "Used"
   const customFaqs = Array.isArray(product.faq)
     ? product.faq
         .filter((f: any) => f && f.question?.trim() && f.answer?.trim())
         .map((f: any) => ({ question: f.question.trim(), answer: f.answer.trim() }))
-    : [];
+    : []
   const productFaqs =
     customFaqs.length > 0
       ? customFaqs
       : getProductFaqs(
           product.title,
-          product.category?.name || 'Marine Equipment',
+          product.category?.name || "Marine Equipment",
           conditionFaqLabel
-        );
+        )
+
+  const matchedCategories =
+    Array.isArray(initialRelatedCategories) && initialRelatedCategories.length > 0
+      ? initialRelatedCategories
+      : getRelevantCategoriesForProduct(product, 5)
+  const matchedBrands =
+    Array.isArray(initialRelatedBrands) && initialRelatedBrands.length > 0
+      ? initialRelatedBrands
+      : getProductBrandLinks(product)
+  const matchedGuides =
+    Array.isArray(initialRelatedGuides) && initialRelatedGuides.length > 0
+      ? initialRelatedGuides
+      : getRelevantGuidesForProduct(product)
+
+  const partQueryParam =
+    [brandLabel, product.modelNumber, product.mpn || product.sku].filter(Boolean).join(" ") ||
+    product.title
+
+  const backHref = product.category ? `/products/${getCategorySlug(product.category)}` : "/products"
+  const backLabel = product.category?.name ? `Back to ${product.category.name}` : "Back to Products"
 
   return (
-    <main className="min-h-screen pb-20 pt-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
-        {/* Breadcrumb */}
-        <Breadcrumbs 
-          items={[
-            { label: 'Inventory', href: '/products' },
-            ...(product.category ? [{
-              label: product.category.name,
-              href: `/products/${getCategorySlug(product.category)}`
-            }] : []),
-            { label: product.title, href: `/product/${getProductSlug(product) || slug}` }
-          ]} 
-        />
+    <main className="min-h-screen bg-white pb-20">
+      <PageHero
+        title={product.title}
+        image={displayImages[0] || "/hero-bg.webp"}
+        compact
+        headingComponent="div"
+      />
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Main Image Container with Slider */}
-          <motion.div 
-            initial={false}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 md:pt-12">
+        {/* Breadcrumbs + Back Pill Bar (Aarfa-marine signature) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-8 border-b border-border">
+          <Breadcrumbs
+            items={[
+              { label: "Products", href: "/products" },
+              ...(product.category
+                ? [
+                    {
+                      label: product.category.name,
+                      href: `/products/${getCategorySlug(product.category)}`,
+                    },
+                  ]
+                : []),
+              { label: product.title, href: `/product/${getProductSlug(product) || slug}` },
+            ]}
+          />
+          <Link
+            href={backHref}
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto px-4 py-2 rounded-full border border-border text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary hover:bg-muted/60 transition-colors shrink-0"
           >
-            {/* Main Display Image */}
-            <div 
-              className="relative aspect-square bg-muted overflow-hidden border border-border shadow-2xl cursor-pointer group"
-              onClick={() => {
-                setLightboxImage(displayImages[selectedImageIndex] || displayImages[0]);
-              }}
+            <ChevronLeft className="w-4 h-4" />
+            <span>{backLabel}</span>
+          </Link>
+        </div>
+
+        {/* Main 2-Column Showcase */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Gallery */}
+          <div className="lg:col-span-6 space-y-4">
+            <div
+              className="relative aspect-square bg-background rounded-2xl border border-border shadow-sm overflow-hidden cursor-pointer group flex items-center justify-center p-3 hover:border-primary/40 transition-colors"
+              onClick={() => setLightboxImage(displayImages[selectedImageIndex] || displayImages[0])}
             >
               <Image
                 src={displayImages[selectedImageIndex] || displayImages[0]}
@@ -179,414 +205,425 @@ export default function ProductDetailContent({
                 unoptimized
                 loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-contain p-3 group-hover:scale-105 transition-transform duration-300"
                 priority
               />
-              <div className="absolute top-4 right-4 bg-accent text-white px-4 py-1 text-xs font-bold uppercase tracking-widest">
+              <span className="absolute top-4 left-4 bg-primary text-white px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 {product.category?.name || "General"}
-              </div>
-              
-              {/* Navigation Arrows */}
+              </span>
+
               {totalImages > 1 && (
                 <>
                   <button
+                    type="button"
                     onClick={(e) => {
-                      e.stopPropagation();
-                      handlePrevImage();
+                      e.stopPropagation()
+                      handlePrevImage()
                     }}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-3 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100"
                     aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-2.5 rounded-full shadow-md transition-all opacity-0 group-hover:opacity-100 cursor-pointer"
                   >
-                    <ChevronLeft className="w-6 h-6" />
+                    <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
+                    type="button"
                     onClick={(e) => {
-                      e.stopPropagation();
-                      handleNextImage();
+                      e.stopPropagation()
+                      handleNextImage()
                     }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-3 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100"
                     aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-2.5 rounded-full shadow-md transition-all opacity-0 group-hover:opacity-100 cursor-pointer"
                   >
-                    <ChevronRight className="w-6 h-6" />
+                    <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
               )}
-              
-              {/* Image Counter */}
-              <div className="absolute bottom-4 right-4 bg-black/60 text-white px-3 py-1 text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
-                {selectedImageIndex + 1} / {totalImages}
-              </div>
-            </div>
-            
-            {/* Thumbnail Gallery Slider */}
-            <div 
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 gallery-scroll" 
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              <style jsx global>{`
-                .gallery-scroll::-webkit-scrollbar {
-                  display: none;
-                }
-              `}</style>
-              
-              {/* Thumbnail Gallery Slider */}
-              {displayImages.map((imgUrl: string, i: number) => {
-                const angleAlt = getProductAngleAlt(product, i);
-                return (
-                <div 
-                  key={i} 
-                  className={`w-28 h-28 flex-shrink-0 relative overflow-hidden border-2 rounded-lg snap-start cursor-pointer transition-all ${ 
-                    selectedImageIndex === i 
-                      ? 'border-accent ring-2 ring-accent ring-offset-2' 
-                      : 'border-border hover:border-accent'
-                  }`}
-                  onClick={() => setSelectedImageIndex(i)}
-                >
-                  <Image 
-                    src={imgUrl} 
-                    alt={angleAlt}
-                    title={angleAlt}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover hover:scale-110 transition-transform duration-300" 
-                  />
-                </div>
-                );
-              })}
-            </div>
-          </motion.div>
 
-          {/* Product Specs & CTA */}
-          <motion.div 
-            initial={false}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex flex-col"
-          >
-            <div className="mb-10 lg:pt-8">
-              <span className="text-accent tracking-[0.3em] uppercase text-xs font-bold mb-4 block">{conditionLabel}</span>
-              <h1 className="text-4xl md:text-5xl font-bold text-primary mb-5 leading-tight uppercase tracking-tight">
+              <span className="absolute bottom-4 right-4 bg-primary-dark/75 text-white px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-sm">
+                {selectedImageIndex + 1} / {totalImages}
+              </span>
+            </div>
+
+            {displayImages.length > 1 && (
+              <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+                {displayImages.map((imgUrl: string, i: number) => {
+                  const angleAlt = getProductAngleAlt(product, i)
+                  return (
+                    <button
+                      type="button"
+                      key={i}
+                      onClick={() => setSelectedImageIndex(i)}
+                      className={`relative w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-background border-2 transition-all cursor-pointer ${
+                        selectedImageIndex === i
+                          ? "border-primary ring-2 ring-primary/15"
+                          : "border-border hover:border-accent"
+                      }`}
+                    >
+                      <Image
+                        src={imgUrl}
+                        alt={angleAlt}
+                        title={angleAlt}
+                        fill
+                        unoptimized
+                        sizes="96px"
+                        className="object-contain p-1.5"
+                      />
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Specs, CTAs & Verification Info */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 text-primary text-xs font-bold uppercase tracking-wider mb-3">
+                {conditionLabel}
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary leading-tight tracking-tight mb-5">
                 {product.title}
               </h1>
 
-              {/* Key Unit Facts Strip (Brand, Model, Part Number, Condition, Availability) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 p-4 bg-muted/20 border border-border text-xs">
+              {/* Key Unit Facts Card */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-background border border-border text-sm mb-5">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Condition</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
+                    Condition
+                  </span>
                   <span className="font-bold text-primary">{conditionLabel}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Brand</span>
-                  {(() => {
-                    const matchedBrands =
-                      Array.isArray(initialRelatedBrands) && initialRelatedBrands.length > 0
-                        ? initialRelatedBrands
-                        : getProductBrandLinks(product);
-                    if (matchedBrands.length === 0) {
-                      return <span className="font-semibold text-primary">Supplied on Quote</span>;
-                    }
-                    return (
-                      <span className="font-bold text-primary">
-                        {matchedBrands.map((b, bIdx) => (
-                          <span key={b.slug}>
-                            {bIdx > 0 ? " / " : ""}
-                            <Link href={`/brand/${b.slug}`} className="hover:text-accent underline-offset-2 hover:underline">
-                              {b.name}
-                            </Link>
-                          </span>
-                        ))}
-                      </span>
-                    );
-                  })()}
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
+                    Brand
+                  </span>
+                  {matchedBrands.length === 0 ? (
+                    <span className="font-semibold text-primary">Supplied on Quote</span>
+                  ) : (
+                    <span className="font-bold text-primary">
+                      {matchedBrands.map((b, bIdx) => (
+                        <span key={b.slug}>
+                          {bIdx > 0 ? " / " : ""}
+                          <Link
+                            href={`/brand/${b.slug}`}
+                            className="hover:text-accent underline-offset-2 hover:underline"
+                          >
+                            {b.name}
+                          </Link>
+                        </span>
+                      ))}
+                    </span>
+                  )}
                 </div>
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground block">Model / Part No.</span>
+                <div className="col-span-2 sm:col-span-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
+                    Model / Part No.
+                  </span>
                   <span className="font-bold text-primary">
-                    {[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ') || 'Confirm via Nameplate'}
+                    {[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(" / ") ||
+                      "Confirm via Nameplate"}
                   </span>
                 </div>
               </div>
 
               {product.summary && (
-                <p className="text-sm font-semibold text-primary mb-4">
+                <p className="text-sm sm:text-base font-semibold text-primary mb-3">
                   {product.summary}
                 </p>
               )}
 
-              {Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 && (
-                <div className="mb-4 p-3 bg-muted/20 border border-border text-xs text-primary">
-                  <strong className="uppercase tracking-wider mr-1.5">Alternate Part Numbers:</strong>
-                  <span className="font-mono">{product.alternatePartNumbers.join(' · ')}</span>
-                </div>
-              )}
+              {Array.isArray(product.alternatePartNumbers) &&
+                product.alternatePartNumbers.length > 0 && (
+                  <div className="mb-3 p-3.5 rounded-lg bg-background border border-border text-xs text-primary">
+                    <strong className="uppercase tracking-wider mr-1.5">
+                      Alternate Part Numbers:
+                    </strong>
+                    <span className="font-mono">{product.alternatePartNumbers.join(" · ")}</span>
+                  </div>
+                )}
 
-              {(product.compatibleWith || product.specifications?.['Compatible Systems'] || product.specifications?.['Compatibility']) && (
-                <div className="mb-6 p-3.5 bg-primary/5 border-l-4 border-accent text-xs text-primary">
-                  <strong className="uppercase tracking-wider mr-1.5">Compatible With:</strong>
+              {(product.compatibleWith ||
+                product.specifications?.["Compatible Systems"] ||
+                product.specifications?.["Compatibility"]) && (
+                <div className="mb-4 p-4 rounded-lg bg-primary/5 border-l-4 border-accent text-xs sm:text-sm text-primary">
+                  <strong className="mr-1.5">Compatible With:</strong>
                   <span>
-                    {product.compatibleWith || product.specifications?.['Compatible Systems'] || product.specifications?.['Compatibility']}
+                    {product.compatibleWith ||
+                      product.specifications?.["Compatible Systems"] ||
+                      product.specifications?.["Compatibility"]}
                   </span>
                 </div>
               )}
 
-              <p
-                className={`leading-relaxed mb-8 border-l-4 border-accent pl-6 whitespace-pre-line ${
-                  /what it is:/i.test(product.description || '')
-                    ? 'text-sm md:text-base text-primary/90 font-normal space-y-2'
-                    : 'text-lg text-muted-foreground italic'
-                }`}
-              >
+              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed whitespace-pre-line mb-5">
                 {product.description}
               </p>
 
-              {/* Tags & Direct Internal Hub Links */}
-              {(() => {
-                const matchedCategories =
-                  Array.isArray(initialRelatedCategories) && initialRelatedCategories.length > 0
-                    ? initialRelatedCategories
-                    : getRelevantCategoriesForProduct(product, 5);
-                const matchedBrands =
-                  Array.isArray(initialRelatedBrands) && initialRelatedBrands.length > 0
-                    ? initialRelatedBrands
-                    : getProductBrandLinks(product);
-                const matchedGuides =
-                  Array.isArray(initialRelatedGuides) && initialRelatedGuides.length > 0
-                    ? initialRelatedGuides
-                    : getRelevantGuidesForProduct(product);
-                return (
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {matchedCategories.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/products/${cat.slug}`}
-                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
-                      >
-                        {cat.name} &rarr;
-                      </Link>
-                    ))}
-                    {matchedBrands.map((b) => (
-                      <Link
-                        key={b.slug}
-                        href={`/brand/${b.slug}`}
-                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
-                      >
-                        More {b.name} Spares &rarr;
-                      </Link>
-                    ))}
-                    {matchedGuides.map((guide) => (
-                      <Link
-                        key={guide.slug}
-                        href={`/blog/${guide.slug}`}
-                        className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors"
-                      >
-                        {guide.shortLabel || guide.title} &rarr;
-                      </Link>
-                    ))}
-                    <Link href="/warranty-and-testing" className="px-3 py-1 bg-muted text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors">
-                      Inspection &amp; Warranty
-                    </Link>
-                  </div>
-                );
-              })()}
+              {/* Tags / Internal Links */}
+              <div className="flex flex-wrap gap-2">
+                {matchedCategories.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/products/${cat.slug}`}
+                    className="px-3 py-1 rounded-full bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:bg-primary hover:text-white transition-colors"
+                  >
+                    {cat.name} →
+                  </Link>
+                ))}
+                {matchedBrands.map((b) => (
+                  <Link
+                    key={b.slug}
+                    href={`/brand/${b.slug}`}
+                    className="px-3 py-1 rounded-full bg-background border border-border text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
+                  >
+                    More {b.name} Spares →
+                  </Link>
+                ))}
+                {matchedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/blog/${guide.slug}`}
+                    className="px-3 py-1 rounded-full bg-background border border-border text-xs font-semibold text-primary hover:border-primary transition-colors"
+                  >
+                    {guide.shortLabel || guide.title} →
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-3 gap-4 mb-10 pb-10 border-b border-border">
-               <div className="text-center">
-                  <ShieldCheck className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">30-Day Return</span>
-               </div>
-               <div className="text-center">
-                  <Cpu className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">24h Dispatch</span>
-               </div>
-               <div className="text-center">
-                  <Globe className="w-6 h-6 text-accent mx-auto mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Every-Port Export</span>
-               </div>
+            {/* Trust Badges Row */}
+            <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-background border border-border">
+              <div className="text-center">
+                <ShieldCheck className="w-5 h-5 text-accent mx-auto mb-1" />
+                <span className="text-[11px] font-bold text-primary">30-Day Return</span>
+              </div>
+              <div className="text-center border-x border-border">
+                <Cpu className="w-5 h-5 text-accent mx-auto mb-1" />
+                <span className="text-[11px] font-bold text-primary">24h Dispatch</span>
+              </div>
+              <div className="text-center">
+                <Globe className="w-5 h-5 text-accent mx-auto mb-1" />
+                <span className="text-[11px] font-bold text-primary">Every-Port Export</span>
+              </div>
             </div>
 
             {/* CTAs */}
-            <div className="space-y-4 mb-12">
-               <OrderForm
-                 productId={product._id}
-                 productTitle={product.title}
-                 partNumber={[brandLabel, product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' ') || product.title}
-               />
-               <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <OrderForm
+                productId={product._id}
+                productTitle={product.title}
+                partNumber={partQueryParam}
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href="tel:+919376502550"
+                  onClick={() =>
+                    trackConversion("phone_click", {
+                      location: "product_detail",
+                      product: product.title,
+                    })
+                  }
+                  className="flex items-center justify-center gap-2 py-3 rounded-lg border-2 border-primary text-primary font-bold text-xs sm:text-sm hover:bg-primary hover:text-white transition-all"
+                >
+                  <Phone className="w-4 h-4" /> Call Specialist
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackConversion("whatsapp_click", {
+                      location: "product_detail",
+                      product: product.title,
+                    })
+                    window.open(
+                      `https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.mpn || product.sku || product.modelNumber ? ` (${[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(" / ")})` : ""}`)}`,
+                      "_blank",
+                      "noopener,noreferrer"
+                    )
+                  }}
+                  className="flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" /> WhatsApp Inquiry
+                </button>
+              </div>
+              <div className="flex items-center justify-between pt-2 text-xs text-muted-foreground">
+                <Link
+                  href={`/contact?part=${encodeURIComponent(partQueryParam)}`}
+                  className="font-semibold hover:text-primary underline underline-offset-4"
+                >
+                  Or send full RFQ form with pre-filled Part # →
+                </Link>
+                <div className="flex items-center gap-2">
                   <a
-                    href={`tel:+919376502550`}
-                    onClick={() => trackConversion('phone_click', { location: 'product_detail', product: product.title })}
-                    className="flex items-center justify-center gap-2 py-4 border border-primary text-primary font-bold uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all"
+                    href={`mailto:?subject=${encodeURIComponent(`Marine Spare Part: ${product.title}`)}&body=${encodeURIComponent(`${SITE_URL}/product/${slug}`)}`}
+                    aria-label="Share by email"
+                    className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-primary transition-colors"
                   >
-                    <Phone className="w-4 h-4" /> Call Specialist
+                    <Mail className="w-4 h-4" />
                   </a>
                   <button
                     type="button"
+                    aria-label="Copy page link"
                     onClick={() => {
-                      trackConversion('whatsapp_click', { location: 'product_detail', product: product.title });
-                      window.open(
-                        `https://wa.me/919376502550?text=${encodeURIComponent(`Please quote price, condition, and delivery for: ${product.title}${product.mpn || product.sku || product.modelNumber ? ` (${[product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' / ')})` : ''}`)}`,
-                        '_blank',
-                        'noopener,noreferrer'
-                      );
+                      navigator.clipboard.writeText(window.location.href)
+                      alert("Link copied!")
                     }}
-                    className="flex items-center justify-center gap-2 py-4 border border-[#25D366] text-[#25D366] font-bold uppercase text-[10px] tracking-widest hover:bg-[#25D366] hover:text-white transition-all cursor-pointer"
+                    className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                   >
-                     <Phone className="w-4 h-4" /> WhatsApp Inquiry
+                    <Globe className="w-4 h-4" />
                   </button>
-               </div>
-               <div className="text-center">
-                 <Link
-                   href={`/contact?part=${encodeURIComponent([brandLabel, product.modelNumber, product.mpn || product.sku].filter(Boolean).join(' ') || product.title)}`}
-                   className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-accent underline underline-offset-4"
-                 >
-                   Or Send Full RFQ Form with Pre-Filled Part # &rarr;
-                 </Link>
-               </div>
-            </div>
-
-            {/* Social Sharing */}
-            <div className="flex items-center gap-4 mb-12 border-t border-border pt-6">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Share:</span>
-              <a href={`mailto:?subject=${encodeURIComponent(`Marine Spare Part: ${product.title}`)}&body=${encodeURIComponent(`${SITE_URL}/product/${slug}`)}`} className="p-2 hover:text-accent transition-colors"><Mail className="w-4 h-4" /></a>
-              <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Link copied!'); }} className="p-2 hover:text-accent transition-colors"><Globe className="w-4 h-4" /></button>
-            </div>
-
-            {/* Technical Specifications Table - Critical for SEO */}
-            <div className="space-y-6">
-              <h3 className="text-xs uppercase font-bold tracking-widest text-primary border-b border-border pb-4">Technical Specifications</h3>
-              <div className="grid grid-cols-1 gap-1 border border-border">
-                <div className="grid grid-cols-2 bg-muted/30 py-3 px-4 border-b border-border">
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Condition</span>
-                  <span className="text-[10px] uppercase font-bold text-primary">{conditionLabel}</span>
                 </div>
-                <div className="grid grid-cols-2 py-3 px-4 border-b border-border">
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground">Sourcing</span>
-                  <span className="text-[10px] uppercase font-bold text-primary">Alang Shipyard, India</span>
-                </div>
-                {brandLabel && (
-                  <div className="grid grid-cols-2 bg-muted/30 py-3 px-4 border-b border-border">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Manufacturer</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{brandLabel}</span>
-                  </div>
-                )}
-                {product.modelNumber && (
-                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Model</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{product.modelNumber}</span>
-                  </div>
-                )}
-                {(product.mpn || product.sku) && (
-                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Part Number (MPN / SKU)</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{product.mpn || product.sku}</span>
-                  </div>
-                )}
-                {Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 && (
-                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border bg-muted/30">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Alternate Part Numbers</span>
-                    <span className="text-[10px] font-mono font-bold text-primary">{product.alternatePartNumbers.join(', ')}</span>
-                  </div>
-                )}
-                {product.compatibleWith && (
-                  <div className="grid grid-cols-2 py-3 px-4 border-b border-border bg-muted/30">
-                    <span className="text-[10px] uppercase font-bold text-muted-foreground">Compatible With</span>
-                    <span className="text-[10px] uppercase font-bold text-primary">{product.compatibleWith}</span>
-                  </div>
-                )}
-                {(() => {
-                  const specs = product.specifications && typeof product.specifications === 'object' ? product.specifications : {};
-                  const reservedKeys = new Set([
-                    'condition',
-                    'sourcing',
-                    ...(brandLabel ? ['manufacturer', 'brand', 'maker'] : []),
-                    ...(product.modelNumber ? ['model', 'model number', 'model no'] : []),
-                    ...((product.mpn || product.sku) ? ['part number', 'part no', 'mpn', 'sku'] : []),
-                    ...(Array.isArray(product.alternatePartNumbers) && product.alternatePartNumbers.length > 0 ? ['alternate part numbers'] : []),
-                    ...(product.compatibleWith ? ['compatible with', 'compatible systems', 'compatibility'] : []),
-                  ]);
-                  const seenSpecKeys = new Set<string>();
-                  const cleanedSpecs = Object.entries(specs).filter(([key, value]) => {
-                    const normKey = key.trim().toLowerCase();
-                    const strVal = String(value ?? '').trim();
-                    if (!strVal || isPlaceholderBrand(strVal)) return false;
-                    if (reservedKeys.has(normKey) || seenSpecKeys.has(normKey)) return false;
-                    seenSpecKeys.add(normKey);
-                    return true;
-                  });
-                  return cleanedSpecs.map(([key, value]: [string, any], idx) => (
-                    <div key={key} className={`grid grid-cols-2 py-3 px-4 border-b border-border ${idx % 2 === 0 ? '' : 'bg-muted/30'}`}>
-                      <span className="text-[10px] uppercase font-bold text-muted-foreground">{key}</span>
-                      <span className="text-[10px] uppercase font-bold text-primary">{String(value)}</span>
-                    </div>
-                  ));
-                })()}
-              </div>
-
-              {/* Testing, Warranty & Shipping Policy Strip */}
-              <div className="mt-8 p-5 bg-muted/20 border border-border space-y-3 text-xs text-muted-foreground">
-                <p>
-                  <strong className="text-primary uppercase tracking-wider">30-Day Return &amp; Inspection:</strong>{" "}
-                  Unit nameplate, terminals, and condition are verified prior to quotation, with clear front and label photos shared before
-                  dispatch and our 30-day return &amp; replacement guarantee per order.{" "}
-                  <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent font-semibold">
-                    30-Day Return &amp; Testing Policy
-                  </Link>
-                </p>
-                <p>
-                  <strong className="text-primary uppercase tracking-wider">Compatibility &amp; Technical Guides:</strong>{" "}
-                  Send your existing nameplate or board revision photo for pre-order fit checks. Electronic units ship in anti-static ESD protective packaging.{" "}
-                  {(Array.isArray(initialRelatedGuides) && initialRelatedGuides.length > 0
-                    ? initialRelatedGuides
-                    : getRelevantGuidesForProduct(product)
-                  ).map((g, gIdx) => (
-                    <span key={g.slug}>
-                      {gIdx > 0 ? " · " : ""}
-                      <Link href={`/blog/${g.slug}`} className="text-primary underline hover:text-accent font-semibold">
-                        {g.title}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-                <p>
-                  <strong className="text-primary uppercase tracking-wider">24-Hour Dispatch to Every Port:</strong>{" "}
-                  In-stock spares dispatch within 24 hours from Bhavnagar, Gujarat, India via air courier or freight to every major global marine port (Singapore, Dubai, Rotterdam, Piraeus, Houston &amp; Indian ports).{" "}
-                  <Link href="/shipping-and-export" className="text-primary underline hover:text-accent font-semibold">
-                    Shipping &amp; Every-Port Export
-                  </Link>
-                </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Full-Size Inspection & Nameplate Gallery for Multi-Angle Google Image Indexing */}
-        {displayImages.length > 1 && (
-          <section className="mt-24 pt-16 border-t border-border">
-            <div className="mb-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent block mb-2">
-                Unit &amp; Nameplate Views
-              </span>
-              <h2 className="text-2xl font-bold text-primary uppercase tracking-widest">
-                Inspection &amp; Detail Photos ({displayImages.length})
-              </h2>
+        {/* Technical Specifications Table */}
+        <section className="mt-14 grid lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7">
+            <h2 className="text-xl font-extrabold text-primary mb-4">
+              Technical Specifications
+            </h2>
+            <div className="rounded-xl border border-border overflow-hidden shadow-sm">
+              <table className="w-full text-sm text-left border-collapse">
+                <tbody className="divide-y divide-border">
+                  <tr className="bg-background">
+                    <td className="py-3.5 px-5 font-semibold text-muted-foreground w-[42%]">Condition</td>
+                    <td className="py-3.5 px-5 font-bold text-primary">{conditionLabel}</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="py-3.5 px-5 font-semibold text-muted-foreground">Sourcing</td>
+                    <td className="py-3.5 px-5 font-bold text-primary">Alang Shipyard, Gujarat, India</td>
+                  </tr>
+                  {brandLabel && (
+                    <tr className="bg-background">
+                      <td className="py-3.5 px-5 font-semibold text-muted-foreground">Manufacturer</td>
+                      <td className="py-3.5 px-5 font-bold text-primary">{brandLabel}</td>
+                    </tr>
+                  )}
+                  {product.modelNumber && (
+                    <tr className="bg-white">
+                      <td className="py-3.5 px-5 font-semibold text-muted-foreground">Model</td>
+                      <td className="py-3.5 px-5 font-bold text-primary">{product.modelNumber}</td>
+                    </tr>
+                  )}
+                  {(product.mpn || product.sku) && (
+                    <tr className="bg-background">
+                      <td className="py-3.5 px-5 font-semibold text-muted-foreground">Part Number (MPN / SKU)</td>
+                      <td className="py-3.5 px-5 font-mono font-bold text-primary">{product.mpn || product.sku}</td>
+                    </tr>
+                  )}
+                  {Array.isArray(product.alternatePartNumbers) &&
+                    product.alternatePartNumbers.length > 0 && (
+                      <tr className="bg-white">
+                        <td className="py-3.5 px-5 font-semibold text-muted-foreground">Alternate Part Numbers</td>
+                        <td className="py-3.5 px-5 font-mono font-bold text-primary">
+                          {product.alternatePartNumbers.join(", ")}
+                        </td>
+                      </tr>
+                    )}
+                  {product.compatibleWith && (
+                    <tr className="bg-background">
+                      <td className="py-3.5 px-5 font-semibold text-muted-foreground">Compatible With</td>
+                      <td className="py-3.5 px-5 font-bold text-primary">{product.compatibleWith}</td>
+                    </tr>
+                  )}
+                  {(() => {
+                    const specs =
+                      product.specifications && typeof product.specifications === "object"
+                        ? product.specifications
+                        : {}
+                    const reservedKeys = new Set([
+                      "condition",
+                      "sourcing",
+                      ...(brandLabel ? ["manufacturer", "brand", "maker"] : []),
+                      ...(product.modelNumber ? ["model", "model number", "model no"] : []),
+                      ...(product.mpn || product.sku ? ["part number", "part no", "mpn", "sku"] : []),
+                      ...(Array.isArray(product.alternatePartNumbers) &&
+                      product.alternatePartNumbers.length > 0
+                        ? ["alternate part numbers"]
+                        : []),
+                      ...(product.compatibleWith
+                        ? ["compatible with", "compatible systems", "compatibility"]
+                        : []),
+                    ])
+                    const seenKeys = new Set<string>()
+                    return Object.entries(specs)
+                      .filter(([key, value]) => {
+                        const nk = key.trim().toLowerCase()
+                        const sv = String(value ?? "").trim()
+                        if (!sv || isPlaceholderBrand(sv) || reservedKeys.has(nk) || seenKeys.has(nk))
+                          return false
+                        seenKeys.add(nk)
+                        return true
+                      })
+                      .map(([key, value]: [string, any], idx) => (
+                        <tr key={key} className={idx % 2 === 0 ? "bg-white" : "bg-background"}>
+                          <td className="py-3.5 px-5 font-semibold text-muted-foreground">{key}</td>
+                          <td className="py-3.5 px-5 font-bold text-primary">{String(value)}</td>
+                        </tr>
+                      ))
+                  })()}
+                </tbody>
+              </table>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          </div>
+
+          <div className="lg:col-span-5">
+            <h2 className="text-xl font-extrabold text-primary mb-4">
+              Inspection, Warranty &amp; Export
+            </h2>
+            <div className="rounded-xl bg-background border border-border p-6 space-y-4 text-sm text-muted-foreground leading-relaxed">
+              <p>
+                <strong className="text-primary">30-Day Return &amp; Inspection:</strong> Unit nameplate, terminals, and condition are verified prior to quotation, with clear front and label photos shared before dispatch and our 30-day return &amp; replacement guarantee per order.{" "}
+                <Link href="/warranty-and-testing" className="text-primary font-semibold underline hover:text-accent">
+                  Testing &amp; Warranty Policy
+                </Link>
+              </p>
+              <p>
+                <strong className="text-primary">Compatibility &amp; Technical Guides:</strong> Send your existing nameplate or board revision photo for pre-order fit checks. Electronic units ship in anti-static ESD protective packaging.{" "}
+                {matchedGuides.map((g, gIdx) => (
+                  <span key={g.slug}>
+                    {gIdx > 0 ? " · " : ""}
+                    <Link href={`/blog/${g.slug}`} className="text-primary font-semibold underline hover:text-accent">
+                      {g.title}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+              <p>
+                <strong className="text-primary">24-Hour Dispatch to Every Port:</strong> In-stock spares dispatch within 24 hours from Bhavnagar, Gujarat, India via air courier or freight to every major global marine port.{" "}
+                <Link href="/shipping-and-export" className="text-primary font-semibold underline hover:text-accent">
+                  Shipping &amp; Export Guide
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Inspection & Detail Gallery */}
+        {displayImages.length > 1 && (
+          <section className="mt-16 pt-12 border-t border-border">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent block mb-1.5">
+              Unit &amp; Nameplate Views
+            </span>
+            <h2 className="text-2xl font-extrabold text-primary mb-6">
+              Inspection &amp; Detail Photos ({displayImages.length})
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {displayImages.slice(1).map((imgUrl: string, offsetIdx: number) => {
-                const idx = offsetIdx + 1;
-                const angleAlt = getProductAngleAlt(product, idx);
-                const angleLabel = getProductAngleLabel(idx);
+                const idx = offsetIdx + 1
+                const angleAlt = getProductAngleAlt(product, idx)
+                const angleLabel = getProductAngleLabel(idx)
                 return (
                   <figure
                     key={idx}
                     onClick={() => {
-                      setSelectedImageIndex(idx);
-                      setLightboxImage(imgUrl);
+                      setSelectedImageIndex(idx)
+                      setLightboxImage(imgUrl)
                     }}
-                    className="bg-white border border-border hover:border-accent transition-colors cursor-pointer group overflow-hidden"
+                    className="bg-white rounded-xl border border-border hover:border-primary overflow-hidden cursor-pointer group shadow-sm transition-all"
                   >
-                    <div className="relative aspect-[4/3] bg-muted overflow-hidden">
+                    <div className="relative aspect-[4/3] bg-background overflow-hidden">
                       <Image
                         src={imgUrl}
                         alt={angleAlt}
@@ -594,60 +631,50 @@ export default function ProductDetailContent({
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <figcaption className="p-4 border-t border-border text-xs font-semibold text-primary">
-                      {brandLabel ? `${brandLabel} · ` : ''}
-                      {product.title} &mdash; <span className="text-accent">{angleLabel}</span>
+                    <figcaption className="px-4 py-3 border-t border-border text-xs font-semibold text-primary">
+                      {brandLabel ? `${brandLabel} · ` : ""}
+                      {product.title} — <span className="text-accent">{angleLabel}</span>
                     </figcaption>
                   </figure>
-                );
+                )
               })}
             </div>
           </section>
         )}
 
-        {/* Verified Customer Reviews (hidden until real reviews exist) */}
+        {/* Verified Reviews */}
         {validReviews.length > 0 && (
-          <div className="mt-40 pt-20 border-t border-border">
-             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                  <h2 className="text-2xl font-bold text-primary uppercase tracking-widest mb-2">Technical Reliability &amp; Reviews</h2>
-                  <div className="flex items-center gap-4">
-                     <div className="flex text-accent">
-                        {[...Array(5)].map((_, i) => (
-                          <span key={i} className="text-xl">
-                            {i < Math.round(validReviews.reduce((acc: number, r: any) => acc + Number(r.rating), 0) / validReviews.length) ? '★' : '☆'}
-                          </span>
-                        ))}
-                     </div>
-                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                       {validReviews.length} Verified Installations
-                     </span>
+          <section className="mt-16 pt-12 border-t border-border">
+            <h2 className="text-2xl font-extrabold text-primary mb-6">
+              Verified Reviews ({validReviews.length})
+            </h2>
+            <div className="grid md:grid-cols-2 gap-5">
+              {validReviews.map((rev: any, i: number) => (
+                <div key={i} className="p-6 rounded-xl bg-background border border-border">
+                  <div className="flex text-accent mb-3">
+                    {[...Array(5)].map((_, star) => (
+                      <span key={star}>{star < rev.rating ? "★" : "☆"}</span>
+                    ))}
                   </div>
-                </div>
-             </div>
-
-             <div className="grid md:grid-cols-2 gap-8">
-                {validReviews.map((rev: any, i: number) => (
-                  <div key={i} className="p-8 bg-muted/20 border border-border">
-                    <div className="flex text-accent mb-4">
-                      {[...Array(5)].map((_, star) => (
-                        <span key={star}>{star < rev.rating ? '★' : '☆'}</span>
-                      ))}
-                    </div>
-                    {rev.comment && <p className="text-sm italic text-primary mb-4 leading-relaxed">"{rev.comment}"</p>}
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                      - {rev.userName || 'Verified Buyer'}{rev.date ? `, ${new Date(rev.date).toLocaleDateString()}` : ''}
+                  {rev.comment && (
+                    <p className="text-sm text-primary mb-3 leading-relaxed">
+                      &ldquo;{rev.comment}&rdquo;
                     </p>
-                  </div>
-                ))}
-             </div>
-          </div>
+                  )}
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    — {rev.userName || "Verified Buyer"}
+                    {rev.date ? `, ${new Date(rev.date).toLocaleDateString()}` : ""}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
 
-        {/* Visible Product FAQs matching FAQPage JSON-LD */}
+        {/* Product FAQs */}
         <FaqSection
           compact
           faqs={productFaqs}
@@ -657,49 +684,37 @@ export default function ProductDetailContent({
 
         {/* Similar Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-40">
-            <h2 className="text-2xl font-bold text-primary mb-12 uppercase tracking-widest border-b border-border pb-6">Similar &amp; Compatible Marine Spares</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {relatedProducts.map((rel) => {
-                const relBrand = getPrimaryBrandLabel(rel);
-                const relCode = rel.mpn || rel.modelNumber || rel.sku;
-                return (
-                <Link key={rel._id} href={`/product/${getProductSlug(rel)}`} className="group relative overflow-hidden bg-white border border-border hover:border-accent transition-colors">
-                   <div className="aspect-[4/3] relative">
-                      <Image src={getProductSeoImageUrl(rel, 0) || rel.image} alt={getProductAngleAlt(rel, 0)} title={getProductAngleAlt(rel, 0)} fill unoptimized sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                   </div>
-                   <div className="p-4 border-t border-border">
-                      {(relBrand || relCode) && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent block truncate mb-1">
-                          {[relBrand, relCode].filter(Boolean).join(' · ')}
-                        </span>
-                      )}
-                      <h3 className="text-xs font-bold text-primary uppercase truncate group-hover:text-accent transition-colors">{rel.title}</h3>
-                   </div>
-                </Link>
-                );
-              })}
+          <section className="mt-16 pt-12 border-t border-border">
+            <h2 className="text-2xl font-extrabold text-primary mb-8">
+              Similar &amp; Compatible Marine Spares
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {relatedProducts.map((rel) => (
+                <ProductCard key={rel._id} product={rel} tone="light" />
+              ))}
             </div>
-          </div>
+          </section>
         )}
       </div>
 
       {/* Lightbox Modal */}
       {lightboxImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+        <div
+          className="fixed inset-0 z-[1050] bg-primary-dark/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setLightboxImage(null)}
         >
-          <button 
-            className="absolute top-6 right-6 text-white hover:text-accent transition-colors z-50"
+          <button
+            type="button"
+            aria-label="Close lightbox"
+            className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-50 cursor-pointer"
             onClick={() => setLightboxImage(null)}
           >
-            <X className="w-8 h-8" />
+            <X className="w-6 h-6" />
           </button>
-          <div className="relative max-w-5xl max-h-[90vh] w-full h-full" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="relative max-w-5xl max-h-[88vh] w-full h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
             <Image
               src={lightboxImage}
               alt={getProductAngleAlt(product, selectedImageIndex)}
@@ -708,8 +723,8 @@ export default function ProductDetailContent({
               className="object-contain"
             />
           </div>
-        </motion.div>
+        </div>
       )}
     </main>
-  );
+  )
 }

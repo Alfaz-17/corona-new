@@ -1,41 +1,38 @@
 "use client"
 
-import React from "react";
-import { motion } from "framer-motion";
-import { Shield, Award, Clock, Anchor, Globe } from "lucide-react";
-
-const stats = [
-  { icon: Award, label: "Founded in Bhavnagar", value: "2023" },
-  { icon: Clock, label: "In-Stock Dispatch", value: "24h" },
-  { icon: Anchor, label: "Return Policy", value: "30 Days" },
-  { icon: Shield, label: "Pre-Dispatch Inspection", value: "Verified" },
-];
+const FACTS = [
+  { numeric: "24", suffix: "hr", line1: "Rapid Dispatch for", line2: "In-Stock Marine Spares" },
+  { numeric: "30", suffix: "d", line1: "Return & Replacement", line2: "Policy on Every Order" },
+  { numeric: "100", suffix: "%", line1: "Pre-Dispatch Nameplate", line2: "& Photo Verification" },
+]
 
 export function StatsSection() {
   return (
-    <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-primary relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 md:gap-12 lg:gap-24">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={index}
-              className="text-center group"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
+    <section className="relative bg-primary-dark text-white py-14 md:py-16 overflow-hidden">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 items-center">
+          {FACTS.map((fact, idx) => (
+            <div
+              key={fact.line1}
+              className={`text-center px-4 ${
+                idx < FACTS.length - 1 ? "md:border-r md:border-white/15" : ""
+              }`}
             >
-              <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 md:mb-8 transition-transform group-hover:scale-110 shadow-2xl">
-                 <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
+              <div className="text-5xl md:text-[4.25rem] font-extrabold leading-none text-white mb-2">
+                {fact.numeric}
+                <sup className="text-2xl md:text-3xl font-extrabold text-accent ml-1">
+                  {fact.suffix}
+                </sup>
               </div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-2 sm:mb-3 md:mb-4 tracking-tighter">
-                {stat.value}
-              </h3>
-              <p className="text-accent text-[9px] sm:text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.4em]">{stat.label}</p>
-            </motion.div>
+              <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-white/75 leading-snug">
+                {fact.line1}
+                <br />
+                {fact.line2}
+              </p>
+            </div>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,8 +1,6 @@
 "use client"
 
-import React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import { ArrowRight, Check } from "lucide-react"
 
 export function Newsletter() {
@@ -18,44 +16,57 @@ export function Newsletter() {
   }
 
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-sans font-bold text-4xl leading-tight text-primary mb-4 text-balance md:text-6xl uppercase tracking-tighter">
-            Inventory Updates
-          </h2>
-          <p className="text-lg text-primary/70 mb-10 font-medium italic">
-            Receive new marine automation stock lists and product availability updates by email.
-          </p>
+    <section className="py-14 md:py-20 bg-background">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-primary px-6 py-10 sm:px-10 sm:py-14 text-center text-white relative overflow-hidden marine-shadow-lg">
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(201,162,77,0.22) 0%, transparent 70%)" }}
+          />
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-accent-soft block mb-2">
+              Stock Alerts
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+              Get Inventory Updates
+            </h2>
+            <p className="text-sm sm:text-base text-white/80 mb-8 leading-relaxed">
+              Receive new marine automation stock lists and hard-to-find part availability updates directly in your inbox.
+            </p>
 
-          {isSubscribed ? (
-            <div className="inline-flex items-center gap-3 bg-accent/10 backdrop-blur-sm px-8 py-4 border border-accent/20">
-              <Check className="w-5 h-5 text-accent" />
-              <span className="text-primary font-bold uppercase tracking-widest text-xs">Subscribed Successfully</span>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Your Email"
-                className="flex-1 bg-white border border-border focus:border-accent outline-none px-6 py-4 text-primary placeholder:text-muted-foreground text-xs font-bold uppercase tracking-widest marine-transition"
-                required
-              />
-              <button
-                type="submit"
-                className="group inline-flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 text-[10px] font-bold tracking-[0.3em] uppercase marine-transition hover:bg-accent marine-shadow-xl"
+            {isSubscribed ? (
+              <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-sm px-6 py-3 rounded-full border border-white/25">
+                <Check className="w-5 h-5 text-accent-soft" />
+                <span className="text-white font-bold text-sm">Subscribed Successfully</span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
               >
-                SUBSCRIBE
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 marine-transition" />
-              </button>
-            </form>
-          )}
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your work email"
+                  className="flex-1 rounded-full bg-white border border-white px-5 py-3.5 text-primary placeholder:text-muted-foreground text-sm font-medium outline-none focus:ring-2 focus:ring-accent"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-dark text-white px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer"
+                >
+                  <span>Subscribe</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </form>
+            )}
 
-          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mt-8 opacity-50">
-            No spam. Unsubscribe at any time.
-          </p>
+            <p className="text-xs text-white/55 mt-5">
+              No spam. Unsubscribe at any time.
+            </p>
+          </div>
         </div>
       </div>
     </section>

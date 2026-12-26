@@ -2,14 +2,26 @@
 
 import { useState, useEffect, useMemo } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
-import Image from "next/image"
 import Link from "next/link"
-import { Search, SlidersHorizontal, X } from "lucide-react"
+import { Search, SlidersHorizontal, X, Layers, Cpu } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
-import { motion, AnimatePresence } from "framer-motion"
+import { PageHero } from "@/components/common/page-hero"
 import { ProductCard } from "@/components/product-card"
 import { getCategorySlug } from "@/lib/utils"
+
+const SYSTEM_HUBS = [
+  { slug: "plc-and-io-modules", label: "PLC & I/O Modules" },
+  { slug: "marine-automation-control-modules", label: "Control Modules" },
+  { slug: "marine-automation-sensors", label: "Sensors & Transmitters" },
+  { slug: "pcb-cards", label: "Marine PCB Cards" },
+  { slug: "odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
+  { slug: "fire-detection-spares", label: "Fire Detection Panels" },
+  { slug: "automatic-voltage-regulators", label: "AVR Modules" },
+  { slug: "oil-purifier-controls", label: "Oil Purifier Controls" },
+  { slug: "steering-gear-panels", label: "Steering Gear & Rudder Panels" },
+  { slug: "tank-gauging", label: "Tank Gauging & Water Ingress" },
+]
 
 export default function ProductsContent({
   initialProducts,
@@ -23,16 +35,16 @@ export default function ProductsContent({
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
-  
+
   const [products, setProducts] = useState<any[]>(initialProducts || [])
   const [categories, setCategories] = useState<any[]>(initialCategories || [])
-  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || "")
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || "all")
-  const [selectedBrand, setSelectedBrand] = useState(searchParams.get('brand') || "")
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("q") || "")
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "all")
+  const [selectedBrand, setSelectedBrand] = useState(searchParams.get("brand") || "")
   const [loading, setLoading] = useState(!initialProducts)
   const [showFilters, setShowFilters] = useState(false)
   const [currentPage, setCurrentPage] = useState(() => {
-    const p = Number(searchParams.get('page'))
+    const p = Number(searchParams.get("page"))
     return Number.isFinite(p) && p > 0 ? p : Math.max(1, initialPage)
   })
   const itemsPerPage = 24
@@ -40,20 +52,19 @@ export default function ProductsContent({
   const buildPageHref = (pageNum: number) => {
     const params = new URLSearchParams(searchParams.toString())
     if (pageNum <= 1) {
-      params.delete('page')
+      params.delete("page")
     } else {
-      params.set('page', String(pageNum))
+      params.set("page", String(pageNum))
     }
     const qs = params.toString()
     return qs ? `${pathname}?${qs}` : pathname
   }
 
-  // Sync state with URL search params
   useEffect(() => {
-    const categoryFromUrl = searchParams.get('category') || "all"
-    const queryFromUrl = searchParams.get('q') || ""
-    const brandFromUrl = searchParams.get('brand') || ""
-    const pageFromUrl = Math.max(1, Number(searchParams.get('page')) || 1)
+    const categoryFromUrl = searchParams.get("category") || "all"
+    const queryFromUrl = searchParams.get("q") || ""
+    const brandFromUrl = searchParams.get("brand") || ""
+    const pageFromUrl = Math.max(1, Number(searchParams.get("page")) || 1)
     if (categoryFromUrl !== selectedCategory) {
       setSelectedCategory(categoryFromUrl)
       setCurrentPage(1)
@@ -72,42 +83,42 @@ export default function ProductsContent({
   }, [searchParams])
 
   useEffect(() => {
-    setCurrentPage(1); // Reset to page 1 when search changes
-  }, [searchTerm]);
+    setCurrentPage(1)
+  }, [searchTerm])
 
   const handleCategoryChange = (slugOrId: string) => {
     const params = new URLSearchParams(searchParams.toString())
-    params.delete('page')
+    params.delete("page")
     if (slugOrId === "all") {
-      params.delete('category')
+      params.delete("category")
     } else {
-      params.set('category', slugOrId)
+      params.set("category", slugOrId)
     }
     const qs = params.toString()
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }
 
   useEffect(() => {
-    if (initialProducts && initialCategories) return;
+    if (initialProducts && initialCategories) return
     const fetchData = async () => {
       try {
         const [productsRes, categoriesRes] = await Promise.all([
           api.get("/products"),
-          api.get("/categories")
-        ]);
-        setProducts(productsRes.data);
-        setCategories(categoriesRes.data);
+          api.get("/categories"),
+        ])
+        setProducts(productsRes.data)
+        setCategories(categoriesRes.data)
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("Error fetching data:", error)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
-    fetchData();
-  }, [initialProducts, initialCategories]);
+    }
+    fetchData()
+  }, [initialProducts, initialCategories])
 
   const filteredProducts = useMemo(() => {
-    const term = searchTerm.toLowerCase();
+    const term = searchTerm.toLowerCase()
     return products.filter((product) => {
       const matchesSearch =
         !term ||
@@ -120,16 +131,20 @@ export default function ProductsContent({
         product.sku?.toLowerCase().includes(term) ||
         product.primaryKeyword?.toLowerCase().includes(term) ||
         (Array.isArray(product.alternatePartNumbers) &&
-          product.alternatePartNumbers.some((alt: string) => alt.toLowerCase().includes(term)));
+          product.alternatePartNumbers.some((alt: string) => alt.toLowerCase().includes(term)))
 
       const matchesCategory =
         selectedCategory === "all" ||
         (() => {
           const categoryObj = categories.find(
-            c => getCategorySlug(c) === selectedCategory || c.slug === selectedCategory || c._id === selectedCategory
-          );
-          const targetId = categoryObj ? categoryObj._id : selectedCategory;
-          const productCatSlug = typeof product.category === 'object' ? getCategorySlug(product.category) : '';
+            (c) =>
+              getCategorySlug(c) === selectedCategory ||
+              c.slug === selectedCategory ||
+              c._id === selectedCategory
+          )
+          const targetId = categoryObj ? categoryObj._id : selectedCategory
+          const productCatSlug =
+            typeof product.category === "object" ? getCategorySlug(product.category) : ""
 
           return (
             product.category?._id === targetId ||
@@ -137,336 +152,337 @@ export default function ProductsContent({
             productCatSlug === selectedCategory ||
             product.category?.slug === selectedCategory ||
             product.category?.name?.toLowerCase() === selectedCategory.toLowerCase()
-          );
-        })();
+          )
+        })()
 
-      const productBrand = (product.brandName || product.brand?.name || "").toLowerCase();
+      const productBrand = (product.brandName || product.brand?.name || "").toLowerCase()
       const matchesBrand =
         !selectedBrand ||
         productBrand === selectedBrand.toLowerCase() ||
-        product.brand?._id === selectedBrand;
+        product.brand?._id === selectedBrand
 
-      return matchesSearch && matchesCategory && matchesBrand;
-    });
-  }, [products, searchTerm, selectedCategory, selectedBrand, categories]);
+      return matchesSearch && matchesCategory && matchesBrand
+    })
+  }, [products, searchTerm, selectedCategory, selectedBrand, categories])
 
-  // Pagination Logic
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage)
   const currentItems = useMemo(() => {
-    const indexOfLastItem = currentPage * itemsPerPage;
-    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    return filteredProducts.slice(indexOfFirstItem, indexOfLastItem);
-  }, [filteredProducts, currentPage]);
+    const start = (currentPage - 1) * itemsPerPage
+    return filteredProducts.slice(start, start + itemsPerPage)
+  }, [filteredProducts, currentPage])
 
-  if (loading) return <MarineLoader />;
+  const categoryList =
+    categories.length > 0
+      ? categories
+      : [
+          { _id: "marine-automation", slug: "marine-automation", name: "Marine Automation" },
+          { _id: "industrial-electronics", slug: "industrial-electronics", name: "Industrial Electronics" },
+          { _id: "fire-and-safety", slug: "fire-and-safety", name: "Fire & Safety Electronics" },
+          { _id: "engine-alarms", slug: "engine-alarms", name: "Engine Alarm Systems" },
+        ]
 
-  return (
-    <main className="min-h-screen pb-20">
-      {/* Page Header */}
-      <div className="bg-primary pt-36 pb-20 relative overflow-hidden min-h-[50dvh] flex items-center">
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="/products-hero.png" 
-            alt="Marine Products" 
-            fill
-            unoptimized
-            priority
-            className="object-cover opacity-20"
-          />
+  const sidebarContent = (onClose?: () => void) => (
+    <div className="space-y-6">
+      <div>
+        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-3">
+          <Layers className="w-3.5 h-3.5 text-accent" />
+          <span>Categories</span>
         </div>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
-            <motion.span 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-accent tracking-[0.3em] uppercase text-sm font-bold mb-4 block"
-            >
-              Inventory
-            </motion.span>
-            <motion.h1 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-bold text-white mb-6 uppercase tracking-wider"
-            >
-              Marine Products
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg text-white/60 max-w-2xl mx-auto"
-            >
-              Professional-grade marine equipment and supplies sourced directly from Alang.
-            </motion.p>
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              handleCategoryChange("all")
+              onClose?.()
+            }}
+            className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+              selectedCategory === "all"
+                ? "bg-primary/10 text-primary border border-primary/25"
+                : "text-foreground/80 hover:bg-muted border border-transparent"
+            }`}
+          >
+            All Categories
+          </button>
+          {categoryList.map((cat) => {
+            const catSlug = getCategorySlug(cat)
+            const active =
+              selectedCategory === catSlug ||
+              selectedCategory === cat.slug ||
+              selectedCategory === cat._id
+            return (
+              <div key={cat._id} className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleCategoryChange(catSlug)
+                    onClose?.()
+                  }}
+                  className={`flex-1 text-left px-3.5 py-2.5 rounded-lg text-sm transition-all cursor-pointer ${
+                    active
+                      ? "bg-primary/10 text-primary font-bold border border-primary/25"
+                      : "text-muted-foreground hover:text-primary hover:bg-muted font-medium border border-transparent"
+                  }`}
+                >
+                  {cat.name}
+                </button>
+                <Link
+                  href={`/products/${catSlug}`}
+                  onClick={() => onClose?.()}
+                  title={`Open ${cat.name} hub`}
+                  className="sr-only"
+                >
+                  {cat.name}
+                </Link>
+              </div>
+            )
+          })}
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-20">
-        <div className="mb-12 prose prose-invert max-w-none">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary uppercase tracking-widest mb-6">
-            Marine Automation &amp; Ship Spare Parts Inventory
-          </h2>
-          <p className="text-muted-foreground leading-relaxed text-lg max-w-4xl">
-            Sourced near Alang Ship Recycling Yard in Gujarat, India, <strong>Corona Marine Parts</strong> supplies
-            new, unused surplus, and used marine automation modules, engine alarm panels, fire &amp; safety
-            electronics, and navigation spares—inspected before dispatch and exported worldwide.
-          </p>
+      <div className="pt-5 border-t border-border">
+        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-3">
+          <Cpu className="w-3.5 h-3.5 text-accent" />
+          <span>By System / Function</span>
         </div>
-
-        {/* Crawlable Category Directory Links for SEO */}
-        <div className="mb-10 flex flex-wrap items-center gap-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mr-2">
-            Browse Categories:
-          </span>
-          {(categories.length > 0
-            ? categories
-            : [
-                { _id: "marine-automation", slug: "marine-automation", name: "Marine Automation" },
-                { _id: "industrial-electronics", slug: "industrial-electronics", name: "Industrial Electronics" },
-                { _id: "fire-and-safety", slug: "fire-and-safety", name: "Fire & Safety Electronics" },
-                { _id: "engine-alarms", slug: "engine-alarms", name: "Engine Alarm Systems" },
-              ]
-          ).map((cat) => (
-            <Link
-              key={`link-${cat._id}`}
-              href={`/products/${getCategorySlug(cat)}`}
-              className="px-3.5 py-1.5 border border-border bg-muted/20 text-xs font-semibold text-primary hover:border-accent hover:text-accent transition-colors"
-            >
-              {cat.name}
-            </Link>
-          ))}
-        </div>
-
-        {/* Specialized Functional Equipment Categories */}
-        <div className="mb-10 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2">
-            By System / Function:
-          </span>
-          {[
-            { slug: "plc-and-io-modules", label: "PLC & I/O Modules" },
-            { slug: "marine-automation-control-modules", label: "Control Modules" },
-            { slug: "marine-automation-sensors", label: "Sensors & Transmitters" },
-            { slug: "pcb-cards", label: "Marine PCB Cards" },
-            { slug: "odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
-            { slug: "fire-detection-spares", label: "Fire Detection Panels" },
-            { slug: "automatic-voltage-regulators", label: "AVR Modules" },
-            { slug: "oil-purifier-controls", label: "Oil Purifier Controls" },
-            { slug: "steering-gear-panels", label: "Steering Gear & Rudder Panels" },
-            { slug: "tank-gauging", label: "Tank Gauging & Water Ingress" },
-          ].map((hub) => (
+        <div className="flex flex-wrap gap-1.5">
+          {SYSTEM_HUBS.map((hub) => (
             <Link
               key={hub.slug}
               href={`/products/${hub.slug}`}
-              className="px-3 py-1 border border-border/80 bg-white text-[11px] font-medium text-primary hover:border-accent hover:text-accent transition-colors"
+              onClick={() => onClose?.()}
+              className="px-2.5 py-1.5 rounded-md border border-border bg-background text-xs font-medium text-primary hover:border-accent hover:text-accent transition-colors"
             >
               {hub.label}
             </Link>
           ))}
         </div>
+      </div>
+    </div>
+  )
 
-        {/* Search and Filters Bar */}
-        <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-12 pb-8 border-b border-border">
-          {/* Search */}
-          <div className="relative w-full md:max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-            <input 
-              type="text"
-              placeholder="Search by part number, brand, or product name..."
-              className="w-full pl-12 pr-6 py-4 bg-muted/20 border border-border focus:border-accent outline-none font-medium transition-all"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+  if (loading) return <MarineLoader />
 
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-               onClick={() => handleCategoryChange("all")}
-               className={`px-6 py-2 uppercase text-xs tracking-widest font-bold transition-all border-b-2 ${
-                 selectedCategory === "all" ? "border-accent text-primary" : "border-transparent text-muted-foreground hover:text-primary"
-               }`}
-            >
-              All
-            </button>
-            {categories.map((cat) => {
-              const catSlug = getCategorySlug(cat);
-              return (
+  return (
+    <main className="min-h-screen bg-background pb-20">
+      <PageHero
+        title="Marine Automation & Ship Spares"
+        subtitle="Browse inspected new, unused surplus, and used spares sourced near Alang Shipyard. Send any unlisted part number for a fast quote."
+        image="/products-hero.png"
+        compact
+      />
+
+      <div className="relative">
+        {/* Subtle top radial accent glow */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-96 pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(26,66,110,0.08) 0%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+          <div className="flex gap-8">
+            {/* Desktop Sticky Sidebar (Aarfa-marine signature) */}
+            <aside className="hidden lg:block w-[270px] shrink-0">
+              <div className="sticky top-28 bg-white rounded-xl border border-border p-5 marine-shadow max-h-[calc(100vh-130px)] overflow-y-auto">
+                {sidebarContent()}
+              </div>
+            </aside>
+
+            {/* Main Catalog Column */}
+            <div className="flex-1 min-w-0">
+              {/* Top Search + Mobile Filter Trigger */}
+              <div className="flex items-center gap-3 mb-5">
                 <button
-                  key={cat._id}
-                  onClick={() => handleCategoryChange(catSlug)}
-                  className={`px-6 py-2 uppercase text-xs tracking-widest font-bold transition-all border-b-2 ${
-                    (selectedCategory === catSlug || selectedCategory === cat.slug || selectedCategory === cat._id) ? "border-accent text-primary" : "border-transparent text-muted-foreground hover:text-primary"
-                  }`}
+                  type="button"
+                  onClick={() => setShowFilters(true)}
+                  aria-label="Open category filters"
+                  className="lg:hidden w-12 h-12 shrink-0 rounded-lg bg-white border border-border flex items-center justify-center text-primary shadow-sm hover:border-primary transition-colors cursor-pointer"
                 >
-                  {cat.name}
+                  <SlidersHorizontal className="w-5 h-5" />
                 </button>
-              );
-            })}
-          </div>
 
-          <button
-            onClick={() => setShowFilters(true)}
-            className="lg:hidden w-full py-4 border border-border flex items-center justify-center gap-2 uppercase text-xs tracking-widest font-bold"
-          >
-            <SlidersHorizontal className="w-4 h-4" /> Filter Categories
-          </button>
-        </div>
-
-        {/* Product Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6 min-h-[400px]">
-          <AnimatePresence mode="popLayout">
-            {currentItems.map((product, index) => (
-              <motion.div
-                key={product._id}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-
-        {/* Crawlable Pagination UI */}
-        {totalPages > 1 && (
-          <div className="mt-20 flex items-center justify-center gap-2">
-            {currentPage > 1 ? (
-              <Link
-                href={buildPageHref(currentPage - 1)}
-                onClick={() => setCurrentPage(currentPage - 1)}
-                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
-              >
-                Prev
-              </Link>
-            ) : (
-              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
-                Prev
-              </span>
-            )}
-            
-            <div className="flex items-center gap-1">
-              {[...Array(totalPages)].map((_, i) => (
-                <Link
-                  key={i}
-                  href={buildPageHref(i + 1)}
-                  onClick={() => setCurrentPage(i + 1)}
-                  className={`w-10 h-10 flex items-center justify-center text-[10px] font-bold transition-all ${
-                    currentPage === i + 1 ? "bg-accent text-white" : "border border-border hover:bg-muted"
-                  }`}
-                >
-                  {i + 1}
-                </Link>
-              ))}
-            </div>
-
-            {currentPage < totalPages ? (
-              <Link
-                href={buildPageHref(currentPage + 1)}
-                onClick={() => setCurrentPage(currentPage + 1)}
-                className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
-              >
-                Next
-              </Link>
-            ) : (
-              <span className="px-6 py-3 border border-border text-[10px] font-bold uppercase tracking-widest opacity-30">
-                Next
-              </span>
-            )}
-          </div>
-        )}
-
-        {filteredProducts.length === 0 && (
-           <div className="text-center py-40 border border-dashed border-border mt-10">
-              <h2 className="text-2xl font-bold text-muted-foreground uppercase opacity-50 tracking-widest italic">No matching inventory found</h2>
-           </div>
-        )}
-      </div>
-
-      {/* Mobile Filters Drawer Overlay */}
-      <AnimatePresence>
-        {showFilters && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowFilters(false)}
-              className="fixed inset-0 bg-black/50 z-[100]"
-            />
-            <motion.div 
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              className="fixed right-0 top-0 h-full w-[280px] bg-white z-[101] p-8 shadow-2xl"
-            >
-              <div className="flex justify-between items-center mb-10">
-                 <h2 className="text-xl font-bold uppercase text-primary">Filters</h2>
-                 <button onClick={() => setShowFilters(false)}><X className="w-6 h-6" /></button>
+                <div className="relative flex-1">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-light" />
+                  <input
+                    type="text"
+                    placeholder="Search by part number, brand, model, or product name..."
+                    className="w-full pl-12 pr-4 py-3.5 rounded-lg bg-white border border-border focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none text-sm font-medium text-primary placeholder:text-muted-foreground shadow-sm transition-all"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
               </div>
-              <div className="space-y-4">
-                 <button 
-                  onClick={() => { handleCategoryChange("all"); setShowFilters(false); }}
-                  className={`w-full text-left py-3 px-4 uppercase text-xs tracking-widest font-bold ${selectedCategory === "all" ? "bg-accent text-white" : "hover:bg-muted"}`}
-                 >
-                   All Categories
-                 </button>
-                 {categories.map((cat) => {
-                    const catSlug = getCategorySlug(cat);
-                    return (
-                      <button 
-                        key={cat._id}
-                        onClick={() => { handleCategoryChange(catSlug); setShowFilters(false); }}
-                        className={`w-full text-left py-3 px-4 uppercase text-xs tracking-widest font-bold ${(selectedCategory === catSlug || selectedCategory === cat.slug || selectedCategory === cat._id) ? "bg-accent text-white" : "hover:bg-muted"}`}
+
+              {/* Active Filter Chip */}
+              {(selectedCategory !== "all" || selectedBrand) && (
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {selectedCategory !== "all" && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold">
+                      {selectedCategory.replace(/-/g, " ")}
+                      <button
+                        type="button"
+                        onClick={() => handleCategoryChange("all")}
+                        aria-label="Clear category filter"
+                        className="cursor-pointer hover:text-accent"
                       >
-                        {cat.name}
+                        <X className="w-3.5 h-3.5" />
                       </button>
-                    );
-                 })}
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                    </span>
+                  )}
+                  {selectedBrand && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent/15 text-primary text-xs font-bold">
+                      Brand: {selectedBrand}
+                      <Link href="/products" className="hover:text-accent">
+                        <X className="w-3.5 h-3.5" />
+                      </Link>
+                    </span>
+                  )}
+                </div>
+              )}
 
-      {/* SEO Content Section / Buying Guide */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-32 pt-20 border-t border-border">
-        <div className="grid md:grid-cols-2 gap-16">
-          <div>
-            <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">Marine Equipment Guide</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              When sourcing replacement marine electronics or machinery spares, exact part number and
-              revision matching are critical. Supplying inspected new, unused surplus, and used equipment
-              from Bhavnagar near Alang helps ship owners keep legacy and discontinued shipboard systems in service.
-            </p>
-            <div className="flex flex-wrap gap-4 mt-4 text-xs font-bold uppercase tracking-widest">
-              <Link href="/warranty-and-testing" className="text-primary underline hover:text-accent">
-                Testing &amp; Warranty Policy
-              </Link>
-              <Link href="/shipping-and-export" className="text-primary underline hover:text-accent">
-                Shipping &amp; Export Guide
-              </Link>
+              {/* Results Summary */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <p className="text-sm font-medium text-muted-foreground">
+                  {filteredProducts.length} product{filteredProducts.length !== 1 ? "s" : ""}
+                  {totalPages > 1 ? ` · Page ${currentPage} of ${totalPages}` : ""}
+                </p>
+                <Link
+                  href="/stock-list"
+                  className="text-xs font-bold text-primary hover:text-accent transition-colors"
+                >
+                  View Table Stock List →
+                </Link>
+              </div>
+
+              {/* Product Grid */}
+              {currentItems.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                  {currentItems.map((product) => (
+                    <ProductCard key={product._id} product={product} tone="light" />
+                  ))}
+                </div>
+              ) : (
+                <div className="py-16 px-6 text-center bg-white rounded-xl border border-dashed border-border">
+                  <h2 className="text-lg font-bold text-primary mb-2">
+                    No matching inventory found
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-5">
+                    Send your part number or nameplate photo and we will check incoming Alang yard stock.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="inline-block px-6 py-3 rounded-md bg-primary text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-light transition-colors"
+                  >
+                    Request Sourcing Quote
+                  </Link>
+                </div>
+              )}
+
+              {/* Crawlable Pagination */}
+              {totalPages > 1 && (
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                  {currentPage > 1 ? (
+                    <Link
+                      href={buildPageHref(currentPage - 1)}
+                      onClick={() => setCurrentPage(currentPage - 1)}
+                      className="px-4 py-2 rounded-lg bg-white border border-border text-xs font-bold text-primary hover:bg-primary/5 transition-colors"
+                    >
+                      Prev
+                    </Link>
+                  ) : (
+                    <span className="px-4 py-2 rounded-lg bg-white border border-border text-xs font-bold text-muted-foreground opacity-40">
+                      Prev
+                    </span>
+                  )}
+
+                  <div className="flex items-center gap-1.5">
+                    {[...Array(totalPages)].map((_, i) => (
+                      <Link
+                        key={i}
+                        href={buildPageHref(i + 1)}
+                        onClick={() => setCurrentPage(i + 1)}
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
+                          currentPage === i + 1
+                            ? "bg-primary text-white shadow-md"
+                            : "bg-white border border-border text-primary hover:bg-primary/5"
+                        }`}
+                      >
+                        {i + 1}
+                      </Link>
+                    ))}
+                  </div>
+
+                  {currentPage < totalPages ? (
+                    <Link
+                      href={buildPageHref(currentPage + 1)}
+                      onClick={() => setCurrentPage(currentPage + 1)}
+                      className="px-4 py-2 rounded-lg bg-white border border-border text-xs font-bold text-primary hover:bg-primary/5 transition-colors"
+                    >
+                      Next
+                    </Link>
+                  ) : (
+                    <span className="px-4 py-2 rounded-lg bg-white border border-border text-xs font-bold text-muted-foreground opacity-40">
+                      Next
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {/* Buying Guides Box (Aarfa-marine signature) */}
+              <div className="mt-12 p-6 md:p-8 bg-white rounded-xl border border-border marine-shadow">
+                <h2 className="text-lg font-extrabold text-primary mb-3">
+                  Marine Equipment Buying &amp; Inspection Guides
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-3xl">
+                  When sourcing replacement marine electronics or machinery spares, exact part number and revision matching are critical. Supplying inspected new, unused surplus, and used equipment from Bhavnagar near Alang helps ship owners keep legacy systems in service.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                  <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary hover:text-accent">
+                    Nameplate Identification Guide →
+                  </Link>
+                  <Link href="/obsolete-marine-automation-parts" className="text-primary hover:text-accent">
+                    Obsolete Spares Sourcing →
+                  </Link>
+                  <Link href="/warranty-and-testing" className="text-primary hover:text-accent">
+                    Testing &amp; 30-Day Return Policy →
+                  </Link>
+                  <Link href="/shipping-and-export" className="text-primary hover:text-accent">
+                    Shipping &amp; Export Guide →
+                  </Link>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="bg-muted/30 p-8 border border-border">
-            <h3 className="text-xl font-bold text-primary uppercase tracking-widest mb-6">How We Inspect &amp; Dispatch</h3>
-            <ul className="space-y-4">
-              <li className="flex gap-4 text-sm text-muted-foreground">
-                <span className="text-accent font-bold">01.</span>
-                <span>Original marine components sourced from decommissioned vessels and approved suppliers.</span>
-              </li>
-              <li className="flex gap-4 text-sm text-muted-foreground">
-                <span className="text-accent font-bold">02.</span>
-                <span>Clear condition grading (New, Unused Surplus, or Used) confirmed on every quote.</span>
-              </li>
-              <li className="flex gap-4 text-sm text-muted-foreground">
-                <span className="text-accent font-bold">03.</span>
-                <span>Pre-dispatch nameplate photos and ESD/export packaging shipped worldwide from Gujarat.</span>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
+
+      {/* Mobile Filters Drawer */}
+      {showFilters && (
+        <div className="fixed inset-0 z-[1002] lg:hidden">
+          <div
+            className="absolute inset-0 bg-primary-dark/60 backdrop-blur-sm"
+            onClick={() => setShowFilters(false)}
+          />
+          <div className="absolute left-0 top-0 bottom-0 w-[86vw] max-w-xs bg-white shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+              <h2 className="text-base font-extrabold text-primary">Filter Categories</h2>
+              <button
+                type="button"
+                onClick={() => setShowFilters(false)}
+                aria-label="Close filters"
+                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-muted text-primary cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5">
+              {sidebarContent(() => setShowFilters(false))}
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
