@@ -108,7 +108,7 @@ export default function ProductDetailContent({
 
   const brandLabel = getPrimaryBrandLabel(product);
   const validReviews = Array.isArray(product.reviews)
-    ? product.reviews.filter((r: any) => r && Number(r.rating) > 0)
+    ? product.reviews.filter((r: any) => r && r.isVerified === true && Number(r.rating) > 0)
     : [];
   const conditionLabel =
     product.condition === 'new'

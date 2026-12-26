@@ -35,9 +35,9 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-automation': {
     slug: 'marine-automation',
     name: 'Marine Automation',
-    title: 'Marine Automation Spare Parts | Corona Marine Parts',
+    title: 'Marine Automation Parts Supplier in India | Corona Marine',
     metaDescription:
-      'Marine automation spare parts, PLC & I/O modules, control units, sensors and PCB cards from Bhavnagar, India. Send part number for availability.',
+      'Marine automation parts from Alang, India: control modules, PCB cards, alarm and monitoring units. Send a part number or nameplate photo for a quote.',
     keywords: [
       'marine automation parts',
       'marine automation spares',

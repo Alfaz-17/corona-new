@@ -24,13 +24,13 @@ type ProductStructuredDataProps = {
     keywords?: string[];
     alternatePartNumbers?: string[];
     faq?: Array<{ question?: string; answer?: string }>;
-    reviews?: Array<{ rating: number; userName?: string; comment?: string; date?: string }>;
+    reviews?: Array<{ rating: number; userName?: string; comment?: string; date?: string; isVerified?: boolean }>;
   };
   slug: string;
 };
 
 export default function ProductStructuredData({ product, slug }: ProductStructuredDataProps) {
-  const validReviews = (product.reviews || []).filter((r) => r && r.rating > 0);
+  const validReviews = (product.reviews || []).filter((r) => r && r.isVerified === true && r.rating > 0);
   const reviewCount = validReviews.length;
   const hasRealReviews = reviewCount > 0;
   const hasRealPrice = typeof product.price === 'number' && product.price > 0;

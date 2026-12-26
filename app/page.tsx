@@ -19,7 +19,7 @@ const Newsletter = dynamic(() => import("@/components/boty/newsletter").then(m =
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Marine Automation Parts Supplier in India | Corona Marine',
+    absolute: 'Marine Automation Supplier in India | Corona Marine',
   },
   description:
     'New, unused surplus & used marine automation spares from Alang, India. 24-hour dispatch, every-port shipping & 30-day return policy.',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Marine Automation Parts Supplier in India | Corona Marine',
+    title: 'Marine Automation Supplier in India | Corona Marine',
     description:
       'New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
     url: SITE_URL,
@@ -47,12 +47,12 @@ export const metadata: Metadata = {
       url: `${SITE_URL}/hero-desktop.png`,
       width: 1920,
       height: 800,
-      alt: 'Corona Marine Parts - Marine Automation Parts Supplier from Alang, India',
+      alt: 'Corona Marine Parts - Marine Automation Supplier in India',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Marine Automation Parts Supplier in India | Corona Marine',
+    title: 'Marine Automation Supplier in India | Corona Marine',
     description:
       'New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.',
     images: [`${SITE_URL}/hero-desktop.png`],

@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { analyzeProductImage } from "@/lib/gemini";
+import { getSession } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const formData = await req.formData();
     const image = formData.get("image") as File;
 
@@ -18,10 +24,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(analysis);
   } catch (error: any) {
     console.error("AI Analysis Error Detail:", error);
-    return NextResponse.json({ 
-      error: error.message || "Failed to analyze image",
-      detail: error.stack || "No stack trace",
-      env: process.env.GEMINI_API_KEY ? "PRESENT" : "MISSING"
-    }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to analyze image" },
+      { status: 500 }
+    );
   }
 }

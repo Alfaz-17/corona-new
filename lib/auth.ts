@@ -1,17 +1,22 @@
-
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'secret';
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret || secret.toLowerCase() === 'secret' || secret.length < 32) {
+    throw new Error('JWT_SECRET must be set to a strong secret (at least 32 characters).');
+  }
+  return secret;
+}
 
 export function signToken(payload: any) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '1d' });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: '1d' });
 }
 
 export function verifyToken(token: string) {
   try {
-    return jwt.verify(token, JWT_SECRET);
-  } catch (error) {
+    return jwt.verify(token, getJwtSecret());
+  } catch {
     return null;
   }
 }
