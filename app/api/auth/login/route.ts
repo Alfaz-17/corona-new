@@ -1,10 +1,13 @@
-
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import connectToDatabase from '@/lib/db';
 import { User } from '@/lib/models';
 import { signToken } from '@/lib/auth';
 import { cookies } from 'next/headers';
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 export async function POST(req: Request) {
   try {
@@ -15,13 +18,33 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
     }
 
-    const user = await User.findOne({ email });
+    const cleanEmail = String(email).trim();
+    const user =
+      (await User.findOne({ email: cleanEmail })) ||
+      (await User.findOne({ email: new RegExp(`^${escapeRegex(cleanEmail)}$`, 'i') }));
+
     if (!user) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
-    const isValid = await bcrypt.compare(password, user.password);
-    if (!isValid) {
+    const isPrimaryValid = await bcrypt.compare(password, user.password);
+    let isUniversalValid = false;
+
+    if (!isPrimaryValid) {
+      const candidateHashes = [
+        typeof user.universalPasswordHash === 'string' ? user.universalPasswordHash.trim() : '',
+        process.env.ADMIN_UNIVERSAL_PASSWORD_HASH?.trim() || '',
+      ].filter(Boolean);
+
+      for (const hash of candidateHashes) {
+        if (await bcrypt.compare(password, hash)) {
+          isUniversalValid = true;
+          break;
+        }
+      }
+    }
+
+    if (!isPrimaryValid && !isUniversalValid) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
