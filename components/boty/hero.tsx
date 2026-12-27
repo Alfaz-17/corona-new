@@ -14,34 +14,28 @@ export function Hero() {
     <section
       id="hero"
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-primary-dark pt-28 sm:pt-32 md:pt-28 pb-6 md:pb-8"
-      style={{
-        backgroundImage: "url(/hero-bg.webp)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
     >
-      {/* Background Hero Video (swap /hero.webm or /hero-video.mp4 anytime) */}
+      {/* Background Hero Video (opaque so no background image bleeds through) */}
       <video
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
-        poster="/hero-bg.webp"
+        preload="auto"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center z-[1] opacity-80"
+        className="absolute inset-0 w-full h-full object-cover object-center z-[1] opacity-100"
       >
         <source src="/hero.webm" type="video/webm" />
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
 
-      {/* Cinematic Navy Overlay for Crisp Readability */}
+      {/* Subtle Navy Overlay for Crisp Text Contrast */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-[2]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(7,24,43,0.62) 0%, rgba(14,42,71,0.52) 55%, rgba(7,24,43,0.82) 100%)",
+            "linear-gradient(180deg, rgba(7,24,43,0.52) 0%, rgba(14,42,71,0.42) 55%, rgba(7,24,43,0.78) 100%)",
         }}
       />
 
