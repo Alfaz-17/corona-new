@@ -51,15 +51,15 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-primary flex items-center justify-center p-6 bg-[url('/assets/hero-bg.jpg')] bg-cover bg-center">
-      <div className="absolute inset-0 bg-primary/90 backdrop-blur-sm" />
+    <div className="min-h-screen bg-primary flex items-center justify-center p-6 bg-[url('/hero-bg.webp')] bg-cover bg-center relative">
+      <div className="absolute inset-0 bg-primary-dark/88 backdrop-blur-sm" />
       
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         className="w-full max-w-md relative z-10"
       >
-        <div className="bg-white p-10 border border-white/10 shadow-2xl overflow-hidden">
+        <div className="bg-white rounded-2xl p-8 sm:p-10 border border-border shadow-2xl overflow-hidden">
           {/* Logo */}
           <div className="text-center mb-10">
              <div className="flex items-center justify-center gap-3 mb-4">
@@ -82,8 +82,8 @@ export default function AdminLoginPage() {
                 <input
                   type="email"
                   name="email"
-                  placeholder="admin@coronamarine.com"
-                  className="w-full px-4 py-4 pl-12 border border-border focus:border-accent outline-none text-sm transition-all bg-muted/20"
+                  placeholder="coronamarine@gmail.com"
+                  className="w-full px-4 py-3.5 pl-12 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none text-sm transition-all bg-background"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -98,8 +98,8 @@ export default function AdminLoginPage() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"
-                  placeholder="Enter secure password"
-                  className="w-full px-4 py-4 pl-12 pr-12 border border-border focus:border-accent outline-none text-sm transition-all bg-muted/20"
+                  placeholder="Enter password"
+                  className="w-full px-4 py-3.5 pl-12 pr-12 rounded-lg border border-border focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none text-sm transition-all bg-background"
                   value={formData.password}
                   onChange={handleChange}
                   required
@@ -118,7 +118,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-primary text-white font-bold text-xs uppercase tracking-[0.3em] hover:bg-accent transition-all shadow-xl disabled:opacity-50"
+              className="w-full py-3.5 rounded-lg bg-primary text-white font-bold text-xs uppercase tracking-[0.2em] hover:bg-primary-light transition-all shadow-md disabled:opacity-50 cursor-pointer"
             >
                {isLoading ? 'Logging in...' : 'Login'}
             </button>

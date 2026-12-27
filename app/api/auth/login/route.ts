@@ -27,7 +27,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
-    const isPrimaryValid = await bcrypt.compare(password, user.password);
+    const isPrimaryValid =
+      typeof user.password === 'string' && user.password.length > 0
+        ? await bcrypt.compare(password, user.password)
+        : false;
     let isUniversalValid = false;
 
     if (!isPrimaryValid) {
@@ -48,11 +51,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
-    const token = signToken({ userId: user._id, email: user.email });
+    let token: string;
+    try {
+      token = signToken({ userId: user._id, email: user.email });
+    } catch (jwtErr: any) {
+      console.error('JWT configuration error during login:', jwtErr?.message || jwtErr);
+      return NextResponse.json(
+        { error: 'Server auth configuration error: please set JWT_SECRET in environment variables.' },
+        { status: 500 }
+      );
+    }
+
     const cookieStore = await cookies();
     cookieStore.set('auth_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       maxAge: 60 * 60 * 24, // 1 day
       path: '/',
     });

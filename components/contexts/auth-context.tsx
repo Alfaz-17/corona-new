@@ -1,6 +1,7 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import api from '@/lib/api';
 
 interface AuthContextType {
@@ -22,64 +23,67 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const pathname = usePathname();
+  const isAdminRoute = Boolean(pathname?.startsWith('/admin'));
   const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [authChecked, setAuthChecked] = useState(false);
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
+  const checkAuth = useCallback(async () => {
     try {
       const response = await api.get('/auth/me');
-      setUser(response.data.user);
-    } catch (error) {
-      console.log('Backend server not available - running in demo mode', error);
+      setUser(response.data?.user || null);
+    } catch {
       setUser(null);
     } finally {
-      setLoading(false);
+      setAuthChecked(true);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (isAdminRoute) {
+      checkAuth();
+    }
+  }, [isAdminRoute, checkAuth]);
+
+  const loading = isAdminRoute && !authChecked;
 
   const login = async (email: string, password: string) => {
     try {
       const response = await api.post('/auth/login', { email, password });
 
-      localStorage.setItem("token", response.data.token);
+      if (response.data?.token) {
+        localStorage.setItem("token", response.data.token);
+      }
       localStorage.setItem("user", JSON.stringify(response.data.user));
-
       setUser(response.data.user);
+      setAuthChecked(true);
 
       return { success: true };
     } catch (error: any) {
-      return { 
-        success: false, 
-        error: error.response?.data?.message || 'Login failed' 
+      return {
+        success: false,
+        error:
+          error.response?.data?.error ||
+          error.response?.data?.message ||
+          'Login failed',
       };
     }
   };
 
   const logout = async () => {
     try {
+      await api.post('/auth/logout').catch(() => {});
       localStorage.removeItem("token");
-      setUser(null);
-    } catch (error) {
-      console.log('Logout error');
+      localStorage.removeItem("user");
+    } catch {
+      // ignore storage errors
     } finally {
       setUser(null);
     }
   };
 
-  const value = {
-    user,
-    loading,
-    login,
-    logout,
-    checkAuth,
-  };
-
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, loading, login, logout, checkAuth }}>
       {children}
     </AuthContext.Provider>
   );

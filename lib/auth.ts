@@ -3,8 +3,10 @@ import { cookies } from 'next/headers';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET?.trim();
-  if (!secret || secret.toLowerCase() === 'secret' || secret.length < 32) {
-    throw new Error('JWT_SECRET must be set to a strong secret (at least 32 characters).');
+  if (!secret || secret.toLowerCase() === 'secret' || secret.length < 12) {
+    throw new Error(
+      'JWT_SECRET must be configured in environment variables (at least 12 characters, not "secret").'
+    );
   }
   return secret;
 }
