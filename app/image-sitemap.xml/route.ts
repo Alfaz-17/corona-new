@@ -17,6 +17,7 @@ import { getBlogSlug, getCategorySlug, getProductSlug, isObjectIdString } from '
 
 export async function GET() {
   const baseUrl = SITE_URL
+  const DEFAULT_PRIORITY = '1.0'
 
   try {
     await connectDB()
@@ -34,6 +35,7 @@ export async function GET() {
     // Homepage hero images
     xml += `  <url>
     <loc>${escapeXmlAttr(baseUrl)}</loc>
+    <priority>${DEFAULT_PRIORITY}</priority>
     <image:image>
       <image:loc>${escapeXmlAttr(`${baseUrl}/hero-desktop.png`)}</image:loc>
       <image:title>${escapeXmlAttr('Corona Marine Parts - Marine Automation & Ship Spare Parts Supplier India')}</image:title>
@@ -63,6 +65,7 @@ export async function GET() {
           : `${product.title} supplied from Alang, India with 24h dispatch to every port and 30-day return.`
         xml += `  <url>
     <loc>${escapeXmlAttr(productUrl)}</loc>
+    <priority>${DEFAULT_PRIORITY}</priority>
 `
         imageUrls.forEach((imgUrl, idx) => {
           const angleAlt = getProductAngleAlt(product, idx)
@@ -90,6 +93,7 @@ export async function GET() {
 
       xml += `  <url>
     <loc>${escapeXmlAttr(catUrl)}</loc>
+    <priority>${DEFAULT_PRIORITY}</priority>
     <image:image>
       <image:loc>${escapeXmlAttr(toAbsoluteImageUrl(category.image, baseUrl))}</image:loc>
       <image:title>${escapeXmlAttr(`${profile.name} - Corona Marine Parts`)}</image:title>
@@ -108,6 +112,7 @@ export async function GET() {
 
       xml += `  <url>
     <loc>${escapeXmlAttr(blogUrl)}</loc>
+    <priority>${DEFAULT_PRIORITY}</priority>
     <image:image>
       <image:loc>${escapeXmlAttr(toAbsoluteImageUrl(blog.image, baseUrl))}</image:loc>
       <image:title>${escapeXmlAttr(blog.title || 'Marine Engineering Guide')}</image:title>

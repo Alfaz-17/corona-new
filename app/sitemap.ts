@@ -16,40 +16,43 @@ import { brandToSlug, getBlogSlug, getCategorySlug, getProductSlug, isObjectIdSt
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
+  const DEFAULT_PRIORITY = 1.0
+  const withDefaultPriority = (routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap =>
+    routes.map((route) => ({ ...route, priority: DEFAULT_PRIORITY }))
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 1.0,
+      priority: DEFAULT_PRIORITY,
       images: [`${baseUrl}/hero-desktop.png`, `${baseUrl}/hero-mobile.png`].map(escapeXmlAttr),
     },
     {
       url: `${baseUrl}/products`,
       lastModified: new Date(),
       changeFrequency: 'daily',
-      priority: 0.9,
+      priority: DEFAULT_PRIORITY,
       images: [escapeXmlAttr(`${baseUrl}/products-hero.png`)],
     },
-    { url: `${baseUrl}/stock-list`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.85 },
-    { url: `${baseUrl}/sell-surplus-spares`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/obsolete-marine-automation-parts`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/stock-list`, lastModified: new Date(), changeFrequency: 'daily', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/sell-surplus-spares`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/obsolete-marine-automation-parts`, lastModified: new Date(), changeFrequency: 'weekly', priority: DEFAULT_PRIORITY },
     ...ALL_KONGSBERG_FAMILY_SLUGS.map((slug) => ({
       url: `${baseUrl}/${slug}`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
-      priority: 0.8,
+      priority: DEFAULT_PRIORITY,
     })),
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/brands`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/warranty-and-testing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/shipping-and-export`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/brands`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/warranty-and-testing`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/shipping-and-export`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: DEFAULT_PRIORITY },
   ]
 
   try {
@@ -73,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(p.updatedAt || new Date()),
           changeFrequency: 'weekly' as const,
-          priority: 0.85,
+          priority: DEFAULT_PRIORITY,
           ...(images.length > 0 ? { images } : {}),
         })
       }
@@ -100,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(c.updatedAt || new Date()),
           changeFrequency: 'weekly' as const,
-          priority: 0.88,
+          priority: DEFAULT_PRIORITY,
           ...(catImages.length > 0 ? { images: catImages } : {}),
         })
       }
@@ -117,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             url,
             lastModified: new Date(),
             changeFrequency: 'weekly' as const,
-            priority: 0.88,
+            priority: DEFAULT_PRIORITY,
           })
         }
       }
@@ -138,7 +141,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(b.date || b.updatedAt || new Date()),
           changeFrequency: 'monthly' as const,
-          priority: 0.65,
+          priority: DEFAULT_PRIORITY,
           ...(blogImages.length > 0 ? { images: blogImages } : {}),
         })
       }
@@ -153,7 +156,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(guide.date),
           changeFrequency: 'monthly' as const,
-          priority: 0.72,
+          priority: DEFAULT_PRIORITY,
           ...(guide.image ? { images: [escapeXmlAttr(`${baseUrl}${guide.image}`)] } : {}),
         })
       }
@@ -194,7 +197,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(b.updatedAt || new Date()),
           changeFrequency: 'monthly' as const,
-          priority: 0.7,
+          priority: DEFAULT_PRIORITY,
         })
       }
       return acc
@@ -209,14 +212,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           url,
           lastModified: new Date(),
           changeFrequency: 'monthly' as const,
-          priority: 0.7,
+          priority: DEFAULT_PRIORITY,
         })
       }
     }
 
-    return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes, ...brandRoutes]
+    return withDefaultPriority([
+      ...staticRoutes,
+      ...categoryRoutes,
+      ...productRoutes,
+      ...blogRoutes,
+      ...brandRoutes,
+    ])
   } catch (error) {
     console.error('Sitemap generation error:', error)
-    return staticRoutes
+    return withDefaultPriority(staticRoutes)
   }
 }
