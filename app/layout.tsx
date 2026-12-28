@@ -7,6 +7,7 @@ import './globals.css'
 import { Header } from "@/components/boty/header"
 import { Footer } from "@/components/boty/footer"
 import { AuthProvider } from "@/components/contexts/auth-context"
+import { TimedQuotePopup } from "@/components/common/timed-quote-popup"
 import StructuredData from "@/components/seo/structured-data"
 import { AiChatWidget } from "@/components/chat/ai-chat-widget"
 import { getCategories } from "@/lib/catalog-data"
@@ -124,6 +125,7 @@ export default async function RootLayout({
             {children}
           </div>
           <Footer initialCategories={categories} />
+          <TimedQuotePopup />
           <AiChatWidget />
         </AuthProvider>
         <Analytics />

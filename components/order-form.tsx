@@ -1,33 +1,47 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, FileText, Check, Loader2 } from "lucide-react"
 import api from "@/lib/api"
 import { trackConversion } from "@/lib/analytics"
 
 interface OrderFormProps {
-  productId: string
-  productTitle: string
+  productId?: string
+  productTitle?: string
   partNumber?: string
   onClose?: () => void
   triggerLabel?: string
   triggerClassName?: string
+  hideTrigger?: boolean
+  controlledOpen?: boolean
+  onControlledOpenChange?: (open: boolean) => void
 }
 
 export function OrderForm({
   productId,
-  productTitle,
+  productTitle = "",
   partNumber,
   triggerLabel = "Request Quote / Check Availability",
   triggerClassName,
+  hideTrigger = false,
+  controlledOpen,
+  onControlledOpenChange,
 }: OrderFormProps) {
   const autoProductInfo =
-    partNumber && partNumber !== productTitle
+    partNumber && productTitle && partNumber !== productTitle
       ? `${productTitle} (${partNumber})`
-      : productTitle
+      : productTitle || partNumber || ""
 
-  const [isOpen, setIsOpen] = useState(false)
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isControlled = typeof controlledOpen === "boolean"
+  const isOpen = isControlled ? controlledOpen : internalOpen
+
+  const setOpen = (next: boolean) => {
+    if (!isControlled) setInternalOpen(next)
+    onControlledOpenChange?.(next)
+  }
+
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState("")
@@ -39,6 +53,16 @@ export function OrderForm({
     quantity: 1,
   })
 
+  useEffect(() => {
+    if (!isOpen) {
+      setFormData((prev) =>
+        prev.productInfo === autoProductInfo ? prev : { ...prev, productInfo: autoProductInfo }
+      )
+    } else if (autoProductInfo && !formData.productInfo) {
+      setFormData((prev) => ({ ...prev, productInfo: autoProductInfo }))
+    }
+  }, [isOpen, autoProductInfo])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
@@ -47,26 +71,40 @@ export function OrderForm({
     const contactVal = formData.contact.trim()
     const isEmail = contactVal.includes("@")
     const safeQty = Math.max(1, Number(formData.quantity) || 1)
+    const resolvedProductInfo = formData.productInfo.trim() || autoProductInfo || "General Spare Part Inquiry"
 
     try {
-      await api.post("/orders", {
-        customerName: formData.nameOrCompany.trim(),
-        customerPhone: contactVal,
-        customerEmail: isEmail ? contactVal : undefined,
-        items: [
-          {
-            product: productId,
-            productTitle: productTitle,
-            quantity: safeQty,
-          },
-        ],
-        notes: `Product: ${formData.productInfo.trim() || autoProductInfo}\nQuantity: ${safeQty}`,
-      })
+      if (productId) {
+        await api.post("/orders", {
+          customerName: formData.nameOrCompany.trim(),
+          customerPhone: contactVal,
+          customerEmail: isEmail ? contactVal : undefined,
+          items: [
+            {
+              product: productId,
+              productTitle: productTitle || resolvedProductInfo,
+              quantity: safeQty,
+            },
+          ],
+          notes: `Product: ${resolvedProductInfo}\nQuantity: ${safeQty}`,
+        })
+      } else {
+        await api.post("/contact", {
+          name: formData.nameOrCompany.trim(),
+          email: isEmail ? contactVal : "",
+          phone: !isEmail ? contactVal : "",
+          partNumber: resolvedProductInfo,
+          message: `Product: ${resolvedProductInfo}\nQuantity: ${safeQty}`,
+        })
+      }
 
       setSuccess(true)
-      trackConversion("generate_lead", { method: "quote_form", product: productTitle })
+      trackConversion("generate_lead", {
+        method: productId ? "quote_form" : "timed_quote_popup",
+        product: resolvedProductInfo,
+      })
       setTimeout(() => {
-        setIsOpen(false)
+        setOpen(false)
         setSuccess(false)
         setFormData({
           nameOrCompany: "",
@@ -88,26 +126,29 @@ export function OrderForm({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className={
-          triggerClassName ||
-          "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
-        }
-      >
-        <FileText className="w-4 h-4 shrink-0" />
-        <span className="truncate">{triggerLabel}</span>
-      </button>
+      {!hideTrigger && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={
+            triggerClassName ||
+            "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+          }
+        >
+          <FileText className="w-4 h-4 shrink-0" />
+          <span className="truncate">{triggerLabel}</span>
+        </button>
+      )}
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            data-quote-modal-open="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[1050] bg-primary-dark/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-            onClick={() => !loading && setIsOpen(false)}
+            onClick={() => !loading && setOpen(false)}
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
@@ -118,7 +159,7 @@ export function OrderForm({
             >
               <button
                 type="button"
-                onClick={() => !loading && setIsOpen(false)}
+                onClick={() => !loading && setOpen(false)}
                 aria-label="Close modal"
                 className="w-8 h-8 rounded-full flex items-center justify-center absolute top-4 right-4 text-muted-foreground hover:text-primary hover:bg-muted transition-colors cursor-pointer"
               >
@@ -195,6 +236,7 @@ export function OrderForm({
                         onChange={(e) =>
                           setFormData({ ...formData, productInfo: e.target.value })
                         }
+                        placeholder="Part number, brand, model, or marine equipment name"
                         className="w-full px-4 py-2.5 rounded-lg bg-background border border-border focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10 focus:outline-none text-sm text-primary font-medium resize-none"
                       />
                     </div>

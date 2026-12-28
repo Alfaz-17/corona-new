@@ -49,7 +49,7 @@ export function Hero() {
             className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold text-white leading-[1.12] tracking-tight max-w-4xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
           >
             Marine <span className="text-accent-soft">Automation</span> &amp; Ship{" "}
-            <span className="text-accent-soft">Spare Parts</span> Supplier in India
+            <span className="text-accent-soft">Spare Parts</span> Supplier
           </motion.h1>
 
           <motion.p

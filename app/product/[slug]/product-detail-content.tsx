@@ -250,7 +250,12 @@ export default function ProductDetailContent({
   }
 
   return (
-    <main className="min-h-screen bg-background pt-[82px] sm:pt-[94px] lg:pt-[122px] pb-24 lg:pb-14 overflow-x-hidden">
+    <main
+      data-product-id={product._id}
+      data-product-title={product.title}
+      data-part-number={partQueryParam}
+      className="min-h-screen bg-background pt-[82px] sm:pt-[94px] lg:pt-[122px] pb-24 lg:pb-14 overflow-x-hidden"
+    >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
         {/* 1. Single Clean Breadcrumb Row */}
         <div className="flex items-center justify-between gap-3 py-3 border-b border-border/80 min-w-0">
