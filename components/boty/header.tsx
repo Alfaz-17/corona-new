@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Logo } from "@/components/common/logo"
 import { HeadlineCurve } from "@/components/common/headline-curve"
 import { COMPANY_INFO, getProductSeoImageUrl } from "@/lib/site-config"
+import { DIRECT_WHATSAPP_URL, WhatsappGlyph } from "@/components/common/floating-whatsapp-button"
 import { getCategorySeoProfile } from "@/lib/category-seo"
 import { getCategorySlug, getProductSlug } from "@/lib/utils"
 import { trackConversion } from "@/lib/analytics"
@@ -251,7 +252,7 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
                     if (searchQuery.trim()) setShowResults(true)
                   }}
                   aria-label="Search marine spare parts"
-                  className={`ml-2 w-20 xl:w-28 focus:w-44 transition-all duration-300 bg-transparent border-none outline-none text-xs font-medium ${
+                  className={`ml-2 w-16 xl:w-28 focus:w-40 xl:focus:w-44 transition-all duration-300 bg-transparent border-none outline-none text-xs font-medium ${
                     isScrolled
                       ? "text-primary placeholder:text-muted-foreground"
                       : "text-white placeholder:text-white/75"
@@ -329,7 +330,7 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Corona Marine Parts LinkedIn"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+              className={`w-9 h-9 xl:w-10 xl:h-10 rounded-full flex items-center justify-center transition-colors ${
                 isScrolled
                   ? "bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2]/20"
                   : "bg-white/15 text-white hover:bg-white/25"
@@ -342,13 +343,24 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               href={`mailto:${COMPANY_INFO.email}`}
               onClick={() => trackConversion("email_click", { location: "header" })}
               aria-label="Email Corona Marine Parts"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+              className={`w-9 h-9 xl:w-10 xl:h-10 rounded-full flex items-center justify-center transition-colors ${
                 isScrolled
                   ? "bg-accent/15 text-accent-dark hover:bg-accent/25"
                   : "bg-white/15 text-white hover:bg-white/25"
               }`}
             >
               <Mail className="w-4 h-4" />
+            </a>
+
+            <a
+              href={DIRECT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversion("whatsapp_click", { location: "header" })}
+              aria-label="WhatsApp Corona Marine Parts"
+              className="w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_6px_18px_rgba(37,211,102,0.35)] hover:scale-105 flex items-center justify-center transition-all"
+            >
+              <WhatsappGlyph className="w-4 h-4 xl:w-5 xl:h-5" />
             </a>
           </div>
         </div>
@@ -370,16 +382,29 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
             <Logo variant={isScrolled ? "dark" : "white"} size="sm" scrolled={isScrolled} />
           </Link>
 
-          <a
-            href={`mailto:${COMPANY_INFO.email}`}
-            onClick={() => trackConversion("email_click", { location: "header_mobile" })}
-            aria-label="Email Corona Marine Parts"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-              isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/15"
-            }`}
-          >
-            <Mail className="w-5 h-5" />
-          </a>
+          <div className="flex items-center gap-1.5">
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              onClick={() => trackConversion("email_click", { location: "header_mobile" })}
+              aria-label="Email Corona Marine Parts"
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+                isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/15"
+              }`}
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+
+            <a
+              href={DIRECT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversion("whatsapp_click", { location: "header_mobile" })}
+              aria-label="WhatsApp Corona Marine Parts"
+              className="w-9 h-9 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_4px_14px_rgba(37,211,102,0.35)] flex items-center justify-center transition-all"
+            >
+              <WhatsappGlyph className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </nav>
 

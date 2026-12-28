@@ -10,6 +10,7 @@ import { AuthProvider } from "@/components/contexts/auth-context"
 import { TimedQuotePopup } from "@/components/common/timed-quote-popup"
 import StructuredData from "@/components/seo/structured-data"
 import { AiChatWidget } from "@/components/chat/ai-chat-widget"
+import { FloatingWhatsappButton } from "@/components/common/floating-whatsapp-button"
 import { getCategories } from "@/lib/catalog-data"
 import { SITE_URL } from "@/lib/site-config"
 
@@ -127,6 +128,7 @@ export default async function RootLayout({
           <Footer initialCategories={categories} />
           <TimedQuotePopup />
           <AiChatWidget />
+          <FloatingWhatsappButton />
         </AuthProvider>
         <Analytics />
       </body>

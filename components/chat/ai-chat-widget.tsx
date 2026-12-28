@@ -111,6 +111,7 @@ export function AiChatWidget() {
   const isAdmin = pathname?.startsWith("/admin")
 
   const [isOpen, setIsOpen] = useState(false)
+  const [contactDialOpen, setContactDialOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE])
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -119,6 +120,21 @@ export function AiChatWidget() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages, isOpen])
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("cm-ai-chat", { detail: { open: isOpen } })
+    )
+  }, [isOpen])
+
+  useEffect(() => {
+    const handleContactDial = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail
+      setContactDialOpen(Boolean(detail?.open))
+    }
+    window.addEventListener("cm-contact-dial", handleContactDial)
+    return () => window.removeEventListener("cm-contact-dial", handleContactDial)
+  }, [])
 
   if (isAdmin) return null
 
@@ -168,14 +184,14 @@ export function AiChatWidget() {
 
   return (
     <>
-      {/* Floating Button */}
+      {/* Floating Button (stacked cleanly above the floating WhatsApp contact button) */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
         className={cn(
           "fixed right-4 sm:right-6 z-50 w-14 h-14 bg-primary hover:bg-primary-light text-white rounded-full shadow-[0_12px_32px_rgba(7,24,43,0.3)] border border-accent/40 flex items-center justify-center hover:scale-105 transition-all duration-300 cursor-pointer",
-          isProductPage ? "bottom-20 lg:bottom-6" : "bottom-5 sm:bottom-6",
-          isOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
+          isProductPage ? "bottom-[9.25rem] lg:bottom-[5.75rem]" : "bottom-[5.25rem] sm:bottom-[5.75rem]",
+          isOpen || contactDialOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
         )}
         aria-label="Open Marine Technical AI Assistant"
       >
