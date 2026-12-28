@@ -23,6 +23,10 @@ interface CategoryItem {
 }
 
 const SPECIALIST_LINKS = [
+  { label: "Engine Room Automation Solutions", href: "/engine-room-automation-solutions" },
+  { label: "Engine Room Automation System", href: "/products/engine-room-automation-system" },
+  { label: "Marine Fire Alarm Panel", href: "/marine-fire-alarm-panel" },
+  { label: "Marine Fire Alarm System", href: "/products/marine-fire-alarm-system" },
   { label: "PLC & I/O Modules", href: "/products/plc-and-io-modules" },
   { label: "Control Modules", href: "/products/marine-automation-control-modules" },
   { label: "Sensors & Transmitters", href: "/products/marine-automation-sensors" },

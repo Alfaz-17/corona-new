@@ -157,10 +157,18 @@ export default function BlogContent({ initialBlogs }: { initialBlogs?: any[] }) 
                 Live Stock List
               </Link>
               , explore{" "}
-              <Link href="/products/marine-automation" className="text-primary font-bold underline hover:text-accent">
-                Marine Automation Spares
+              <Link href="/engine-room-automation-solutions" className="text-primary font-bold underline hover:text-accent">
+                Engine Room Automation Solutions
+              </Link>{" "}
+              and{" "}
+              <Link href="/products/engine-room-automation-system" className="text-primary font-bold underline hover:text-accent">
+                Engine Room Automation System Spares
               </Link>
-              , review{" "}
+              , compare{" "}
+              <Link href="/marine-fire-alarm-panel" className="text-primary font-bold underline hover:text-accent">
+                Marine Fire Alarm Panel
+              </Link>{" "}
+              models, review{" "}
               <Link href="/kongsberg-rio-420-modules" className="text-primary font-bold underline hover:text-accent">
                 Kongsberg RIO Modules
               </Link>

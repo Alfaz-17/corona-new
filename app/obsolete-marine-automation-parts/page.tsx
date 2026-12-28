@@ -57,14 +57,19 @@ const SOURCING_FAQS = [
 
 const OBSOLETE_FAMILIES = [
   {
+    system: "Engine Room Automation System",
+    examples: "Kongsberg RCU502, Hyundai SAU 8810, Wartsila RM401 / DEM401, SELCO C6200, Schaller MK5",
+    href: "/engine-room-automation-solutions",
+  },
+  {
     system: "Kongsberg / Norcontrol",
     examples: "RCU502, RMP420, RDIOR420, RTB420, RHUB200-5, RSER200-4, SAU-8810",
     href: "/brand/kongsberg",
   },
   {
-    system: "Fire & Gas Detection",
-    examples: "Consilium Salwico CS3000 / NSAC1, SPK2, UTK2, Eltek AFC04/05",
-    href: "/products/fire-detection-spares",
+    system: "Marine Fire Alarm Panels",
+    examples: "Consilium Salwico CS3000 / NSAC-1, SPK-2, UTK-2, Nittan NSAC-1, Safetec SDS-48, Eltek AFC.04/05",
+    href: "/marine-fire-alarm-panel",
   },
   {
     system: "Engine Control & Governors",
@@ -119,6 +124,12 @@ export default function ObsoleteMarineAutomationPage() {
               className="px-6 py-3 rounded-lg bg-primary text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-light transition-colors"
             >
               Send Part Photo
+            </Link>
+            <Link
+              href="/products/engine-room-automation-system"
+              className="px-6 py-3 rounded-lg border border-border text-primary text-xs font-bold uppercase tracking-wider hover:border-primary transition-colors"
+            >
+              Engine Room Systems
             </Link>
             <Link
               href="/stock-list"

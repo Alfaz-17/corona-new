@@ -444,34 +444,48 @@ export default function ProductDetailContent({
                   <span>WhatsApp</span>
                 </button>
                 <a
-                  href="tel:+919376502550"
+                  href="mailto:sales@coronamarineparts.com"
                   onClick={() =>
-                    trackConversion("phone_click", {
+                    trackConversion("email_click", {
                       location: "product_detail",
                       product: product.title,
                     })
                   }
                   className="sm:col-span-3 h-11 rounded-lg border border-border hover:border-primary text-primary font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-background transition-colors"
                 >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>Call Us</span>
+                  <Phone className="w-4 h-4 shrink-0 hidden" />
+                  <span>Email Quote</span>
                 </a>
               </div>
 
-              {/* Compact Trust Line */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-border text-xs font-semibold text-primary">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
-                  30-Day Return Guarantee
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-accent shrink-0" />
-                  Pre-Dispatch Photos
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Globe className="w-4 h-4 text-accent shrink-0" />
-                  Worldwide Port Export
-                </span>
+              {/* Compact Trust & Independent Supplier Line */}
+              <div className="space-y-2 pt-3 border-t border-border">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-primary">
+                  <Link href="/warranty-and-testing" className="inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+                    <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
+                    Testing &amp; 30-Day Return
+                  </Link>
+                  <Link href="/shipping-and-export" className="inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+                    <Globe className="w-4 h-4 text-accent shrink-0" />
+                    Shipping &amp; Worldwide Export
+                  </Link>
+                  <a
+                    href="tel:+919376502550"
+                    onClick={() =>
+                      trackConversion("phone_click", {
+                        location: "product_detail_trust",
+                        product: product.title,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
+                    +91 93765 02550
+                  </a>
+                </div>
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Corona Marine Parts is an independent supplier and is not an authorised{brandLabel ? ` ${brandLabel}` : " OEM"} distributor. Brand names and part numbers are used for identification only. Availability and written warranty terms are confirmed at the time of quote.
+                </p>
               </div>
             </div>
           </div>
@@ -584,9 +598,33 @@ export default function ProductDetailContent({
                           href={`/brand/${b.slug}`}
                           className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
                         >
-                          All {b.name} Spares
+                          All {b.name} Marine Spare Parts
                         </Link>
                       ))}
+                      {/rcu[-_\s]?502|330924/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
+                        <Link
+                          href="/kongsberg-rcu-controllers"
+                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
+                        >
+                          Kongsberg RCU Controllers
+                        </Link>
+                      )}
+                      {/rmp[-_\s]?420|rdior[-_\s]?420|rtb[-_\s]?420|306712|306713|326843/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
+                        <Link
+                          href="/kongsberg-rio-420-modules"
+                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
+                        >
+                          Kongsberg RIO 420 Modules
+                        </Link>
+                      )}
+                      {/rhub[-_\s]?200|rser[-_\s]?200|603442|603444/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
+                        <Link
+                          href="/kongsberg-rio200-modules"
+                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
+                        >
+                          Kongsberg RIO200 Modules
+                        </Link>
+                      )}
                       {matchedCategories.map((cat) => (
                         <Link
                           key={cat.slug}
@@ -596,6 +634,30 @@ export default function ProductDetailContent({
                           {cat.name}
                         </Link>
                       ))}
+                      {matchedCategories.some(
+                        (cat) =>
+                          cat.slug === "engine-room-automation-system" ||
+                          cat.slug === "marine-automation"
+                      ) && (
+                        <Link
+                          href="/engine-room-automation-solutions"
+                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
+                        >
+                          Engine Room Automation Solutions
+                        </Link>
+                      )}
+                      {matchedCategories.some(
+                        (cat) =>
+                          cat.slug === "marine-fire-alarm-system" ||
+                          cat.slug === "fire-detection-spares"
+                      ) && (
+                        <Link
+                          href="/marine-fire-alarm-panel"
+                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
+                        >
+                          Marine Fire Alarm Panel Guide
+                        </Link>
+                      )}
                       {matchedGuides.map((guide) => (
                         <Link
                           key={guide.slug}

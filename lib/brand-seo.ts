@@ -5,6 +5,7 @@ import { formatBrandDisplayName } from '@/lib/utils';
 export interface BrandSeoProfile {
   slug: string;
   name: string;
+  eyebrow?: string;
   metaTitle: string;
   metaDescription: string;
   keywords: string[];
@@ -28,9 +29,13 @@ interface CompactBrandSpec {
   matchPatterns: string[];
   extraKeywords?: string[];
   identificationTip?: string;
+  identificationTipsOverride?: string[];
+  eyebrowOverride?: string;
   h1Override?: string;
   introOverride?: string;
   metaTitleOverride?: string;
+  metaDescriptionOverride?: string;
+  faqsOverride?: FaqEntry[];
 }
 
 function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
@@ -44,7 +49,9 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
       `Before packing and international dispatch by air courier or freight, our team checks each ${display} unit against your nameplate code, model suffix, hardware revision, and connector pin condition, and provides clear pre-dispatch photographs along with written warranty terms per order. We are an independent supplier unless explicitly stated otherwise.`);
 
   const metaTitle = spec.metaTitleOverride || `${display} ${spec.titleFocus} | Corona Marine`;
-  const metaDescription = `Inspected ${display} ${spec.summaryFocus} sourced in Alang, India. Condition stated in writing with worldwide shipping. Request a quote.`;
+  const metaDescription =
+    spec.metaDescriptionOverride ||
+    `Inspected ${display} ${spec.summaryFocus} sourced in Alang, India. Condition stated in writing with worldwide shipping. Request a quote.`;
 
   const keywords = Array.from(
     new Set([
@@ -58,14 +65,14 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
     ])
   );
 
-  const identificationTips = [
+  const identificationTips = spec.identificationTipsOverride || [
     spec.identificationTip ||
       `Send a clear photograph of the ${display} equipment nameplate showing the full model code, part number (P/N), and serial number.`,
     `Note the hardware or firmware revision printed on PCB labels or terminal housings so replacement boards match your rack version.`,
     `Share your vessel system type (bridge console, engine control room, switchboard, or cargo deck) to confirm signal and voltage compatibility.`,
   ];
 
-  const faqs: FaqEntry[] = [
+  const faqs: FaqEntry[] = spec.faqsOverride || [
     {
       question: `How can I confirm a ${display} spare part fits my ship system?`,
       answer: `Email or WhatsApp the exact ${display} model code, part number, and a nameplate photo. Our Bhavnagar technical team compares markings, terminals, and revision labels before quoting.`,
@@ -83,6 +90,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
   return {
     slug: spec.slug,
     name: display,
+    eyebrow: spec.eyebrowOverride || 'Independent Marine Spares Supplier',
     metaTitle: formatAbsoluteSeoTitle(metaTitle, 60),
     metaDescription: metaDescription.length <= 160 ? metaDescription : metaDescription.slice(0, 157) + '...',
     keywords,
@@ -100,26 +108,75 @@ const COMPACT_SPECS: CompactBrandSpec[] = [
   {
     slug: 'kongsberg',
     name: 'Kongsberg',
-    titleFocus: 'Marine Automation Spares',
-    h1Override: 'Kongsberg Marine Automation Spares',
-    metaTitleOverride: 'Kongsberg Marine Automation Spares | Corona Marine',
+    eyebrowOverride: 'Independent Marine Spares Supplier',
+    titleFocus: 'Marine Spare Parts',
+    h1Override: 'Kongsberg Marine Automation Spare Parts',
+    metaTitleOverride: 'Kongsberg Marine Spare Parts | RCU502, RMP420 | Corona',
+    metaDescriptionOverride:
+      'Kongsberg RCU502, RMP420, RDIOR420, RTB420, RHUB200-5 and RSER200-4 spares from Alang, India. Send your part number for a quote.',
     introOverride:
-      'We supply Kongsberg modules including RCU502, RTB420, RMP420, RHUB200-5, RSER200-4 and RDIOR420, subject to availability. We are an independent supplier. Send the part number and revision for a quote.',
+      'Corona Marine Parts supplies Kongsberg automation spares from Alang and Bhavnagar, India, with worldwide dispatch. Our listed parts include remote controller units, I/O modules, termination boards, RBUS hubs and serial interface modules. Availability changes, so send us the part number and revision to get a current quote.',
     summaryFocus: 'automation modules, remote I/O cards, and bridge control electronics',
     systemDomain: 'AutoChief, K-Chief, and Norcontrol machinery automation systems',
     productFamilies: [
-      'Remote I/O modules and signal acquisition units (RCU, RIO, SAU series)',
-      'AutoChief propulsion control panels and telegraph levers',
-      'K-Chief alarm & monitoring workstation cards and power supplies',
-      'Fire detection interfaces and thruster control electronics',
+      'Remote controller units: RCU502 (330924) and vessel automation controllers',
+      'RIO 420 remote I/O and relay modules: RMP420 (306712), RDIOR420 (306713), RTB420 (326843)',
+      'RIO200 RBUS hubs and isolated serial interfaces: RHUB200-5 (603442), RSER200-4 (603444)',
+      'AutoChief propulsion, K-Chief engine room monitoring and alarm units',
     ],
     relatedCategories: [
+      { name: 'Engine Room Automation System', slug: 'engine-room-automation-system' },
+      { name: 'PLC & I/O Modules', slug: 'plc-and-io-modules' },
       { name: 'Marine Automation', slug: 'marine-automation' },
       { name: 'Engine Alarm Systems', slug: 'engine-alarms' },
-      { name: 'Steering Gear Panels', slug: 'steering-gear-panels' },
+    ],
+    identificationTipsOverride: [
+      'Photograph the full nameplate, including model, part number and serial number.',
+      'Note the hardware and software revision on the label.',
+      'Tell us the vessel system where the part is fitted.',
+      'Send the quantity and delivery port or country.',
     ],
     matchPatterns: ['kongsberg', 'norcontrol', 'autochief', 'k-chief', 'rcu502'],
-    extraKeywords: ['Kongsberg Maritime spare parts', 'Kongsberg K-Chief spares', 'Kongsberg RCU502 I/O module'],
+    extraKeywords: [
+      'Kongsberg spares supplier',
+      'Kongsberg automation spares',
+      'K-Chief spare parts',
+      'Kongsberg parts India',
+      'Kongsberg spares Alang',
+      'Kongsberg RCU502 330924',
+      'Kongsberg RMP420 306712',
+      'Kongsberg RDIOR420 306713',
+      'Kongsberg RTB420 326843',
+      'Kongsberg RHUB200-5 603442',
+      'Kongsberg RSER200-4 603444',
+    ],
+    faqsOverride: [
+      {
+        question: 'Are you an authorised Kongsberg distributor?',
+        answer: 'No. We are an independent marine spare parts supplier.',
+      },
+      {
+        question: 'How do I know a part fits my system?',
+        answer: 'Send the part number, revision and a nameplate photo. We compare them before quoting.',
+      },
+      {
+        question: 'Can I replace an RCU502 with an RCU502i?',
+        answer:
+          'Do not assume so. Confirm compatibility with your system documents or a qualified Kongsberg service engineer.',
+      },
+      {
+        question: 'Do you supply used parts?',
+        answer: 'Condition varies by item and is written on the quote.',
+      },
+      {
+        question: 'Do you ship outside India?',
+        answer: 'Yes, we dispatch worldwide.',
+      },
+      {
+        question: 'Can I order a Kongsberg part that is not listed?',
+        answer: 'Yes, send an enquiry. We will tell you whether we can source it.',
+      },
+    ],
   },
   {
     slug: 'abb',

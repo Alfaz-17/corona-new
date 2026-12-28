@@ -7,12 +7,12 @@ import { CheckCircle2, Package, Cpu, Gauge, ShieldCheck, Compass, Search } from 
 export function SEOIntro() {
   const supplyCategories = [
     { title: "Marine automation spare parts", icon: Cpu, href: "/products/marine-automation" },
+    { title: "Engine room automation solutions", icon: Cpu, href: "/engine-room-automation-solutions" },
+    { title: "Engine room automation system", icon: Package, href: "/products/engine-room-automation-system" },
+    { title: "Marine fire alarm panel spares", icon: ShieldCheck, href: "/marine-fire-alarm-panel" },
     { title: "Marine PLC & I/O modules", icon: Package, href: "/products/plc-and-io-modules" },
-    { title: "Automation control modules", icon: Cpu, href: "/products/marine-automation-control-modules" },
     { title: "Marine sensors & transmitters", icon: Compass, href: "/products/marine-automation-sensors" },
     { title: "Engine alarm & monitoring systems", icon: Gauge, href: "/products/engine-alarms" },
-    { title: "Marine automation PCB cards", icon: Cpu, href: "/products/pcb-cards" },
-    { title: "Marine control panels", icon: ShieldCheck, href: "/products/marine-control-panels" },
     { title: "Technical buying guides", icon: Search, href: "/blog" },
   ]
 

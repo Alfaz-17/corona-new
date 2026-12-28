@@ -15,12 +15,14 @@ import { trackConversion } from "@/lib/analytics"
 
 const CORE_MENU_CATEGORIES = [
   { name: "Marine Automation", href: "/products/marine-automation" },
+  { name: "Engine Room Automation System", href: "/products/engine-room-automation-system" },
   { name: "PLC & I/O Modules", href: "/products/plc-and-io-modules" },
   { name: "Control Modules", href: "/products/marine-automation-control-modules" },
   { name: "Sensors & Transmitters", href: "/products/marine-automation-sensors" },
   { name: "PCB Cards", href: "/products/pcb-cards" },
   { name: "Marine Control Panels", href: "/products/marine-control-panels" },
   { name: "Engine Alarms", href: "/products/engine-alarms" },
+  { name: "Marine Fire Alarm System", href: "/products/marine-fire-alarm-system" },
   { name: "Fire & Safety Electronics", href: "/products/fire-and-safety" },
 ]
 
@@ -120,6 +122,8 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
     return [
       ...CORE_MENU_CATEGORIES,
       ...dbItems,
+      { name: "Engine Room Automation Solutions", href: "/engine-room-automation-solutions" },
+      { name: "Marine Fire Alarm Panel Hub", href: "/marine-fire-alarm-panel" },
       { name: "Obsolete Spares Sourcing", href: "/obsolete-marine-automation-parts" },
     ]
   })()

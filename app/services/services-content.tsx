@@ -164,6 +164,18 @@ export default function ServicesContent() {
                   Request Availability
                 </Link>
                 <Link
+                  href="/engine-room-automation-solutions"
+                  className="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                >
+                  Engine Room Automation Solutions
+                </Link>
+                <Link
+                  href="/marine-fire-alarm-panel"
+                  className="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                >
+                  Marine Fire Alarm Panels
+                </Link>
+                <Link
                   href="/products"
                   className="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
                 >

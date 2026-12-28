@@ -37,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${baseUrl}/stock-list`, lastModified: new Date(), changeFrequency: 'daily', priority: DEFAULT_PRIORITY },
     { url: `${baseUrl}/sell-surplus-spares`, lastModified: new Date(), changeFrequency: 'monthly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/engine-room-automation-solutions`, lastModified: new Date(), changeFrequency: 'weekly', priority: DEFAULT_PRIORITY },
+    { url: `${baseUrl}/marine-fire-alarm-panel`, lastModified: new Date(), changeFrequency: 'weekly', priority: DEFAULT_PRIORITY },
     { url: `${baseUrl}/obsolete-marine-automation-parts`, lastModified: new Date(), changeFrequency: 'weekly', priority: DEFAULT_PRIORITY },
     ...ALL_KONGSBERG_FAMILY_SLUGS.map((slug) => ({
       url: `${baseUrl}/${slug}`,

@@ -139,7 +139,18 @@ export default async function KongsbergFamilyPage({ hubSlug }: { hubSlug: string
 
                   return (
                     <tr key={item.model} className="hover:bg-background/70 transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-primary">{item.model}</td>
+                      <td className="py-3.5 px-4 font-bold text-primary">
+                        {directMatch ? (
+                          <Link
+                            href={`/product/${getProductSlug(directMatch)}`}
+                            className="text-primary underline hover:text-accent transition-colors"
+                          >
+                            {item.model}
+                          </Link>
+                        ) : (
+                          item.model
+                        )}
+                      </td>
                       <td className="py-3.5 px-4 font-mono text-xs text-primary">
                         {item.partNumber}
                       </td>
@@ -152,7 +163,7 @@ export default async function KongsbergFamilyPage({ hubSlug }: { hubSlug: string
                             href={`/product/${getProductSlug(directMatch)}`}
                             className="inline-block px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-light transition-colors"
                           >
-                            View Unit
+                            View {item.model}
                           </Link>
                         ) : (
                           <Link

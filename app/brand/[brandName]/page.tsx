@@ -101,7 +101,7 @@ export default async function BrandPage({ params }: Props) {
     <>
       <ItemListStructuredData
         products={products}
-        listName={`${displayName} Marine Spare Parts`}
+        listName={cleanSlug === 'kongsberg' ? 'Kongsberg marine automation spares' : `${displayName} Marine Spare Parts`}
         listUrl={`${SITE_URL}/brand/${cleanSlug}`}
       />
       <FaqStructuredData faqs={brandProfile.faqs} />

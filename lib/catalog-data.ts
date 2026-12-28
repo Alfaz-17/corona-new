@@ -225,19 +225,20 @@ export async function getRelatedProducts(product: any, limit = 4) {
     const brandName = (product.brandName || product.brand?.name || '').trim().toLowerCase();
     const brandSlug = brandName ? brandToSlug(brandName) : '';
 
-    // 1. Include up to 1 cross-category same-brand peer when available so isolated/single-item categories remain interconnected
+    // 1. Prioritize same-brand peers (within or across categories) so brand families like Kongsberg RCU/RIO link together cleanly
     if (brandSlug) {
-      const crossCategoryBrandPeers = allPublished.filter((p) => {
+      const sameBrandPeers = allPublished.filter((p) => {
         if (seenIds.has(String(p._id))) return false;
-        const pCatId = p.category?._id ? String(p.category._id) : String(p.category || '');
-        if (catId && pCatId === catId) return false;
         const pBrand = (p.brandName || p.brand?.name || '').trim();
         return Boolean(pBrand && brandToSlug(pBrand) === brandSlug);
       });
-      if (crossCategoryBrandPeers.length > 0) {
-        const picked = crossCategoryBrandPeers[hashSlug(mySlug) % crossCategoryBrandPeers.length];
-        seenIds.add(String(picked._id));
-        results.push(picked);
+      const startIdx = sameBrandPeers.length > 0 ? hashSlug(mySlug) % sameBrandPeers.length : 0;
+      for (let offset = 0; offset < sameBrandPeers.length && results.length < Math.min(limit, 3); offset += 1) {
+        const candidate = sameBrandPeers[(startIdx + offset) % sameBrandPeers.length];
+        if (!seenIds.has(String(candidate._id))) {
+          seenIds.add(String(candidate._id));
+          results.push(candidate);
+        }
       }
     }
 

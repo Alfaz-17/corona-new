@@ -24,10 +24,12 @@ export interface CategorySeoProfile {
 }
 
 const MARINE_AUTOMATION_CLUSTER_LINKS: ClusterLinkItem[] = [
+  { label: 'Engine Room Automation System', href: '/products/engine-room-automation-system', note: 'ECR monitoring, distributed I/O & alarm racks' },
   { label: 'PLC & I/O Modules', href: '/products/plc-and-io-modules', note: 'Signal acquisition, control & CPU racks' },
   { label: 'Marine Automation Control Modules', href: '/products/marine-automation-control-modules', note: 'Generator, AVR & process controllers' },
   { label: 'Marine Sensors & Transmitters', href: '/products/marine-automation-sensors', note: 'Pressure, temperature, angle & 15ppm monitors' },
   { label: 'Engine Alarm & Monitoring Systems', href: '/products/engine-alarms', note: 'RPM, exhaust temp & engine safety evaluators' },
+  { label: 'Marine Fire Alarm Systems', href: '/products/marine-fire-alarm-system', note: 'Bridge & engine room fire alarm panels' },
   { label: 'Marine PCB Cards', href: '/products/pcb-cards', note: 'Microprocessor control & tank gauging boards' },
   { label: 'Marine Control Panels', href: '/products/marine-control-panels', note: 'Bridge displays & operator panels' },
 ];
@@ -100,7 +102,12 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'isg 220-031',
       'te2-36',
     ],
-    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
+    relatedClusterLinks: [
+      ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
+      { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
+      { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },
+    ],
   },
   'industrial-electronics': {
     slug: 'industrial-electronics',
@@ -202,6 +209,82 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     matchPatterns: ['engine speed', 'rpm monitor', 'exhaust gas', 'oil mist', 'sau 8810', 'sau-8810', 'pru-4', 'tm-01', 'esp-2000-a', 'esp-2000', 'komeco', 'stx engine', 'schaller', 'mk5', 'm3000', 'cummins', 'pressure gauge', 'c430-288', 'rm401', 'dem401'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/engine-alarms'),
+  },
+  'engine-room-automation-system': {
+    slug: 'engine-room-automation-system',
+    name: 'Engine Room Automation System',
+    title: 'Engine Room Automation System & Spares | Corona Marine',
+    metaDescription:
+      'Engine room automation system modules and engine room automation solutions from Alang, India: ECR controllers, I/O cards, alarm panels & AVR spares.',
+    keywords: [
+      'engine room automation system',
+      'engine room automation solutions',
+      'ship engine room automation spares',
+      'ECR alarm and monitoring system',
+      'UMS engine room automation modules',
+      'Kongsberg RCU502 RIO 420 Hyundai SAU 8810',
+      'Wartsila RM401 DEM401 Schaller MK5',
+      'Corona Marine Parts Alang',
+    ],
+    h1: 'Engine Room Automation System & Solutions Spares',
+    intro:
+      'Reliable engine room automation solutions keep unattended machinery spaces (UMS) and Engine Control Rooms (ECR) operating safely across cargo vessels, tankers, and offshore fleets. Corona Marine Parts supplies inspected engine room automation system spares from Bhavnagar near Alang Shipyard, India—covering Kongsberg RCU/RIO controllers, Hyundai/Norcontrol signal acquisition units, Wartsila control boards, exhaust and RPM monitors, generator AVRs, and machinery space fire alarm panels.',
+    popularBrands: [
+      { name: 'Kongsberg', slug: 'kongsberg' },
+      { name: 'Norcontrol', slug: 'norcontrol' },
+      { name: 'Wartsila', slug: 'wartsila' },
+      { name: 'SELCO', slug: 'selco' },
+      { name: 'Schaller Automation', slug: 'schaller-automation' },
+    ],
+    applications: [
+      'Engine Control Room (ECR) remote I/O buses & alarm monitoring racks',
+      'Main engine speed, exhaust temperature & crankcase oil mist protection',
+      'Generator excitation, AVR regulation & 24V switchboard power supplies',
+      'Machinery space fire detection, 15ppm bilge & purifier control loops',
+    ],
+    inspectionNote:
+      'Engine room automation modules undergo nameplate/part-number verification, hardware revision checking, connector pin inspection, and ESD anti-static export packing.',
+    matchPatterns: [
+      'rcu502',
+      'rmp420',
+      'rdior420',
+      'rtb420',
+      'rhub200',
+      'rser200',
+      'sau 8810',
+      'sau-8810',
+      'pru-4',
+      'pru4',
+      'rm401',
+      'dem401',
+      'ta3840c',
+      'tm-01',
+      'esp-2000-a',
+      'esp-2000',
+      'mk5',
+      'schaller',
+      'c6200',
+      'flexgen',
+      't2900',
+      'cosimat',
+      'r448',
+      'quint power',
+      '3051cd2a',
+      'c430-288',
+      'isg 220-031',
+      'te2-36',
+      'focas1800',
+      'focas-1800',
+      'cleantrack',
+      'oilcon',
+      'engine room automation',
+    ],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: [
+      { label: 'Engine Room Automation Solutions Hub', href: '/engine-room-automation-solutions', note: 'Complete ECR subsystem architecture & compatibility guide' },
+      { label: 'Marine Fire Alarm Panel Hub', href: '/marine-fire-alarm-panel', note: 'Bridge & machinery space fire alarm panel comparison' },
+      ...MARINE_AUTOMATION_CLUSTER_LINKS.filter((l) => l.href !== '/products/engine-room-automation-system'),
+    ],
   },
   'navigation': {
     slug: 'navigation',
@@ -334,7 +417,12 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Generator AVR boards are checked for potentiometer integrity, sensing terminal blocks, PCB solder joints, and maker part numbers before dispatch.',
     matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 'alternator regulator', 'c6200', 'flexgen'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
-    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
+    relatedClusterLinks: [
+      ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
+      { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
+      { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },
+    ],
   },
   'oil-purifier-controls': {
     slug: 'oil-purifier-controls',
@@ -471,10 +559,12 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'marine-fire-alarm-system': {
     slug: 'marine-fire-alarm-system',
     name: 'Marine Fire Alarm System',
-    title: 'Marine Fire Alarm Systems & Panels | Corona Marine',
+    title: 'Marine Fire Alarm Panel & Systems | Corona Marine Parts',
     metaDescription:
-      'Marine fire alarm panels, loop modules, smoke detectors, and repeater units sourced from Alang, India. Condition stated in writing. Request a quote.',
+      'Marine fire alarm panel units, loop modules, smoke detectors, and repeater panels from Alang, India. Consilium, Nittan, Safetec & Eltek spares.',
     keywords: [
+      'marine fire alarm panel',
+      'marine fire alarm panels',
       'marine fire alarm system spares',
       'ship fire alarm panel modules',
       'Consilium Salwico CS3000 NSAC1 spares',
@@ -483,24 +573,32 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Autronica Nittan Ravel marine fire panel',
       'Alang ship fire alarm spares',
     ],
-    h1: 'Marine Fire Alarm Systems & Panels',
+    h1: 'Marine Fire Alarm Panel & Detection Systems',
     intro:
-      'A reliable vessel fire alarm system is essential for bridge and engine room safety. Corona Marine Parts supplies inspected marine fire detection panels, repeater units, addressable smoke/heat sensors, and loop boards sourced in Alang, India, with condition grading and export paperwork confirmed on every quote.',
+      'A reliable marine fire alarm panel is critical for wheelhouse, accommodation, cargo hold, and engine room fire safety. Corona Marine Parts supplies inspected marine fire alarm panels, repeater units, addressable smoke/heat sensors, and Salwico loop modules sourced in Alang, India, with condition grading and export paperwork confirmed on every quote.',
     popularBrands: [
       { name: 'Consilium', slug: 'consilium' },
       { name: 'Autronica', slug: 'autronica' },
+      { name: 'Nittan', slug: 'nittan' },
+      { name: 'Safetec', slug: 'safetec' },
       { name: 'Kongsberg', slug: 'kongsberg' },
-      { name: 'Honeywell', slug: 'honeywell' },
     ],
     applications: [
-      'Wheelhouse and ECR fire alarm control and repeater panels',
-      'Machinery space addressable smoke, heat, and flame detection loops',
+      'Wheelhouse and ECR marine fire alarm panel & repeater installations',
+      'Engine room automation & machinery space addressable fire loops',
       'Fixed CO2 release, sprinkler supervision, and zone annunciators',
-      'Replacement fire alarm PCB cards, relays, and power modules',
+      'Replacement fire alarm PCB cards, relays, and power supply modules',
     ],
     inspectionNote:
       'Marine fire alarm panels and detector modules are checked for model/part markings, display clarity, terminal integrity, and ESD packaging before worldwide export.',
     matchPatterns: ['fire alarm', 'smoke detection', 'consilium', 'salwico', 'eltek', 'safetec', 'ravel', 'nittan'],
+    parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
+    relatedClusterLinks: [
+      { label: 'Marine Fire Alarm Panel Guide & Comparison', href: '/marine-fire-alarm-panel', note: 'Compare Consilium, Nittan, Ravel, Safetec & Eltek panels' },
+      { label: 'Engine Room Automation System', href: '/products/engine-room-automation-system', note: 'ECR alarm & machinery monitoring integration' },
+      { label: 'Engine Room Automation Solutions', href: '/engine-room-automation-solutions', note: 'Complete vessel engine room automation architecture' },
+      { label: 'Fire Detection & Alarm Spares', href: '/products/fire-detection-spares', note: 'Smoke extraction, CO2 release & loop module inventory' },
+    ],
   },
   'fire-detection-spares': {
     slug: 'fire-detection-spares',
@@ -741,7 +839,12 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Electrical modules are checked for terminal blocks, rated input/output plate codes, and insulation condition before ESD export packing.',
     matchPatterns: ['avr', 'voltage regulator', 'cosimat', 'r448', 't2900', 'quint power', 'power supply', 'differential current', 'bg02.600', 'flexgen', 'wgp-zrp', 'm-611'],
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
-    relatedClusterLinks: MARINE_AUTOMATION_CLUSTER_LINKS,
+    relatedClusterLinks: [
+      ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
+      { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
+      { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },
+    ],
   },
   'engine-machinery-spare-parts': {
     slug: 'engine-machinery-spare-parts',
@@ -798,6 +901,11 @@ const ALIAS_MAP: Record<string, string> = {
   'fire-alaram': 'fire-detection-spares',
   'marine-fire-alarm-system': 'marine-fire-alarm-system',
   'marine-fire-alaram-system': 'marine-fire-alarm-system',
+  'marine-fire-alarm-panel': 'marine-fire-alarm-system',
+  'marine-fire-alarm-panels': 'marine-fire-alarm-system',
+  'engine-room-automation': 'engine-room-automation-system',
+  'engine-room-automation-system': 'engine-room-automation-system',
+  'engine-room-automation-solutions': 'engine-room-automation-system',
   'fire-detection': 'fire-detection-spares',
   'fire-detection-spares': 'fire-detection-spares',
   'engine-spare-parts': 'engine-alarms',
@@ -836,6 +944,7 @@ export const CORE_CATEGORY_SLUGS = [
 ] as const;
 
 export const FUNCTIONAL_CATEGORY_SLUGS = [
+  'engine-room-automation-system',
   'plc-and-io-modules',
   'marine-automation-control-modules',
   'marine-automation-sensors',
@@ -846,6 +955,7 @@ export const FUNCTIONAL_CATEGORY_SLUGS = [
   'steering-gear-panels',
   'tank-gauging',
   'odme-oil-discharge-monitoring',
+  'marine-fire-alarm-system',
   'fire-detection-spares',
   'ship-electrical-components',
   'engine-machinery-spare-parts',
@@ -948,13 +1058,14 @@ export function getCategorySeoProfile(
 }
 
 const PRODUCT_CLUSTER_CANDIDATE_SLUGS = [
+  'engine-room-automation-system',
   'plc-and-io-modules',
   'marine-automation-control-modules',
   'marine-automation-sensors',
   'pcb-cards',
   'engine-alarms',
-  'fire-detection-spares',
   'marine-fire-alarm-system',
+  'fire-detection-spares',
   'automatic-voltage-regulators',
   'odme-oil-discharge-monitoring',
   'tank-gauging',
@@ -968,7 +1079,7 @@ const PRODUCT_CLUSTER_CANDIDATE_SLUGS = [
   'marine-automation',
 ] as const;
 
-function matchesCategoryPatterns(haystack: string, patterns?: string[]): boolean {
+export function matchesCategoryPatterns(haystack: string, patterns?: string[]): boolean {
   if (!patterns || patterns.length === 0) return false;
   return patterns.some((raw) => {
     const token = raw.trim().toLowerCase();

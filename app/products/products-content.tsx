@@ -8,19 +8,24 @@ import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
 import { PageHero } from "@/components/common/page-hero"
 import { ProductCard } from "@/components/product-card"
+import { getCategorySeoProfile, matchesCategoryPatterns } from "@/lib/category-seo"
 import { getCategorySlug } from "@/lib/utils"
 
 const SYSTEM_HUBS = [
-  { slug: "plc-and-io-modules", label: "PLC & I/O Modules" },
-  { slug: "marine-automation-control-modules", label: "Control Modules" },
-  { slug: "marine-automation-sensors", label: "Sensors & Transmitters" },
-  { slug: "pcb-cards", label: "Marine PCB Cards" },
-  { slug: "odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
-  { slug: "fire-detection-spares", label: "Fire Detection Panels" },
-  { slug: "automatic-voltage-regulators", label: "AVR Modules" },
-  { slug: "oil-purifier-controls", label: "Oil Purifier Controls" },
-  { slug: "steering-gear-panels", label: "Steering Gear & Rudder Panels" },
-  { slug: "tank-gauging", label: "Tank Gauging & Water Ingress" },
+  { href: "/engine-room-automation-solutions", label: "Engine Room Automation Solutions" },
+  { href: "/products/engine-room-automation-system", label: "Engine Room Automation System" },
+  { href: "/marine-fire-alarm-panel", label: "Marine Fire Alarm Panel" },
+  { href: "/products/marine-fire-alarm-system", label: "Marine Fire Alarm System" },
+  { href: "/products/plc-and-io-modules", label: "PLC & I/O Modules" },
+  { href: "/products/marine-automation-control-modules", label: "Control Modules" },
+  { href: "/products/marine-automation-sensors", label: "Sensors & Transmitters" },
+  { href: "/products/pcb-cards", label: "Marine PCB Cards" },
+  { href: "/products/odme-oil-discharge-monitoring", label: "ODME & 15ppm Bilge Alarms" },
+  { href: "/products/fire-detection-spares", label: "Fire Detection Panels" },
+  { href: "/products/automatic-voltage-regulators", label: "AVR Modules" },
+  { href: "/products/oil-purifier-controls", label: "Oil Purifier Controls" },
+  { href: "/products/steering-gear-panels", label: "Steering Gear & Rudder Panels" },
+  { href: "/products/tank-gauging", label: "Tank Gauging & Water Ingress" },
 ]
 
 export default function ProductsContent({
@@ -117,8 +122,33 @@ export default function ProductsContent({
     fetchData()
   }, [initialProducts, initialCategories])
 
+  const hasDirectCategoryProducts = useMemo(() => {
+    if (selectedCategory === "all") return true
+    const categoryObj = categories.find(
+      (c) =>
+        getCategorySlug(c) === selectedCategory ||
+        c.slug === selectedCategory ||
+        c._id === selectedCategory
+    )
+    const targetId = categoryObj ? categoryObj._id : selectedCategory
+    return products.some((product) => {
+      const productCatSlug =
+        typeof product.category === "object" ? getCategorySlug(product.category) : ""
+      return (
+        product.category?._id === targetId ||
+        product.category === targetId ||
+        productCatSlug === selectedCategory ||
+        product.category?.slug === selectedCategory ||
+        product.category?.name?.toLowerCase() === selectedCategory.toLowerCase()
+      )
+    })
+  }, [products, categories, selectedCategory])
+
   const filteredProducts = useMemo(() => {
     const term = searchTerm.toLowerCase()
+    const selectedSeoProfile =
+      selectedCategory !== "all" ? getCategorySeoProfile(selectedCategory) : null
+
     return products.filter((product) => {
       const matchesSearch =
         !term ||
@@ -146,13 +176,30 @@ export default function ProductsContent({
           const productCatSlug =
             typeof product.category === "object" ? getCategorySlug(product.category) : ""
 
-          return (
+          const directMatch =
             product.category?._id === targetId ||
             product.category === targetId ||
             productCatSlug === selectedCategory ||
             product.category?.slug === selectedCategory ||
             product.category?.name?.toLowerCase() === selectedCategory.toLowerCase()
-          )
+
+          if (directMatch) return true
+          if (!hasDirectCategoryProducts && selectedSeoProfile?.matchPatterns) {
+            const haystack = [
+              product.slug,
+              product.title,
+              product.primaryKeyword,
+              Array.isArray(product.keywords) ? product.keywords.join(" ") : "",
+              product.modelNumber,
+              product.sku,
+              product.summary,
+              product.description,
+            ]
+              .filter(Boolean)
+              .join(" ")
+            return matchesCategoryPatterns(haystack, selectedSeoProfile.matchPatterns)
+          }
+          return false
         })()
 
       const productBrand = (product.brandName || product.brand?.name || "").toLowerCase()
@@ -247,8 +294,8 @@ export default function ProductsContent({
         <div className="flex flex-wrap gap-1.5">
           {SYSTEM_HUBS.map((hub) => (
             <Link
-              key={hub.slug}
-              href={`/products/${hub.slug}`}
+              key={hub.href}
+              href={hub.href}
               onClick={() => onClose?.()}
               className="px-2.5 py-1.5 rounded-md border border-border bg-background text-xs font-medium text-primary hover:border-accent hover:text-accent transition-colors"
             >
@@ -439,6 +486,21 @@ export default function ProductsContent({
                   When sourcing replacement marine electronics or machinery spares, exact part number and revision matching are critical. Supplying inspected new, unused surplus, and used equipment from Bhavnagar near Alang helps ship owners keep legacy systems in service.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                  <Link href="/engine-room-automation-solutions" className="text-primary hover:text-accent">
+                    Engine Room Automation Solutions →
+                  </Link>
+                  <Link href="/products/engine-room-automation-system" className="text-primary hover:text-accent">
+                    Engine Room Automation System Spares →
+                  </Link>
+                  <Link href="/marine-fire-alarm-panel" className="text-primary hover:text-accent">
+                    Marine Fire Alarm Panel Hub →
+                  </Link>
+                  <Link href="/blog/engine-room-automation-system-solutions-guide" className="text-primary hover:text-accent">
+                    ECR Automation Systems Guide →
+                  </Link>
+                  <Link href="/blog/marine-fire-alarm-panels-smoke-detection-spares-guide" className="text-primary hover:text-accent">
+                    Fire Alarm Panel Matching Guide →
+                  </Link>
                   <Link href="/blog/how-to-identify-marine-automation-part-nameplate" className="text-primary hover:text-accent">
                     Nameplate Identification Guide →
                   </Link>

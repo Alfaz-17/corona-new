@@ -21,6 +21,105 @@ export interface EditorialGuide {
 
 export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
+    _id: 'guide-engine-room-automation-system-solutions',
+    slug: 'engine-room-automation-system-solutions-guide',
+    shortLabel: 'Engine Room Automation Guide',
+    title: 'Engine Room Automation System & Solutions: Core Panels, I/O & Alarm Spares',
+    metaTitle: 'Engine Room Automation System & Solutions | Corona Marine',
+    metaDescription:
+      'Complete guide to shipboard engine room automation solutions & engine room automation system spares: RCU502, RIO420, SAU 8810, Wartsila RM401, Schaller MK5 & fire alarm integration.',
+    primaryKeyword: 'engine room automation solutions',
+    keywords: [
+      'engine room automation solutions',
+      'engine room automation system',
+      'ship engine control room automation',
+      'Kongsberg RCU502 RIO 420 Hyundai SAU 8810',
+      'Wartsila RM401 DEM401 Schaller MK5',
+      'marine fire alarm panel ECR integration',
+    ],
+    excerpt:
+      'How an integrated vessel engine room automation system coordinates propulsion I/O, signal acquisition, generator AVRs, exhaust/RPM alarms, and machinery-space fire panels — plus what to verify when sourcing replacement hardware.',
+    image: '/marine-automation-new.png',
+    date: '2026-12-27T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: [
+      'engine-room-automation-system',
+      'marine-automation',
+      'plc-and-io-modules',
+      'marine-automation-control-modules',
+      'engine-alarms',
+      'marine-fire-alarm-system',
+    ],
+    relatedBrandSlugs: ['kongsberg', 'norcontrol', 'hyundai', 'wartsila', 'selco', 'komeco', 'stx-engine', 'schaller-automation', 'consilium'],
+    relatedLinks: [
+      { label: 'Engine Room Automation Solutions Hub', href: '/engine-room-automation-solutions' },
+      { label: 'Engine Room Automation System Catalog', href: '/products/engine-room-automation-system' },
+      { label: 'Marine Fire Alarm Panel Guide', href: '/marine-fire-alarm-panel' },
+      { label: 'Marine Fire Alarm Systems', href: '/products/marine-fire-alarm-system' },
+      { label: 'Kongsberg RCU Controllers', href: '/kongsberg-rcu-controllers' },
+      { label: 'Kongsberg RIO 420 Modules', href: '/kongsberg-rio-420-modules' },
+      { label: 'Fire Alarm Panels Compatibility Guide', href: '/blog/marine-fire-alarm-panels-smoke-detection-spares-guide' },
+      { label: 'Nameplate Identification Checklist', href: '/blog/how-to-identify-marine-automation-part-nameplate' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> A commercial vessel's <strong>engine room automation system</strong> links Engine Control Room (ECR) consoles with local machinery racks—combining distributed I/O controllers, signal acquisition boards, engine exhaust/RPM monitors, generator AVRs, and machinery-space <strong>marine fire alarm panel</strong> loops into one supervised network.</p>
+
+      <h2>Core Subsystems in Modern Engine Room Automation Solutions</h2>
+      <p>Whether supporting Unattended Machinery Space (UMS) notation or maintaining legacy vessel switchboards, superintendents and ETOs typically maintain seven interconnected hardware layers inside the <a href="/engine-room-automation-solutions">engine room automation solutions</a> stack:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ECR Subsystem</th>
+            <th>Role in Vessel Automation</th>
+            <th>Representative Spares &amp; Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Distributed RCU &amp; Remote I/O Buses</strong></td>
+            <td>Processes propulsion, auxiliary, and alarm telemetry over dual field buses</td>
+            <td><a href="/product/kongsberg-rcu502-330924-remote-controller-unit">Kongsberg RCU502 (330924)</a>, <a href="/product/kongsberg-rmp420-306712-io-module">RMP420</a>, <a href="/product/kongsberg-rdior420-306713-digital-io-relay-module">RDIOR420</a>, <a href="/product/kongsberg-rhub200-5-603442-rbus-hub-module">RHUB200-5</a></td>
+          </tr>
+          <tr>
+            <td><strong>Signal Acquisition &amp; Process Controllers</strong></td>
+            <td>Digitizes machinery pressure, level, and valve status signals for ECR consoles</td>
+            <td><a href="/product/hyundai-nor-control-sau-8810-signal-acquisition-unit">Hyundai Nor Control SAU 8810</a>, <a href="/product/pru4-pnu-marine-automation-control-module-hyundai-cosmopia">PRU-4 PNU</a>, <a href="/product/wartsila-rm401-control-module-marine-automation-marine-spare-parts">Wartsila RM401</a>, <a href="/product/wartsila-dem401-pcb-module-2711304320-pcb-cards-marine-spare-parts">DEM401 2711304320</a></td>
+          </tr>
+          <tr>
+            <td><strong>RPM, Exhaust &amp; Crankcase Safety</strong></td>
+            <td>Monitors shaft overspeed, cylinder exhaust temps &amp; oil mist levels</td>
+            <td><a href="/product/komeco-esp2000a-marine-engine-speed-measuring-unit-rpm-monitor">Komeco ESP-2000-A</a>, <a href="/product/stx-engine-tm01-12channel-exhaust-gas-temperature-monitor-panel">STX Engine TM-01</a>, <a href="/product/sybille-schaller-dr-kuhn-gmbh-safety-and-monitoring-evaluator-mk5">Schaller MK5 Evaluator</a></td>
+          </tr>
+          <tr>
+            <td><strong>Power Management, AVR &amp; 24V Supply</strong></td>
+            <td>Regulates diesel generator voltage, load sharing &amp; switchboard DC rails</td>
+            <td><a href="/product/selco-flexgen-advanced-c6200-generator-control-unit">SELCO C6200</a>, <a href="/product/avk-cosimatn-generator-voltage-regulator-module">AVK Cosimat N</a>, <a href="/product/leroysomer-r448lsb-automatic-voltage-regulator-avr">Leroy-Somer R448 LSB</a>, <a href="/product/phoenix-contact-quint-power-dc-24v-10a-power-supply-unit">Phoenix Contact QUINT 24V 10A</a></td>
+          </tr>
+          <tr>
+            <td><strong>Engine Instrumentation &amp; Separators</strong></td>
+            <td>Transmits differential pressure, lube switches, steam temp &amp; 15ppm bilge limits</td>
+            <td><a href="/product/rosemount-3051cd2a-differential-pressure-transmitter-marine-automation-marine-spare-parts">Rosemount 3051CD2A</a>, <a href="/product/nagano-keiki-c430288-pressure-switch-1-mpa-range">Nagano Keiki C430-288</a>, <a href="/product/nakakita-te236-marine-temperature-controller-for-tank-cleaning-sw-heater">Nakakita TE2-36</a>, <a href="/product/fellow-kogyo-focas1800-15ppm-bilge-alarm">Fellow Kogyo FOCAS-1800</a></td>
+          </tr>
+          <tr>
+            <td><strong>Machinery Space Fire Detection</strong></td>
+            <td>Integrates addressable smoke/heat loops &amp; CO2 release alarms with ECR consoles</td>
+            <td><a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a>, <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">NSAC-1</a>, <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a>, <a href="/marine-fire-alarm-panel">All Marine Fire Alarm Panels →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>How to Specify Replacement Parts Without Rack Compatibility Errors</h2>
+      <ol>
+        <li><strong>Confirm hardware part number and revision code:</strong> Match complete 6-digit OEM numbers (for example, Kongsberg <code>330924</code> vs <code>421768</code>) and board suffixes shown in our <a href="/blog/how-to-identify-marine-automation-part-nameplate">nameplate identification guide</a>.</li>
+        <li><strong>Check ECR fire and safety loop interfaces:</strong> Ensure relay contacts or serial repeaters connecting a <a href="/marine-fire-alarm-panel">marine fire alarm panel</a> to the machinery alarm system share identical loop voltage and protocol rules (see our <a href="/blog/marine-fire-alarm-panels-smoke-detection-spares-guide">fire panel compatibility guide</a>).</li>
+        <li><strong>Browse by subsystem hub or send photos:</strong> Compare active stock inside our <a href="/products/engine-room-automation-system">Engine Room Automation System</a> category, <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview, or <a href="/obsolete-marine-automation-parts">Obsolete Spares Sourcing</a> desk.</li>
+      </ol>
+
+      <h2>Worldwide Dispatch from Alang, India</h2>
+      <p>Corona Marine Parts ships verified new, unused surplus, and used engine room automation modules worldwide within 24 hours from Bhavnagar/Alang, Gujarat in ESD anti-static export packaging under a written 30-day return policy.</p>
+    `,
+  },
+  {
     _id: 'guide-identify-marine-automation-nameplate',
     slug: 'how-to-identify-marine-automation-part-nameplate',
     shortLabel: 'Automation Nameplate Guide',
@@ -110,12 +209,13 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     _id: 'guide-marine-fire-alarm-panels-smoke-detection',
     slug: 'marine-fire-alarm-panels-smoke-detection-spares-guide',
     shortLabel: 'Fire & Smoke Detection Guide',
-    title: 'Marine Fire Alarm & Smoke Detection Panels: Compatibility & Matching Guide',
-    metaTitle: 'Marine Fire Alarm & Smoke Detection Guide | Corona Marine',
+    title: 'Marine Fire Alarm Panel & Smoke Detection Spares: Compatibility Guide',
+    metaTitle: 'Marine Fire Alarm Panel Compatibility Guide | Corona Marine',
     metaDescription:
-      'Match Consilium CS3000, SPK-2, NSAC-1, Eltek AFC.04/05, Ravel RE-104 and Safetec SDS-48 marine fire & smoke detection panels using nameplate and rack checks.',
+      'Match Consilium CS3000, SPK-2, NSAC-1, Eltek AFC.04/05, Ravel RE-104 and Safetec SDS-48 marine fire alarm panel spares using nameplate and rack checks.',
     primaryKeyword: 'marine fire alarm panel compatibility guide',
     keywords: [
+      'marine fire alarm panel',
       'Consilium CS3000 SPK-2 matching',
       'Nittan NSAC-1 marine fire panel guide',
       'Safetec SDS-48 BG02.600 smoke detection',
@@ -123,29 +223,36 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       'marine fire alarm spare parts guide',
     ],
     excerpt:
-      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing Consilium, Eltek, Nittan, Ravel, and Safetec fire detection hardware.',
+      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing a marine fire alarm panel across Consilium, Eltek, Nittan, Ravel, and Safetec systems.',
     image: '/products-hero.png',
     date: '2026-12-24T10:00:00.000Z',
     author: 'Corona Marine Technical Team',
-    relatedCategorySlugs: ['marine-fire-alarm-system', 'fire-detection-spares', 'fire-and-safety'],
+    relatedCategorySlugs: ['marine-fire-alarm-system', 'fire-detection-spares', 'fire-and-safety', 'engine-room-automation-system'],
     relatedBrandSlugs: ['consilium', 'eltek', 'nittan', 'ravel', 'safetec'],
     relatedLinks: [
+      { label: 'Marine Fire Alarm Panel Comparison Hub', href: '/marine-fire-alarm-panel' },
       { label: 'Marine Fire Alarm Systems', href: '/products/marine-fire-alarm-system' },
+      { label: 'Engine Room Automation Solutions', href: '/engine-room-automation-solutions' },
+      { label: 'Engine Room Automation System Catalog', href: '/products/engine-room-automation-system' },
+      { label: 'Engine Room Automation Guide', href: '/blog/engine-room-automation-system-solutions-guide' },
       { label: 'Consilium Salwico Spares', href: '/brand/consilium' },
       { label: 'Safetec Smoke Detection', href: '/brand/safetec' },
       { label: 'Nittan Fire Panels', href: '/brand/nittan' },
-      { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Alarm' },
+      { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Alarm+Panel' },
     ],
     content: `
-      <p><strong>Direct Answer:</strong> Before ordering a replacement marine fire alarm control panel, card-rack unit, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet.</p>
+      <p><strong>Direct Answer:</strong> Before ordering a replacement <strong>marine fire alarm panel</strong>, card-rack module, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet and <a href="/products/engine-room-automation-system">engine room automation system</a> alarm interface.</p>
 
-      <h2>What to Check Across Major Marine Fire &amp; Smoke Brands</h2>
+      <h2>What to Check Across Major Marine Fire Alarm Panel Brands</h2>
       <ul>
         <li><strong>Consilium / Salwico Systems:</strong> Confirm whether your panel is a complete controller such as the <a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a> or <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">Consilium NSAC-1</a>, an individual plug-in card like <a href="/product/consilium-salwico-spk2-marine-fire-alarm-indicator-module">Consilium Salwico SPK-2</a>, or an integrated rack assembly like the <a href="/product/consilium-salwico-marine-fire-alarm-system-rack-unit-with-utk2-lpk2-spk2-modules">UTK-2 LPK-2 SPK-2 Fire Alarm Rack Unit</a>.</li>
-        <li><strong>Bridge &amp; ECR Repeaters:</strong> For remote repeater replacements such as the <a href="/product/eltek-afc04-afc05-fire-and-smoke-detection-unit-repeater">Eltek AFC.04 AFC.05 Fire Detection Repeater</a>, check both the PCB label and bezel mounting dimensions.</li>
+        <li><strong>Bridge &amp; ECR Repeaters:</strong> For remote repeater replacements such as the <a href="/product/eltek-afc04-afc05-fire-and-smoke-detection-unit-repeater">Eltek AFC.04 AFC.05 Fire Detection Repeater</a>, check both the PCB label and bezel mounting dimensions linking back to the main wheelhouse or ECR console.</li>
         <li><strong>Addressable &amp; Conventional Zone Panels:</strong> Match zone capacity and detector loop polarity carefully on panels including the <a href="/product/nittan-nsac1-addressable-fire-alarm-control-panel">Nittan NSAC-1</a> and <a href="/product/ravel-re-104-marine-fire-alarm-control-panel">Ravel RE-104</a>.</li>
         <li><strong>Cargo-Hold Smoke Extraction Cabinets:</strong> Verify fan-sampling blower voltage and power module suffix on <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a> panels and <a href="/product/safetec-marine-power-supply-control-module-bg02600">Safetec BG02.600</a> supply boards.</li>
       </ul>
+
+      <h2>Inspect Live Panel Hubs &amp; Integrated Engine Room Spares</h2>
+      <p>Compare model-by-model availability on our <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel hub</a> and <a href="/products/marine-fire-alarm-system">Marine Fire Alarm Systems category</a>, or explore connected machinery monitoring hardware inside our <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview.</p>
 
       <h2>Dispatch, Inspection &amp; Return Policy</h2>
       <p>Urgent SOLAS fire-safety spares undergo pre-dispatch visual, terminal, and nameplate photography checks in Bhavnagar/Alang, India. In-stock units dispatch within 24 hours by air courier to every port worldwide under our 30-day return policy.</p>
@@ -371,6 +478,152 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       </ol>
     `,
   },
+  {
+    _id: 'guide-rcu502-vs-rcu502i',
+    slug: 'rcu502-vs-rcu502i-kongsberg-controller-differences',
+    shortLabel: 'RCU502 vs RCU502i Guide',
+    title: 'Kongsberg RCU502 vs RCU502i: Part Numbers, Revisions & Ordering Checklist',
+    metaTitle: 'Kongsberg RCU502 vs RCU502i Guide | Corona Marine',
+    metaDescription:
+      'Compare Kongsberg RCU502 (330924) vs RCU502i (421768) controllers before ordering: hardware revision checks, vessel software loading, and quote requirements.',
+    primaryKeyword: 'Kongsberg RCU502 vs RCU502i',
+    keywords: [
+      'RCU502 vs RCU502i',
+      'Kongsberg RCU502 330924',
+      'Kongsberg RCU502i 421768',
+      'Kongsberg K-Chief remote controller unit',
+    ],
+    excerpt:
+      'Why RCU502 (330924) and RCU502i (421768) cannot be ordered interchangeably—plus what vessel software and revision details to verify before quotation.',
+    image: '/marine-automation-new.png',
+    date: '2026-12-26T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['marine-automation', 'engine-room-automation-system', 'plc-and-io-modules'],
+    relatedBrandSlugs: ['kongsberg'],
+    relatedLinks: [
+      { label: 'Kongsberg RCU502 (330924)', href: '/product/kongsberg-rcu502-330924-remote-controller-unit' },
+      { label: 'Kongsberg RCU Controllers Hub', href: '/kongsberg-rcu-controllers' },
+      { label: 'All Kongsberg Marine Spare Parts', href: '/brand/kongsberg' },
+      { label: 'Kongsberg RMP420 I/O Module', href: '/product/kongsberg-rmp420-306712-io-module' },
+      { label: 'Kongsberg RSER200-4 Serial Module', href: '/product/kongsberg-rser200-4-603444-serial-interface-module' },
+      { label: 'Nameplate Identification Guide', href: '/blog/how-to-identify-marine-automation-part-nameplate' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Do not assume an <a href="/product/kongsberg-rcu502-330924-remote-controller-unit">RCU502 (330924)</a> can replace an RCU502i (421768) directly. They carry different Kongsberg part numbers, hardware revisions, and configuration requirements.</p>
+
+      <h2>RCU502 vs RCU502i Comparison Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check Item</th>
+            <th>RCU502</th>
+            <th>RCU502i</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Part Number</td>
+            <td><code>330924</code></td>
+            <td><code>421768</code> (confirm label)</td>
+          </tr>
+          <tr>
+            <td>Role</td>
+            <td>Remote controller unit interfacing with RIO / serial buses</td>
+            <td>Updated controller variant — verify system manual</td>
+          </tr>
+          <tr>
+            <td>Vessel Software</td>
+            <td>Ask supplier what is loaded; service engineer loading may be needed</td>
+            <td>Confirm firmware &amp; vessel configuration before swap</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Four Checks Before Confirming Your Order</h2>
+      <ol>
+        <li>Photograph the side/front nameplate clearly showing <code>RCU502</code>, part number <code>330924</code>, serial number, and revision letter/number.</li>
+        <li>Verify companion <a href="/product/kongsberg-rmp420-306712-io-module">RMP420</a>, <a href="/product/kongsberg-rdior420-306713-digital-io-relay-module">RDIOR420</a>, and <a href="/product/kongsberg-rser200-4-603444-serial-interface-module">RSER200-4</a> modules on your bus.</li>
+        <li>Confirm with your system documentation or qualified Kongsberg service engineer whether software loading or configuration restoration is required after installation.</li>
+        <li>Browse <a href="/brand/kongsberg">All Kongsberg Marine Spare Parts</a> or visit our <a href="/kongsberg-rcu-controllers">Kongsberg RCU Controllers</a> hub for current stock enquiries.</li>
+      </ol>
+    `,
+  },
+  {
+    _id: 'guide-rmp420-vs-rdior420',
+    slug: 'rmp420-vs-rdior420-kongsberg-io-modules-comparison',
+    shortLabel: 'RMP420 vs RDIOR420 Guide',
+    title: 'Kongsberg RMP420 vs RDIOR420: Channels, Relays & Fit Differences',
+    metaTitle: 'Kongsberg RMP420 vs RDIOR420 Guide | Corona Marine',
+    metaDescription:
+      'Compare Kongsberg RMP420 (306712) 32-channel multipurpose I/O vs RDIOR420 (306713) 16 DI/DO + 16 relay module and RTB420 termination board.',
+    primaryKeyword: 'Kongsberg RMP420 vs RDIOR420',
+    keywords: [
+      'RMP420 vs RDIOR420',
+      'Kongsberg RMP420 306712',
+      'Kongsberg RDIOR420 306713',
+      'Kongsberg RTB420 326843',
+      'Kongsberg RIO 420 modules',
+    ],
+    excerpt:
+      'Key channel, signal-type, D-Sub RBUS connector, and interchangeability differences between Kongsberg RMP420 (306712), RDIOR420 (306713), and RTB420 (326843).',
+    image: '/marine-automation-new.png',
+    date: '2026-12-26T08:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: ['plc-and-io-modules', 'marine-automation', 'engine-room-automation-system'],
+    relatedBrandSlugs: ['kongsberg'],
+    relatedLinks: [
+      { label: 'Kongsberg RMP420 (306712)', href: '/product/kongsberg-rmp420-306712-io-module' },
+      { label: 'Kongsberg RDIOR420 (306713)', href: '/product/kongsberg-rdior420-306713-digital-io-relay-module' },
+      { label: 'Kongsberg RTB420 (326843)', href: '/product/kongsberg-rtb420-326843-termination-board' },
+      { label: 'Kongsberg RIO 420 Modules Hub', href: '/kongsberg-rio-420-modules' },
+      { label: 'All Kongsberg Marine Spare Parts', href: '/brand/kongsberg' },
+      { label: 'PLC & I/O Modules Category', href: '/products/plc-and-io-modules' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> Do not swap an <a href="/product/kongsberg-rmp420-306712-io-module">RMP420 (306712)</a> and an <a href="/product/kongsberg-rdior420-306713-digital-io-relay-module">RDIOR420 (306713)</a>—or mistake either active I/O module for the passive <a href="/product/kongsberg-rtb420-326843-termination-board">RTB420 (326843)</a> termination board.</p>
+
+      <h2>RMP420 vs RDIOR420 Technical Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>RMP420 (306712)</th>
+            <th>RDIOR420 (306713)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Function</td>
+            <td>Remote multipurpose I/O module</td>
+            <td>Remote digital I/O &amp; relay module</td>
+          </tr>
+          <tr>
+            <td>Field Channels</td>
+            <td>32 software-configurable (AI, AO, DI, DO, RTD) + 2 pulse/frequency inputs</td>
+            <td>16 solid-state channels (DI/DO) + 16 NC/NO relay channels</td>
+          </tr>
+          <tr>
+            <td>Supply</td>
+            <td>24 VDC (18 to 31.2 V)</td>
+            <td>24 VDC (18 to 31.2 V), 8 W typical</td>
+          </tr>
+          <tr>
+            <td>Connectors &amp; Bus</td>
+            <td>Dual redundant process bus</td>
+            <td>2 x 9-pin male D-Sub RS485 RBUS; 2.5 mm² screw power terminals</td>
+          </tr>
+          <tr>
+            <td>Watch Variant Suffix</td>
+            <td>Do not confuse with RMP420S or RMP422</td>
+            <td>Do not confuse with RDIO420S</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Verify Nameplate &amp; Terminals Before Quoting</h2>
+      <p>Check the printed part number, revision, and companion <a href="/product/kongsberg-rtb420-326843-termination-board">RTB420</a> board condition before ordering. See our <a href="/kongsberg-rio-420-modules">RIO 420 Modules Hub</a> and <a href="/brand/kongsberg">All Kongsberg Marine Spare Parts</a> directory for availability.</p>
+    `,
+  },
 ];
 
 const GUIDE_BY_SLUG = new Map(EDITORIAL_GUIDES.map((g) => [g.slug.toLowerCase(), g]));
@@ -417,6 +670,24 @@ export function getGuideSlugsForProduct(product: any): string[] {
   const push = (guideSlug: string) => {
     if (!slugs.includes(guideSlug)) slugs.push(guideSlug);
   };
+
+  // 0a. Kongsberg RCU vs RCU502i & RMP420 vs RDIOR420 comparison guides
+  if (/kongsberg|rcu[-_\s]?502|rhub[-_\s]?200|rser[-_\s]?200|330924|603442|603444/.test(haystack)) {
+    push('rcu502-vs-rcu502i-kongsberg-controller-differences');
+  }
+  if (/kongsberg|rmp[-_\s]?420|rdior[-_\s]?420|rtb[-_\s]?420|rio[-_\s]?420|306712|306713|326843/.test(haystack)) {
+    push('rmp420-vs-rdior420-kongsberg-io-modules-comparison');
+  }
+
+  // 0. Engine Room Automation System Solutions Guide (ECR controllers, I/O, AVRs & safety loops)
+  if (
+    catSlug === 'engine-room-automation-system' ||
+    /rcu502|rmp420|rdior420|rtb420|rhub200|rser200|sau[\s-]?8810|pru-4|pru4|rm401|dem401|ta3840c|tm-01|esp-2000|mk5|schaller|c6200|flexgen|cosimat|r448|quint power|engine room automation/.test(
+      haystack
+    )
+  ) {
+    push('engine-room-automation-system-solutions-guide');
+  }
 
   // 1. Fire Alarm & Smoke Detection
   if (
@@ -490,7 +761,7 @@ export function getGuideSlugsForProduct(product: any): string[] {
   // 8. Nameplate Identification Guide (primary for core automation/PCB/bridge items + fallback)
   if (
     slugs.length === 0 ||
-    /sau 8810|sau-8810|pru-4|pru4|rm401|dem401|ta3840c|mew-113|mew-120|xcsa-6422|au-2032|pa-1300|mdu 100s|un 912|l00121549|mk5|wgp-zrp|m-611|tr-205|m3000/.test(
+    /kongsberg|rcu502|rmp420|rdior420|rtb420|rhub200|rser200|sau 8810|sau-8810|pru-4|pru4|rm401|dem401|ta3840c|mew-113|mew-120|xcsa-6422|au-2032|pa-1300|mdu 100s|un 912|l00121549|mk5|wgp-zrp|m-611|tr-205|m3000/.test(
       haystack
     )
   ) {
@@ -544,10 +815,11 @@ export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide
   const matched = EDITORIAL_GUIDES.filter(
     (g) =>
       g.relatedCategorySlugs.includes(key) ||
-      (key.includes('fire') && g.slug.includes('fire-alarm')) ||
-      ((key.includes('engine') || key.includes('sensors')) && g.slug.includes('engine-sensors')) ||
-      (key.includes('control-modules') && g.slug.includes('control-modules')) ||
-      ((key.includes('electrical') || key.includes('voltage')) && g.slug.includes('avr-generator')) ||
+      (key.includes('fire') && (g.slug.includes('fire-alarm') || g.slug.includes('engine-room-automation'))) ||
+      ((key.includes('engine') || key.includes('sensors') || key.includes('plc')) &&
+        (g.slug.includes('engine-sensors') || g.slug.includes('engine-room-automation'))) ||
+      (key.includes('control-modules') && (g.slug.includes('control-modules') || g.slug.includes('engine-room-automation'))) ||
+      ((key.includes('electrical') || key.includes('voltage')) && (g.slug.includes('avr-generator') || g.slug.includes('engine-room-automation'))) ||
       ((key.includes('odme') || key.includes('purifier')) && g.slug.includes('odme')) ||
       (key.includes('navigation') &&
         (g.slug.includes('avr-generator') || g.slug.includes('new-vs-used') || g.slug.includes('engine-sensors'))) ||
@@ -556,8 +828,9 @@ export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide
       (key.includes('control-panels') &&
         (g.slug.includes('avr-generator') || g.slug.includes('odme') || g.slug.includes('fire-alarm') || g.slug.includes('nameplate') || g.slug.includes('new-vs-used')))
   );
-  if (!matched.some((g) => g.slug === EDITORIAL_GUIDES[0].slug)) {
-    matched.push(EDITORIAL_GUIDES[0]);
+  if (!matched.some((g) => g.slug === 'how-to-identify-marine-automation-part-nameplate')) {
+    const nameplateGuide = GUIDE_BY_SLUG.get('how-to-identify-marine-automation-part-nameplate');
+    if (nameplateGuide) matched.push(nameplateGuide);
   }
   return matched;
 }
@@ -584,8 +857,9 @@ export function getGuidesForBrand(brandSlugOrName: string, brandProducts: any[] 
     }
   }
 
-  if (!seen.has(EDITORIAL_GUIDES[0].slug)) {
-    out.push(EDITORIAL_GUIDES[0]);
+  const fallbackGuide = GUIDE_BY_SLUG.get('how-to-identify-marine-automation-part-nameplate');
+  if (fallbackGuide && !seen.has(fallbackGuide.slug)) {
+    out.push(fallbackGuide);
   }
 
   return out;

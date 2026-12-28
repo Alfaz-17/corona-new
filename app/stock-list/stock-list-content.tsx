@@ -120,7 +120,25 @@ export default function StockListContent({
             Showing <strong className="text-primary">{filteredProducts.length}</strong> of{" "}
             <strong className="text-primary">{initialProducts.length}</strong> listed spares
           </span>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <Link
+              href="/engine-room-automation-solutions"
+              className="px-3 py-1 rounded-full bg-white border border-border text-xs font-bold text-primary hover:border-accent hover:text-accent transition-colors"
+            >
+              Engine Room Automation Solutions
+            </Link>
+            <Link
+              href="/products/engine-room-automation-system"
+              className="px-3 py-1 rounded-full bg-white border border-border text-xs font-bold text-primary hover:border-accent hover:text-accent transition-colors"
+            >
+              Engine Room Automation System
+            </Link>
+            <Link
+              href="/marine-fire-alarm-panel"
+              className="px-3 py-1 rounded-full bg-white border border-border text-xs font-bold text-primary hover:border-accent hover:text-accent transition-colors"
+            >
+              Marine Fire Alarm Panel
+            </Link>
             <Link
               href="/kongsberg-rio-420-modules"
               className="px-3 py-1 rounded-full bg-white border border-border text-xs font-bold text-primary hover:border-accent hover:text-accent transition-colors"
