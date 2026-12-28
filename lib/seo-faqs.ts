@@ -27,7 +27,7 @@ export const HOMEPAGE_FAQS: FaqEntry[] = [
   {
     question: 'Can you source an obsolete or discontinued part number?',
     answer:
-      'Yes. Send us the manufacturer name, model, and part number via our quote form or WhatsApp, and our sourcing team in Alang will check current stock and vessel inventory.',
+      'Yes. Send us the manufacturer name, model, and part number via our quote form or email, and our sourcing team in Alang will check current stock and vessel inventory.',
   },
   {
     question: 'Where is Corona Marine Parts located?',
@@ -70,7 +70,7 @@ export function getProductFaqs(
     },
     {
       question: `How can I confirm compatibility for ${productTitle}?`,
-      answer: `Send your vessel equipment model, existing part number, or nameplate photo via WhatsApp or our enquiry form. Our technical team will verify part-number compatibility before you confirm the order.`,
+      answer: `Send your vessel equipment model, existing part number, or nameplate photo via our enquiry form or email. Our technical team will verify part-number compatibility before you confirm the order.`,
     },
     {
       question: `How fast do you ship ${productTitle}, and to which ports?`,

@@ -199,7 +199,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
 
       <h2>Frequently Asked Questions</h2>
       <h3>What do you need to quote a marine automation spare?</h3>
-      <p>Send the maker name, model, exact part number, destination port, and a clear nameplate photograph via our <a href="/contact">quote form</a> or WhatsApp.</p>
+      <p>Send the maker name, model, exact part number, destination port, and a clear nameplate photograph via our <a href="/contact">quote form</a> or email <code>sales@coronamarineparts.com</code>.</p>
 
       <h3>What return policy and dispatch time apply?</h3>
       <p>In-stock units dispatch within 24 hours from Bhavnagar/Alang, India to every major port worldwide and include a 30-day return policy (terms confirmed on your written quotation).</p>

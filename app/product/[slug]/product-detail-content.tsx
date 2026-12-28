@@ -7,15 +7,12 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
-  Phone,
   ShieldCheck,
   Clock,
   Globe,
   X,
-  MessageCircle,
   CheckCircle2,
   Share2,
-  Mail,
   Camera,
 } from "lucide-react"
 import api from "@/lib/api"
@@ -33,7 +30,6 @@ import {
   getProductSeoImageUrl,
   isPlaceholderBrand,
 } from "@/lib/site-config"
-import { trackConversion } from "@/lib/analytics"
 import { getCategorySlug, getProductSlug } from "@/lib/utils"
 import { getRelevantCategoriesForProduct } from "@/lib/category-seo"
 import { getRelevantGuidesForProduct } from "@/lib/editorial-guides"
@@ -227,12 +223,6 @@ export default function ProductDetailContent({
     ...(displayImages.length > 1 ? [{ id: "photos" as TabId, label: `Photos (${displayImages.length})` }] : []),
   ]
 
-  const whatsappUrl = `https://wa.me/919376502550?text=${encodeURIComponent(
-    `Hello, please share price & availability for: ${product.title}${
-      partNumberValue ? ` (${partNumberValue})` : ""
-    }`
-  )}`
-
   const partCodeKey = `${slug} ${product.modelNumber || ""}`.toLowerCase()
   const kongsbergHubLinks = [
     {
@@ -355,20 +345,15 @@ export default function ProductDetailContent({
                       <strong className="text-primary">{partNumberValue || product.title}</strong> before ordering.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      trackConversion("whatsapp_click", {
-                        location: "product_photo_request",
-                        product: product.title,
-                      })
-                      window.open(whatsappUrl, "_blank", "noopener,noreferrer")
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-light text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Request Unit Photos</span>
-                  </button>
+                  <div>
+                    <OrderForm
+                      productId={product._id}
+                      productTitle={product.title}
+                      partNumber={partQueryParam}
+                      triggerLabel="Request Unit Photos"
+                      triggerClassName="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-light text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    />
+                  </div>
                 </div>
               )}
 
@@ -471,43 +456,14 @@ export default function ProductDetailContent({
               )}
 
               {/* Primary CTA Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
-                <div className="sm:col-span-6">
-                  <OrderForm
-                    productId={product._id}
-                    productTitle={product.title}
-                    partNumber={partQueryParam}
-                    triggerLabel="Request Quote"
-                    triggerClassName="w-full h-11 px-4 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackConversion("whatsapp_click", {
-                      location: "product_detail",
-                      product: product.title,
-                    })
-                    window.open(whatsappUrl, "_blank", "noopener,noreferrer")
-                  }}
-                  className="sm:col-span-3 h-11 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp</span>
-                </button>
-                <a
-                  href="mailto:sales@coronamarineparts.com"
-                  onClick={() =>
-                    trackConversion("email_click", {
-                      location: "product_detail",
-                      product: product.title,
-                    })
-                  }
-                  className="sm:col-span-3 h-11 rounded-lg border border-border hover:border-primary text-primary font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-background transition-colors"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>Email Quote</span>
-                </a>
+              <div className="pt-1">
+                <OrderForm
+                  productId={product._id}
+                  productTitle={product.title}
+                  partNumber={partQueryParam}
+                  triggerLabel="Request Quote"
+                  triggerClassName="w-full h-11 px-5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                />
               </div>
 
               {/* Compact Trust & Independent Supplier Line */}
@@ -521,19 +477,6 @@ export default function ProductDetailContent({
                     <Globe className="w-4 h-4 text-accent shrink-0" />
                     Shipping &amp; Worldwide Export
                   </Link>
-                  <a
-                    href="tel:+919376502550"
-                    onClick={() =>
-                      trackConversion("phone_click", {
-                        location: "product_detail_trust",
-                        product: product.title,
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 hover:text-accent transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-                    +91 93765 02550
-                  </a>
                 </div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
                   Corona Marine Parts is an independent supplier and is not an authorised{brandLabel ? ` ${brandLabel}` : " OEM"} distributor. Brand names and part numbers are used for identification only. Availability and written warranty terms are confirmed at the time of quote.
@@ -895,41 +838,14 @@ export default function ProductDetailContent({
                 Confirm unit condition, hardware revision, and export shipping terms from Bhavnagar, India. Availability is confirmed at the time of quote.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="shrink-0">
               <OrderForm
                 productId={product._id}
                 productTitle={product.title}
                 partNumber={partQueryParam}
                 triggerLabel="Request Quote"
-                triggerClassName="px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                triggerClassName="px-6 py-3 rounded-lg bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               />
-              <button
-                type="button"
-                onClick={() => {
-                  trackConversion("whatsapp_click", {
-                    location: "product_bottom_bar",
-                    product: product.title,
-                  })
-                  window.open(whatsappUrl, "_blank", "noopener,noreferrer")
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white text-xs font-bold transition-colors cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp +91 93765 02550</span>
-              </button>
-              <a
-                href="mailto:sales@coronamarineparts.com"
-                onClick={() =>
-                  trackConversion("email_click", {
-                    location: "product_bottom_bar",
-                    product: product.title,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                <span>sales@coronamarineparts.com</span>
-              </a>
             </div>
           </div>
 
@@ -979,43 +895,14 @@ export default function ProductDetailContent({
 
       {/* Mobile Sticky Bottom Action Bar */}
       <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-border px-3 py-2.5 shadow-[0_-8px_24px_rgba(7,24,43,0.12)]">
-        <div className="flex items-center gap-2 max-w-lg mx-auto">
-          <a
-            href="tel:+919376502550"
-            onClick={() =>
-              trackConversion("phone_click", {
-                location: "product_mobile_bar",
-                product: product.title,
-              })
-            }
-            aria-label="Call Corona Marine Parts"
-            className="w-11 h-11 shrink-0 rounded-lg border border-border text-primary flex items-center justify-center hover:bg-background transition-colors"
-          >
-            <Phone className="w-4 h-4" />
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              trackConversion("whatsapp_click", {
-                location: "product_mobile_bar",
-                product: product.title,
-              })
-              window.open(whatsappUrl, "_blank", "noopener,noreferrer")
-            }}
-            aria-label="WhatsApp inquiry"
-            className="w-11 h-11 shrink-0 rounded-lg bg-[#25D366] text-white flex items-center justify-center hover:bg-[#1da851] transition-colors cursor-pointer"
-          >
-            <MessageCircle className="w-5 h-5" />
-          </button>
-          <div className="flex-1 min-w-0">
-            <OrderForm
-              productId={product._id}
-              productTitle={product.title}
-              partNumber={partQueryParam}
-              triggerLabel="Request Quote"
-              triggerClassName="w-full h-11 px-4 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-            />
-          </div>
+        <div className="max-w-lg mx-auto">
+          <OrderForm
+            productId={product._id}
+            productTitle={product.title}
+            partNumber={partQueryParam}
+            triggerLabel="Request Quote"
+            triggerClassName="w-full h-11 px-4 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+          />
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
-import { MessageCircle } from "lucide-react"
+import { Mail } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
 import { PageHero } from "@/components/common/page-hero"
@@ -150,21 +150,14 @@ export default function BrandDetailContent({
             >
               Request a Quote
             </Link>
-            <button
-              type="button"
-              onClick={() => {
-                trackConversion("whatsapp_click", { location: "brand_intro", brand: displayName })
-                window.open(
-                  `https://wa.me/919376502550?text=${encodeURIComponent(`Please check availability and quote for ${displayName} marine spare parts.`)}`,
-                  "_blank",
-                  "noopener,noreferrer"
-                )
-              }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1da851] transition-colors cursor-pointer"
+            <a
+              href={`mailto:sales@coronamarineparts.com?subject=${encodeURIComponent(`${displayName} Marine Spare Parts Enquiry`)}`}
+              onClick={() => trackConversion("email_click", { location: "brand_intro", brand: displayName })}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-background text-primary text-xs font-bold uppercase tracking-wider hover:border-primary transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
-              WhatsApp +91 93765 02550
-            </button>
+              <Mail className="w-4 h-4" />
+              Email sales@coronamarineparts.com
+            </a>
           </div>
           {cleanSlug === "kongsberg" && (
             <div className="flex flex-wrap gap-2.5 pt-2 border-t border-border/70">
@@ -254,21 +247,14 @@ export default function BrandDetailContent({
                 >
                   Request {displayName} Quote
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackConversion("whatsapp_click", { location: "brand_empty", brand: displayName })
-                    window.open(
-                      `https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`,
-                      "_blank",
-                      "noopener,noreferrer"
-                    )
-                  }}
-                  className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1da851] transition-colors cursor-pointer"
+                <a
+                  href={`mailto:sales@coronamarineparts.com?subject=${encodeURIComponent(`${displayName} Marine Spare Parts Enquiry`)}`}
+                  onClick={() => trackConversion("email_click", { location: "brand_empty", brand: displayName })}
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-lg border border-border bg-background text-primary text-xs font-bold uppercase tracking-wider hover:border-primary transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp Part Number
-                </button>
+                  <Mail className="w-4 h-4" />
+                  Email Part Number
+                </a>
               </div>
             </div>
           ) : (
@@ -416,28 +402,14 @@ export default function BrandDetailContent({
                 Request Quote
               </Link>
               <a
-                href="tel:+919376502550"
+                href={`mailto:sales@coronamarineparts.com?subject=${encodeURIComponent(`${displayName} Marine Spare Parts Enquiry`)}`}
                 onClick={() =>
-                  trackConversion("phone_click", { location: "brand_page", brand: displayName })
+                  trackConversion("email_click", { location: "brand_page", brand: displayName })
                 }
                 className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                Call +91 93765 02550
+                Email sales@coronamarineparts.com
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  trackConversion("whatsapp_click", { location: "brand_page", brand: displayName })
-                  window.open(
-                    `https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${displayName} marine spare parts`)}`,
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }}
-                className="px-5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                WhatsApp
-              </button>
             </div>
           </div>
         </section>

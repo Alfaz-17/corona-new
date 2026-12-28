@@ -335,7 +335,7 @@ export default async function EngineRoomAutomationSolutionsPage() {
               Need Urgent Engine Room Automation Spares at Next Port?
             </h2>
             <p className="text-sm text-white/75">
-              Reach our Alang / Bhavnagar supply desk at {COMPANY_INFO.phoneDisplay} or send your part number for 24-hour dispatch options.
+              Email our Alang / Bhavnagar supply desk at {COMPANY_INFO.email} or send your part number for 24-hour dispatch options.
             </p>
           </div>
           <Link

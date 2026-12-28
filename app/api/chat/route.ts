@@ -38,7 +38,7 @@ Our verified business details:
 - Founded in 2023 in Bhavnagar, near Alang Shipyard, Gujarat, India.
 - Address: Plot No. F/14/4, Godown No. A/11 Best Industrial Park, Madhiya Road, Kumbharwada, Bhavnagar, Gujarat 364006, India.
 - We ship worldwide via air courier and freight.
-- Contact: +91 93765 02550 | Email: sales@coronamarineparts.com
+- Contact: Quote Form (/contact) | Email: sales@coronamarineparts.com
 - Condition (new, unused surplus, or used) and applicable warranty terms are stated per item on the quotation; parts are inspected before dispatch.
 `;
 

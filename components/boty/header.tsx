@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Menu, X, Search, ChevronDown, Linkedin, Phone, MessageCircle } from "lucide-react"
+import { Menu, X, Search, ChevronDown, Linkedin, Mail } from "lucide-react"
 import api from "@/lib/api"
 import { motion, AnimatePresence } from "framer-motion"
 import { Logo } from "@/components/common/logo"
@@ -338,21 +338,18 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
               <Linkedin className="w-4 h-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={() => {
-                trackConversion("whatsapp_click", { location: "header" })
-                window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
-              }}
-              aria-label="Contact Corona Marine Parts on WhatsApp"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              onClick={() => trackConversion("email_click", { location: "header" })}
+              aria-label="Email Corona Marine Parts"
+              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                 isScrolled
-                  ? "bg-[#25D366]/15 text-[#1DA851] hover:bg-[#25D366]/25"
-                  : "bg-[#25D366]/85 text-white hover:bg-[#25D366]"
+                  ? "bg-accent/15 text-accent-dark hover:bg-accent/25"
+                  : "bg-white/15 text-white hover:bg-white/25"
               }`}
             >
-              <MessageCircle className="w-4 h-4" />
-            </button>
+              <Mail className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
@@ -373,19 +370,16 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
             <Logo variant={isScrolled ? "dark" : "white"} size="sm" scrolled={isScrolled} />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => {
-              trackConversion("whatsapp_click", { location: "header_mobile" })
-              window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
-            }}
-            aria-label="WhatsApp"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-              isScrolled ? "text-[#1DA851] hover:bg-[#25D366]/10" : "text-white hover:bg-white/15"
+          <a
+            href={`mailto:${COMPANY_INFO.email}`}
+            onClick={() => trackConversion("email_click", { location: "header_mobile" })}
+            aria-label="Email Corona Marine Parts"
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+              isScrolled ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/15"
             }`}
           >
-            <MessageCircle className="w-5 h-5" />
-          </button>
+            <Mail className="w-5 h-5" />
+          </a>
         </div>
       </nav>
 
@@ -471,24 +465,20 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
 
               <div className="shrink-0 p-5 border-t border-border bg-background space-y-3">
                 <a
-                  href={COMPANY_INFO.phoneHref}
-                  onClick={() => trackConversion("phone_click", { location: "mobile_menu" })}
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  onClick={() => trackConversion("email_click", { location: "mobile_menu" })}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary-light transition-colors"
                 >
-                  <Phone className="w-4 h-4" />
-                  <span>{COMPANY_INFO.phoneDisplay}</span>
+                  <Mail className="w-4 h-4" />
+                  <span>{COMPANY_INFO.email}</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackConversion("whatsapp_click", { location: "mobile_menu" })
-                    window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
-                  }}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-[#25D366] text-white text-sm font-bold hover:bg-[#1da851] transition-colors cursor-pointer"
+                <Link
+                  href="/contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-accent text-white text-sm font-bold hover:bg-accent-dark transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Inquiry</span>
-                </button>
+                  <span>Request a Quote</span>
+                </Link>
               </div>
             </motion.div>
           </>

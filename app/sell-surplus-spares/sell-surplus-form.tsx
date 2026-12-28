@@ -292,8 +292,8 @@ export default function SellSurplusForm() {
               Could not submit your offer right now. Please email us directly at{" "}
               <a href="mailto:sales@coronamarineparts.com" className="underline font-bold">
                 sales@coronamarineparts.com
-              </a>{" "}
-              or WhatsApp +91 93765 02550.
+              </a>
+              .
             </p>
           )}
 

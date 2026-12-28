@@ -83,8 +83,8 @@ export default function ShippingAndExportPage() {
             Share your required part number and destination port or city with{" "}
             <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary font-bold underline hover:text-accent">
               {COMPANY_INFO.email}
-            </a>{" "}
-            or call {COMPANY_INFO.phoneDisplay}.
+            </a>
+            .
           </p>
 
           <div className="pt-4">

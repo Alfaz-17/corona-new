@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { Search, ShieldCheck, Camera, Plane, ArrowRight, MessageCircle } from "lucide-react"
+import { Search, ShieldCheck, Camera, Plane, ArrowRight, Mail } from "lucide-react"
 import { trackConversion } from "@/lib/analytics"
+import { COMPANY_INFO } from "@/lib/site-config"
 import { HeadlineCurve } from "@/components/common/headline-curve"
 
 const ORDER_STEPS = [
@@ -10,7 +11,7 @@ const ORDER_STEPS = [
     step: "01",
     title: "Send Maker, Model & Part No.",
     description:
-      "Share your manufacturer name, model, part number, or a photo of the equipment nameplate via our quote form or WhatsApp.",
+      "Share your manufacturer name, model, part number, or a photo of the equipment nameplate via our quote form or email.",
     icon: Search,
   },
   {
@@ -98,21 +99,16 @@ export function HowToOrder() {
             <span>Send Part Number / Nameplate</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-          <button
-            type="button"
-            onClick={() => {
-              trackConversion("whatsapp_click", { location: "homepage_how_to_order" })
-              window.open(
-                "https://wa.me/919376502550?text=Hello%20Corona%20Marine%20Parts%2C%20I%20would%20like%20to%20request%20a%20spare%20part%20quote.",
-                "_blank",
-                "noopener,noreferrer"
-              )
-            }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#25D366] hover:bg-[#1da851] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+          <a
+            href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent("Marine Spare Part Quotation Request")}`}
+            onClick={() =>
+              trackConversion("email_click", { location: "homepage_how_to_order" })
+            }
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-accent hover:bg-accent-dark text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp Your Requirement</span>
-          </button>
+            <Mail className="w-4 h-4" />
+            <span>Email Your Requirement</span>
+          </a>
         </div>
       </div>
     </section>

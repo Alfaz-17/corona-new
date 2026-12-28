@@ -217,8 +217,7 @@ export default function ObsoleteMarineAutomationPage() {
           <div className="space-y-1">
             <h2 className="text-xl font-extrabold">Need Urgent Vessel-Down Sourcing?</h2>
             <p className="text-sm text-white/75">
-              Reach our Alang / Bhavnagar desk directly at {COMPANY_INFO.phoneDisplay} or{" "}
-              {COMPANY_INFO.email}.
+              Reach our Alang / Bhavnagar desk directly at {COMPANY_INFO.email}.
             </p>
           </div>
           <Link

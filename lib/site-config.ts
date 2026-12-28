@@ -411,10 +411,6 @@ export function escapeXmlAttr(str: string): string {
 export const COMPANY_INFO = {
   name: 'Corona Marine Parts',
   alternateName: 'Corona Marine',
-  phoneDisplay: '+91 93765 02550',
-  phoneSchema: '+91-93765-02550',
-  phoneHref: 'tel:+919376502550',
-  whatsappHref: 'https://wa.me/919376502550',
   email: 'sales@coronamarineparts.com',
   foundingDate: '2023',
   streetAddress: 'PLOT NO. F/14/4, GODOWN NO. A/11 BEST INDUSTRIAL PARK, MADHIYA ROAD, KUMBHARWADA',

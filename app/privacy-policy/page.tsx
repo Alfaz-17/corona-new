@@ -47,8 +47,8 @@ export default function PrivacyPolicyPage() {
             For questions regarding your enquiry records or this policy, contact{" "}
             <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary font-bold underline hover:text-accent">
               {COMPANY_INFO.email}
-            </a>{" "}
-            or call {COMPANY_INFO.phoneDisplay}. Address: {COMPANY_INFO.fullAddress}.
+            </a>
+            . Address: {COMPANY_INFO.fullAddress}.
           </p>
           <div className="pt-4">
             <Link href="/contact" className="inline-block px-7 py-3 rounded-lg bg-primary text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-light transition-colors">

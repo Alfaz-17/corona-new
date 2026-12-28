@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Mail, MapPin, Phone, User, Linkedin, MessageCircle } from "lucide-react"
+import { Mail, MapPin, User, Linkedin } from "lucide-react"
 import { Logo } from "@/components/common/logo"
 import { useEffect, useState } from "react"
 import api from "@/lib/api"
@@ -113,17 +113,6 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
               Supplier of inspected used, unused surplus, and new marine automation, electronics, and ship machinery spares sourced from Alang Shipyard with worldwide dispatch.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  trackConversion("whatsapp_click", { location: "footer" })
-                  window.open(COMPANY_INFO.whatsappHref, "_blank", "noopener,noreferrer")
-                }}
-                aria-label="WhatsApp Corona Marine Parts"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#25D366] text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </button>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
                 onClick={() => trackConversion("email_click", { location: "footer" })}
@@ -215,22 +204,6 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
                   Alang / Bhavnagar Team
                 </span>
               </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-1.5 mb-1">
-                <Phone className="w-3.5 h-3.5 text-accent" />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-accent">
-                  Phone / WhatsApp
-                </span>
-              </div>
-              <a
-                href={COMPANY_INFO.phoneHref}
-                onClick={() => trackConversion("phone_click", { location: "footer" })}
-                className="text-sm font-semibold text-white/90 hover:text-accent-soft transition-colors"
-              >
-                {COMPANY_INFO.phoneDisplay}
-              </a>
             </div>
 
             <div>

@@ -109,19 +109,13 @@ export default function SellSurplusSparesPage() {
             <div className="bg-primary-dark text-white rounded-2xl p-7 shadow-lg space-y-4">
               <h2 className="text-base font-extrabold">Direct Buying Desk</h2>
               <p className="text-xs text-white/75 leading-relaxed">
-                Prefer sending an Excel stock list or WhatsApp photos? Reach our purchasing desk directly:
+                Prefer sending an Excel stock list or unit photos directly? Reach our purchasing desk by email:
               </p>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <strong className="text-accent-soft">Email:</strong>{" "}
                   <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
                     {COMPANY_INFO.email}
-                  </a>
-                </li>
-                <li>
-                  <strong className="text-accent-soft">Phone / WhatsApp:</strong>{" "}
-                  <a href="tel:+919376502550" className="hover:underline">
-                    {COMPANY_INFO.phoneDisplay}
                   </a>
                 </li>
                 <li className="text-xs text-white/70 pt-1 leading-relaxed">

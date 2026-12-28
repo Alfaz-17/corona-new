@@ -24,21 +24,14 @@ export default function StructuredData() {
       "merchantReturnLink": `${SITE_URL}/warranty-and-testing`
     },
     "foundingDate": COMPANY_INFO.foundingDate,
-    "telephone": COMPANY_INFO.phoneSchema,
     "email": COMPANY_INFO.email,
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "telephone": COMPANY_INFO.phoneSchema,
-        "contactType": "sales",
+        "email": COMPANY_INFO.email,
+        "contactType": "sales and customer service",
         "areaServed": "Worldwide",
         "availableLanguage": ["English", "Hindi", "Gujarati"]
-      },
-      {
-        "@type": "ContactPoint",
-        "email": COMPANY_INFO.email,
-        "contactType": "customer service",
-        "areaServed": "Worldwide"
       }
     ],
     "address": {
@@ -60,7 +53,6 @@ export default function StructuredData() {
     "@type": ["LocalBusiness", "Store"],
     "name": COMPANY_INFO.name,
     "description": "Supplier of used and new marine spare parts, ship automation systems, engine room machinery, and marine electronics near Alang Shipyard, Gujarat, India.",
-    "telephone": COMPANY_INFO.phoneDisplay,
     "email": COMPANY_INFO.email,
     "address": {
       "@type": "PostalAddress",

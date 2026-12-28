@@ -75,7 +75,7 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
   const faqs: FaqEntry[] = spec.faqsOverride || [
     {
       question: `How can I confirm a ${display} spare part fits my ship system?`,
-      answer: `Email or WhatsApp the exact ${display} model code, part number, and a nameplate photo. Our Bhavnagar technical team compares markings, terminals, and revision labels before quoting.`,
+      answer: `Email or submit via our quote form the exact ${display} model code, part number, and a nameplate photo. Our Bhavnagar technical team compares markings, terminals, and revision labels before quoting.`,
     },
     {
       question: `What condition are your ${display} parts supplied in?`,

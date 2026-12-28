@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import Link from "next/link"
-import { Search, ChevronRight, MessageCircle } from "lucide-react"
+import { Search, ChevronRight, Mail } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
 import { PageHero } from "@/components/common/page-hero"
@@ -230,24 +230,19 @@ export default function CategoryContent({
               >
                 Request a Quote
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  trackConversion("whatsapp_click", {
+              <a
+                href={`mailto:sales@coronamarineparts.com?subject=${encodeURIComponent(`Stock & Quote Request: ${categoryName}`)}`}
+                onClick={() =>
+                  trackConversion("email_click", {
                     location: "category_empty_state",
                     category: categoryName,
                   })
-                  window.open(
-                    `https://wa.me/919376502550?text=${encodeURIComponent(`Please check stock and quote for ${categoryName} spare parts.`)}`,
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1da851] transition-colors cursor-pointer"
+                }
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-md bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp Part Number
-              </button>
+                <Mail className="w-4 h-4" />
+                Email Part Number
+              </a>
               <Link
                 href="/products"
                 className="px-7 py-3 rounded-md border border-border text-primary text-xs font-bold uppercase tracking-wider hover:bg-muted transition-colors"
@@ -513,34 +508,17 @@ export default function CategoryContent({
                 Request a Quote Online
               </Link>
               <a
-                href="tel:+919376502550"
+                href={`mailto:sales@coronamarineparts.com?subject=${encodeURIComponent(`${categoryName} Spare Parts Quote`)}`}
                 onClick={() =>
-                  trackConversion("phone_click", {
+                  trackConversion("email_click", {
                     location: "category_page",
                     category: categoryName,
                   })
                 }
                 className="block w-full py-3 rounded-lg text-center bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                Call: +91 93765 02550
+                Email: sales@coronamarineparts.com
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  trackConversion("whatsapp_click", {
-                    location: "category_page",
-                    category: categoryName,
-                  })
-                  window.open(
-                    `https://wa.me/919376502550?text=${encodeURIComponent(`I'm looking for ${categoryName} marine spare parts`)}`,
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }}
-                className="block w-full py-3 rounded-lg text-center bg-[#25D366] hover:bg-[#1da851] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                WhatsApp Inquiry
-              </button>
             </div>
           </div>
         </section>

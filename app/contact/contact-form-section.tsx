@@ -101,7 +101,7 @@ export default function ContactFormSection() {
 
       <PageHero
         title="Contact Corona Marine"
-        subtitle="Send your requirement by WhatsApp, phone, or email. Include the brand, model, part number, quantity, and delivery port."
+        subtitle="Send your requirement via our inquiry form or email. Include the brand, model, part number, quantity, and delivery port."
         image="/contact-hero.png"
       />
 
@@ -148,22 +148,6 @@ export default function ContactFormSection() {
                       className="text-sm text-muted-foreground hover:text-primary font-medium transition-colors"
                     >
                       sales@coronamarineparts.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-primary mb-0.5">Call / WhatsApp</h3>
-                    <a
-                      href="tel:+919376502550"
-                      onClick={() => trackConversion("phone_click", { location: "contact_card" })}
-                      className="text-sm text-muted-foreground hover:text-primary font-semibold transition-colors"
-                    >
-                      +91 93765 02550
                     </a>
                   </div>
                 </div>

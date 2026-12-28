@@ -369,8 +369,9 @@ export default async function MarineFireAlarmPanelPage() {
               Need an Urgent Replacement Marine Fire Alarm Panel?
             </h2>
             <p className="text-sm text-white/75">
-              Send your cabinet label or PCB revision photo to {COMPANY_INFO.phoneDisplay} or{" "}
-              {COMPANY_INFO.email} for pre-dispatch photos and 24-hour dispatch options.
+              Send your cabinet label or PCB revision photo to {COMPANY_INFO.email} or via our{" "}
+              <Link href="/contact" className="underline font-bold text-white">quote form</Link>{" "}
+              for pre-dispatch photos and 24-hour dispatch options.
             </p>
           </div>
           <Link

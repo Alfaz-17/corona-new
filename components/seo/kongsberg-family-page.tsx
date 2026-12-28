@@ -208,7 +208,7 @@ export default async function KongsbergFamilyPage({ hubSlug }: { hubSlug: string
                 Need an immediate quote on {hub.modelsCovered.map((m) => m.model).join(", ")}?
               </p>
               <p className="text-sm text-muted-foreground max-w-3xl leading-relaxed">
-                Stock arrives frequently from vessel machinery dispatches in Alang, Gujarat. Send a photo of your installed unit&apos;s label and revision number to check active availability or rapid sourcing from our Bhavnagar warehouse ({COMPANY_INFO.phoneDisplay}).
+                Stock arrives frequently from vessel machinery dispatches in Alang, Gujarat. Send a photo of your installed unit&apos;s label and revision number to check active availability or rapid sourcing from our Bhavnagar warehouse ({COMPANY_INFO.email}).
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link

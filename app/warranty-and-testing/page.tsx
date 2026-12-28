@@ -88,7 +88,7 @@ export default function WarrantyAndTestingPage() {
             </Link>
           </div>
           <p className="text-xs pt-5 border-t border-border">
-            {COMPANY_INFO.name} · {COMPANY_INFO.fullAddress} · {COMPANY_INFO.phoneDisplay}
+            {COMPANY_INFO.name} · {COMPANY_INFO.fullAddress} · {COMPANY_INFO.email}
           </p>
         </div>
       </div>

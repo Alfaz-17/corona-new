@@ -8,7 +8,7 @@ const orderSteps = [
   {
     icon: FileSearch,
     title: "01. Share Part Details",
-    description: "Send the manufacturer name, model, part number, or nameplate photo via quote form or WhatsApp."
+    description: "Send the manufacturer name, model, part number, or nameplate photo via our quote form or email."
   },
   {
     icon: ClipboardCheck,
