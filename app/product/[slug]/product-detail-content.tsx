@@ -15,6 +15,8 @@ import {
   MessageCircle,
   CheckCircle2,
   Share2,
+  Mail,
+  Camera,
 } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
@@ -108,8 +110,8 @@ export default function ProductDetailContent({
 
   const rawImages = getProductRawImages(product)
   const allSeoImages = rawImages.map((rawUrl, idx) => getProductSeoImageUrl(product, idx) || rawUrl)
-  const displayImages =
-    allSeoImages.length > 0 ? allSeoImages : [product.image || "/placeholder.svg"]
+  const hasUploadedImages = allSeoImages.length > 0
+  const displayImages = allSeoImages
   const totalImages = displayImages.length
 
   const handlePrevImage = () => {
@@ -231,6 +233,25 @@ export default function ProductDetailContent({
     }`
   )}`
 
+  const partCodeKey = `${slug} ${product.modelNumber || ""}`.toLowerCase()
+  const kongsbergHubLinks = [
+    {
+      show: /rcu[-_\s]?502|330924/.test(partCodeKey),
+      href: "/kongsberg-rcu-controllers",
+      label: "Kongsberg RCU Controllers",
+    },
+    {
+      show: /rmp[-_\s]?420|rdior[-_\s]?420|rtb[-_\s]?420|306712|306713|326843/.test(partCodeKey),
+      href: "/kongsberg-rio-420-modules",
+      label: "Kongsberg RIO 420 Modules",
+    },
+    {
+      show: /rhub[-_\s]?200|rser[-_\s]?200|603442|603444/.test(partCodeKey),
+      href: "/kongsberg-rio200-modules",
+      label: "Kongsberg RIO200 Modules",
+    },
+  ].filter((item) => item.show)
+
   const handleShare = () => {
     if (typeof window === "undefined") return
     navigator.clipboard.writeText(window.location.href)
@@ -269,56 +290,87 @@ export default function ProductDetailContent({
         {/* 2. Clean Above-the-Fold Buy Box */}
         <section className="bg-white rounded-2xl border border-border marine-shadow p-4 sm:p-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            {/* Left: Product Gallery */}
+            {/* Left: Product Gallery or Photos on Request */}
             <div className="lg:col-span-5 space-y-2.5 min-w-0">
-              <div
-                onClick={() =>
-                  setLightboxImage(displayImages[selectedImageIndex] || displayImages[0])
-                }
-                className="relative aspect-[4/3] sm:aspect-square bg-background rounded-xl border border-border overflow-hidden cursor-zoom-in group flex items-center justify-center"
-              >
-                <Image
-                  src={displayImages[selectedImageIndex] || displayImages[0]}
-                  alt={getProductAngleAlt(product, selectedImageIndex)}
-                  title={getProductAngleAlt(product, selectedImageIndex)}
-                  fill
-                  unoptimized
-                  loading="eager"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-contain p-3 sm:p-4 group-hover:scale-[1.03] transition-transform duration-300"
-                  priority
-                />
+              {hasUploadedImages ? (
+                <div
+                  onClick={() =>
+                    setLightboxImage(displayImages[selectedImageIndex] || displayImages[0])
+                  }
+                  className="relative aspect-[4/3] sm:aspect-square bg-background rounded-xl border border-border overflow-hidden cursor-zoom-in group flex items-center justify-center"
+                >
+                  <Image
+                    src={displayImages[selectedImageIndex] || displayImages[0]}
+                    alt={getProductAngleAlt(product, selectedImageIndex)}
+                    title={getProductAngleAlt(product, selectedImageIndex)}
+                    fill
+                    unoptimized
+                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-contain p-3 sm:p-4 group-hover:scale-[1.03] transition-transform duration-300"
+                    priority
+                  />
 
-                {totalImages > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        handlePrevImage()
-                      }}
-                      aria-label="Previous photo"
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-primary shadow-md flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        handleNextImage()
-                      }}
-                      aria-label="Next photo"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-primary shadow-md flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                    <span className="absolute bottom-2.5 right-2.5 bg-primary-dark/75 text-white px-2.5 py-0.5 rounded-full text-[11px] font-semibold backdrop-blur-sm">
-                      {selectedImageIndex + 1} / {totalImages}
-                    </span>
-                  </>
-                )}
-              </div>
+                  {totalImages > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handlePrevImage()
+                        }}
+                        aria-label="Previous photo"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-primary shadow-md flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleNextImage()
+                        }}
+                        aria-label="Next photo"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-primary shadow-md flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                      <span className="absolute bottom-2.5 right-2.5 bg-primary-dark/75 text-white px-2.5 py-0.5 rounded-full text-[11px] font-semibold backdrop-blur-sm">
+                        {selectedImageIndex + 1} / {totalImages}
+                      </span>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <div className="aspect-[4/3] sm:aspect-square rounded-xl border border-dashed border-primary/25 bg-background/80 p-6 flex flex-col items-center justify-center text-center space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                    <Camera className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1 max-w-xs">
+                    <p className="text-sm font-extrabold text-primary uppercase tracking-wider">
+                      Photos Available on Request
+                    </p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Ask for actual unit front, nameplate/revision label, and connector photos for{" "}
+                      <strong className="text-primary">{partNumberValue || product.title}</strong> before ordering.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackConversion("whatsapp_click", {
+                        location: "product_photo_request",
+                        product: product.title,
+                      })
+                      window.open(whatsappUrl, "_blank", "noopener,noreferrer")
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-light text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Request Unit Photos</span>
+                  </button>
+                </div>
+              )}
 
               {displayImages.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar">
@@ -453,7 +505,7 @@ export default function ProductDetailContent({
                   }
                   className="sm:col-span-3 h-11 rounded-lg border border-border hover:border-primary text-primary font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-background transition-colors"
                 >
-                  <Phone className="w-4 h-4 shrink-0 hidden" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   <span>Email Quote</span>
                 </a>
               </div>
@@ -601,30 +653,15 @@ export default function ProductDetailContent({
                           All {b.name} Marine Spare Parts
                         </Link>
                       ))}
-                      {/rcu[-_\s]?502|330924/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
+                      {kongsbergHubLinks.map((hub) => (
                         <Link
-                          href="/kongsberg-rcu-controllers"
+                          key={hub.href}
+                          href={hub.href}
                           className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
                         >
-                          Kongsberg RCU Controllers
+                          {hub.label}
                         </Link>
-                      )}
-                      {/rmp[-_\s]?420|rdior[-_\s]?420|rtb[-_\s]?420|306712|306713|326843/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
-                        <Link
-                          href="/kongsberg-rio-420-modules"
-                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
-                        >
-                          Kongsberg RIO 420 Modules
-                        </Link>
-                      )}
-                      {/rhub[-_\s]?200|rser[-_\s]?200|603442|603444/.test(`${slug} ${product.modelNumber || ''}`.toLowerCase()) && (
-                        <Link
-                          href="/kongsberg-rio200-modules"
-                          className="px-3 py-1.5 rounded-md bg-background border border-border text-xs font-semibold text-primary hover:border-primary hover:text-accent transition-colors"
-                        >
-                          Kongsberg RIO200 Modules
-                        </Link>
-                      )}
+                      ))}
                       {matchedCategories.map((cat) => (
                         <Link
                           key={cat.slug}
@@ -846,6 +883,98 @@ export default function ProductDetailContent({
             </div>
           </section>
         )}
+
+        {/* 5. Bottom Conversion & Visible Internal Links Strip */}
+        <section className="bg-primary-dark text-white rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-lg sm:text-xl font-extrabold">
+                Need Availability &amp; Photos for {product.title}?
+              </h2>
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
+                Confirm unit condition, hardware revision, and export shipping terms from Bhavnagar, India. Availability is confirmed at the time of quote.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <OrderForm
+                productId={product._id}
+                productTitle={product.title}
+                partNumber={partQueryParam}
+                triggerLabel="Request Quote"
+                triggerClassName="px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  trackConversion("whatsapp_click", {
+                    location: "product_bottom_bar",
+                    product: product.title,
+                  })
+                  window.open(whatsappUrl, "_blank", "noopener,noreferrer")
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp +91 93765 02550</span>
+              </button>
+              <a
+                href="mailto:sales@coronamarineparts.com"
+                onClick={() =>
+                  trackConversion("email_click", {
+                    location: "product_bottom_bar",
+                    product: product.title,
+                  })
+                }
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                <span>sales@coronamarineparts.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-white/15 flex flex-wrap gap-2">
+            {matchedBrands.map((b) => (
+              <Link
+                key={`bottom-brand-${b.slug}`}
+                href={`/brand/${b.slug}`}
+                className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
+              >
+                All {b.name} Marine Spare Parts
+              </Link>
+            ))}
+            {kongsbergHubLinks.map((hub) => (
+              <Link
+                key={`bottom-hub-${hub.href}`}
+                href={hub.href}
+                className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
+              >
+                {hub.label}
+              </Link>
+            ))}
+            {matchedGuides.map((g) => (
+              <Link
+                key={`bottom-guide-${g.slug}`}
+                href={`/blog/${g.slug}`}
+                className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-accent-soft transition-colors"
+              >
+                {g.shortLabel || g.title}
+              </Link>
+            ))}
+            <Link
+              href="/warranty-and-testing"
+              className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/85 transition-colors"
+            >
+              Testing &amp; Warranty
+            </Link>
+            <Link
+              href="/shipping-and-export"
+              className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/85 transition-colors"
+            >
+              Shipping &amp; Export
+            </Link>
+          </div>
+        </section>
       </div>
 
       {/* Mobile Sticky Bottom Action Bar */}

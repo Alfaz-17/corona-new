@@ -88,6 +88,9 @@ export default function ProductStructuredData({ product, slug }: ProductStructur
         "@type": "Thing",
         "name": product.title,
         "description": cleanDescription,
+        ...((product.mpn || product.sku || product.modelNumber)
+          ? { "identifier": String(product.mpn || product.sku || product.modelNumber) }
+          : {}),
         ...(brandName
           ? {
               "alternateName": [brandName, product.modelNumber, product.sku]
