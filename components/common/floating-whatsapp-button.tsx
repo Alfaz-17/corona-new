@@ -82,95 +82,89 @@ export const FloatingWhatsappButton = () => {
     <div
       ref={containerRef}
       className={cn(
-        "fixed right-4 sm:right-6 z-[991] flex flex-col items-end transition-all duration-200",
+        "fixed right-4 sm:right-6 z-[991] flex flex-col items-end pointer-events-none transition-all duration-200",
         isProductPage ? "bottom-20 lg:bottom-6" : "bottom-4 sm:bottom-6",
-        chatOpen ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"
+        chatOpen ? "opacity-0 scale-90" : "opacity-100 scale-100"
       )}
     >
-      {/* Expanded Speed-Dial Actions */}
-      <div
-        aria-hidden={!isOpen}
-        className={cn(
-          "flex flex-col items-end gap-3 mb-3.5 transition-all duration-200 origin-bottom-right",
-          isOpen
-            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-            : "opacity-0 translate-y-3 scale-95 pointer-events-none"
-        )}
-      >
-        {/* Email Us */}
-        <a
-          href={`mailto:${COMPANY_INFO.email}`}
-          tabIndex={isOpen ? 0 : -1}
-          onClick={() => {
-            trackConversion("email_click", { location: "floating_menu" })
-            setIsOpen(false)
-          }}
-          className="group flex items-center gap-3"
-          aria-label="Email Us"
-        >
-          <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
-            Email Us
-          </span>
-          <span className="w-12 h-12 rounded-md bg-[#FF5252] group-hover:bg-[#E84545] shadow-[0_8px_22px_rgba(255,82,82,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
-            <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
-              <Mail className="w-4 h-4 fill-current text-[#607D8B]" />
+      {/* Expanded Speed-Dial Actions (collapsed from layout when closed so it never blocks controls above) */}
+      {isOpen && !chatOpen && (
+        <div className="flex flex-col items-end gap-3 mb-3.5 pointer-events-auto animate-in fade-in slide-in-from-bottom-2 duration-200">
+          {/* Email Us */}
+          <a
+            href={`mailto:${COMPANY_INFO.email}`}
+            onClick={() => {
+              trackConversion("email_click", { location: "floating_menu" })
+              setIsOpen(false)
+            }}
+            className="group flex items-center gap-3"
+            aria-label="Email Us"
+          >
+            <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
+              Email Us
             </span>
-          </span>
-        </a>
+            <span className="w-12 h-12 rounded-md bg-[#FF5252] group-hover:bg-[#E84545] shadow-[0_8px_22px_rgba(255,82,82,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
+              <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
+                <Mail className="w-4 h-4 fill-current text-[#607D8B]" />
+              </span>
+            </span>
+          </a>
 
-        {/* Call Us */}
-        <a
-          href={DIRECT_CALL_URL}
-          tabIndex={isOpen ? 0 : -1}
-          onClick={() => {
-            trackConversion("phone_click", { location: "floating_menu" })
-            setIsOpen(false)
-          }}
-          className="group flex items-center gap-3"
-          aria-label="Call Us"
-        >
-          <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
-            Call Us
-          </span>
-          <span className="w-12 h-12 rounded-md bg-[#00BFA5] group-hover:bg-[#00A892] shadow-[0_8px_22px_rgba(0,191,165,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
-            <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
-              <Phone className="w-4 h-4 fill-current text-[#607D8B]" />
+          {/* Call Us */}
+          <a
+            href={DIRECT_CALL_URL}
+            onClick={() => {
+              trackConversion("phone_click", { location: "floating_menu" })
+              setIsOpen(false)
+            }}
+            className="group flex items-center gap-3"
+            aria-label="Call Us"
+          >
+            <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
+              Call Us
             </span>
-          </span>
-        </a>
+            <span className="w-12 h-12 rounded-md bg-[#00BFA5] group-hover:bg-[#00A892] shadow-[0_8px_22px_rgba(0,191,165,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
+              <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
+                <Phone className="w-4 h-4 fill-current text-[#607D8B]" />
+              </span>
+            </span>
+          </a>
 
-        {/* WhatsApp */}
-        <a
-          href={DIRECT_WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={isOpen ? 0 : -1}
-          onClick={() => {
-            trackConversion("whatsapp_click", { location: "floating_menu" })
-            setIsOpen(false)
-          }}
-          className="group flex items-center gap-3"
-          aria-label="Chat on WhatsApp"
-        >
-          <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
-            WhatsApp
-          </span>
-          <span className="w-12 h-12 rounded-md bg-[#25D366] group-hover:bg-[#1FB858] shadow-[0_8px_22px_rgba(37,211,102,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
-            <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
-              <WhatsappGlyph className="w-5 h-5 text-[#607D8B]" />
+          {/* WhatsApp */}
+          <a
+            href={DIRECT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              trackConversion("whatsapp_click", { location: "floating_menu" })
+              setIsOpen(false)
+            }}
+            className="group flex items-center gap-3"
+            aria-label="Chat on WhatsApp"
+          >
+            <span className="bg-white text-primary font-extrabold text-xs sm:text-sm px-4 py-2 rounded-full shadow-[0_6px_20px_rgba(7,24,43,0.18)] border border-border/60 whitespace-nowrap transition-transform group-hover:-translate-x-0.5">
+              WhatsApp
             </span>
-          </span>
-        </a>
-      </div>
+            <span className="w-12 h-12 rounded-md bg-[#25D366] group-hover:bg-[#1FB858] shadow-[0_8px_22px_rgba(37,211,102,0.35)] flex items-center justify-center transition-transform group-hover:scale-105">
+              <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#607D8B] shadow-sm">
+                <WhatsappGlyph className="w-5 h-5 text-[#607D8B]" />
+              </span>
+            </span>
+          </a>
+        </div>
+      )}
 
       {/* Main Bottom Floating Toggle Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
+        disabled={chatOpen}
+        tabIndex={chatOpen ? -1 : 0}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close quick contact options" : "Open WhatsApp and quick contact options"}
         className={cn(
           "w-14 h-14 rounded-full text-white flex items-center justify-center transition-all duration-300 cursor-pointer hover:scale-105",
+          chatOpen ? "pointer-events-none" : "pointer-events-auto",
           isOpen
             ? "bg-[#5B68DF] hover:bg-[#4C59CE] shadow-[0_12px_30px_rgba(91,104,223,0.42)]"
             : "bg-[#25D366] hover:bg-[#1FB858] shadow-[0_12px_32px_rgba(37,211,102,0.38)] border border-white/25"

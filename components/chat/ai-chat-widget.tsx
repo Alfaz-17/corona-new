@@ -188,10 +188,12 @@ export function AiChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        disabled={isOpen || contactDialOpen}
+        tabIndex={isOpen || contactDialOpen ? -1 : 0}
         className={cn(
-          "fixed right-4 sm:right-6 z-50 w-14 h-14 bg-primary hover:bg-primary-light text-white rounded-full shadow-[0_12px_32px_rgba(7,24,43,0.3)] border border-accent/40 flex items-center justify-center hover:scale-105 transition-all duration-300 cursor-pointer",
+          "fixed right-4 sm:right-6 z-[992] w-14 h-14 bg-primary hover:bg-primary-light text-white rounded-full shadow-[0_12px_32px_rgba(7,24,43,0.3)] border border-accent/40 flex items-center justify-center hover:scale-105 transition-all duration-300 cursor-pointer",
           isProductPage ? "bottom-[9.25rem] lg:bottom-[5.75rem]" : "bottom-[5.25rem] sm:bottom-[5.75rem]",
-          isOpen || contactDialOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
+          isOpen || contactDialOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100 pointer-events-auto"
         )}
         aria-label="Open Marine Technical AI Assistant"
       >
@@ -201,7 +203,7 @@ export function AiChatWidget() {
       {/* Chat Window */}
       <div
         className={cn(
-          "fixed right-3 sm:right-6 z-[990] w-[calc(100vw-24px)] sm:w-[400px] h-[580px] flex flex-col shadow-2xl transition-all duration-300 transform origin-bottom-right rounded-2xl overflow-hidden border border-border bg-white",
+          "fixed right-3 sm:right-6 z-[995] w-[calc(100vw-24px)] sm:w-[400px] h-[580px] flex flex-col shadow-2xl transition-all duration-300 transform origin-bottom-right rounded-2xl overflow-hidden border border-border bg-white",
           isProductPage
             ? "bottom-20 lg:bottom-6 max-h-[calc(100dvh-12rem)] lg:max-h-[calc(100dvh-11rem)]"
             : "bottom-4 sm:bottom-6 max-h-[calc(100dvh-8.5rem)] sm:max-h-[calc(100dvh-9rem)] lg:max-h-[calc(100dvh-11rem)]",
