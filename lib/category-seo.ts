@@ -104,6 +104,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     relatedClusterLinks: [
       ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Automation in Ship: Full Systems Guide', href: '/blog/automation-in-ship-systems-equipment-spares-guide', note: 'How ship automation UMS, ECR, power & bridge loops work' },
       { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
       { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
       { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },
@@ -420,6 +421,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: [
       ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Automation in Ship: Full Systems Guide', href: '/blog/automation-in-ship-systems-equipment-spares-guide', note: 'How ship automation UMS, ECR, power & bridge loops work' },
       { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
       { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
       { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },
@@ -844,6 +846,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: [
       ...MARINE_AUTOMATION_CLUSTER_LINKS,
+      { label: 'Automation in Ship: Full Systems Guide', href: '/blog/automation-in-ship-systems-equipment-spares-guide', note: 'How ship automation UMS, ECR, power & bridge loops work' },
       { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
       { label: 'Kongsberg RIO 420 (RMP420, RDIOR420, RTB420)', href: '/kongsberg-rio-420-modules', note: '306712, 306713 & 326843 RIO 420 spares' },
       { label: 'Kongsberg RIO200 (RHUB200-5, RSER200-4)', href: '/kongsberg-rio200-modules', note: '603442 RBUS hub & 603444 serial interface' },

@@ -59,6 +59,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       { label: 'Kongsberg RCU Controllers', href: '/kongsberg-rcu-controllers' },
       { label: 'Kongsberg RIO 420 Modules', href: '/kongsberg-rio-420-modules' },
       { label: 'Fire Alarm Panels Compatibility Guide', href: '/blog/marine-fire-alarm-panels-smoke-detection-spares-guide' },
+      { label: 'Automation in Ship Systems Guide', href: '/blog/automation-in-ship-systems-equipment-spares-guide' },
       { label: 'Nameplate Identification Checklist', href: '/blog/how-to-identify-marine-automation-part-nameplate' },
     ],
     content: `
@@ -117,6 +118,106 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
 
       <h2>24-Hour Air Dispatch to Singapore, United States &amp; Global Ports</h2>
       <p>Corona Marine Parts ships verified new, unused surplus, and used engine room automation modules within 24 hours from Bhavnagar/Alang, Gujarat in ESD anti-static export packaging via express DHL, FedEx, or air freight to <strong>Singapore (PSA Tuas, Jurong &amp; ship agents)</strong>, <strong>United States ports (Houston, New Orleans, Savannah, Miami &amp; Seattle)</strong>, Dubai, Rotterdam, and Piraeus under a written 30-day return policy.</p>
+    `,
+  },
+  {
+    _id: 'guide-automation-in-ship-systems',
+    slug: 'automation-in-ship-systems-equipment-spares-guide',
+    shortLabel: 'Automation in Ship Guide',
+    title: 'Automation in Ship: Core Shipboard Systems, Panels & Spare Parts',
+    metaTitle: 'Automation in Ship: Systems & Spares Guide | Corona Marine',
+    metaDescription:
+      'Learn how automation in ship works across UMS engine rooms, PLC/I/O racks, power AVRs, tank gauging & fire detection—plus verified marine spare parts worldwide.',
+    primaryKeyword: 'automation in ship',
+    keywords: [
+      'automation in ship',
+      'automation in ships',
+      'ship automation system',
+      'types of automation in ship',
+      'UMS automation in marine engineering',
+      'marine automation spare parts',
+    ],
+    excerpt:
+      'Complete breakdown of automation in ships: Unattended Machinery Space (UMS), Engine Control Room (ECR) monitoring, Power Management, Cargo/Ballast gauging, Bridge controls & SOLAS fire panels—plus replacement hardware.',
+    image: '/marine-automation-new.png',
+    date: '2026-12-30T10:00:00.000Z',
+    author: 'Corona Marine Technical Team',
+    relatedCategorySlugs: [
+      'marine-automation',
+      'engine-room-automation-system',
+      'plc-and-io-modules',
+      'marine-automation-control-modules',
+      'marine-control-panels',
+    ],
+    relatedBrandSlugs: ['kongsberg', 'norcontrol', 'hyundai', 'wartsila', 'selco', 'panasia', 'consilium', 'rolls-royce'],
+    relatedLinks: [
+      { label: 'Marine Automation Spare Parts', href: '/products/marine-automation' },
+      { label: 'Engine Room Automation Solutions', href: '/engine-room-automation-solutions' },
+      { label: 'Engine Room Automation System', href: '/products/engine-room-automation-system' },
+      { label: 'PLC & I/O Modules', href: '/products/plc-and-io-modules' },
+      { label: 'Marine Control Panels', href: '/products/marine-control-panels' },
+      { label: 'Marine Fire Alarm Panel Hub', href: '/marine-fire-alarm-panel' },
+      { label: 'Kongsberg RCU Controllers', href: '/kongsberg-rcu-controllers' },
+      { label: 'Request Urgent Spare Quote', href: '/contact?part=Ship+Automation+Module' },
+    ],
+    content: `
+      <p><strong>Direct Answer:</strong> <strong>Automation in ship</strong> operations uses integrated PLC/I/O networks, sensors, safety relays, and bridge/ECR operator consoles to monitor and control propulsion, electrical power, cargo tanks, ballast, and fire alarms—enabling safe <strong>Unattended Machinery Space (UMS)</strong> sailing while reducing crew workload and fuel waste. Need replacement spares? Browse our live <a href="/products/marine-automation">Marine Automation Spare Parts</a> catalog or <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> hub.</p>
+
+      <h2>6 Core Areas of Automation in Modern Ships</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Shipboard Automation Area</th>
+            <th>What It Controls &amp; Monitors</th>
+            <th>Key Spare Parts &amp; Category Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Engine Room &amp; UMS Monitoring</strong></td>
+            <td>Main/auxiliary engine RPM, exhaust temperatures, lube oil pressure &amp; alarm logging</td>
+            <td><a href="/product/kongsberg-rcu502-330924-remote-controller-unit">Kongsberg RCU502</a>, <a href="/product/hyundai-nor-control-sau-8810-signal-acquisition-unit">Hyundai SAU 8810</a>, <a href="/products/engine-room-automation-system">Engine Room Automation System →</a></td>
+          </tr>
+          <tr>
+            <td><strong>2. Power Management &amp; Generator AVRs</strong></td>
+            <td>Auto-synchronizing, load sharing, busbar voltage &amp; 24V DC control supplies</td>
+            <td><a href="/product/selco-flexgen-advanced-c6200-generator-control-unit">SELCO C6200</a>, <a href="/products/automatic-voltage-regulators">AVRs &amp; Switchboard Spares →</a></td>
+          </tr>
+          <tr>
+            <td><strong>3. Distributed PLC &amp; Remote I/O Buses</strong></td>
+            <td>Reads field transmitters (4–20 mA, RTD, digital switches) &amp; drives solenoid valves</td>
+            <td><a href="/product/kongsberg-rmp420-306712-io-module">Kongsberg RMP420</a>, <a href="/product/wartsila-rm401-control-module-marine-automation-marine-spare-parts">Wartsila RM401</a>, <a href="/products/plc-and-io-modules">PLC &amp; I/O Modules →</a></td>
+          </tr>
+          <tr>
+            <td><strong>4. Process Sensors &amp; Transmitters</strong></td>
+            <td>Differential pressure, steam/heater temp, shaft speed &amp; 15ppm bilge limits</td>
+            <td><a href="/product/rosemount-3051cd2a-differential-pressure-transmitter-marine-automation-marine-spare-parts">Rosemount 3051CD2A</a>, <a href="/products/marine-automation-sensors">Marine Sensors &amp; Transmitters →</a></td>
+          </tr>
+          <tr>
+            <td><strong>5. Cargo, Ballast &amp; Water Ingress</strong></td>
+            <td>Tank level gauging, heel/trim readouts &amp; bulk-carrier water ingress alarms</td>
+            <td><a href="/product/panasia-pa1300-marine-tank-level-monitoring-system">Panasia PA-1300</a>, <a href="/products/tank-gauging">Tank Gauging Systems →</a></td>
+          </tr>
+          <tr>
+            <td><strong>6. Fire Detection &amp; Bridge Control</strong></td>
+            <td>Wheelhouse steering/pump control &amp; addressable machinery-space fire panels</td>
+            <td><a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a>, <a href="/product/rollsroyce-marine-display-unit-un-912">Rolls-Royce UN 912</a>, <a href="/marine-fire-alarm-panel">Fire Alarm Panels →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Advantages of Automation in Ships (and Why Maintenance Spares Matter)</h2>
+      <ul>
+        <li><strong>Continuous Alarm &amp; UMS Compliance:</strong> Enables engineers to sleep during night hours under class UMS notation because fault alarms route to cabins and bridge repeaters automatically.</li>
+        <li><strong>Faster Fault Isolation:</strong> Distributed I/O nodes pinpoint failing channels down to a single sensor loop or I/O card instead of tracing long multicore cables.</li>
+        <li><strong>Long-Term Legacy Support Challenge:</strong> Many vessels still sail with reliable 1990s–2010s automation racks whose OEMs discontinued board production—making inspected used and unused-surplus spares essential.</li>
+      </ul>
+
+      <h2>Replacing Obsolete Ship Automation Hardware Safely</h2>
+      <p>Before sourcing any replacement board, sensor, or operator panel, record the OEM maker, exact 6-to-10-digit part code, and hardware/firmware revision (follow our <a href="/blog/how-to-identify-marine-automation-part-nameplate">nameplate identification checklist</a>). You can also compare ECR subsystems inside our <a href="/blog/engine-room-automation-system-solutions-guide">Engine Room Automation Matching Guide</a>.</p>
+
+      <h2>24-Hour Global Dispatch to Singapore, USA &amp; Major Ports</h2>
+      <p>Corona Marine Parts ships verified new, unused surplus, and used ship automation modules within 24 hours from Bhavnagar/Alang, India in ESD anti-static export packing via express DHL, FedEx, or air freight to Singapore, United States ports (Houston, New Orleans, Savannah, Seattle), Dubai, Rotterdam, and Piraeus under a written 30-day return policy.</p>
     `,
   },
   {
@@ -681,7 +782,7 @@ export function getGuideSlugsForProduct(product: any): string[] {
     push('rmp420-vs-rdior420-kongsberg-io-modules-comparison');
   }
 
-  // 0. Engine Room Automation System Solutions Guide (ECR controllers, I/O, AVRs & safety loops)
+  // 0. Engine Room Automation System Solutions Guide & Automation in Ship Pillar Guide
   if (
     catSlug === 'engine-room-automation-system' ||
     /rcu502|rmp420|rdior420|rtb420|rhub200|rser200|sau[\s-]?8810|pru-4|pru4|rm401|dem401|ta3840c|tm-01|esp-2000|mk5|schaller|c6200|flexgen|cosimat|r448|quint power|engine room automation/.test(
@@ -689,6 +790,15 @@ export function getGuideSlugsForProduct(product: any): string[] {
     )
   ) {
     push('engine-room-automation-system-solutions-guide');
+    push('automation-in-ship-systems-equipment-spares-guide');
+  }
+
+  if (
+    catSlug === 'marine-automation' ||
+    catSlug === 'plc-and-io-modules' ||
+    catSlug === 'marine-automation-control-modules'
+  ) {
+    push('automation-in-ship-systems-equipment-spares-guide');
   }
 
   // 1. Fire Alarm & Smoke Detection
@@ -817,6 +927,7 @@ export function getGuidesForCategory(categorySlugOrName: string): EditorialGuide
   const matched = EDITORIAL_GUIDES.filter(
     (g) =>
       g.relatedCategorySlugs.includes(key) ||
+      (key.includes('automation') && g.slug.includes('automation-in-ship')) ||
       (key.includes('fire') && (g.slug.includes('fire-alarm') || g.slug.includes('engine-room-automation'))) ||
       ((key.includes('engine') || key.includes('sensors') || key.includes('plc')) &&
         (g.slug.includes('engine-sensors') || g.slug.includes('engine-room-automation'))) ||
