@@ -16,6 +16,10 @@ interface OrderFormProps {
   hideTrigger?: boolean
   controlledOpen?: boolean
   onControlledOpenChange?: (open: boolean) => void
+  modalBadge?: string
+  modalTitle?: string
+  modalSubtitle?: string
+  submitLabel?: string
 }
 
 export function OrderForm({
@@ -27,6 +31,10 @@ export function OrderForm({
   hideTrigger = false,
   controlledOpen,
   onControlledOpenChange,
+  modalBadge,
+  modalTitle = "Request Quick Quote",
+  modalSubtitle = "Share your details and we will confirm stock and price shortly.",
+  submitLabel = "Submit Quote Request",
 }: OrderFormProps) {
   const autoProductInfo =
     partNumber && productTitle && partNumber !== productTitle
@@ -180,11 +188,16 @@ export function OrderForm({
                 </div>
               ) : (
                 <>
-                  <h2 className="text-xl font-extrabold text-primary mb-1">
-                    Request Quick Quote
+                  {modalBadge && (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent-dark text-[11px] font-extrabold uppercase tracking-wider mb-2.5">
+                      {modalBadge}
+                    </span>
+                  )}
+                  <h2 className="text-xl font-extrabold text-primary mb-1 pr-6">
+                    {modalTitle}
                   </h2>
-                  <p className="text-xs text-muted-foreground mb-5">
-                    Share your details and we will confirm stock and price shortly.
+                  <p className="text-xs sm:text-[13px] text-muted-foreground mb-5 leading-relaxed">
+                    {modalSubtitle}
                   </p>
 
                   {error && (
@@ -299,7 +312,7 @@ export function OrderForm({
                           Sending Quote Request...
                         </>
                       ) : (
-                        "Submit Quote Request"
+                        submitLabel
                       )}
                     </button>
                   </form>

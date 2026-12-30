@@ -86,6 +86,10 @@ export function TimedQuotePopup() {
       productId={context.productId}
       productTitle={context.productTitle}
       partNumber={context.partNumber}
+      modalBadge="20+ Supplier Partnerships"
+      modalTitle="Need Urgent Marine Spare Parts?"
+      modalSubtitle="Fill out this form — we will quote within 24 hours through our 20+ global supplier partnerships."
+      submitLabel="Get Quote Within 24 Hours"
     />
   )
 }

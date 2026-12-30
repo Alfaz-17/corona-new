@@ -171,7 +171,15 @@ export default function ContactFormSection() {
             {/* Right: Elevated Rounded Form Card */}
             <div className="lg:col-span-7" id="contact-form">
               <div className="bg-white rounded-2xl border border-border marine-shadow p-6 sm:p-8 md:p-10">
-                <h2 className="text-2xl font-extrabold text-primary mb-6">Send an Inquiry</h2>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent-dark text-[11px] font-extrabold uppercase tracking-wider mb-2.5">
+                  20+ Supplier Partnerships · 24-Hour Quote
+                </span>
+                <h2 className="text-2xl font-extrabold text-primary mb-1.5">
+                  Need Urgent Parts? Fill the Form
+                </h2>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Share your part number or requirement — we will quote within 24 hours backed by our 20+ supplier partnerships.
+                </p>
 
                 {status === "success" ? (
                   <div className="text-center py-14 px-6 bg-emerald-50 border border-emerald-200 rounded-xl">
