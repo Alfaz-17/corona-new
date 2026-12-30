@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, FileText, Check, Loader2 } from "lucide-react"
 import api from "@/lib/api"
@@ -53,6 +54,11 @@ export function OrderForm({
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState("")
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const [formData, setFormData] = useState({
     nameOrCompany: "",
@@ -132,39 +138,24 @@ export function OrderForm({
     }
   }
 
-  return (
-    <>
-      {!hideTrigger && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className={
-            triggerClassName ||
-            "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
-          }
+  const modalContent = (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          data-quote-modal-open="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[1050] bg-primary-dark/65 backdrop-blur-sm flex items-start sm:items-center justify-center p-4 overflow-y-auto"
+          onClick={() => !loading && setOpen(false)}
         >
-          <FileText className="w-4 h-4 shrink-0" />
-          <span className="truncate">{triggerLabel}</span>
-        </button>
-      )}
-
-      <AnimatePresence>
-        {isOpen && (
           <motion.div
-            data-quote-modal-open="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1050] bg-primary-dark/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-            onClick={() => !loading && setOpen(false)}
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.94, opacity: 0 }}
+            className="bg-white rounded-2xl border border-border shadow-2xl w-full max-w-md p-6 sm:p-8 relative my-auto"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              className="bg-white rounded-2xl border border-border shadow-2xl w-full max-w-md p-6 sm:p-8 relative my-8"
-              onClick={(e) => e.stopPropagation()}
-            >
               <button
                 type="button"
                 onClick={() => !loading && setOpen(false)}
@@ -318,10 +309,29 @@ export function OrderForm({
                   </form>
                 </>
               )}
-            </motion.div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+
+  return (
+    <>
+      {!hideTrigger && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={
+            triggerClassName ||
+            "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+          }
+        >
+          <FileText className="w-4 h-4 shrink-0" />
+          <span className="truncate">{triggerLabel}</span>
+        </button>
+      )}
+
+      {mounted ? createPortal(modalContent, document.body) : null}
     </>
   )
 }

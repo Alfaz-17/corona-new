@@ -899,7 +899,7 @@ export default function ProductDetailContent({
       </div>
 
       {/* Mobile Sticky Bottom Action Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-border px-3 py-2.5 shadow-[0_-8px_24px_rgba(7,24,43,0.12)]">
+      <div className="fixed bottom-0 inset-x-0 z-[980] lg:hidden bg-white/95 backdrop-blur-md border-t border-border px-3 py-2.5 shadow-[0_-8px_24px_rgba(7,24,43,0.12)]">
         <div className="max-w-lg mx-auto">
           <OrderForm
             productId={product._id}
