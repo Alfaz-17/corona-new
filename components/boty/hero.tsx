@@ -58,7 +58,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.16 }}
             className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-2xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
           >
-            New, unused surplus, and used marine automation modules, PLC/I/O cards, fire panels, and machinery spares from Bhavnagar, near Alang. Send your part number or nameplate photo for stock, condition, and export pricing.
+            New, unused surplus, and used marine automation modules, vessel spare parts, PLC/I/O cards, fire panels, and marine machinery spare parts from Bhavnagar, near Alang. Send your part number or nameplate photo for stock, condition, and export pricing.
           </motion.p>
 
           <motion.div

@@ -857,16 +857,20 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     name: 'Engine & Machinery Spare Parts',
     title: 'Marine Engine & Machinery Spare Parts | Corona Marine',
     metaDescription:
-      'Marine diesel engine injectors, alternator AVR units, pressure gauges, exhaust temperature monitors, and machinery spares from Alang, India.',
+      'Marine machinery spare parts, ship diesel injectors, alternator AVRs, pressure gauges & exhaust monitors from Alang, India. 24h global air courier.',
     keywords: [
+      'marine machinery spare parts',
+      'marine machinery spares',
       'marine engine machinery spare parts',
+      'vessel engine spare parts',
+      'ship machinery spare parts',
       'Cummins fuel injector 3406604-20',
       'Leroy-Somer R448 LSB AVR',
       'STX Engine TM-01 Komeco ESP-2000-A',
     ],
     h1: 'Marine Engine and Machinery Spare Parts',
     intro:
-      'Corona Marine Parts supplies inspected main and auxiliary marine diesel engine components, fuel injection spares, alternator AVRs, pressure gauges, and engine monitoring hardware from Bhavnagar near Alang Shipyard, India.',
+      'Corona Marine Parts supplies inspected marine machinery spare parts, vessel engine components, diesel fuel injection spares, alternator AVRs, pressure gauges, and exhaust/RPM monitoring hardware from Bhavnagar near Alang Shipyard, India, with 24-hour international air courier worldwide.',
     popularBrands: [
       { name: 'STX Engine', slug: 'stx-engine' },
       { name: 'Leroy-Somer', slug: 'leroy-somer' },

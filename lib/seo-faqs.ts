@@ -5,14 +5,14 @@ export interface FaqEntry {
 
 export const HOMEPAGE_FAQS: FaqEntry[] = [
   {
-    question: 'Are your marine spare parts new or used?',
+    question: 'Are your marine and vessel spare parts new or used?',
     answer:
-      'We supply new, unused surplus, and used marine spare parts sourced from commercial vessels and approved suppliers. The exact condition is clearly stated on each product page and confirmed on your quotation.',
+      'We supply new, unused surplus, and used ship and vessel spare parts sourced from commercial vessels and approved suppliers. The exact condition is clearly stated on each product page and confirmed on your quotation.',
   },
   {
-    question: 'Do you ship marine spare parts to every port worldwide?',
+    question: 'Do you ship marine machinery and vessel spare parts worldwide?',
     answer:
-      'Yes. In-stock marine spares dispatch within 24 hours from Bhavnagar/Alang, Gujarat, India via international air courier and freight to every major port worldwide — including Singapore, Dubai, Fujairah, Rotterdam, Piraeus, Istanbul, Houston, and Indian ports (Mumbai, Mundra, Kandla, Kochi, Chennai, Visakhapatnam).',
+      'Yes. In-stock ship spare parts and marine machinery spares dispatch within 24 hours from Bhavnagar/Alang, Gujarat, India via international air courier and freight to every major port worldwide — including Singapore, Dubai, Fujairah, Rotterdam, Piraeus, Istanbul, Houston, and Indian ports (Mumbai, Mundra, Kandla, Kochi, Chennai, Visakhapatnam).',
   },
   {
     question: 'How do you verify part condition before dispatch?',

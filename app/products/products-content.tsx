@@ -312,8 +312,8 @@ export default function ProductsContent({
   return (
     <main className="min-h-screen bg-background pb-20">
       <PageHero
-        title="Marine Automation & Ship Spares"
-        subtitle="Browse inspected new, unused surplus, and used spares sourced near Alang Shipyard. Send any unlisted part number for a fast quote."
+        title="Ship, Vessel & Marine Automation Spare Parts"
+        subtitle="Browse inspected new, unused surplus, and used ship spare parts, vessel spare parts, PLC/I/O modules, and marine machinery spares sourced near Alang Shipyard."
         image="/products-hero.png"
         compact
       />
@@ -483,7 +483,7 @@ export default function ProductsContent({
                   Marine Equipment Buying &amp; Inspection Guides
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-3xl">
-                  When sourcing replacement marine electronics or machinery spares, exact part number and revision matching are critical. Supplying inspected new, unused surplus, and used equipment from Bhavnagar near Alang helps ship owners keep legacy systems in service.
+                  When sourcing replacement marine electronics, vessel spare parts, or marine machinery spares, exact part number and revision matching are critical. Supplying inspected new, unused surplus, and used equipment from Bhavnagar near Alang helps ship owners keep legacy systems in service.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
                   <Link href="/engine-room-automation-solutions" className="text-primary hover:text-accent">

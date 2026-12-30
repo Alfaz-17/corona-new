@@ -22,16 +22,19 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
   })
 
   const rawTitle = pageNum > 1
-    ? `Marine Spare Parts Inventory - Page ${pageNum} | Corona Marine`
-    : 'Marine Spare Parts Inventory | Corona Marine Parts'
+    ? `Ship & Vessel Spare Parts - Page ${pageNum} | Corona Marine`
+    : 'Ship & Vessel Spare Parts Inventory | Corona Marine'
   const formattedTitle = formatAbsoluteSeoTitle(rawTitle, 60)
   const canonicalUrl = pageNum > 1 && !hasFilterQuery ? `/products?page=${pageNum}` : '/products'
 
   return {
     title: { absolute: formattedTitle },
     description:
-      'Browse marine automation, engine alarm, PLC, navigation and safety spares. Part-number search, tested condition, export from Alang, India.',
+      'Browse inspected ship spare parts, vessel spare parts, marine automation modules, PLCs & marine machinery spares. 24h air export to Singapore, USA & ports.',
     keywords: [
+      'ship spare parts',
+      'vessel spare parts',
+      'marine machinery spare parts',
       'marine spare parts inventory',
       'buy ship automation spare parts',
       'part number marine spares search',
@@ -46,21 +49,21 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
     openGraph: {
       title: formattedTitle,
       description:
-        'Browse marine automation, engine alarm, PLC, navigation and safety spares sourced from Alang, India.',
+        'Browse ship spare parts, vessel spare parts, marine automation, PLC, navigation, safety, and marine machinery spares exported from Alang, India.',
       url: `${SITE_URL}${canonicalUrl}`,
       type: 'website',
       images: [{
         url: `${SITE_URL}/products-hero.png`,
         width: 1200,
         height: 630,
-        alt: 'Marine Spare Parts Inventory - Corona Marine Parts',
+        alt: 'Ship & Vessel Spare Parts Inventory - Corona Marine Parts',
       }],
     },
     twitter: {
       card: 'summary_large_image',
       title: formattedTitle,
       description:
-        'Browse marine automation, engine alarm, PLC, navigation and safety spares exported from Alang, India.',
+        'Browse ship spare parts, vessel spare parts, marine automation, and marine machinery spares exported worldwide from Alang, India.',
       images: [`${SITE_URL}/products-hero.png`],
     },
     robots: {

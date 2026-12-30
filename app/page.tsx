@@ -20,12 +20,15 @@ const Newsletter = dynamic(() => import("@/components/boty/newsletter").then((m)
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Marine Automation Supplier in India | Corona Marine",
+    absolute: "Marine Automation & Ship Spare Parts | Corona Marine",
   },
   description:
-    "New, unused surplus & used marine automation spares from Alang, India. 24-hour dispatch, every-port shipping & 30-day return policy.",
+    "New, unused surplus & used marine automation, ship spare parts & vessel spare parts from Alang, India. 24-hour air dispatch worldwide & 30-day return policy.",
   keywords: [
+    "ship spare parts",
+    "vessel spare parts",
     "marine automation parts supplier India",
+    "marine machinery spare parts",
     "marine automation spare parts supplier",
     "Alang ship spare parts stockist exporter",
     "used marine electronics Bhavnagar",
@@ -39,9 +42,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Marine Automation Supplier in India | Corona Marine",
+    title: "Marine Automation & Ship Spare Parts | Corona Marine",
     description:
-      "New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.",
+      "New, unused surplus and used marine automation, ship spare parts, and vessel spare parts from Alang, India. 24h global dispatch.",
     url: SITE_URL,
     type: "website",
     images: [
@@ -49,15 +52,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/hero-desktop.png`,
         width: 1920,
         height: 800,
-        alt: "Corona Marine Parts - Marine Automation Supplier in India",
+        alt: "Corona Marine Parts - Marine Automation & Ship Spare Parts Supplier in India",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marine Automation Supplier in India | Corona Marine",
+    title: "Marine Automation & Ship Spare Parts | Corona Marine",
     description:
-      "New, unused surplus and used marine automation parts from Alang, India. Send your part number for stock, condition and price.",
+      "New, unused surplus and used marine automation, ship spare parts, and vessel spare parts from Alang, India.",
     images: [`${SITE_URL}/hero-desktop.png`],
   },
 }
