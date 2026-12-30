@@ -24,21 +24,21 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     _id: 'guide-engine-room-automation-system-solutions',
     slug: 'engine-room-automation-system-solutions-guide',
     shortLabel: 'Engine Room Automation Guide',
-    title: 'Engine Room Automation System & Solutions: Core Panels, I/O & Alarm Spares',
-    metaTitle: 'Engine Room Automation System & Solutions | Corona Marine',
+    title: 'Engine Room Automation System: Panel, I/O & Alarm Matching Guide',
+    metaTitle: 'Engine Room Automation Matching Guide | Corona Marine',
     metaDescription:
-      'Complete guide to shipboard engine room automation solutions & engine room automation system spares: RCU502, RIO420, SAU 8810, Wartsila RM401, Schaller MK5 & fire alarm integration.',
-    primaryKeyword: 'engine room automation solutions',
+      'Checklist for matching engine room automation system spares: RCU502, SAU 8810, RM401, Schaller MK5 & ECR fire loops. 24h export to Singapore, USA & ports.',
+    primaryKeyword: 'engine room automation system matching guide',
     keywords: [
-      'engine room automation solutions',
       'engine room automation system',
-      'ship engine control room automation',
+      'engine room automation solutions',
+      'ship engine control room automation guide',
       'Kongsberg RCU502 RIO 420 Hyundai SAU 8810',
       'Wartsila RM401 DEM401 Schaller MK5',
       'marine fire alarm panel ECR integration',
     ],
     excerpt:
-      'How an integrated vessel engine room automation system coordinates propulsion I/O, signal acquisition, generator AVRs, exhaust/RPM alarms, and machinery-space fire panels — plus what to verify when sourcing replacement hardware.',
+      'Technical reference on how vessel engine room automation systems link propulsion I/O, signal acquisition, generator AVRs, and fire loops—plus how to check part numbers for 24h dispatch to Singapore, USA & global ports.',
     image: '/marine-automation-new.png',
     date: '2026-12-27T10:00:00.000Z',
     author: 'Corona Marine Technical Team',
@@ -62,7 +62,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       { label: 'Nameplate Identification Checklist', href: '/blog/how-to-identify-marine-automation-part-nameplate' },
     ],
     content: `
-      <p><strong>Direct Answer:</strong> A commercial vessel's <strong>engine room automation system</strong> links Engine Control Room (ECR) consoles with local machinery racks—combining distributed I/O controllers, signal acquisition boards, engine exhaust/RPM monitors, generator AVRs, and machinery-space <strong>marine fire alarm panel</strong> loops into one supervised network.</p>
+      <p><strong>Direct Answer:</strong> A commercial vessel's <strong>engine room automation system</strong> links Engine Control Room (ECR) consoles with local machinery racks—combining distributed I/O controllers, signal acquisition boards, engine exhaust/RPM monitors, generator AVRs, and machinery-space <strong>marine fire alarm panel</strong> loops into one supervised network. Looking for stocked hardware right now? Visit our main <a href="/engine-room-automation-solutions">Engine Room Automation Solutions Stock Hub</a> or <a href="/products/engine-room-automation-system">ECR Category Catalog</a>.</p>
 
       <h2>Core Subsystems in Modern Engine Room Automation Solutions</h2>
       <p>Whether supporting Unattended Machinery Space (UMS) notation or maintaining legacy vessel switchboards, superintendents and ETOs typically maintain seven interconnected hardware layers inside the <a href="/engine-room-automation-solutions">engine room automation solutions</a> stack:</p>
@@ -115,8 +115,8 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         <li><strong>Browse by subsystem hub or send photos:</strong> Compare active stock inside our <a href="/products/engine-room-automation-system">Engine Room Automation System</a> category, <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview, or <a href="/obsolete-marine-automation-parts">Obsolete Spares Sourcing</a> desk.</li>
       </ol>
 
-      <h2>Worldwide Dispatch from Alang, India</h2>
-      <p>Corona Marine Parts ships verified new, unused surplus, and used engine room automation modules worldwide within 24 hours from Bhavnagar/Alang, Gujarat in ESD anti-static export packaging under a written 30-day return policy.</p>
+      <h2>24-Hour Air Dispatch to Singapore, United States &amp; Global Ports</h2>
+      <p>Corona Marine Parts ships verified new, unused surplus, and used engine room automation modules within 24 hours from Bhavnagar/Alang, Gujarat in ESD anti-static export packaging via express DHL, FedEx, or air freight to <strong>Singapore (PSA Tuas, Jurong &amp; ship agents)</strong>, <strong>United States ports (Houston, New Orleans, Savannah, Miami &amp; Seattle)</strong>, Dubai, Rotterdam, and Piraeus under a written 30-day return policy.</p>
     `,
   },
   {
@@ -209,12 +209,14 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     _id: 'guide-marine-fire-alarm-panels-smoke-detection',
     slug: 'marine-fire-alarm-panels-smoke-detection-spares-guide',
     shortLabel: 'Fire & Smoke Detection Guide',
-    title: 'Marine Fire Alarm Panel & Smoke Detection Spares: Compatibility Guide',
-    metaTitle: 'Marine Fire Alarm Panel Compatibility Guide | Corona Marine',
+    title: 'Marine Fire Detection System & Alarm Panels: Compatibility Guide',
+    metaTitle: 'Marine Fire Detection System Panel Guide | Corona Marine',
     metaDescription:
-      'Match Consilium CS3000, SPK-2, NSAC-1, Eltek AFC.04/05, Ravel RE-104 and Safetec SDS-48 marine fire alarm panel spares using nameplate and rack checks.',
-    primaryKeyword: 'marine fire alarm panel compatibility guide',
+      'Compatibility guide for marine fire detection system & alarm panels: Consilium CS3000, NSAC-1, Eltek AFC.04 & Safetec SDS-48. 24h export to USA & Singapore.',
+    primaryKeyword: 'marine fire detection system',
     keywords: [
+      'marine fire detection system',
+      'marine fire detection system spares',
       'marine fire alarm panel',
       'Consilium CS3000 SPK-2 matching',
       'Nittan NSAC-1 marine fire panel guide',
@@ -223,7 +225,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       'marine fire alarm spare parts guide',
     ],
     excerpt:
-      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing a marine fire alarm panel across Consilium, Eltek, Nittan, Ravel, and Safetec systems.',
+      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing a marine fire detection system panel across Consilium, Eltek, Nittan, Ravel, and Safetec—plus 24h courier dispatch to United States, Singapore & global ports.',
     image: '/products-hero.png',
     date: '2026-12-24T10:00:00.000Z',
     author: 'Corona Marine Technical Team',
@@ -241,7 +243,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Alarm+Panel' },
     ],
     content: `
-      <p><strong>Direct Answer:</strong> Before ordering a replacement <strong>marine fire alarm panel</strong>, card-rack module, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet and <a href="/products/engine-room-automation-system">engine room automation system</a> alarm interface.</p>
+      <p><strong>Direct Answer:</strong> Before ordering a replacement <strong>marine fire detection system</strong> controller, <strong>marine fire alarm panel</strong>, card-rack module, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet and <a href="/products/engine-room-automation-system">engine room automation system</a> alarm interface. Need ready-to-ship stock? Check our live <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel &amp; Detection System Hub</a>.</p>
 
       <h2>What to Check Across Major Marine Fire Alarm Panel Brands</h2>
       <ul>
@@ -254,8 +256,8 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       <h2>Inspect Live Panel Hubs &amp; Integrated Engine Room Spares</h2>
       <p>Compare model-by-model availability on our <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel hub</a> and <a href="/products/marine-fire-alarm-system">Marine Fire Alarm Systems category</a>, or explore connected machinery monitoring hardware inside our <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview.</p>
 
-      <h2>Dispatch, Inspection &amp; Return Policy</h2>
-      <p>Urgent SOLAS fire-safety spares undergo pre-dispatch visual, terminal, and nameplate photography checks in Bhavnagar/Alang, India. In-stock units dispatch within 24 hours by air courier to every port worldwide under our 30-day return policy.</p>
+      <h2>24-Hour Air Dispatch to United States, Singapore &amp; Global Ports</h2>
+      <p>Urgent SOLAS fire-safety spares undergo pre-dispatch visual, terminal, and nameplate photography checks in Bhavnagar/Alang, India. In-stock units dispatch within 24 hours via express DHL/FedEx air courier to <strong>United States ports (Houston, New Orleans, Miami, Savannah &amp; Seattle)</strong>, <strong>Singapore (PSA/Tuas)</strong>, Dubai, Rotterdam, and Piraeus under our 30-day return policy.</p>
     `,
   },
   {

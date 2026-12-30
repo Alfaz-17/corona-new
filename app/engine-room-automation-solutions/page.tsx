@@ -22,16 +22,17 @@ export const metadata: Metadata = {
     absolute: PAGE_TITLE,
   },
   description:
-    "Engine room automation solutions and engine room automation system spares from Alang, India: ECR RCU/RIO controllers, alarm panels, AVRs, RPM monitors & export.",
+    "Engine room automation solutions & engine room automation system spares: RCU/RIO, SAU 8810, AVRs & alarm panels. 24h air courier to Singapore, USA & ports.",
   keywords: [
     "engine room automation solutions",
     "engine room automation system",
+    "engine room automation solutions Singapore",
     "ship engine room automation spares",
     "ECR alarm monitoring system",
     "UMS marine automation spare parts",
     "Kongsberg RCU502 RIO420 Hyundai SAU 8810",
     "Wartsila RM401 Schaller MK5 SELCO C6200",
-    "Corona Marine Parts Alang",
+    "Corona Marine Parts Singapore USA dispatch",
   ],
   alternates: {
     canonical: "/engine-room-automation-solutions",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: PAGE_TITLE,
     description:
-      "Supply of inspected engine room automation system modules, signal acquisition boards, engine alarm panels, and generator AVRs from Alang, India.",
+      "Inspected engine room automation system modules, signal acquisition boards, engine alarm panels & generator AVRs. 24h air shipping to Singapore, USA & ports.",
     url: `${SITE_URL}/engine-room-automation-solutions`,
     type: "website",
     images: [
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description:
-      "Source engine room automation solutions, ECR controllers, I/O cards, and alarm monitoring spares from Bhavnagar, India.",
+      "Engine room automation solutions, ECR controllers, I/O cards & alarm monitoring spares with 24h express courier to Singapore, USA & worldwide ports.",
     images: [`${SITE_URL}/marine-automation-new.png`],
   },
 }
@@ -77,9 +78,9 @@ const ENGINE_ROOM_FAQS = [
       "Share your equipment maker, model number, complete part code, hardware revision, and clear front/nameplate photographs. Our technical desk verifies exact part numbers and terminal layouts before confirming your quote.",
   },
   {
-    question: "How fast do stocked engine room spares ship worldwide?",
+    question: "Do you ship engine room automation spares to Singapore and the United States?",
     answer:
-      "Confirmed in-stock units dispatch within 24 hours from Bhavnagar, Gujarat in anti-static ESD export packaging via DHL, FedEx, or air freight to every major global port.",
+      "Yes. Confirmed in-stock spares dispatch within 24 hours from Bhavnagar/Alang, Gujarat in ESD anti-static export packaging via express DHL, FedEx, or air freight to Singapore (PSA Tuas, Jurong, Marina Wharf & ship agents), United States ports (Houston, New Orleans, Savannah, Miami, Los Angeles, Seattle), Rotterdam, Dubai, and Piraeus.",
   },
 ]
 
@@ -150,9 +151,9 @@ export default async function EngineRoomAutomationSolutionsPage() {
       <FaqStructuredData faqs={ENGINE_ROOM_FAQS} />
 
       <PageHero
-        eyebrow="ECR & UMS Vessel Hardware · Alang, India"
+        eyebrow="ECR & UMS Hardware · 24h Air Dispatch to Singapore, USA & Global Ports"
         title="Engine Room Automation Solutions & System Spares"
-        subtitle="Keep your vessel engine room automation system running with inspected I/O cards, ECR alarm panels, RPM/exhaust monitors, generator AVRs, and marine fire alarm panels."
+        subtitle="Keep your vessel engine room automation system running with inspected I/O cards, ECR alarm panels, RPM/exhaust monitors, generator AVRs, and marine fire alarm panels—shipped worldwide from India within 24 hours."
         image="/marine-automation-new.png"
         compact
       />
@@ -173,7 +174,7 @@ export default async function EngineRoomAutomationSolutionsPage() {
               Complete Spare Coverage for Marine Engine Room Automation Systems
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Modern commercial vessels rely on tightly integrated <strong>engine room automation solutions</strong> combining remote I/O cabinets, signal acquisition boards, main engine safety monitors, switchboard AVRs, and machinery-space fire detection loops. From our Bhavnagar warehouse beside Alang Shipyard, Corona Marine Parts supplies inspected new, unused surplus, and used spares—dispatched within 24 hours worldwide under a written 30-day return policy.
+              Modern commercial vessels rely on tightly integrated <strong>engine room automation solutions</strong> combining remote I/O cabinets, signal acquisition boards, main engine safety monitors, switchboard AVRs, and machinery-space fire detection loops. From our Bhavnagar warehouse beside Alang Shipyard, Corona Marine Parts supplies inspected new, unused surplus, and used spares—dispatched within 24 hours by DHL/FedEx air courier to <strong>Singapore (PSA, Tuas &amp; Jurong)</strong>, <strong>United States ports (Houston, New Orleans, Savannah &amp; Seattle)</strong>, Europe, and the Middle East under a written 30-day return policy.
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">

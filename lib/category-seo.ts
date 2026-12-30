@@ -215,10 +215,11 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     name: 'Engine Room Automation System',
     title: 'Engine Room Automation System & Spares | Corona Marine',
     metaDescription:
-      'Engine room automation system modules and engine room automation solutions from Alang, India: ECR controllers, I/O cards, alarm panels & AVR spares.',
+      'Engine room automation system modules & engine room automation solutions: ECR controllers, I/O cards & AVRs. 24h air shipping to Singapore, USA & ports.',
     keywords: [
       'engine room automation system',
       'engine room automation solutions',
+      'engine room automation solutions Singapore',
       'ship engine room automation spares',
       'ECR alarm and monitoring system',
       'UMS engine room automation modules',
@@ -228,7 +229,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     h1: 'Engine Room Automation System & Solutions Spares',
     intro:
-      'Reliable engine room automation solutions keep unattended machinery spaces (UMS) and Engine Control Rooms (ECR) operating safely across cargo vessels, tankers, and offshore fleets. Corona Marine Parts supplies inspected engine room automation system spares from Bhavnagar near Alang Shipyard, India—covering Kongsberg RCU/RIO controllers, Hyundai/Norcontrol signal acquisition units, Wartsila control boards, exhaust and RPM monitors, generator AVRs, and machinery space fire alarm panels.',
+      'Reliable engine room automation solutions keep unattended machinery spaces (UMS) and Engine Control Rooms (ECR) operating safely across cargo vessels, tankers, and offshore fleets. Corona Marine Parts supplies inspected engine room automation system spares from Bhavnagar near Alang Shipyard, India—with 24-hour DHL/FedEx air courier export to Singapore (PSA/Tuas), United States ports, Europe, and the Middle East—covering Kongsberg RCU/RIO controllers, Hyundai/Norcontrol signal acquisition units, Wartsila control boards, exhaust and RPM monitors, generator AVRs, and machinery space fire alarm panels.',
     popularBrands: [
       { name: 'Kongsberg', slug: 'kongsberg' },
       { name: 'Norcontrol', slug: 'norcontrol' },
@@ -561,8 +562,9 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     name: 'Marine Fire Alarm System',
     title: 'Marine Fire Alarm Panel & Systems | Corona Marine Parts',
     metaDescription:
-      'Marine fire alarm panel units, loop modules, smoke detectors, and repeater panels from Alang, India. Consilium, Nittan, Safetec & Eltek spares.',
+      'Marine fire detection system spares & marine fire alarm panel units: Consilium, Nittan, Safetec & Eltek. 24h air shipping to USA, Singapore & global ports.',
     keywords: [
+      'marine fire detection system',
       'marine fire alarm panel',
       'marine fire alarm panels',
       'marine fire alarm system spares',
@@ -575,7 +577,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     ],
     h1: 'Marine Fire Alarm Panel & Detection Systems',
     intro:
-      'A reliable marine fire alarm panel is critical for wheelhouse, accommodation, cargo hold, and engine room fire safety. Corona Marine Parts supplies inspected marine fire alarm panels, repeater units, addressable smoke/heat sensors, and Salwico loop modules sourced in Alang, India, with condition grading and export paperwork confirmed on every quote.',
+      'A reliable marine fire detection system and fire alarm panel setup is critical for wheelhouse, accommodation, cargo hold, and engine room fire safety. Corona Marine Parts supplies inspected marine fire alarm panels, repeater units, addressable smoke/heat sensors, and Salwico loop modules sourced in Alang, India, with 24-hour express air delivery to United States ports (Houston, New Orleans, Miami, Savannah), Singapore, and worldwide repair yards.',
     popularBrands: [
       { name: 'Consilium', slug: 'consilium' },
       { name: 'Autronica', slug: 'autronica' },
@@ -603,10 +605,11 @@ const PROFILES: Record<string, CategorySeoProfile> = {
   'fire-detection-spares': {
     slug: 'fire-detection-spares',
     name: 'Fire Detection & Alarm Spares',
-    title: 'Marine Fire Detection & Alarm Control Panels | Corona Marine',
+    title: 'Marine Fire Detection System Panels | Corona Marine',
     metaDescription:
-      'Consilium Salwico CS3000 & NSAC1, Eltek AFC04/05, Ravel RE-104, Safetec SDS48, and CO2/sprinkler release marine panels from Alang, India.',
+      'Marine fire detection system spares: Consilium CS3000, NSAC1, Eltek AFC04/05, Ravel RE-104 & Safetec SDS48. 24h air courier to USA, Singapore & all ports.',
     keywords: [
+      'marine fire detection system',
       'marine fire alarm system spares',
       'Consilium Salwico CS3000 spares',
       'Consilium NSAC1 fire alarm panel',
@@ -614,9 +617,9 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'Eltek AFC04 AFC05 fire repeater',
       'Safetec SDS48 smoke detection panel',
     ],
-    h1: 'Marine Fire Detection & Alarm Spares',
+    h1: 'Marine Fire Detection System & Alarm Spares',
     intro:
-      'Keeping vessel fire detection, smoke detection, and CO2 release systems compliant requires exact replacement panels, loop cards, power supplies, and repeaters. Corona Marine Parts supplies Consilium Salwico CS3000/NSAC1 panels, UTK2/LPK2/SPK2 modules, Eltek repeaters, Safetec SDS48 panels, Ravel RE-104 panels, and Nittan addressable units inspected in Alang, India.',
+      'Keeping a vessel marine fire detection system, smoke extraction cabinet, and CO2 release system compliant requires exact replacement panels, loop cards, power supplies, and repeaters. Corona Marine Parts supplies Consilium Salwico CS3000/NSAC1 panels, UTK2/LPK2/SPK2 modules, Eltek repeaters, Safetec SDS48 panels, Ravel RE-104 panels, and Nittan addressable units inspected in Alang, India with 24-hour international air courier to United States, Singapore, European, and Middle Eastern ports.',
     popularBrands: [
       { name: 'Consilium', slug: 'consilium' },
       { name: 'Autronica', slug: 'autronica' },

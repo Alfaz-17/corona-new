@@ -166,7 +166,7 @@ export default function BlogDetailContent({
                 <div>
                   <h4 className="font-bold text-white text-sm">Corona Marine Parts</h4>
                   <p className="text-xs text-white/70">
-                    Marine Automation &amp; Spares Sourcing · Bhavnagar, India
+                    Bhavnagar, India · 24h Air Export to Singapore, USA &amp; Global Ports
                   </p>
                 </div>
               </div>
@@ -181,6 +181,34 @@ export default function BlogDetailContent({
 
           {/* Sticky Sidebar */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+            <div className="p-7 bg-primary-dark text-white rounded-2xl border border-primary-light/30 shadow-lg space-y-4">
+              <span className="inline-block px-2.5 py-1 rounded bg-white/10 text-[11px] font-bold uppercase tracking-wider text-accent-soft">
+                24h Worldwide Air Dispatch
+              </span>
+              <h3 className="text-lg font-extrabold leading-snug">
+                Need In-Stock Spares in Singapore, USA, or Your Next Port?
+              </h3>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                Stocked spares ship within 24 hours from India via DHL, FedEx, or air freight to Singapore (PSA), US ports (Houston, New Orleans, Savannah, Seattle), Dubai, and Rotterdam.
+              </p>
+              <div className="flex flex-col gap-2.5 pt-1">
+                {Array.isArray(blog.relatedLinks) && blog.relatedLinks[0] && (
+                  <Link
+                    href={blog.relatedLinks[0].href}
+                    className="w-full py-3 px-4 rounded-lg bg-accent hover:bg-accent-dark text-white text-xs font-bold uppercase tracking-wider text-center transition-colors"
+                  >
+                    {blog.relatedLinks[0].label} →
+                  </Link>
+                )}
+                <Link
+                  href="/contact"
+                  className="w-full py-3 px-4 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold uppercase tracking-wider text-center transition-colors"
+                >
+                  Send Part # / Nameplate Photo
+                </Link>
+              </div>
+            </div>
+
             <div className="p-7 bg-white rounded-2xl border border-border marine-shadow">
               <h3 className="text-lg font-extrabold text-primary mb-2">Stock Alerts</h3>
               <p className="text-sm text-muted-foreground mb-5 leading-relaxed">

@@ -14,7 +14,7 @@ import { getProductSlug } from "@/lib/utils"
 export const revalidate = 3600
 
 const PAGE_TITLE = formatAbsoluteSeoTitle(
-  "Marine Fire Alarm Panel & Loop Spares | Corona Marine",
+  "Marine Fire Alarm Panel & Detection System | Corona Marine",
   60
 )
 
@@ -23,10 +23,12 @@ export const metadata: Metadata = {
     absolute: PAGE_TITLE,
   },
   description:
-    "Source marine fire alarm panel units, loop modules & repeaters from Alang, India: Consilium CS3000, NSAC-1, SPK-2, Nittan, Ravel RE-104, Safetec SDS-48 & Eltek.",
+    "Marine fire detection system & fire alarm panel spares: Consilium CS3000, NSAC-1, Nittan, Safetec SDS-48 & Eltek. 24h air courier to USA, Singapore & ports.",
   keywords: [
+    "marine fire detection system",
     "marine fire alarm panel",
     "marine fire alarm panels",
+    "ship fire detection system spares",
     "ship fire alarm control panel",
     "Consilium CS3000 marine fire alarm panel",
     "Consilium Salwico NSAC-1 SPK-2 UTK-2",
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: PAGE_TITLE,
     description:
-      "Inspected marine fire alarm panel units, bridge repeaters, and loop cards from Alang Shipyard, India with 24-hour dispatch.",
+      "Inspected marine fire detection system spares, bridge repeaters & alarm loop cards. 24h DHL/FedEx air export to United States, Singapore & global ports.",
     url: `${SITE_URL}/marine-fire-alarm-panel`,
     type: "website",
     images: [
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/products-hero.png`,
         width: 1200,
         height: 630,
-        alt: "Marine Fire Alarm Panel Inventory - Corona Marine Parts",
+        alt: "Marine Fire Alarm Panel & Detection System Inventory - Corona Marine Parts",
       },
     ],
   },
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description:
-      "Consilium CS3000, NSAC-1, Nittan, Ravel RE-104, Safetec SDS-48 & Eltek marine fire alarm panel stock in Alang, India.",
+      "Consilium CS3000, NSAC-1, Nittan, Ravel RE-104, Safetec SDS-48 & Eltek marine fire detection system stock with 24h courier to USA, Singapore & ports.",
     images: [`${SITE_URL}/products-hero.png`],
   },
 }
@@ -78,9 +80,9 @@ const FIRE_PANEL_FAQS = [
       "Yes. Bridge and machinery-space fire alarm panels link into Engine Control Room (ECR) alarm and monitoring racks via potential-free relay outputs or serial interfaces to signal machinery-space fire and CO2 pre-discharge alarms.",
   },
   {
-    question: "What inspection checks and shipping terms apply to fire safety spares?",
+    question: "What inspection checks and shipping terms apply to USA, Singapore & global ports?",
     answer:
-      "All fire alarm panels and cards undergo nameplate matching, terminal/display inspection, pre-dispatch photos, ESD anti-static export packing, and 24-hour dispatch for in-stock items under a written 30-day return policy.",
+      "All marine fire detection system panels and cards undergo nameplate matching, terminal/display inspection, pre-dispatch photos, ESD anti-static export packing, and 24-hour DHL/FedEx air courier dispatch from India to United States ports (Houston, New Orleans, Miami, Savannah, Seattle), Singapore (PSA), Rotterdam, Dubai, and global shipyards under a written 30-day return policy.",
   },
 ]
 
@@ -166,9 +168,9 @@ export default async function MarineFireAlarmPanelPage() {
       <FaqStructuredData faqs={FIRE_PANEL_FAQS} />
 
       <PageHero
-        eyebrow="SOLAS Fire & Smoke Detection · Alang, India"
-        title="Marine Fire Alarm Panel & Loop Spares"
-        subtitle="Consilium CS3000, NSAC-1, Salwico SPK-2/UTK-2, Nittan NSAC-1, Ravel RE-104, Safetec SDS-48 & Eltek repeater panels ready for worldwide dispatch."
+        eyebrow="SOLAS Fire Detection · 24h Air Export to USA, Singapore & Global Ports"
+        title="Marine Fire Alarm Panel & Detection System Spares"
+        subtitle="Consilium CS3000, NSAC-1, Salwico SPK-2/UTK-2, Nittan NSAC-1, Ravel RE-104, Safetec SDS-48 & Eltek marine fire detection system spares ready for 24-hour dispatch to United States, Singapore, and worldwide ports."
         image="/products-hero.png"
         compact
       />
@@ -189,7 +191,7 @@ export default async function MarineFireAlarmPanelPage() {
               Bridge, Accommodation &amp; Engine Room Marine Fire Alarm Panels
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Keeping vessel safety compliant depends on matching the exact <strong>marine fire alarm panel</strong>, repeater display, or plug-in loop card for your installed system. Corona Marine Parts supplies inspected fire and smoke detection panels from Bhavnagar near Alang Shipyard—interfacing cleanly with bridge repeaters and your vessel&apos;s{" "}
+              Keeping vessel safety compliant depends on matching the exact <strong>marine fire detection system</strong> controller, <strong>marine fire alarm panel</strong>, repeater display, or plug-in loop card for your installed system. Corona Marine Parts supplies inspected fire and smoke detection panels from Bhavnagar near Alang Shipyard—with 24-hour air courier export to United States ports (Houston, New Orleans, Savannah, Miami, Seattle), Singapore (PSA), and global repair yards, interfacing cleanly with your vessel&apos;s{" "}
               <Link
                 href="/engine-room-automation-solutions"
                 className="text-primary font-bold underline hover:text-accent"
