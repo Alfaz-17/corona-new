@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
+import PrCatalogueLinks from "@/components/pr-catalogue-links"
 import { Mail } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
@@ -130,6 +131,8 @@ export default function BrandDetailContent({
             { label: displayName, href: `/brand/${cleanSlug}` },
           ]}
         />
+
+        {cleanSlug === "pr-electronics" && <PrCatalogueLinks />}
 
         {/* Intro Card */}
         <section className="bg-white rounded-2xl border border-border p-6 md:p-8 marine-shadow space-y-4">

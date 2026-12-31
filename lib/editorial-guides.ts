@@ -1,4 +1,6 @@
 import { brandToSlug, getCategorySlug, getProductSlug } from '@/lib/utils';
+import { PR_EDITORIAL_GUIDES, PR_GUIDE_MODELS } from './pr-editorial-guides';
+import prProducts from './pr-electronics-products.json';
 
 export interface EditorialGuide {
   _id: string;
@@ -807,6 +809,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       <p>Check the printed part number, revision, and companion <a href="/product/kongsberg-rtb420-326843-termination-board">RTB420</a> board condition before ordering. See our <a href="/kongsberg-rio-420-modules">RIO 420 Modules Hub</a> and <a href="/brand/kongsberg">All Kongsberg Marine Spare Parts</a> directory for availability.</p>
     `,
   },
+  ...PR_EDITORIAL_GUIDES,
 ];
 
 const GUIDE_BY_SLUG = new Map(EDITORIAL_GUIDES.map((g) => [g.slug.toLowerCase(), g]));
@@ -853,6 +856,14 @@ export function getGuideSlugsForProduct(product: any): string[] {
   const push = (guideSlug: string) => {
     if (!slugs.includes(guideSlug)) slugs.push(guideSlug);
   };
+
+  const prProduct = prProducts.find((p) => p.slug === slug);
+  if (prProduct) {
+    for (const [guideSlug, models] of Object.entries(PR_GUIDE_MODELS)) {
+      if (models.includes(prProduct.modelNumber)) push(guideSlug);
+    }
+    return slugs;
+  }
 
   // 0a. Kongsberg RCU vs RCU502i & RMP420 vs RDIOR420 comparison guides
   if (/kongsberg|rcu[-_\s]?502|rhub[-_\s]?200|rser[-_\s]?200|330924|603442|603444/.test(haystack)) {

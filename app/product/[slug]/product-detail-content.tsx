@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import PrCatalogueLinks from "@/components/pr-catalogue-links"
 import {
   ChevronLeft,
   ChevronRight,
@@ -835,6 +836,8 @@ export default function ProductDetailContent({
             </div>
           </section>
         )}
+
+        {brandLabel?.toLowerCase() === "pr electronics" && <PrCatalogueLinks />}
 
         {/* 5. Bottom Conversion & Visible Internal Links Strip */}
         <section className="bg-primary-dark text-white rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">

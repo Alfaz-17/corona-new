@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import Link from "next/link"
+import PrCatalogueLinks from "@/components/pr-catalogue-links"
 import { Search, ChevronRight, Mail } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
@@ -185,6 +186,8 @@ export default function CategoryContent({
             </p>
           )}
         </div>
+
+        {activeSeoProfile.slug === "pr-electronics" && <div className="mb-8"><PrCatalogueLinks /></div>}
 
         {/* Search Bar + Count */}
         <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between mb-7">
