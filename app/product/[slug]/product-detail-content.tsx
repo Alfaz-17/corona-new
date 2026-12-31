@@ -287,6 +287,8 @@ export default function ProductDetailContent({
           </Link>
         </div>
 
+        {brandLabel?.toLowerCase() === "pr electronics" && <PrCatalogueLinks />}
+
         {/* 2. Clean Above-the-Fold Buy Box */}
         <section className="bg-white rounded-2xl border border-border marine-shadow p-4 sm:p-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
@@ -836,8 +838,6 @@ export default function ProductDetailContent({
             </div>
           </section>
         )}
-
-        {brandLabel?.toLowerCase() === "pr electronics" && <PrCatalogueLinks />}
 
         {/* 5. Bottom Conversion & Visible Internal Links Strip */}
         <section className="bg-primary-dark text-white rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">
