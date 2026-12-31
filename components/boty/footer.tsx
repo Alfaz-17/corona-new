@@ -260,6 +260,17 @@ export function Footer({ initialCategories }: { initialCategories?: any[] }) {
           <p>
             © {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
           </p>
+          <p className="text-center">
+            Developed by{" "}
+            <a
+              href="https://alfaz-dev.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/85 hover:text-accent-soft font-semibold underline-offset-4 hover:underline transition-colors"
+            >
+              Alfaz
+            </a>
+          </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-accent-soft transition-colors">
               Privacy Policy
