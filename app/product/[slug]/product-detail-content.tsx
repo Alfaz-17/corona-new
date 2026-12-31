@@ -123,7 +123,11 @@ export default function ProductDetailContent({
       ? "New"
       : product.condition === "unused"
         ? "Unused Surplus"
-        : "Used"
+        : product.condition === "used"
+          ? "Used"
+          : product.condition === "refurbished"
+            ? "Refurbished"
+            : "Confirm on quote"
 
   const partNumberValue = [product.modelNumber, product.mpn || product.sku]
     .filter(Boolean)

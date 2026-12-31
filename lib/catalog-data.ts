@@ -143,8 +143,16 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
     const seenIds = new Set<string>();
 
     if (categoryObj?._id) {
-      const explicitProducts = await getProducts({ categoryId: categoryObj._id });
-      for (const p of explicitProducts) {
+      await connectToDatabase();
+      const children = await Category.find({ parentCategory: categoryObj._id }).select('_id').lean();
+      const categoryIds = [categoryObj._id, ...children.map((child: any) => child._id)];
+      const explicitProducts = await Product.find({
+        ...PUBLIC_PRODUCT_FILTER, category: { $in: categoryIds },
+      }).select(PRODUCT_LIST_PROJECTION)
+        .populate('category', 'name slug')
+        .populate('brand', 'name slug')
+        .sort({ createdAt: -1 }).lean();
+      for (const p of serialize(explicitProducts) as any[]) {
         const id = String(p._id);
         if (!seenIds.has(id)) {
           seenIds.add(id);

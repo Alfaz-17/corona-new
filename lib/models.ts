@@ -15,6 +15,7 @@ export const User = models?.User || model('User', UserSchema);
 
 const CategorySchema = new Schema({
   name: { type: String, required: true },
+  parentCategory: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
   slug: { type: String, unique: true, sparse: true },
   metaTitle: { type: String },
   metaDescription: { type: String },
@@ -54,7 +55,7 @@ const ProductSchema = new Schema({
   keywords: [{ type: String }],
   sku: { type: String },
   price: { type: Number, default: 0 },
-  condition: { type: String, enum: ['refurbished', 'new', 'unused', 'used'], default: 'used' },
+  condition: { type: String, enum: ['refurbished', 'new', 'unused', 'used', 'unknown'], default: 'used' },
   availability: { type: String, enum: ['in-stock', 'out-of-stock', 'on-demand'], default: 'in-stock' },
   published: { type: Boolean, default: true },
   image: { type: String },

@@ -106,6 +106,22 @@ function buildBrandProfile(spec: CompactBrandSpec): BrandSeoProfile {
 
 const COMPACT_SPECS: CompactBrandSpec[] = [
   {
+    slug: 'pr-electronics',
+    name: 'PR electronics',
+    titleFocus: 'Spares Supplier India',
+    summaryFocus: 'signal conditioning modules and spares',
+    systemDomain: 'signal conditioning equipment',
+    productFamilies: ['Trip amplifiers', 'Isolation amplifiers', 'Signal converters', 'Power supplies', 'Displays'],
+    relatedCategories: [{ name: 'Marine Automation', slug: 'marine-automation' }],
+    matchPatterns: ['pr electronics', 'pr-electronics'],
+    extraKeywords: ['PR electronics spares', 'PR 2231', 'PR 2237', 'PR electronics supplier India'],
+    h1Override: 'PR electronics Modules and Spares',
+    introOverride: 'Corona Marine Parts supplies PR electronics signal conditioning modules from Alang, India. Explore trip amplifiers, isolators, signal controllers, power supplies and display fronts for marine automation applications. Send the full model code and a nameplate photo so we can confirm the unit, condition and availability before quoting. We are an independent supplier.',
+    metaTitleOverride: 'PR Electronics Spares Supplier India | Corona Marine',
+    metaDescriptionOverride: 'Explore PR electronics modules and spares from Alang, India. Find PR 2231, PR 2237 and other signal modules. Send a label photo for a quote.',
+    identificationTipsOverride: ['Photograph the front panel and side label, including the full model code.', 'Check the supply voltage, input and output ranges, terminal layout and any suffix.', 'For hazardous-area equipment, verify the applicable Ex marking and certificate with your responsible engineer.'],
+  },
+  {
     slug: 'kongsberg',
     name: 'Kongsberg',
     eyebrowOverride: 'Independent Marine Spares Supplier',

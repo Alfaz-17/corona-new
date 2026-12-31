@@ -35,6 +35,19 @@ const MARINE_AUTOMATION_CLUSTER_LINKS: ClusterLinkItem[] = [
 ];
 
 const PROFILES: Record<string, CategorySeoProfile> = {
+  'pr-electronics': {
+    slug: 'pr-electronics',
+    name: 'PR electronics',
+    title: 'PR Electronics Marine Spares | Corona Marine',
+    metaDescription: 'Browse PR electronics marine spares, including PR 2231 and PR 2237 trip amplifiers, isolators and power supplies. Request a quote from Alang, India.',
+    keywords: ['PR electronics spares', 'PR 2231', 'PR 2237', 'PR electronics marine automation', 'PR electronics supplier India'],
+    h1: 'PR electronics Marine Spare Parts',
+    intro: 'Browse PR electronics trip amplifiers, signal isolators, controllers, power supplies and display fronts for marine automation. Send the full model code and a nameplate photo to confirm the matching unit and request a quote from Corona Marine Parts in Alang, India.',
+    popularBrands: [{ name: 'PR electronics', slug: 'pr-electronics' }],
+    applications: ['Shipboard alarm and monitoring circuits', 'Signal conditioning and isolation', 'Process control and transmitter loops'],
+    inspectionNote: 'Match the complete model suffix, supply voltage, signal ranges and terminal layout to the original unit. Verify applicable certification for hazardous-area installations.',
+    parentCluster: { label: 'Marine Automation', href: '/products/marine-automation' },
+  },
   'marine-automation': {
     slug: 'marine-automation',
     name: 'Marine Automation',
@@ -50,11 +63,15 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'marine remote I/O modules',
       'marine control system spare parts',
       'Alang ship spare parts stockist',
+      'PR electronics marine automation',
+      'PR 2231',
+      'PR 2237',
     ],
     h1: 'Marine Automation Spare Parts',
     intro:
-      'Corona Marine Parts supplies marine automation spare parts and electronic control equipment for vessel operators, marine engineers, ship managers, and repair yards. From Bhavnagar near Alang Shipyard, India, our range covers control modules, PLC/I/O units, sensors, transmitters, monitoring panels, and PCB cards in verified new, unused surplus, or used condition.',
+      'Corona Marine Parts supplies marine automation spare parts and electronic control equipment for vessel operators, marine engineers, ship managers, and repair yards. From Bhavnagar near Alang Shipyard, India, our range covers control modules, PLC/I/O units, sensors, transmitters, monitoring panels, and PCB cards in verified new, unused surplus, or used condition. Explore PR electronics trip amplifiers, isolators, signal controllers and power supplies, including PR 2231 and PR 2237. Send the full model code and a label photo to confirm condition and availability.',
     popularBrands: [
+      { name: 'PR electronics', slug: 'pr-electronics' },
       { name: 'Hyundai', slug: 'hyundai' },
       { name: 'Wartsila', slug: 'wartsila' },
       { name: 'Honeywell', slug: 'honeywell' },
@@ -103,6 +120,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
       'te2-36',
     ],
     relatedClusterLinks: [
+      { label: 'PR electronics Marine Spare Parts', href: '/products/pr-electronics', note: 'PR 2231, PR 2237, isolators and signal modules' },
       ...MARINE_AUTOMATION_CLUSTER_LINKS,
       { label: 'Automation in Ship: Full Systems Guide', href: '/blog/automation-in-ship-systems-equipment-spares-guide', note: 'How ship automation UMS, ECR, power & bridge loops work' },
       { label: 'Kongsberg RCU502 & Controllers', href: '/kongsberg-rcu-controllers', note: 'RCU502 (330924) remote controller units' },
@@ -955,6 +973,7 @@ export const CORE_CATEGORY_SLUGS = [
 ] as const;
 
 export const FUNCTIONAL_CATEGORY_SLUGS = [
+  'pr-electronics',
   'engine-room-automation-system',
   'plc-and-io-modules',
   'marine-automation-control-modules',
