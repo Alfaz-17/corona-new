@@ -1,10 +1,10 @@
 "use client"
 
 import React, { useState } from 'react';
-import { Plus, Trash2, Award, Upload, X } from 'lucide-react';
+import { Plus, Trash2, Award, Upload, X, Lock } from 'lucide-react';
 import api from '@/lib/api';
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
-import { brandToSlug, normalizeKeywordsInput } from '@/lib/utils';
+import { brandToSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import useSWR from 'swr';
 
 const fetcher = (url: string) => api.get(url).then(res => res.data);
@@ -23,6 +23,7 @@ export default function AdminBrandPage() {
     keywordsText: '',
   });
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingOriginalSlug, setEditingOriginalSlug] = useState('');
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState('');
   const isLoading = !error && !brands.length && brands.length === 0; // Simple loading check
@@ -42,6 +43,7 @@ export default function AdminBrandPage() {
 
   const handleEdit = (brand: any) => {
     setEditingId(brand._id);
+    setEditingOriginalSlug(brand.slug || '');
     setNewBrand({
       name: brand.name,
       slug: brand.slug || brandToSlug(brand.name || ''),
@@ -58,6 +60,7 @@ export default function AdminBrandPage() {
 
   const handleCancelEdit = () => {
     setEditingId(null);
+    setEditingOriginalSlug('');
     setNewBrand({
       name: '',
       slug: '',
@@ -83,9 +86,14 @@ export default function AdminBrandPage() {
         logoUrl = await uploadToCloudinary(logoFile, "brands");
       }
 
+      const hasLockedSlug = Boolean(editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug));
       const payload = {
         name: newBrand.name,
-        slug: newBrand.slug.trim() ? brandToSlug(newBrand.slug) : brandToSlug(newBrand.name),
+        slug: hasLockedSlug
+          ? editingOriginalSlug
+          : newBrand.slug.trim()
+            ? brandToSlug(newBrand.slug)
+            : brandToSlug(newBrand.name),
         logo: logoUrl,
         description: newBrand.description,
         metaTitle: newBrand.metaTitle.trim() || undefined,
@@ -98,6 +106,7 @@ export default function AdminBrandPage() {
         await api.put(`/brands/${editingId}`, payload);
         mutate();
         setEditingId(null);
+        setEditingOriginalSlug('');
         setMessage({ type: 'success', text: 'Brand updated.' });
       } else {
         await api.post('/brands', payload);
@@ -196,13 +205,29 @@ export default function AdminBrandPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
+                  {editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug) && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                      <Lock className="w-3 h-3" /> Locked (prevents 404)
+                    </span>
+                  )}
+                </div>
                 <input
                   type="text"
                   placeholder="auto-from-brand-name"
-                  className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs font-mono"
+                  readOnly={Boolean(editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug))}
+                  disabled={Boolean(editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug))}
+                  className={`w-full px-4 py-3 border border-border outline-none text-xs font-mono ${
+                    editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug)
+                      ? 'bg-muted/40 text-muted-foreground cursor-not-allowed'
+                      : 'bg-muted/20 focus:border-accent'
+                  }`}
                   value={newBrand.slug}
-                  onChange={(e) => setNewBrand({ ...newBrand, slug: e.target.value })}
+                  onChange={(e) =>
+                    !(editingId && editingOriginalSlug && !isObjectIdString(editingOriginalSlug)) &&
+                    setNewBrand({ ...newBrand, slug: e.target.value })
+                  }
                 />
               </div>
               <div className="space-y-2">

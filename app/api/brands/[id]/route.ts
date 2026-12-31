@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/db';
 import { Brand } from '@/lib/models';
-import { brandToSlug, normalizeKeywordsInput } from '@/lib/utils';
+import { brandToSlug, isObjectIdString, normalizeKeywordsInput } from '@/lib/utils';
 import { getSession } from '@/lib/auth';
 
 export async function PUT(
@@ -18,8 +18,18 @@ export async function PUT(
     const { id } = await params;
     await connectToDatabase();
     const body = await req.json();
-    if (body.name || body.slug) {
+    const existing = await Brand.findById(id).lean();
+    if (!existing) {
+      return NextResponse.json({ error: 'Brand not found' }, { status: 404 });
+    }
+
+    if ((existing as any).slug && !isObjectIdString((existing as any).slug)) {
+      // Preserve existing brand URL slug to prevent 404 errors without a 301 redirect
+      body.slug = (existing as any).slug;
+    } else if (body.name || body.slug) {
       body.slug = brandToSlug(body.slug || body.name);
+    } else {
+      delete body.slug;
     }
     if (body.keywords !== undefined) {
       body.keywords = normalizeKeywordsInput(body.keywords);

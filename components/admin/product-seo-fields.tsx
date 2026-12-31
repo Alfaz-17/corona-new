@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, Plus, Trash2, Sparkles, Search, Loader2 } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Plus, Trash2, Sparkles, Search, Loader2, Lock } from 'lucide-react';
 import { evaluateProductSeo } from '@/lib/seo-score';
 import { buildProductFramework, isLegacyBloatedDescription } from '@/lib/seo-validate';
 import { slugifyText } from '@/lib/utils';
@@ -29,6 +29,7 @@ export interface ProductFormSeoState {
 interface ProductSeoFieldsProps {
   formData: ProductFormSeoState;
   categoryName?: string;
+  lockSlug?: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
   onKeywordsChange: (keywords: string[]) => void;
   onSpecificationsChange: (specs: Record<string, any>) => void;
@@ -39,6 +40,7 @@ interface ProductSeoFieldsProps {
 export function ProductSeoFields({
   formData,
   categoryName,
+  lockSlug = false,
   onChange,
   onKeywordsChange,
   onSpecificationsChange,
@@ -69,7 +71,7 @@ export function ProductSeoFields({
       title: generated.title,
       primaryKeyword: generated.primaryKeyword,
       keywords: generated.keywords,
-      slug: generated.slug,
+      ...(lockSlug ? {} : { slug: generated.slug }),
       metaTitle: generated.metaTitle,
       metaDescription: generated.metaDescription,
       imageAlt: generated.imageAlt,
@@ -110,7 +112,7 @@ export function ProductSeoFields({
         title: data.title || formData.title,
         primaryKeyword: data.primaryKeyword || formData.primaryKeyword,
         keywords: Array.isArray(data.keywords) && data.keywords.length > 0 ? data.keywords : formData.keywords,
-        slug: formData.slug?.trim() ? formData.slug : (data.slug || formData.slug),
+        ...(lockSlug ? {} : { slug: formData.slug?.trim() ? formData.slug : (data.slug || formData.slug) }),
         metaTitle: data.metaTitle || formData.metaTitle,
         metaDescription: data.metaDescription || formData.metaDescription,
         imageAlt: data.imageAlt || formData.imageAlt,
@@ -241,39 +243,56 @@ export function ProductSeoFields({
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <label className="text-[10px] font-bold text-primary uppercase tracking-widest">
                 URL Slug
               </label>
-              <button
-                type="button"
-                onClick={() =>
-                  onSlugGenerate(
-                    buildProductFramework({
-                      title: formData.title,
-                      brandName: formData.brandName,
-                      modelNumber: formData.modelNumber,
-                      mpn: formData.mpn,
-                      sku: formData.sku,
-                      condition: formData.condition,
-                    }).slug
-                  )
-                }
-                className="text-[10px] font-bold uppercase tracking-widest text-accent hover:underline flex items-center gap-1"
-              >
-                <Sparkles className="w-3 h-3" /> Auto-Generate
-              </button>
+              {lockSlug ? (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                  <Lock className="w-3 h-3" /> Locked (prevents 404)
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSlugGenerate(
+                      buildProductFramework({
+                        title: formData.title,
+                        brandName: formData.brandName,
+                        modelNumber: formData.modelNumber,
+                        mpn: formData.mpn,
+                        sku: formData.sku,
+                        condition: formData.condition,
+                      }).slug
+                    )
+                  }
+                  className="text-[10px] font-bold uppercase tracking-widest text-accent hover:underline flex items-center gap-1"
+                >
+                  <Sparkles className="w-3 h-3" /> Auto-Generate
+                </button>
+              )}
             </div>
             <input
               name="slug"
               placeholder="product-url-slug"
-              className="w-full px-4 py-3.5 bg-muted/20 border border-border focus:border-accent outline-none text-xs font-mono"
+              readOnly={lockSlug}
+              disabled={lockSlug}
+              className={`w-full px-4 py-3.5 border border-border outline-none text-xs font-mono ${
+                lockSlug
+                  ? 'bg-muted/40 text-muted-foreground cursor-not-allowed'
+                  : 'bg-muted/20 focus:border-accent'
+              }`}
               value={formData.slug}
-              onChange={onChange}
+              onChange={lockSlug ? undefined : onChange}
             />
             <p className="text-[10px] text-muted-foreground truncate">
               {SITE_URL.replace(/^https?:\/\//, '')}/product/{previewSlug}
             </p>
+            {lockSlug && (
+              <p className="text-[10px] text-amber-700">
+                Existing URLs are locked in Admin to prevent 404 errors without a 301 redirect.
+              </p>
+            )}
           </div>
         </div>
 

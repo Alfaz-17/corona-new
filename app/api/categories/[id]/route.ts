@@ -23,12 +23,17 @@ export async function PUT(
       return NextResponse.json({ error: 'Category not found' }, { status: 404 });
     }
 
-    if (typeof body.slug === 'string' && body.slug.trim() && !isObjectIdString(body.slug)) {
+    if ((existing as any).slug && !isObjectIdString((existing as any).slug)) {
+      // Preserve existing category URL slug to prevent 404 errors without a 301 redirect
+      body.slug = (existing as any).slug;
+    } else if (typeof body.slug === 'string' && body.slug.trim() && !isObjectIdString(body.slug)) {
       body.slug = slugifyText(body.slug);
-    } else if (body.name || !(existing as any).slug) {
+    } else {
       const candidateName = body.name || (existing as any).name || '';
       if (candidateName) {
         body.slug = slugifyText(candidateName);
+      } else {
+        delete body.slug;
       }
     }
     if (body.keywords !== undefined) {

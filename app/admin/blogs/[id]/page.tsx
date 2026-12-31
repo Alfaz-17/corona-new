@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Save, Upload, X, ChevronLeft, FileText } from 'lucide-react';
+import { Save, Upload, X, ChevronLeft, FileText, Lock } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/utils/cloudinary';
 import api from '@/lib/api';
-import { normalizeKeywordsInput, slugifyText } from '@/lib/utils';
+import { isObjectIdString, normalizeKeywordsInput, slugifyText } from '@/lib/utils';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { MarineLoader } from '@/components/common/marine-loader';
@@ -26,6 +26,7 @@ export default function AdminBlogEditPage() {
     content: ''
   });
   const [existingImage, setExistingImage] = useState('');
+  const [initialSlug, setInitialSlug] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState('');
   
@@ -48,6 +49,7 @@ export default function AdminBlogEditPage() {
           excerpt: data.excerpt || '',
           content: data.content || ''
         });
+        setInitialSlug(data.slug || '');
         setExistingImage(data.image || '');
       } catch (error) {
         console.error('Error fetching blog data:', error);
@@ -85,9 +87,14 @@ export default function AdminBlogEditPage() {
         setIsUploading(false);
       }
 
+      const hasLockedSlug = Boolean(initialSlug && !isObjectIdString(initialSlug));
       await api.put(`/blogs/${id}`, {
         title: formData.title,
-        slug: formData.slug.trim() ? slugifyText(formData.slug) : slugifyText(formData.title),
+        slug: hasLockedSlug
+          ? initialSlug
+          : formData.slug.trim()
+            ? slugifyText(formData.slug)
+            : slugifyText(formData.title),
         metaTitle: formData.metaTitle,
         metaDescription: formData.metaDescription,
         primaryKeyword: formData.primaryKeyword,
@@ -157,13 +164,26 @@ export default function AdminBlogEditPage() {
                     <h3 className="text-xs font-bold text-primary uppercase tracking-widest">SEO, Slug &amp; Meta Tags</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-[10px] font-bold text-primary uppercase tracking-widest">URL Slug</label>
+                          {initialSlug && !isObjectIdString(initialSlug) && (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                              <Lock className="w-3 h-3" /> Locked (prevents 404)
+                            </span>
+                          )}
+                        </div>
                         <input
                           name="slug"
                           placeholder="auto-generated-from-title"
-                          className="w-full px-4 py-3 bg-muted/20 border border-border focus:border-accent outline-none text-xs font-mono"
+                          readOnly={Boolean(initialSlug && !isObjectIdString(initialSlug))}
+                          disabled={Boolean(initialSlug && !isObjectIdString(initialSlug))}
+                          className={`w-full px-4 py-3 border border-border outline-none text-xs font-mono ${
+                            initialSlug && !isObjectIdString(initialSlug)
+                              ? 'bg-muted/40 text-muted-foreground cursor-not-allowed'
+                              : 'bg-muted/20 focus:border-accent'
+                          }`}
                           value={formData.slug}
-                          onChange={handleChange}
+                          onChange={initialSlug && !isObjectIdString(initialSlug) ? undefined : handleChange}
                         />
                       </div>
                       <div className="space-y-2">

@@ -24,7 +24,7 @@ import { evaluateProductSeo } from '@/lib/seo-score';
 import { ProductSeoFields, ProductFormSeoState } from '@/components/admin/product-seo-fields';
 import { getGscInspectUrl, SITE_URL } from '@/lib/site-config';
 import { findCatalogEntryForProduct, getRecommendedProductImages } from '@/lib/product-seo-catalog-73';
-import { getProductSlug } from '@/lib/utils';
+import { getProductSlug, isObjectIdString } from '@/lib/utils';
 
 const fetcher = (url: string) => api.get(url).then((res) => res.data);
 
@@ -328,10 +328,14 @@ export default function AdminSeoCenterPage() {
     e.preventDefault();
     if (!editingProduct || !quickForm) return;
     setIsSavingQuick(true);
+    const lockedSlug =
+      editingProduct.slug && !isObjectIdString(editingProduct.slug)
+        ? editingProduct.slug
+        : quickForm.slug;
     try {
       await api.put(`/products/${editingProduct._id}`, {
         title: quickForm.title,
-        slug: quickForm.slug,
+        slug: lockedSlug,
         metaTitle: quickForm.metaTitle,
         metaDescription: quickForm.metaDescription,
         primaryKeyword: quickForm.primaryKeyword,
@@ -855,6 +859,7 @@ export default function AdminSeoCenterPage() {
               <ProductSeoFields
                 formData={quickForm}
                 categoryName={editingProduct.category?.name}
+                lockSlug={Boolean(editingProduct.slug && !isObjectIdString(editingProduct.slug))}
                 onChange={handleQuickChange}
                 onKeywordsChange={(keywords) =>
                   setQuickForm((prev) => (prev ? { ...prev, keywords } : prev))
@@ -863,10 +868,31 @@ export default function AdminSeoCenterPage() {
                   setQuickForm((prev) => (prev ? { ...prev, specifications } : prev))
                 }
                 onSlugGenerate={(slug) =>
-                  setQuickForm((prev) => (prev ? { ...prev, slug } : prev))
+                  setQuickForm((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          slug:
+                            editingProduct.slug && !isObjectIdString(editingProduct.slug)
+                              ? prev.slug
+                              : slug,
+                        }
+                      : prev
+                  )
                 }
                 onApplyAiSeo={(updates) =>
-                  setQuickForm((prev) => (prev ? { ...prev, ...updates } : prev))
+                  setQuickForm((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          ...updates,
+                          slug:
+                            editingProduct.slug && !isObjectIdString(editingProduct.slug)
+                              ? prev.slug
+                              : (updates.slug ?? prev.slug),
+                        }
+                      : prev
+                  )
                 }
               />
 

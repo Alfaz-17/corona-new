@@ -8,7 +8,7 @@ import { addWatermark } from '@/lib/utils/watermark';
 import { removeBackgroundClient } from '@/lib/background-removal-client';
 import { getGscInspectUrl, getProductAngleSlug, getProductSeoImageBase, SITE_URL } from '@/lib/site-config';
 import { buildStructuredProductDescription } from '@/lib/seo-validate';
-import { slugifyText } from '@/lib/utils';
+import { isObjectIdString, slugifyText } from '@/lib/utils';
 import api from '@/lib/api';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -50,6 +50,7 @@ export default function AdminProductEditPage() {
   
   const [existingImage, setExistingImage] = useState('');
   const [existingImages, setExistingImages] = useState<string[]>([]);
+  const [initialSlug, setInitialSlug] = useState('');
   
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState('');
@@ -115,6 +116,7 @@ export default function AdminProductEditPage() {
           published: prod.published !== false,
           featured: prod.featured || false
         });
+        setInitialSlug(prod.slug || '');
         setExistingImage(prod.image || '');
         setExistingImages(prod.images || []);
         setCategories(catRes.data);
@@ -172,11 +174,12 @@ export default function AdminProductEditPage() {
 
       const data = await response.json();
 
+      const isSlugLocked = Boolean(initialSlug && !isObjectIdString(initialSlug));
       setFormData(prev => ({
         ...prev,
         title: data.title || prev.title,
         description: data.description || prev.description,
-        slug: data.slug || prev.slug,
+        slug: isSlugLocked ? prev.slug : (data.slug || prev.slug),
         metaTitle: data.metaTitle || data.title || prev.metaTitle,
         metaDescription: data.metaDescription || prev.metaDescription,
         primaryKeyword: data.primaryKeyword || prev.primaryKeyword,
@@ -373,8 +376,10 @@ export default function AdminProductEditPage() {
       
       setIsUploading(false);
 
+      const isSlugLocked = Boolean(initialSlug && !isObjectIdString(initialSlug));
       const payload = {
         ...formData,
+        slug: isSlugLocked ? initialSlug : formData.slug,
         alternatePartNumbers: formData.alternatePartNumbers.filter(Boolean),
         faq: formData.faq.filter((f) => f.question.trim() && f.answer.trim()),
         price: Number(formData.price) || 0,
@@ -868,11 +873,23 @@ export default function AdminProductEditPage() {
         <ProductSeoFields
           formData={formData}
           categoryName={categories.find(c => c._id === formData.category)?.name}
+          lockSlug={Boolean(initialSlug && !isObjectIdString(initialSlug))}
           onChange={handleChange}
           onKeywordsChange={(keywords) => setFormData(prev => ({ ...prev, keywords }))}
           onSpecificationsChange={(specifications) => setFormData(prev => ({ ...prev, specifications }))}
-          onSlugGenerate={(slug) => setFormData(prev => ({ ...prev, slug }))}
-          onApplyAiSeo={(updates) => setFormData(prev => ({ ...prev, ...updates }))}
+          onSlugGenerate={(slug) =>
+            setFormData(prev => ({
+              ...prev,
+              slug: initialSlug && !isObjectIdString(initialSlug) ? prev.slug : slug,
+            }))
+          }
+          onApplyAiSeo={(updates) =>
+            setFormData(prev => ({
+              ...prev,
+              ...updates,
+              slug: initialSlug && !isObjectIdString(initialSlug) ? prev.slug : (updates.slug ?? prev.slug),
+            }))
+          }
         />
 
         <button

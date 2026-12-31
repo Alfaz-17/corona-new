@@ -1,10 +1,10 @@
 "use client"
 
 import React, { useState } from "react"
-import { Trash2, Edit2, LayoutGrid, Upload, X, Loader2 } from "lucide-react"
+import { Trash2, Edit2, LayoutGrid, Upload, X, Loader2, Lock } from "lucide-react"
 import api from "@/lib/api"
 import { uploadToCloudinary } from "@/lib/utils/cloudinary"
-import { getCategorySlug, normalizeKeywordsInput, slugifyText } from "@/lib/utils"
+import { getCategorySlug, isObjectIdString, normalizeKeywordsInput, slugifyText } from "@/lib/utils"
 import useSWR from "swr"
 
 const fetcher = (url: string) => api.get(url).then((res) => res.data)
@@ -32,6 +32,7 @@ export default function AdminCategoryPage() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editingName, setEditingName] = useState("")
   const [editingSlug, setEditingSlug] = useState("")
+  const [editingOriginalSlug, setEditingOriginalSlug] = useState("")
   const [editingImageUrl, setEditingImageUrl] = useState("")
   const [editingImageFile, setEditingImageFile] = useState<File | null>(null)
   const [editingImagePreview, setEditingImagePreview] = useState("")
@@ -137,7 +138,12 @@ export default function AdminCategoryPage() {
     setIsSavingEdit(true)
     setMessage({ type: "", text: "" })
     try {
-      const targetSlug = editingSlug.trim() ? slugifyText(editingSlug) : slugifyText(editingName)
+      const hasLockedSlug = Boolean(editingOriginalSlug && !isObjectIdString(editingOriginalSlug))
+      const targetSlug = hasLockedSlug
+        ? editingOriginalSlug
+        : editingSlug.trim()
+          ? slugifyText(editingSlug)
+          : slugifyText(editingName)
       let finalImageUrl = editingImageUrl.trim()
 
       if (editingImageFile) {
@@ -444,13 +450,34 @@ export default function AdminCategoryPage() {
                             onChange={(e) => setEditingName(e.target.value)}
                             autoFocus
                           />
-                          <input
-                            type="text"
-                            placeholder="URL slug"
-                            className="px-3.5 py-2 rounded-md border border-border bg-muted/20 outline-none text-xs font-mono w-full"
-                            value={editingSlug}
-                            onChange={(e) => setEditingSlug(e.target.value)}
-                          />
+                          <div className="space-y-1">
+                            <div className="relative">
+                              <input
+                                type="text"
+                                placeholder="URL slug"
+                                readOnly={Boolean(editingOriginalSlug && !isObjectIdString(editingOriginalSlug))}
+                                disabled={Boolean(editingOriginalSlug && !isObjectIdString(editingOriginalSlug))}
+                                className={`px-3.5 py-2 pr-8 rounded-md border border-border outline-none text-xs font-mono w-full ${
+                                  editingOriginalSlug && !isObjectIdString(editingOriginalSlug)
+                                    ? "bg-muted/40 text-muted-foreground cursor-not-allowed"
+                                    : "bg-muted/20"
+                                }`}
+                                value={editingSlug}
+                                onChange={(e) =>
+                                  !(editingOriginalSlug && !isObjectIdString(editingOriginalSlug)) &&
+                                  setEditingSlug(e.target.value)
+                                }
+                              />
+                              {editingOriginalSlug && !isObjectIdString(editingOriginalSlug) && (
+                                <Lock className="w-3.5 h-3.5 text-amber-700 absolute right-2.5 top-1/2 -translate-y-1/2" />
+                              )}
+                            </div>
+                            {editingOriginalSlug && !isObjectIdString(editingOriginalSlug) && (
+                              <span className="block text-[10px] font-semibold text-amber-700">
+                                URL locked to prevent 404 without a 301 redirect
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <input
@@ -562,6 +589,7 @@ export default function AdminCategoryPage() {
                               setEditingId(cat._id)
                               setEditingName(cat.name || "")
                               setEditingSlug(catSlug)
+                              setEditingOriginalSlug(cat.slug || "")
                               setEditingImageUrl(cat.image || "")
                               setEditingImageFile(null)
                               setEditingImagePreview("")
