@@ -599,6 +599,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
     parentCluster: { label: 'Marine Automation Parts', href: '/products/marine-automation' },
     relatedClusterLinks: [
       { label: 'Marine Fire Alarm Panel Guide & Comparison', href: '/marine-fire-alarm-panel', note: 'Compare Consilium, Nittan, Ravel, Safetec & Eltek panels' },
+      { label: 'Marine Fire Detection System: Types & Guide', href: '/blog/marine-fire-alarm-panels-smoke-detection-spares-guide', note: 'Smoke, heat & flame detector principles + SOLAS panels' },
       { label: 'Engine Room Automation System', href: '/products/engine-room-automation-system', note: 'ECR alarm & machinery monitoring integration' },
       { label: 'Engine Room Automation Solutions', href: '/engine-room-automation-solutions', note: 'Complete vessel engine room automation architecture' },
       { label: 'Fire Detection & Alarm Spares', href: '/products/fire-detection-spares', note: 'Smoke extraction, CO2 release & loop module inventory' },

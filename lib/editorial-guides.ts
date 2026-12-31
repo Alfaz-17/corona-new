@@ -309,53 +309,133 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     _id: 'guide-marine-fire-alarm-panels-smoke-detection',
     slug: 'marine-fire-alarm-panels-smoke-detection-spares-guide',
-    shortLabel: 'Fire & Smoke Detection Guide',
-    title: 'Marine Fire Detection System & Alarm Panels: Compatibility Guide',
-    metaTitle: 'Marine Fire Detection System Panel Guide | Corona Marine',
+    shortLabel: 'Marine Fire Detection Guide',
+    title: 'Marine Fire Detection System: Types, Working Principles & Spares Guide',
+    metaTitle: 'Marine Fire Detection System: Types & Guide | Corona Marine',
     metaDescription:
-      'Compatibility guide for marine fire detection system & alarm panels: Consilium CS3000, NSAC-1, Eltek AFC.04 & Safetec SDS-48. 24h export to USA & Singapore.',
+      'How a marine fire detection system works: smoke, heat & flame detector types, SOLAS panels (CS3000, NSAC-1, SDS-48) & 24h spares courier to USA & Singapore.',
     primaryKeyword: 'marine fire detection system',
     keywords: [
       'marine fire detection system',
+      'marine fire detection systems types and working principles',
       'marine fire detection system spares',
       'marine fire alarm panel',
+      'ship smoke heat flame detector',
+      'SOLAS marine fire detection system',
       'Consilium CS3000 SPK-2 matching',
       'Nittan NSAC-1 marine fire panel guide',
       'Safetec SDS-48 BG02.600 smoke detection',
       'Eltek AFC.04 AFC.05 repeater panel',
-      'marine fire alarm spare parts guide',
     ],
     excerpt:
-      'How chief engineers and ETOs verify card revisions, loop protocols, and bridge repeaters when replacing a marine fire detection system panel across Consilium, Eltek, Nittan, Ravel, and Safetec—plus 24h courier dispatch to United States, Singapore & global ports.',
+      'Complete engineering guide to a shipboard marine fire detection system: optical smoke, fixed/rate-of-rise heat, IR/UV flame & sample-extraction working principles, SOLAS ECR interlocks, plus how to match replacement panels across Consilium, Eltek, Nittan, Ravel, and Safetec.',
     image: '/products-hero.png',
-    date: '2026-12-24T10:00:00.000Z',
+    date: '2026-12-31T09:00:00.000Z',
     author: 'Corona Marine Technical Team',
     relatedCategorySlugs: ['marine-fire-alarm-system', 'fire-detection-spares', 'fire-and-safety', 'engine-room-automation-system'],
     relatedBrandSlugs: ['consilium', 'eltek', 'nittan', 'ravel', 'safetec'],
     relatedLinks: [
       { label: 'Marine Fire Alarm Panel Comparison Hub', href: '/marine-fire-alarm-panel' },
       { label: 'Marine Fire Alarm Systems', href: '/products/marine-fire-alarm-system' },
+      { label: 'Fire Detection & Alarm Spares', href: '/products/fire-detection-spares' },
       { label: 'Engine Room Automation Solutions', href: '/engine-room-automation-solutions' },
       { label: 'Engine Room Automation System Catalog', href: '/products/engine-room-automation-system' },
       { label: 'Engine Room Automation Guide', href: '/blog/engine-room-automation-system-solutions-guide' },
       { label: 'Consilium Salwico Spares', href: '/brand/consilium' },
       { label: 'Safetec Smoke Detection', href: '/brand/safetec' },
       { label: 'Nittan Fire Panels', href: '/brand/nittan' },
-      { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Alarm+Panel' },
+      { label: 'Request Urgent Fire Spare Quote', href: '/contact?part=Marine+Fire+Detection+System' },
     ],
     content: `
-      <p><strong>Direct Answer:</strong> Before ordering a replacement <strong>marine fire detection system</strong> controller, <strong>marine fire alarm panel</strong>, card-rack module, or smoke-detection power board, match the OEM part code, loop generation (conventional vs addressable), supply voltage, and card slot keyway against your vessel cabinet and <a href="/products/engine-room-automation-system">engine room automation system</a> alarm interface. Need ready-to-ship stock? Check our live <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel &amp; Detection System Hub</a>.</p>
+      <p><strong>Direct Answer:</strong> A vessel <strong>marine fire detection system</strong> protects crew, cargo, and machinery spaces by continuously monitoring protected zones with <strong>smoke, heat, flame, and sample-extraction sensors</strong> wired back to a central bridge or Engine Control Room (ECR) <a href="/marine-fire-alarm-panel">marine fire alarm panel</a>. When a threshold is crossed, the panel pinpoints the active loop and triggers audible/visual alarms plus automatic ventilation, damper, and fuel-pump shutdown interlocks under IMO SOLAS Chapter II-2 rules.</p>
 
-      <h2>What to Check Across Major Marine Fire Alarm Panel Brands</h2>
+      <h2>Working Principles of a Marine Fire Detection System</h2>
+      <p>Commercial shipboard fire networks track three distinct physical combustion signatures simultaneously because a machinery-room fuel flare-up behaves very differently from a smoldering accommodation cable fire:</p>
+      <ol>
+        <li><strong>Smoke Particle Sensing (Light Scattering / Obscuration):</strong> Optical chambers inside corridor and cabin detectors measure airborne combustion aerosols before open flame develops, alerting watchkeepers early.</li>
+        <li><strong>Thermal Gradient Monitoring (Fixed &amp; Rate-of-Rise Heat):</strong> Bimetal or thermistor elements track either an absolute ceiling temperature or an abnormally rapid temperature climb inside dusty, steamy, or oil-mist environments where optical smoke heads would false-alarm.</li>
+        <li><strong>Optical Flame Radiation Sensing (IR / UV):</strong> Infrared and ultraviolet sensors detect flickering flame wavelengths instantaneously across high-ceiling engine rooms, purifier rooms, and boiler fronts.</li>
+      </ol>
+
+      <h2>Main Types of Marine Fire Detectors &amp; Vessel Applications</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Detector / System Type</th>
+            <th>Working Principle</th>
+            <th>Best Shipboard Zones</th>
+            <th>Key False-Alarm Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Optical / Photoelectric Smoke Detector</strong></td>
+            <td>LED + photodiode chamber; entering smoke scatters light onto receiver</td>
+            <td>Accommodation cabins, corridors, ECR, wheelhouse, switchboard rooms</td>
+            <td>Fastest early response to slow smoldering electrical/linen fires</td>
+          </tr>
+          <tr>
+            <td><strong>Fixed-Temperature Heat Detector</strong></td>
+            <td>Triggers once ambient air crosses a calibrated limit (typically ~57–75 °C)</td>
+            <td>Galleys, laundry rooms, engine casing ceilings</td>
+            <td>Immune to steam, welding dust, and diesel exhaust haze</td>
+          </tr>
+          <tr>
+            <td><strong>Rate-of-Rise (RoR) Heat Detector</strong></td>
+            <td>Alarms when temperature jumps rapidly (e.g., &gt;8–10 °C/min)</td>
+            <td>Auxiliary generator spaces, purifier &amp; boiler flats</td>
+            <td>Reacts quickly to sudden fire while tolerating gradual warm-up</td>
+          </tr>
+          <tr>
+            <td><strong>IR / UV Flame Detector</strong></td>
+            <td>Reads infrared (CO2 emission band) or ultraviolet arc/flame radiation</td>
+            <td>Main engine top, purifier rooms, cargo pump rooms, helidecks</td>
+            <td>Instant detection where high airflow blows smoke away</td>
+          </tr>
+          <tr>
+            <td><strong>Sample-Extraction Smoke System</strong></td>
+            <td>Blower draws air through cargo hold pipes into central optical cabinet (e.g., <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a>)</td>
+            <td>Dry cargo holds, Ro-Ro decks &amp; CO2-protected compartments</td>
+            <td>Centralized cabinet servicing outside hazardous cargo holds</td>
+          </tr>
+          <tr>
+            <td><strong>Manual Call Points (MCP)</strong></td>
+            <td>Break-glass / push-button switch sends immediate loop alarm signal</td>
+            <td>Escape routes, muster stairs, bridge wings, ECR exits</td>
+            <td>Manual crew override for instant emergency escalation</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Conventional vs. Addressable Marine Fire Alarm Panels &amp; SOLAS Interlocks</h2>
+      <p>Every detector loop terminates at a central control cabinet (mounted on the navigation bridge with repeaters in the ECR and fire control station):</p>
       <ul>
-        <li><strong>Consilium / Salwico Systems:</strong> Confirm whether your panel is a complete controller such as the <a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a> or <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">Consilium NSAC-1</a>, an individual plug-in card like <a href="/product/consilium-salwico-spk2-marine-fire-alarm-indicator-module">Consilium Salwico SPK-2</a>, or an integrated rack assembly like the <a href="/product/consilium-salwico-marine-fire-alarm-system-rack-unit-with-utk2-lpk2-spk2-modules">UTK-2 LPK-2 SPK-2 Fire Alarm Rack Unit</a>.</li>
-        <li><strong>Bridge &amp; ECR Repeaters:</strong> For remote repeater replacements such as the <a href="/product/eltek-afc04-afc05-fire-and-smoke-detection-unit-repeater">Eltek AFC.04 AFC.05 Fire Detection Repeater</a>, check both the PCB label and bezel mounting dimensions linking back to the main wheelhouse or ECR console.</li>
-        <li><strong>Addressable &amp; Conventional Zone Panels:</strong> Match zone capacity and detector loop polarity carefully on panels including the <a href="/product/nittan-nsac1-addressable-fire-alarm-control-panel">Nittan NSAC-1</a> and <a href="/product/ravel-re-104-marine-fire-alarm-control-panel">Ravel RE-104</a>.</li>
-        <li><strong>Cargo-Hold Smoke Extraction Cabinets:</strong> Verify fan-sampling blower voltage and power module suffix on <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a> panels and <a href="/product/safetec-marine-power-supply-control-module-bg02600">Safetec BG02.600</a> supply boards.</li>
+        <li><strong>Conventional Zone Panels:</strong> Group multiple detectors onto one zone circuit; an alarm identifies the zone number (for example on zone panels like the <a href="/product/ravel-re-104-marine-fire-alarm-control-panel">Ravel RE-104</a>).</li>
+        <li><strong>Addressable Loop Panels:</strong> Assign a unique digital address to each detector and I/O module so watchkeepers see the exact deck, compartment, and sensor fault state (used in systems such as <a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a>, <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">Consilium NSAC-1</a>, and <a href="/product/nittan-nsac1-addressable-fire-alarm-control-panel">Nittan NSAC-1</a>).</li>
+        <li><strong>Automation &amp; Engine Room Integration:</strong> Modern panels link to the vessel <a href="/products/engine-room-automation-system">engine room automation system</a> via potential-free contacts or serial bus to stop engine-room supply/exhaust fans, close fire dampers, trip fuel-oil transfer pumps, and warn before fixed CO2 flooding.</li>
       </ul>
 
+      <h2>How to Match Replacement Marine Fire Detection System Spares</h2>
+      <p>Because SOLAS safety gear must remain class-compliant without rewiring loop cabinets, match every detail on your existing nameplate before ordering replacement hardware:</p>
+      <ul>
+        <li><strong>Consilium / Salwico Systems:</strong> Confirm whether you need a complete controller like the <a href="/product/consilium-cs3000-marine-fire-alarm-control-panel">Consilium CS3000</a> or <a href="/product/consilium-nsac1-marine-fire-alarm-system-control-panel">Consilium NSAC-1</a>, an individual plug-in card like <a href="/product/consilium-salwico-spk2-marine-fire-alarm-indicator-module">Consilium Salwico SPK-2</a>, or an integrated rack assembly like the <a href="/product/consilium-salwico-marine-fire-alarm-system-rack-unit-with-utk2-lpk2-spk2-modules">UTK-2 LPK-2 SPK-2 Fire Alarm Rack Unit</a>.</li>
+        <li><strong>Bridge &amp; ECR Repeaters:</strong> On remote repeaters such as the <a href="/product/eltek-afc04-afc05-fire-and-smoke-detection-unit-repeater">Eltek AFC.04 AFC.05 Fire Detection Repeater</a>, check both the internal PCB label and bezel mounting cutout.</li>
+        <li><strong>Addressable &amp; Conventional Zone Panels:</strong> Match loop count, detector protocol, and end-of-line resistor ratings on panels including <a href="/product/nittan-nsac1-addressable-fire-alarm-control-panel">Nittan NSAC-1</a> and <a href="/product/ravel-re-104-marine-fire-alarm-control-panel">Ravel RE-104</a>.</li>
+        <li><strong>Cargo-Hold Smoke Extraction Cabinets:</strong> Verify fan-sampling voltage and power supply revision on <a href="/product/safetec-sds48-marine-smoke-detection-system-control-panel">Safetec SDS-48</a> panels and <a href="/product/safetec-marine-power-supply-control-module-bg02600">Safetec BG02.600</a> control modules.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>Which fire detector is used in a ship engine room?</h3>
+      <p>Engine rooms typically combine <strong>flame detectors (IR/UV)</strong> near fuel purifiers and cylinder tops with <strong>heat detectors</strong> (fixed or rate-of-rise) near hot machinery where normal diesel mist would trigger nuisance alarms on optical smoke sensors.</p>
+
+      <h3>What is the difference between conventional and addressable marine fire detection systems?</h3>
+      <p>Conventional systems show only which zone circuit triggered, whereas addressable systems pinpoint the individual sensor ID, monitor loop wiring faults continuously, and support programmable damper/fan shutdown logic.</p>
+
+      <h3>Can I replace a discontinued fire alarm panel or loop card without changing all detectors?</h3>
+      <p>Usually yes—provided you source the exact OEM panel model, loop protocol, and hardware revision. Send a clear nameplate photo through our <a href="/contact?part=Marine+Fire+Detection+System">quote form</a> to confirm match and availability.</p>
+
       <h2>Inspect Live Panel Hubs &amp; Integrated Engine Room Spares</h2>
-      <p>Compare model-by-model availability on our <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel hub</a> and <a href="/products/marine-fire-alarm-system">Marine Fire Alarm Systems category</a>, or explore connected machinery monitoring hardware inside our <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview.</p>
+      <p>Compare model-by-model availability on our <a href="/marine-fire-alarm-panel">Marine Fire Alarm Panel hub</a>, <a href="/products/fire-detection-spares">Fire Detection &amp; Alarm Spares</a> catalog, and <a href="/products/marine-fire-alarm-system">Marine Fire Alarm Systems</a> category, or explore connected machinery monitoring hardware inside our <a href="/engine-room-automation-solutions">Engine Room Automation Solutions</a> overview.</p>
 
       <h2>24-Hour Air Dispatch to United States, Singapore &amp; Global Ports</h2>
       <p>Urgent SOLAS fire-safety spares undergo pre-dispatch visual, terminal, and nameplate photography checks in Bhavnagar/Alang, India. In-stock units dispatch within 24 hours via express DHL/FedEx air courier to <strong>United States ports (Houston, New Orleans, Miami, Savannah &amp; Seattle)</strong>, <strong>Singapore (PSA/Tuas)</strong>, Dubai, Rotterdam, and Piraeus under our 30-day return policy.</p>

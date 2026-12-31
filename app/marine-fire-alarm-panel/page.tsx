@@ -227,7 +227,7 @@ export default async function MarineFireAlarmPanelPage() {
               href="/blog/marine-fire-alarm-panels-smoke-detection-spares-guide"
               className="text-xs font-bold text-accent hover:underline"
             >
-              Read Compatibility &amp; Rack Guide →
+              Marine Fire Detection System: Types &amp; Guide →
             </Link>
           </div>
 
@@ -356,10 +356,10 @@ export default async function MarineFireAlarmPanelPage() {
               Engineering Guide
             </span>
             <h3 className="text-sm font-extrabold text-primary">
-              Fire Panel Matching Guide
+              Marine Fire Detection System Guide
             </h3>
             <p className="text-xs text-muted-foreground">
-              Loop generation, bezel cutout &amp; card slot checks before quoting.
+              Detector working principles, SOLAS panel types &amp; slot matching.
             </p>
           </Link>
         </section>
