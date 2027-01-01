@@ -922,6 +922,7 @@ const PROFILES: Record<string, CategorySeoProfile> = {
 };
 
 const ALIAS_MAP: Record<string, string> = {
+  [BWTS_SLUG]: BWTS_SLUG,
   'automation': 'marine-automation',
   'marine-automation': 'marine-automation',
   'plc-and-io-modules': 'plc-and-io-modules',
