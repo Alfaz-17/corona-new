@@ -1,6 +1,6 @@
 "use client"
 
-import React, { Suspense, useEffect, useState } from "react"
+import React, { Suspense, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Upload } from "lucide-react"
 import api from "@/lib/api"
@@ -35,6 +35,23 @@ export default function ContactFormSection() {
   const [nameplateFile, setNameplateFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
   const [status, setStatus] = useState("idle")
+  const trackedPageViewRef = useRef(false)
+  const rfqStartedRef = useRef(false)
+
+  useEffect(() => {
+    if (trackedPageViewRef.current) return
+    trackedPageViewRef.current = true
+    trackConversion("contact_page_view", { page_path: "/contact" })
+  }, [])
+
+  const handleFormStart = () => {
+    if (rfqStartedRef.current) return
+    rfqStartedRef.current = true
+    trackConversion("rfq_form_start", {
+      form_type: "contact_form",
+      part_number: formData.partNumber.trim() || undefined,
+    })
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -73,7 +90,20 @@ export default function ContactFormSection() {
       })
       if (res.status === 200 || res.status === 201) {
         setStatus("success")
-        trackConversion("generate_lead", { method: "contact_form" })
+        const submittedPart = formData.partNumber.trim() || undefined
+        const hasPhoto = Boolean(attachmentUrl)
+        trackConversion("rfq_form_submit", {
+          method: "contact_form",
+          part_number: submittedPart,
+          country: formData.country.trim() || undefined,
+          has_nameplate_photo: hasPhoto,
+        })
+        trackConversion("generate_lead", {
+          method: "contact_form",
+          part_number: submittedPart,
+          has_nameplate_photo: hasPhoto,
+        })
+        rfqStartedRef.current = false
         setNameplateFile(null)
         setFormData({
           name: "",
@@ -190,7 +220,7 @@ export default function ContactFormSection() {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} onFocus={handleFormStart} className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-primary mb-1.5">

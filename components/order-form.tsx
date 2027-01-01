@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { X, FileText, Check, Loader2 } from "lucide-react"
@@ -55,10 +55,26 @@ export function OrderForm({
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState("")
   const [mounted, setMounted] = useState(false)
+  const rfqStartedRef = useRef(false)
 
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (!isOpen) {
+      rfqStartedRef.current = false
+    }
+  }, [isOpen])
+
+  const handleFormStart = () => {
+    if (rfqStartedRef.current) return
+    rfqStartedRef.current = true
+    trackConversion("rfq_form_start", {
+      form_type: productId ? "quote_form" : "timed_quote_popup",
+      product: autoProductInfo || undefined,
+    })
+  }
 
   const [formData, setFormData] = useState({
     nameOrCompany: "",
@@ -113,10 +129,18 @@ export function OrderForm({
       }
 
       setSuccess(true)
-      trackConversion("generate_lead", {
-        method: productId ? "quote_form" : "timed_quote_popup",
+      const method = productId ? "quote_form" : "timed_quote_popup"
+      trackConversion("rfq_form_submit", {
+        method,
         product: resolvedProductInfo,
+        quantity: safeQty,
       })
+      trackConversion("generate_lead", {
+        method,
+        product: resolvedProductInfo,
+        quantity: safeQty,
+      })
+      rfqStartedRef.current = false
       setTimeout(() => {
         setOpen(false)
         setSuccess(false)
@@ -197,7 +221,7 @@ export function OrderForm({
                     </div>
                   )}
 
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} onFocus={handleFormStart} className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-primary mb-1.5">
                         Name / Company Name *
@@ -320,7 +344,15 @@ export function OrderForm({
       {!hideTrigger && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            trackConversion("product_enquiry_click", {
+              product_id: productId || undefined,
+              item_name: productTitle || autoProductInfo || undefined,
+              part_number: partNumber || undefined,
+              label: triggerLabel,
+            })
+            setOpen(true)
+          }}
           className={
             triggerClassName ||
             "w-full py-3.5 rounded-lg bg-primary hover:bg-primary-light text-white font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer"

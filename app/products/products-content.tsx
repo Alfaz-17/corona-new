@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import Link from "next/link"
 import { Search, SlidersHorizontal, X, Layers, Cpu } from "lucide-react"
@@ -10,6 +10,7 @@ import { PageHero } from "@/components/common/page-hero"
 import { ProductCard } from "@/components/product-card"
 import { getCategorySeoProfile, matchesCategoryPatterns } from "@/lib/category-seo"
 import { getCategorySlug } from "@/lib/utils"
+import { trackConversion } from "@/lib/analytics"
 
 const SYSTEM_HUBS = [
   { href: "/engine-room-automation-solutions", label: "Engine Room Automation Solutions" },
@@ -90,6 +91,29 @@ export default function ProductsContent({
   useEffect(() => {
     setCurrentPage(1)
   }, [searchTerm])
+
+  const lastTrackedSearchRef = useRef("")
+  useEffect(() => {
+    const trimmed = searchTerm.trim()
+    if (trimmed.length < 3 || trimmed === lastTrackedSearchRef.current) return
+    const timer = setTimeout(() => {
+      const q = trimmed.toLowerCase()
+      const matches = products.filter((p) => {
+        const hay = [p.title, p.brandName, p.brand?.name, p.modelNumber, p.mpn, p.sku, p.primaryKeyword]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+        return hay.includes(q)
+      }).length
+      lastTrackedSearchRef.current = trimmed
+      trackConversion("search", {
+        search_term: trimmed,
+        search_location: "products_catalog",
+        results_count: matches,
+      })
+    }, 900)
+    return () => clearTimeout(timer)
+  }, [searchTerm, products])
 
   const handleCategoryChange = (slugOrId: string) => {
     const params = new URLSearchParams(searchParams.toString())

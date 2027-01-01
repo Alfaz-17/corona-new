@@ -11,6 +11,7 @@ import { TimedQuotePopup } from "@/components/common/timed-quote-popup"
 import StructuredData from "@/components/seo/structured-data"
 import { AiChatWidget } from "@/components/chat/ai-chat-widget"
 import { FloatingWhatsappButton } from "@/components/common/floating-whatsapp-button"
+import { GaEventListeners } from "@/components/common/ga-event-listeners"
 import { getCategories } from "@/lib/catalog-data"
 import { SITE_URL } from "@/lib/site-config"
 
@@ -97,7 +98,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gaMeasurementId = (
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-D8ZYCEXWR9"
+  ).trim();
   const categories = await getCategories();
 
   return (
@@ -112,13 +115,16 @@ export default async function RootLayout({
             <Script id="ga4-init" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
+                window.gtag = window.gtag || function(){dataLayer.push(arguments);};
                 gtag('js', new Date());
-                gtag('config', ${JSON.stringify(gaMeasurementId)});
+                if (!window.location.pathname.startsWith('/admin')) {
+                  gtag('config', ${JSON.stringify(gaMeasurementId)});
+                }
               `}
             </Script>
           </>
         )}
+        <GaEventListeners />
         <StructuredData />
         <AuthProvider>
           <Header initialCategories={categories} />

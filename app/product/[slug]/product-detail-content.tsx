@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import PrCatalogueLinks from "@/components/pr-catalogue-links"
@@ -17,6 +17,7 @@ import {
   Camera,
 } from "lucide-react"
 import api from "@/lib/api"
+import { trackConversion } from "@/lib/analytics"
 import { MarineLoader } from "@/components/common/marine-loader"
 import { OrderForm } from "@/components/order-form"
 import { ProductCard } from "@/components/product-card"
@@ -60,6 +61,7 @@ export default function ProductDetailContent({
   const [copied, setCopied] = useState(false)
   const [activeTab, setActiveTab] = useState<TabId>("specs")
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const trackedViewIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (initialProduct) return
@@ -89,6 +91,36 @@ export default function ProductDetailContent({
       window.history.replaceState({ ...window.history.state, as: newPath, url: newPath }, "", newPath)
     }
   }, [product, slug])
+
+  useEffect(() => {
+    if (!product?._id) return
+    const viewKey = String(product._id)
+    if (trackedViewIdRef.current === viewKey) return
+    trackedViewIdRef.current = viewKey
+
+    const brand = getPrimaryBrandLabel(product)
+    const partNo = [product.modelNumber, product.mpn || product.sku].filter(Boolean).join(" / ")
+    trackConversion("view_item", {
+      currency: "USD",
+      value: Number(product.price) || 0,
+      item_id: String(product.mpn || product.sku || product._id),
+      item_name: product.title,
+      item_brand: brand || undefined,
+      item_category: product.category?.name || undefined,
+      part_number: partNo || undefined,
+      items: [
+        {
+          item_id: String(product.mpn || product.sku || product._id),
+          item_name: product.title,
+          item_brand: brand || undefined,
+          item_category: product.category?.name || undefined,
+          item_variant: product.condition || "used",
+          price: Number(product.price) || 0,
+          quantity: 1,
+        },
+      ],
+    })
+  }, [product])
 
   if (loading && !product) return <MarineLoader />
   if (!product) {

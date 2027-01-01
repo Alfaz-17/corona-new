@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import PrCatalogueLinks from "@/components/pr-catalogue-links"
@@ -136,6 +136,34 @@ export default function CategoryContent({
     () => getGuidesForCategory(activeSeoProfile.slug || categorySlug),
     [activeSeoProfile.slug, categorySlug]
   )
+
+  const trackedListRef = useRef<string | null>(null)
+  useEffect(() => {
+    if (loading) return
+    const listKey = activeSeoProfile.slug || categorySlug
+    if (!listKey || trackedListRef.current === listKey) return
+    trackedListRef.current = listKey
+    trackConversion("view_item_list", {
+      item_list_id: listKey,
+      item_list_name: categoryName,
+      item_count: products.length,
+    })
+  }, [loading, activeSeoProfile.slug, categorySlug, categoryName, products.length])
+
+  const lastCatSearchRef = useRef("")
+  useEffect(() => {
+    const trimmed = searchTerm.trim()
+    if (trimmed.length < 3 || trimmed === lastCatSearchRef.current) return
+    const timer = setTimeout(() => {
+      lastCatSearchRef.current = trimmed
+      trackConversion("search", {
+        search_term: trimmed,
+        search_location: `category_${activeSeoProfile.slug || categorySlug}`,
+        results_count: filteredProducts.length,
+      })
+    }, 900)
+    return () => clearTimeout(timer)
+  }, [searchTerm, filteredProducts.length, activeSeoProfile.slug, categorySlug])
 
   if (loading) return <MarineLoader />
 

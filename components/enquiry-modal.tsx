@@ -1,16 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { trackConversion } from '@/lib/analytics';
 
 export function EnquiryModal({ productName }: { productName?: string }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const rfqStartedRef = useRef(false);
+
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (!next) rfqStartedRef.current = false;
+  };
+
+  const handleFormStart = () => {
+    if (rfqStartedRef.current) return;
+    rfqStartedRef.current = true;
+    trackConversion('rfq_form_start', {
+      form_type: 'enquiry_modal',
+      product: productName || undefined,
+    });
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,6 +54,16 @@ export function EnquiryModal({ productName }: { productName?: string }) {
 
       if (res.ok) {
         setSuccess(true);
+        trackConversion('rfq_form_submit', {
+          method: 'enquiry_modal',
+          product: productInfo || undefined,
+          quantity: qty,
+        });
+        trackConversion('generate_lead', {
+          method: 'enquiry_modal',
+          product: productInfo || undefined,
+        });
+        rfqStartedRef.current = false;
         setTimeout(() => {
           setOpen(false);
           setSuccess(false);
@@ -54,9 +80,20 @@ export function EnquiryModal({ productName }: { productName?: string }) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button size="lg" className="w-full md:w-auto">Request Quote</Button>
+        <Button
+          size="lg"
+          className="w-full md:w-auto"
+          onClick={() =>
+            trackConversion('product_enquiry_click', {
+              item_name: productName || undefined,
+              label: 'Request Quote',
+            })
+          }
+        >
+          Request Quote
+        </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] rounded-2xl">
         <DialogHeader>
@@ -68,7 +105,7 @@ export function EnquiryModal({ productName }: { productName?: string }) {
             <p className="text-sm text-muted-foreground">We will get back to you shortly.</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} onFocus={handleFormStart} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="name">Name / Company Name *</Label>
               <Input id="name" name="name" required placeholder="Your name or company name" />

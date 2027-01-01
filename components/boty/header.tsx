@@ -67,20 +67,29 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
 
   // Debounced live typeahead search
   useEffect(() => {
-    if (!searchQuery.trim()) {
+    const trimmed = searchQuery.trim()
+    if (!trimmed) {
       setSearchResults([])
       return
     }
     const timer = setTimeout(() => {
       setIsSearching(true)
-      fetch(`/api/products?q=${encodeURIComponent(searchQuery.trim())}`)
+      fetch(`/api/products?q=${encodeURIComponent(trimmed)}`)
         .then((res) => res.json())
         .then((data) => {
-          setSearchResults(Array.isArray(data) ? data.slice(0, 6) : [])
+          const list = Array.isArray(data) ? data : []
+          setSearchResults(list.slice(0, 6))
+          if (trimmed.length >= 3) {
+            trackConversion("search", {
+              search_term: trimmed,
+              search_location: "header_typeahead",
+              results_count: list.length,
+            })
+          }
           setIsSearching(false)
         })
         .catch(() => setIsSearching(false))
-    }, 280)
+    }, 350)
     return () => clearTimeout(timer)
   }, [searchQuery])
 
@@ -95,6 +104,11 @@ export function Header({ initialCategories }: { initialCategories?: any[] }) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
+      trackConversion("search", {
+        search_term: searchQuery.trim(),
+        search_location: "header_submit",
+        results_count: searchResults.length,
+      })
       setShowResults(false)
       setIsMenuOpen(false)
       router.push(`/products?q=${encodeURIComponent(searchQuery.trim())}`)

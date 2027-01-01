@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
+import { trackConversion } from "@/lib/analytics"
 
 type Message = {
   role: "user" | "model"
@@ -143,6 +144,10 @@ export function AiChatWidget() {
     if (!userMessage || isLoading) return
 
     const updatedHistory: Message[] = [...messages, { role: "user", content: userMessage }]
+    trackConversion("ai_chat_message", {
+      query_text: userMessage.slice(0, 100),
+      page_path: pathname || "/",
+    })
     setInput("")
     setMessages(updatedHistory)
     setIsLoading(true)
@@ -187,7 +192,10 @@ export function AiChatWidget() {
       {/* Floating Button (stacked cleanly above the floating WhatsApp contact button) */}
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          trackConversion("ai_chat_open", { page_path: pathname || "/" })
+          setIsOpen(true)
+        }}
         disabled={isOpen || contactDialOpen}
         tabIndex={isOpen || contactDialOpen ? -1 : 0}
         className={cn(

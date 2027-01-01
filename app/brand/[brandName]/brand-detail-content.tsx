@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
 import PrCatalogueLinks from "@/components/pr-catalogue-links"
@@ -82,6 +82,17 @@ export default function BrandDetailContent({
   const activeProfile = brandProfile || getBrandSeoProfile(cleanSlug, brandInfo?.name)
   const displayName =
     displayNameOverride || activeProfile.name || formatBrandDisplayName(brandInfo?.name || brandName)
+
+  const trackedBrandRef = useRef<string | null>(null)
+  useEffect(() => {
+    if (loading || !cleanSlug || trackedBrandRef.current === cleanSlug) return
+    trackedBrandRef.current = cleanSlug
+    trackConversion("view_item_list", {
+      item_list_id: `brand_${cleanSlug}`,
+      item_list_name: `${displayName} Marine Spare Parts`,
+      item_count: products.length,
+    })
+  }, [loading, cleanSlug, displayName, products.length])
 
   useEffect(() => {
     if (initialProducts !== undefined) return

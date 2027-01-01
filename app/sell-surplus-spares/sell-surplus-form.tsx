@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { CheckCircle2, Loader2, Send, Upload, X } from "lucide-react"
 import api from "@/lib/api"
 import { trackConversion } from "@/lib/analytics"
@@ -20,6 +20,13 @@ export default function SellSurplusForm() {
   const [files, setFiles] = useState<File[]>([])
   const [fileError, setFileError] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+  const rfqStartedRef = useRef(false)
+
+  const handleFormStart = () => {
+    if (rfqStartedRef.current) return
+    rfqStartedRef.current = true
+    trackConversion("rfq_form_start", { form_type: "sell_surplus_form" })
+  }
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -88,7 +95,9 @@ export default function SellSurplusForm() {
 
       if (res.status === 200 || res.status === 201) {
         setStatus("success")
+        trackConversion("rfq_form_submit", { method: "sell_surplus_form" })
         trackConversion("generate_lead", { method: "sell_surplus_form" })
+        rfqStartedRef.current = false
         setFiles([])
         setFormData({
           name: "",
@@ -141,7 +150,7 @@ export default function SellSurplusForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} onFocus={handleFormStart} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-primary block">Your Name *</label>
