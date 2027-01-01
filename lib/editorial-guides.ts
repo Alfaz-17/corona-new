@@ -1,6 +1,7 @@
 import { brandToSlug, getCategorySlug, getProductSlug } from '@/lib/utils';
 import { PR_EDITORIAL_GUIDES, PR_GUIDE_MODELS } from './pr-editorial-guides';
 import prProducts from './pr-electronics-products.json';
+import { BWTS_GUIDES } from './bwts-guides';
 
 export interface EditorialGuide {
   _id: string;
@@ -810,6 +811,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
     `,
   },
   ...PR_EDITORIAL_GUIDES,
+  ...BWTS_GUIDES,
 ];
 
 const GUIDE_BY_SLUG = new Map(EDITORIAL_GUIDES.map((g) => [g.slug.toLowerCase(), g]));

@@ -38,6 +38,22 @@ export const HOMEPAGE_FAQS: FaqEntry[] = [
 
 export function getCategoryFaqs(categoryName: string): FaqEntry[] {
   const lower = categoryName.toLowerCase();
+  if (lower === 'ballast water treatment systems') {
+    return [
+      {
+        question: 'Is BWTS the same as a ballast water management system?',
+        answer: 'In everyday use the terms often overlap. IMO documents use ballast water management system (BWMS).',
+      },
+      {
+        question: 'Can you supply parts for older systems?',
+        answer: 'We source marine parts from vessels recycled at Alang. Send the full part number and we will check availability.',
+      },
+      {
+        question: 'Will a used part fit my system?',
+        answer: 'Compare the part number, revision and connectors. Confirm suitability with the maker’s documentation or a qualified service engineer before fitting parts that affect treatment or safety.',
+      },
+    ];
+  }
   return [
     {
       question: `Can you supply obsolete or older ${lower} modules?`,

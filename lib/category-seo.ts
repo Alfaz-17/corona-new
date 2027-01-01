@@ -1,4 +1,5 @@
 import { formatAbsoluteSeoTitle } from '@/lib/site-config';
+import { BWTS_INTRO, BWTS_META, BWTS_SLUG } from './bwts-guides';
 import { getCategorySlug } from '@/lib/utils';
 
 export interface ClusterLinkItem {
@@ -35,6 +36,18 @@ const MARINE_AUTOMATION_CLUSTER_LINKS: ClusterLinkItem[] = [
 ];
 
 const PROFILES: Record<string, CategorySeoProfile> = {
+  [BWTS_SLUG]: {
+    slug: BWTS_SLUG,
+    name: 'Ballast Water Treatment Systems',
+    title: BWTS_META.metaTitle,
+    metaDescription: BWTS_META.metaDescription,
+    keywords: ['BWTS spare parts', 'BWTS', 'ballast water treatment system', 'ballast water management system'],
+    h1: 'BWTS Spare Parts for Ballast Water Treatment Systems',
+    intro: BWTS_INTRO,
+    popularBrands: [{ name: 'Techcross', slug: 'techcross' }],
+    applications: ['Control and monitoring', 'Electrochlorination and TRO monitoring', 'UV treatment and filtration'],
+    inspectionNote: 'Match the maker, model, revision and applicable documentation with the responsible engineer before ordering.',
+  },
   'pr-electronics': {
     slug: 'pr-electronics',
     name: 'PR electronics',
@@ -966,6 +979,7 @@ const ALIAS_MAP: Record<string, string> = {
 };
 
 export const CORE_CATEGORY_SLUGS = [
+  'ballast-water-treatment-systems',
   'marine-automation',
   'industrial-electronics',
   'fire-and-safety',

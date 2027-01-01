@@ -1,5 +1,5 @@
 import React from 'react';
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, toAbsoluteImageUrl } from '@/lib/site-config';
 
 type BlogStructuredDataProps = {
   blog: {
@@ -17,7 +17,7 @@ export default function BlogStructuredData({ blog, slug }: BlogStructuredDataPro
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": blog.title,
-    "image": [blog.image],
+    ...(blog.image ? { "image": [toAbsoluteImageUrl(blog.image)] } : {}),
     "datePublished": blog.date,
     "author": [{
         "@type": "Organization",
@@ -27,6 +27,7 @@ export default function BlogStructuredData({ blog, slug }: BlogStructuredDataPro
     "publisher": {
       "@type": "Organization",
       "name": "Corona Marine Parts",
+      "url": SITE_URL,
       "logo": {
         "@type": "ImageObject",
         "url": `${SITE_URL}/logo.png`

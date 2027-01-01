@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useRef } from "react"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import PrCatalogueLinks from "@/components/pr-catalogue-links"
+import { BwtsCategoryDetails, BwtsEnquiryButtons } from "@/components/bwts-category-details"
 import { Search, ChevronRight, Mail } from "lucide-react"
 import api from "@/lib/api"
 import { MarineLoader } from "@/components/common/marine-loader"
@@ -201,6 +202,7 @@ export default function CategoryContent({
               ? categoryInfo.description
               : activeSeoProfile.intro}
           </p>
+          {activeSeoProfile.slug === "ballast-water-treatment-systems" && <BwtsEnquiryButtons />}
           {activeSeoProfile.parentCluster && (
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
               Part of the{" "}
@@ -331,6 +333,8 @@ export default function CategoryContent({
             )}
           </div>
         )}
+
+        {activeSeoProfile.slug === "ballast-water-treatment-systems" && <BwtsCategoryDetails />}
 
         {/* Topic Cluster Navigation */}
         {Array.isArray(activeSeoProfile.relatedClusterLinks) &&

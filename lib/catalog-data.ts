@@ -147,7 +147,10 @@ export async function getProductsForCategory(categoryObj: any, seoProfile: Categ
       const children = await Category.find({ parentCategory: categoryObj._id }).select('_id').lean();
       const categoryIds = [categoryObj._id, ...children.map((child: any) => child._id)];
       const explicitProducts = await Product.find({
-        ...PUBLIC_PRODUCT_FILTER, category: { $in: categoryIds },
+        ...PUBLIC_PRODUCT_FILTER, $or: [
+          { category: { $in: categoryIds } },
+          { relatedCategories: { $in: categoryIds } },
+        ],
       }).select(PRODUCT_LIST_PROJECTION)
         .populate('category', 'name slug')
         .populate('brand', 'name slug')

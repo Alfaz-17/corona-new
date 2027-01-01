@@ -45,6 +45,7 @@ const ProductSchema = new Schema({
   summary: { type: String },
   description: { type: String },
   category: { type: Schema.Types.ObjectId, ref: 'Category' },
+  relatedCategories: [{ type: Schema.Types.ObjectId, ref: 'Category' }],
   brand: { type: Schema.Types.ObjectId, ref: 'Brand' },
   brandName: { type: String }, // Fallback for AI generated / manual brand string
   modelNumber: { type: String },

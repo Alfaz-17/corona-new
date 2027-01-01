@@ -158,13 +158,26 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const products = await getProductsForCategory(categoryObj, seoProfile)
   const categoryName = seoProfile.name || (categoryObj as any)?.name
   const faqs = getCategoryFaqs(categoryName)
+  const isBwts = canonicalSlug === 'ballast-water-treatment-systems'
+  const pageUrl = `${SITE_URL}/products/${canonicalSlug}`
 
   return (
     <>
+      {isBwts && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          '@id': `${pageUrl}#page`,
+          url: pageUrl,
+          name: seoProfile.h1,
+          ...(products.length ? { mainEntity: { '@id': `${pageUrl}#items` } } : {}),
+        }) }} />
+      )}
       <ItemListStructuredData
         products={products}
         listName={`${categoryName} - Corona Marine Parts`}
-        listUrl={`${SITE_URL}/products/${canonicalSlug}`}
+        listUrl={pageUrl}
+        listId={isBwts ? `${pageUrl}#items` : undefined}
       />
       <FaqStructuredData faqs={faqs} />
       <Suspense fallback={<MarineLoader />}>
